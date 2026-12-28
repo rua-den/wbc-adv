@@ -1,0 +1,75 @@
+{
+  "checks": [
+    [
+      "actual exact patched engine boots",
+      true,
+      null
+    ],
+    [
+      "actual Stage02 W1 +3",
+      true,
+      {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 11,
+        "coins": 8,
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 35,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798460824
+      }
+    ],
+    [
+      "no spend merely opening roster",
+      true,
+      null
+    ],
+    [
+      "cold document replay save preserved",
+      true,
+      {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 11,
+        "coins": 8,
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 37,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798460828
+      }
+    ]
+  ],
+  "errors": []
+}

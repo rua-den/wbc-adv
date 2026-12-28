@@ -1,0 +1,434 @@
+{
+  "scope": "diagnostic-only instrumented exact original bridge, actual 1x game; no comparative FPS/production change",
+  "samples": [
+    {
+      "gl": {
+        "counter": 1437,
+        "tables": {
+          "buffers": {
+            "alloc": 333,
+            "del": 280,
+            "length": 1436,
+            "live": 53
+          },
+          "programs": {
+            "alloc": 21,
+            "del": 0,
+            "length": 948,
+            "live": 21
+          },
+          "framebuffers": {
+            "alloc": 4,
+            "del": 0,
+            "length": 941,
+            "live": 4
+          },
+          "renderbuffers": {
+            "alloc": 0,
+            "del": 0,
+            "length": 0,
+            "live": 0
+          },
+          "textures": {
+            "alloc": 41,
+            "del": 3,
+            "length": 940,
+            "live": 38
+          },
+          "shaders": {
+            "alloc": 42,
+            "del": 0,
+            "length": 950,
+            "live": 42
+          },
+          "vaos": {
+            "alloc": 177,
+            "del": 156,
+            "length": 1435,
+            "live": 21
+          },
+          "contexts": {
+            "alloc": 1,
+            "del": 0,
+            "length": 2,
+            "live": 1
+          },
+          "queries": {
+            "alloc": 768,
+            "del": 0,
+            "length": 770,
+            "live": 768
+          },
+          "samplers": {
+            "alloc": 0,
+            "del": 0,
+            "length": 0,
+            "live": 0
+          },
+          "transformFeedbacks": {
+            "alloc": 0,
+            "del": 0,
+            "length": 0,
+            "live": 0
+          },
+          "syncs": {
+            "alloc": 49,
+            "del": 45,
+            "length": 1437,
+            "live": 4
+          }
+        }
+      },
+      "profile": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 33,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798460615
+      },
+      "hidden": false,
+      "elapsed": 0.02199760399889783
+    },
+    {
+      "gl": {
+        "counter": 11932,
+        "tables": {
+          "buffers": {
+            "alloc": 6459,
+            "del": 6410,
+            "length": 11930,
+            "live": 49
+          },
+          "programs": {
+            "alloc": 21,
+            "del": 0,
+            "length": 948,
+            "live": 21
+          },
+          "framebuffers": {
+            "alloc": 5,
+            "del": 1,
+            "length": 3026,
+            "live": 4
+          },
+          "renderbuffers": {
+            "alloc": 0,
+            "del": 0,
+            "length": 0,
+            "live": 0
+          },
+          "textures": {
+            "alloc": 43,
+            "del": 5,
+            "length": 3028,
+            "live": 38
+          },
+          "shaders": {
+            "alloc": 42,
+            "del": 0,
+            "length": 950,
+            "live": 42
+          },
+          "vaos": {
+            "alloc": 3625,
+            "del": 3606,
+            "length": 11929,
+            "live": 19
+          },
+          "contexts": {
+            "alloc": 1,
+            "del": 0,
+            "length": 2,
+            "live": 1
+          },
+          "queries": {
+            "alloc": 768,
+            "del": 0,
+            "length": 770,
+            "live": 768
+          },
+          "samplers": {
+            "alloc": 0,
+            "del": 0,
+            "length": 0,
+            "live": 0
+          },
+          "transformFeedbacks": {
+            "alloc": 0,
+            "del": 0,
+            "length": 0,
+            "live": 0
+          },
+          "syncs": {
+            "alloc": 967,
+            "del": 963,
+            "length": 11932,
+            "live": 4
+          }
+        }
+      },
+      "profile": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 35,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798460634
+      },
+      "hidden": false,
+      "elapsed": 20.025917246999597
+    },
+    {
+      "gl": {
+        "counter": 24204,
+        "tables": {
+          "buffers": {
+            "alloc": 13681,
+            "del": 13632,
+            "length": 24202,
+            "live": 49
+          },
+          "programs": {
+            "alloc": 21,
+            "del": 0,
+            "length": 948,
+            "live": 21
+          },
+          "framebuffers": {
+            "alloc": 5,
+            "del": 1,
+            "length": 3026,
+            "live": 4
+          },
+          "renderbuffers": {
+            "alloc": 0,
+            "del": 0,
+            "length": 0,
+            "live": 0
+          },
+          "textures": {
+            "alloc": 43,
+            "del": 5,
+            "length": 3028,
+            "live": 38
+          },
+          "shaders": {
+            "alloc": 42,
+            "del": 0,
+            "length": 950,
+            "live": 42
+          },
+          "vaos": {
+            "alloc": 7660,
+            "del": 7641,
+            "length": 24201,
+            "live": 19
+          },
+          "contexts": {
+            "alloc": 1,
+            "del": 0,
+            "length": 2,
+            "live": 1
+          },
+          "queries": {
+            "alloc": 768,
+            "del": 0,
+            "length": 770,
+            "live": 768
+          },
+          "samplers": {
+            "alloc": 0,
+            "del": 0,
+            "length": 0,
+            "live": 0
+          },
+          "transformFeedbacks": {
+            "alloc": 0,
+            "del": 0,
+            "length": 0,
+            "live": 0
+          },
+          "syncs": {
+            "alloc": 1982,
+            "del": 1978,
+            "length": 24204,
+            "live": 4
+          }
+        }
+      },
+      "profile": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 11,
+        "coins": 8,
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 38,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798460654
+      },
+      "hidden": false,
+      "elapsed": 40.04578037800093
+    },
+    {
+      "gl": {
+        "counter": 34859,
+        "tables": {
+          "buffers": {
+            "alloc": 19897,
+            "del": 19848,
+            "length": 34858,
+            "live": 49
+          },
+          "programs": {
+            "alloc": 21,
+            "del": 0,
+            "length": 948,
+            "live": 21
+          },
+          "framebuffers": {
+            "alloc": 5,
+            "del": 1,
+            "length": 3026,
+            "live": 4
+          },
+          "renderbuffers": {
+            "alloc": 0,
+            "del": 0,
+            "length": 0,
+            "live": 0
+          },
+          "textures": {
+            "alloc": 43,
+            "del": 5,
+            "length": 3028,
+            "live": 38
+          },
+          "shaders": {
+            "alloc": 42,
+            "del": 0,
+            "length": 950,
+            "live": 42
+          },
+          "vaos": {
+            "alloc": 11147,
+            "del": 11128,
+            "length": 34857,
+            "live": 19
+          },
+          "contexts": {
+            "alloc": 1,
+            "del": 0,
+            "length": 2,
+            "live": 1
+          },
+          "queries": {
+            "alloc": 768,
+            "del": 0,
+            "length": 770,
+            "live": 768
+          },
+          "samplers": {
+            "alloc": 0,
+            "del": 0,
+            "length": 0,
+            "live": 0
+          },
+          "transformFeedbacks": {
+            "alloc": 0,
+            "del": 0,
+            "length": 0,
+            "live": 0
+          },
+          "syncs": {
+            "alloc": 2934,
+            "del": 2930,
+            "length": 34859,
+            "live": 4
+          }
+        }
+      },
+      "profile": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 11,
+        "coins": 8,
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 40,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798460674
+      },
+      "hidden": false,
+      "elapsed": 60.034368570999504
+    }
+  ],
+  "errors": []
+}

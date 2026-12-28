@@ -1,0 +1,2542 @@
+{
+  "version": "webgl-independent-v1",
+  "source_sha": "96ae7b4dac604199b677c635f885936a59c87b95",
+  "export_hashes": {
+    "WEB_MEMORY_PATCH.json": "8819d763072a82d952daed3e5583e0a448272cacc503f034d62f1286f4480cb5",
+    "index.audio.position.worklet.js": "9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9",
+    "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+    "index.png": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+    "index.pck": "abd107e57428aaa2c5f28bbb114410e0ccf339bf8d39d5a5ae08e02601856791",
+    "index.wasm": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+    "index.js": "b9a43d4bb41c8e5a69abd17e3a8e86dc8b99f9b66cfa7a6f9ff5fb8e7a33fafe",
+    "index.html": "b984887c6419e3ef465c33a2109b62f6401bb84a5680a43924c41c0e0da70f7b"
+  },
+  "fixture": {
+    "schema": 1,
+    "rev": 31,
+    "coins": 5,
+    "rank": 1,
+    "cleared": 10,
+    "tier": 2,
+    "chosen_tier": 1,
+    "run": 1,
+    "run_tier": 1,
+    "paid_through": 10,
+    "class_mask": 0,
+    "perk_preset": "balanced",
+    "wall": 1798461321,
+    "carry": 0,
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "tier2_bonus_claimed": false,
+    "chosen_stage": "stage02",
+    "run_stage": "stage01",
+    "stage2_tier": 1,
+    "stage2_bonus_mask": 0
+  },
+  "viewport": [
+    390,
+    844,
+    3
+  ],
+  "mode": "hour",
+  "target_full_cycles": null,
+  "target_wall_seconds": 3600.0,
+  "method": "exact raw official game Web instance with candidate patch; actual Start (then two speed touches only for cycles mode); no further controls or writes to profile; direct CDP storage polls, bounded rAF histogram and matched W1 before/after GC, GL heap snapshots (baseline/mid/final), watched actual receipts; only cycles mode cold reload after all wins",
+  "checkpoints": [
+    {
+      "label": "ready_home",
+      "elapsed_s": null,
+      "profile_before": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 32,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461325
+      },
+      "matched_W1_required": false,
+      "before_gc": {
+        "heap": {
+          "usedSize": 8134796,
+          "totalSize": 10530816,
+          "embedderHeapUsedSize": 727392,
+          "backingStorageSize": 681042
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 40,
+          "jsEventListeners": 52
+        },
+        "processes": [
+          {
+            "pid": 19,
+            "type": "browser",
+            "Rss_KiB": 98052,
+            "Pss_KiB": 29586,
+            "Pss_Anon_KiB": 14764,
+            "Pss_File_KiB": 231,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 15828,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 69,
+            "type": "renderer",
+            "Rss_KiB": 285656,
+            "Pss_KiB": 205936,
+            "Pss_Anon_KiB": 173196,
+            "Pss_File_KiB": 48,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 170124,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 184776,
+            "Pss_KiB": 131392,
+            "Pss_Anon_KiB": 117338,
+            "Pss_File_KiB": 65,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 114392,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 48,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 67588,
+            "Pss_KiB": 17274,
+            "Pss_Anon_KiB": 10208,
+            "Pss_File_KiB": 160,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10460,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 103,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 56460,
+            "Pss_KiB": 14100,
+            "Pss_Anon_KiB": 9020,
+            "Pss_File_KiB": 382,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9044,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 346,
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "after_gc": {
+        "heap": {
+          "usedSize": 8008956,
+          "totalSize": 8957952,
+          "embedderHeapUsedSize": 642128,
+          "backingStorageSize": 680233
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 40,
+          "jsEventListeners": 52
+        },
+        "processes": [
+          {
+            "pid": 19,
+            "type": "browser",
+            "Rss_KiB": 98056,
+            "Pss_KiB": 29589,
+            "Pss_Anon_KiB": 14768,
+            "Pss_File_KiB": 231,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 15832,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 69,
+            "type": "renderer",
+            "Rss_KiB": 284740,
+            "Pss_KiB": 204962,
+            "Pss_Anon_KiB": 172216,
+            "Pss_File_KiB": 48,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 169144,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 184852,
+            "Pss_KiB": 131467,
+            "Pss_Anon_KiB": 117414,
+            "Pss_File_KiB": 65,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 114468,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 48,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 67588,
+            "Pss_KiB": 17274,
+            "Pss_Anon_KiB": 10208,
+            "Pss_File_KiB": 160,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10460,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 103,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 56460,
+            "Pss_KiB": 14100,
+            "Pss_Anon_KiB": 9020,
+            "Pss_File_KiB": 382,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9044,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 346,
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "wasm_memory": [
+        {
+          "byteLength": 58064896,
+          "shared": false
+        }
+      ],
+      "profile_after_gc": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 32,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461325
+      },
+      "profile_after": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 32,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461325
+      },
+      "duration_s": 1.025
+    },
+    {
+      "label": "run_2_start",
+      "elapsed_s": 0.287,
+      "profile_before": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 34,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461336
+      },
+      "matched_W1_required": true,
+      "raf_since_last_checkpoint": {
+        "count": 3,
+        "sum_ms": 283.1999999999989,
+        "max_ms": 150,
+        "p50_ms_rounded": 67,
+        "p95_ms_rounded": 150,
+        "p99_ms_rounded": 150,
+        "opportunities_per_s": 10.593220338983091,
+        "share_over_25ms": 1.0,
+        "share_over_50ms": 1.0
+      },
+      "before_gc": {
+        "heap": {
+          "usedSize": 9435216,
+          "totalSize": 10326016,
+          "embedderHeapUsedSize": 1426992,
+          "backingStorageSize": 683506
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "processes": [
+          {
+            "pid": 19,
+            "type": "browser",
+            "Rss_KiB": 101188,
+            "Pss_KiB": 30934,
+            "Pss_Anon_KiB": 15148,
+            "Pss_File_KiB": 232,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 16412,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 69,
+            "type": "renderer",
+            "Rss_KiB": 310060,
+            "Pss_KiB": 229617,
+            "Pss_Anon_KiB": 196640,
+            "Pss_File_KiB": 48,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 193564,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 204296,
+            "Pss_KiB": 149934,
+            "Pss_Anon_KiB": 135578,
+            "Pss_File_KiB": 65,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 132732,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 48,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 67588,
+            "Pss_KiB": 17263,
+            "Pss_Anon_KiB": 10208,
+            "Pss_File_KiB": 160,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10460,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 103,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 56596,
+            "Pss_KiB": 14098,
+            "Pss_Anon_KiB": 9028,
+            "Pss_File_KiB": 382,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9044,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 345,
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "after_gc": {
+        "heap": {
+          "usedSize": 8751724,
+          "totalSize": 9539584,
+          "embedderHeapUsedSize": 889312,
+          "backingStorageSize": 682136
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "processes": [
+          {
+            "pid": 19,
+            "type": "browser",
+            "Rss_KiB": 101196,
+            "Pss_KiB": 30942,
+            "Pss_Anon_KiB": 15156,
+            "Pss_File_KiB": 232,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 16420,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 69,
+            "type": "renderer",
+            "Rss_KiB": 312684,
+            "Pss_KiB": 232211,
+            "Pss_Anon_KiB": 199200,
+            "Pss_File_KiB": 48,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 196128,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 204020,
+            "Pss_KiB": 149658,
+            "Pss_Anon_KiB": 135302,
+            "Pss_File_KiB": 65,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 132456,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 48,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 67588,
+            "Pss_KiB": 17263,
+            "Pss_Anon_KiB": 10208,
+            "Pss_File_KiB": 160,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10460,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 103,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 56596,
+            "Pss_KiB": 14098,
+            "Pss_Anon_KiB": 9028,
+            "Pss_File_KiB": 382,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9044,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 345,
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "wasm_memory": [
+        {
+          "byteLength": 58064896,
+          "shared": false
+        }
+      ],
+      "profile_after_gc": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 34,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461336
+      },
+      "heap_snapshot": {
+        "file": "heap-run_2_start.heapsnapshot",
+        "sha256": "75216735a461e15f490137ea0bcbaf988eefbe137e550459753fa355a3ac5fd2",
+        "bytes": 16597276
+      },
+      "gl_snapshot_owner_id": "333681",
+      "gl_state": {
+        "counter": 2117,
+        "tables": {
+          "buffers": {
+            "kind": "WbcSparseGLTable",
+            "length": 2116,
+            "entries": 51,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                2116
+              ]
+            ]
+          },
+          "programs": {
+            "kind": "WbcSparseGLTable",
+            "length": 948,
+            "entries": 21,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                948
+              ]
+            ]
+          },
+          "framebuffers": {
+            "kind": "WbcSparseGLTable",
+            "length": 1015,
+            "entries": 4,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                1015
+              ]
+            ]
+          },
+          "renderbuffers": {
+            "kind": "WbcSparseGLTable",
+            "length": 0,
+            "entries": 0,
+            "extra": 0,
+            "ranges": 0,
+            "range_prefix": []
+          },
+          "textures": {
+            "kind": "WbcSparseGLTable",
+            "length": 1017,
+            "entries": 38,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                1017
+              ]
+            ]
+          },
+          "shaders": {
+            "kind": "WbcSparseGLTable",
+            "length": 950,
+            "entries": 42,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                950
+              ]
+            ]
+          },
+          "vaos": {
+            "kind": "WbcSparseGLTable",
+            "length": 2115,
+            "entries": 20,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                2115
+              ]
+            ]
+          },
+          "contexts": {
+            "kind": "WbcSparseGLTable",
+            "length": 2,
+            "entries": 1,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                2
+              ]
+            ]
+          },
+          "queries": {
+            "kind": "WbcSparseGLTable",
+            "length": 770,
+            "entries": 768,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                770
+              ]
+            ]
+          },
+          "samplers": {
+            "kind": "WbcSparseGLTable",
+            "length": 0,
+            "entries": 0,
+            "extra": 0,
+            "ranges": 0,
+            "range_prefix": []
+          },
+          "transformFeedbacks": {
+            "kind": "WbcSparseGLTable",
+            "length": 0,
+            "entries": 0,
+            "extra": 0,
+            "ranges": 0,
+            "range_prefix": []
+          },
+          "syncs": {
+            "kind": "WbcSparseGLTable",
+            "length": 2117,
+            "entries": 4,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                2117
+              ]
+            ]
+          }
+        }
+      },
+      "profile_after": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 34,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461336
+      },
+      "duration_s": 5.771
+    },
+    {
+      "label": "run_3_start",
+      "elapsed_s": 571.297,
+      "profile_before": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 20,
+        "coins": 50,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 102,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461907
+      },
+      "matched_W1_required": true,
+      "raf_since_last_checkpoint": {
+        "count": 9443,
+        "sum_ms": 565277.4,
+        "max_ms": 450,
+        "p50_ms_rounded": 50,
+        "p95_ms_rounded": 117,
+        "p99_ms_rounded": 150,
+        "opportunities_per_s": 16.70507258913942,
+        "share_over_25ms": 0.8411521762151859,
+        "share_over_50ms": 0.4759080800593032
+      },
+      "before_gc": {
+        "heap": {
+          "usedSize": 10131608,
+          "totalSize": 12947456,
+          "embedderHeapUsedSize": 6049184,
+          "backingStorageSize": 683980
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "processes": [
+          {
+            "pid": 19,
+            "type": "browser",
+            "Rss_KiB": 99292,
+            "Pss_KiB": 21912,
+            "Pss_Anon_KiB": 14316,
+            "Pss_File_KiB": 151,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 14360,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 69,
+            "type": "renderer",
+            "Rss_KiB": 303312,
+            "Pss_KiB": 207684,
+            "Pss_Anon_KiB": 189562,
+            "Pss_File_KiB": 29,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 185944,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 215384,
+            "Pss_KiB": 155701,
+            "Pss_Anon_KiB": 147618,
+            "Pss_File_KiB": 43,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 143960,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 48,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 66444,
+            "Pss_KiB": 13552,
+            "Pss_Anon_KiB": 10048,
+            "Pss_File_KiB": 102,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10108,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 103,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 56116,
+            "Pss_KiB": 11590,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 236,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 8960,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 347,
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "after_gc": {
+        "heap": {
+          "usedSize": 8750128,
+          "totalSize": 9801728,
+          "embedderHeapUsedSize": 1057520,
+          "backingStorageSize": 681453
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "processes": [
+          {
+            "pid": 19,
+            "type": "browser",
+            "Rss_KiB": 99292,
+            "Pss_KiB": 21912,
+            "Pss_Anon_KiB": 14316,
+            "Pss_File_KiB": 151,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 14360,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 69,
+            "type": "renderer",
+            "Rss_KiB": 292036,
+            "Pss_KiB": 196408,
+            "Pss_Anon_KiB": 178286,
+            "Pss_File_KiB": 29,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 174668,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 215384,
+            "Pss_KiB": 155701,
+            "Pss_Anon_KiB": 147618,
+            "Pss_File_KiB": 43,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 143960,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 48,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 66444,
+            "Pss_KiB": 13552,
+            "Pss_Anon_KiB": 10048,
+            "Pss_File_KiB": 102,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10108,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 103,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 56116,
+            "Pss_KiB": 11590,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 236,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 8960,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 347,
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "wasm_memory": [
+        {
+          "byteLength": 58064896,
+          "shared": false
+        }
+      ],
+      "profile_after_gc": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 20,
+        "coins": 50,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 102,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461907
+      },
+      "gl_state": {
+        "counter": 126729,
+        "tables": {
+          "buffers": {
+            "kind": "WbcSparseGLTable",
+            "length": 126728,
+            "entries": 53,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                126728
+              ]
+            ]
+          },
+          "programs": {
+            "kind": "WbcSparseGLTable",
+            "length": 948,
+            "entries": 21,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                948
+              ]
+            ]
+          },
+          "framebuffers": {
+            "kind": "WbcSparseGLTable",
+            "length": 1015,
+            "entries": 4,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                1015
+              ]
+            ]
+          },
+          "renderbuffers": {
+            "kind": "WbcSparseGLTable",
+            "length": 0,
+            "entries": 0,
+            "extra": 0,
+            "ranges": 0,
+            "range_prefix": []
+          },
+          "textures": {
+            "kind": "WbcSparseGLTable",
+            "length": 1017,
+            "entries": 38,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                1017
+              ]
+            ]
+          },
+          "shaders": {
+            "kind": "WbcSparseGLTable",
+            "length": 950,
+            "entries": 42,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                950
+              ]
+            ]
+          },
+          "vaos": {
+            "kind": "WbcSparseGLTable",
+            "length": 126727,
+            "entries": 21,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                126727
+              ]
+            ]
+          },
+          "contexts": {
+            "kind": "WbcSparseGLTable",
+            "length": 2,
+            "entries": 1,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                2
+              ]
+            ]
+          },
+          "queries": {
+            "kind": "WbcSparseGLTable",
+            "length": 770,
+            "entries": 768,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                770
+              ]
+            ]
+          },
+          "samplers": {
+            "kind": "WbcSparseGLTable",
+            "length": 0,
+            "entries": 0,
+            "extra": 0,
+            "ranges": 0,
+            "range_prefix": []
+          },
+          "transformFeedbacks": {
+            "kind": "WbcSparseGLTable",
+            "length": 0,
+            "entries": 0,
+            "extra": 0,
+            "ranges": 0,
+            "range_prefix": []
+          },
+          "syncs": {
+            "kind": "WbcSparseGLTable",
+            "length": 126729,
+            "entries": 4,
+            "extra": 0,
+            "ranges": 1,
+            "range_prefix": [
+              [
+                0,
+                126729
+              ]
+            ]
+          }
+        }
+      },
+      "profile_after": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 20,
+        "coins": 50,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 102,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461907
+      },
+      "duration_s": 1.742
+    }
+  ],
+  "minute_samples": [
+    {
+      "elapsed_s": 0.131,
+      "run": 2,
+      "paid_through": 0,
+      "wallet": 5,
+      "heap": {
+        "usedSize": 9095872,
+        "totalSize": 10063872,
+        "embedderHeapUsedSize": 948648,
+        "backingStorageSize": 682481
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 100536,
+          "Pss_KiB": 30233,
+          "Pss_Anon_KiB": 14436,
+          "Pss_File_KiB": 232,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 15700,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 339852,
+          "Pss_KiB": 258549,
+          "Pss_Anon_KiB": 225024,
+          "Pss_File_KiB": 48,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 221976,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 205168,
+          "Pss_KiB": 150789,
+          "Pss_Anon_KiB": 136450,
+          "Pss_File_KiB": 65,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 133596,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 67588,
+          "Pss_KiB": 17260,
+          "Pss_Anon_KiB": 10208,
+          "Pss_File_KiB": 160,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10460,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56600,
+          "Pss_KiB": 14096,
+          "Pss_Anon_KiB": 9032,
+          "Pss_File_KiB": 382,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 9048,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 345,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 60.489,
+      "run": 2,
+      "paid_through": 1,
+      "wallet": 8,
+      "heap": {
+        "usedSize": 10690192,
+        "totalSize": 11898880,
+        "embedderHeapUsedSize": 6683704,
+        "backingStorageSize": 684551
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 100380,
+          "Pss_KiB": 22294,
+          "Pss_Anon_KiB": 14284,
+          "Pss_File_KiB": 151,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 14448,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 289692,
+          "Pss_KiB": 193245,
+          "Pss_Anon_KiB": 174618,
+          "Pss_File_KiB": 29,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 171384,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 198048,
+          "Pss_KiB": 137583,
+          "Pss_Anon_KiB": 129278,
+          "Pss_File_KiB": 43,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 125564,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 67448,
+          "Pss_KiB": 13710,
+          "Pss_Anon_KiB": 10068,
+          "Pss_File_KiB": 102,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10172,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56904,
+          "Pss_KiB": 11600,
+          "Pss_Anon_KiB": 8952,
+          "Pss_File_KiB": 236,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8956,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 345,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 120.338,
+      "run": 2,
+      "paid_through": 2,
+      "wallet": 11,
+      "heap": {
+        "usedSize": 9808172,
+        "totalSize": 12423168,
+        "embedderHeapUsedSize": 4819560,
+        "backingStorageSize": 683520
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 100336,
+          "Pss_KiB": 22258,
+          "Pss_Anon_KiB": 14268,
+          "Pss_File_KiB": 151,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 14432,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 300532,
+          "Pss_KiB": 204088,
+          "Pss_Anon_KiB": 185514,
+          "Pss_File_KiB": 29,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 182284,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 197836,
+          "Pss_KiB": 137271,
+          "Pss_Anon_KiB": 128974,
+          "Pss_File_KiB": 43,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 125276,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 67400,
+          "Pss_KiB": 13669,
+          "Pss_Anon_KiB": 10048,
+          "Pss_File_KiB": 102,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10144,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56896,
+          "Pss_KiB": 11594,
+          "Pss_Anon_KiB": 8956,
+          "Pss_File_KiB": 236,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8960,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 346,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 180.234,
+      "run": 2,
+      "paid_through": 3,
+      "wallet": 14,
+      "heap": {
+        "usedSize": 9626176,
+        "totalSize": 12423168,
+        "embedderHeapUsedSize": 2573128,
+        "backingStorageSize": 683174
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 99964,
+          "Pss_KiB": 24963,
+          "Pss_Anon_KiB": 14268,
+          "Pss_File_KiB": 182,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 14776,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 292692,
+          "Pss_KiB": 201807,
+          "Pss_Anon_KiB": 178190,
+          "Pss_File_KiB": 36,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 174952,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 198720,
+          "Pss_KiB": 140311,
+          "Pss_Anon_KiB": 130122,
+          "Pss_File_KiB": 52,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 126424,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 67000,
+          "Pss_KiB": 14750,
+          "Pss_Anon_KiB": 10048,
+          "Pss_File_KiB": 124,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10164,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56688,
+          "Pss_KiB": 12440,
+          "Pss_Anon_KiB": 8956,
+          "Pss_File_KiB": 291,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8972,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 346,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 240.452,
+      "run": 2,
+      "paid_through": 4,
+      "wallet": 17,
+      "heap": {
+        "usedSize": 9161716,
+        "totalSize": 12423168,
+        "embedderHeapUsedSize": 2316248,
+        "backingStorageSize": 682158
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 99944,
+          "Pss_KiB": 24951,
+          "Pss_Anon_KiB": 14264,
+          "Pss_File_KiB": 182,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 14768,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 291224,
+          "Pss_KiB": 200347,
+          "Pss_Anon_KiB": 176702,
+          "Pss_File_KiB": 36,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 173500,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 198036,
+          "Pss_KiB": 139631,
+          "Pss_Anon_KiB": 129446,
+          "Pss_File_KiB": 52,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 125748,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 66992,
+          "Pss_KiB": 14746,
+          "Pss_Anon_KiB": 10048,
+          "Pss_File_KiB": 124,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10164,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56688,
+          "Pss_KiB": 12440,
+          "Pss_Anon_KiB": 8956,
+          "Pss_File_KiB": 291,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8972,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 346,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 300.043,
+      "run": 2,
+      "paid_through": 5,
+      "wallet": 20,
+      "heap": {
+        "usedSize": 9454708,
+        "totalSize": 12947456,
+        "embedderHeapUsedSize": 1691064,
+        "backingStorageSize": 682158
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 100040,
+          "Pss_KiB": 24965,
+          "Pss_Anon_KiB": 14268,
+          "Pss_File_KiB": 182,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 14772,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 308004,
+          "Pss_KiB": 217147,
+          "Pss_Anon_KiB": 193582,
+          "Pss_File_KiB": 36,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 190344,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 197896,
+          "Pss_KiB": 139547,
+          "Pss_Anon_KiB": 129418,
+          "Pss_File_KiB": 52,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 125720,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 66992,
+          "Pss_KiB": 14746,
+          "Pss_Anon_KiB": 10048,
+          "Pss_File_KiB": 124,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10164,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56688,
+          "Pss_KiB": 12440,
+          "Pss_Anon_KiB": 8956,
+          "Pss_File_KiB": 291,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8972,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 346,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 360.292,
+      "run": 2,
+      "paid_through": 6,
+      "wallet": 23,
+      "heap": {
+        "usedSize": 10705016,
+        "totalSize": 12685312,
+        "embedderHeapUsedSize": 8943648,
+        "backingStorageSize": 684583
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 99160,
+          "Pss_KiB": 22550,
+          "Pss_Anon_KiB": 14268,
+          "Pss_File_KiB": 151,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 14820,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 307712,
+          "Pss_KiB": 211884,
+          "Pss_Anon_KiB": 193706,
+          "Pss_File_KiB": 29,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 189952,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 201756,
+          "Pss_KiB": 142151,
+          "Pss_Anon_KiB": 133706,
+          "Pss_File_KiB": 43,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 130232,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 66456,
+          "Pss_KiB": 13521,
+          "Pss_Anon_KiB": 10048,
+          "Pss_File_KiB": 102,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10096,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56124,
+          "Pss_KiB": 11550,
+          "Pss_Anon_KiB": 8956,
+          "Pss_File_KiB": 236,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8956,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 346,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 420.579,
+      "run": 2,
+      "paid_through": 7,
+      "wallet": 26,
+      "heap": {
+        "usedSize": 10581988,
+        "totalSize": 12947456,
+        "embedderHeapUsedSize": 6758032,
+        "backingStorageSize": 683888
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 99160,
+          "Pss_KiB": 22476,
+          "Pss_Anon_KiB": 14268,
+          "Pss_File_KiB": 151,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 14820,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 306808,
+          "Pss_KiB": 210842,
+          "Pss_Anon_KiB": 192866,
+          "Pss_File_KiB": 29,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 189100,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 201596,
+          "Pss_KiB": 141931,
+          "Pss_Anon_KiB": 133610,
+          "Pss_File_KiB": 43,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 130068,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 66456,
+          "Pss_KiB": 13515,
+          "Pss_Anon_KiB": 10048,
+          "Pss_File_KiB": 102,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10096,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56124,
+          "Pss_KiB": 11542,
+          "Pss_Anon_KiB": 8956,
+          "Pss_File_KiB": 236,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8956,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 346,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 480.689,
+      "run": 2,
+      "paid_through": 8,
+      "wallet": 29,
+      "heap": {
+        "usedSize": 9712592,
+        "totalSize": 12423168,
+        "embedderHeapUsedSize": 4680424,
+        "backingStorageSize": 682850
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 99160,
+          "Pss_KiB": 22475,
+          "Pss_Anon_KiB": 14268,
+          "Pss_File_KiB": 151,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 14820,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 310504,
+          "Pss_KiB": 214533,
+          "Pss_Anon_KiB": 196598,
+          "Pss_File_KiB": 29,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 192828,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 201564,
+          "Pss_KiB": 141889,
+          "Pss_Anon_KiB": 133610,
+          "Pss_File_KiB": 43,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 130048,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 66456,
+          "Pss_KiB": 13515,
+          "Pss_Anon_KiB": 10048,
+          "Pss_File_KiB": 102,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10096,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56124,
+          "Pss_KiB": 11542,
+          "Pss_Anon_KiB": 8956,
+          "Pss_File_KiB": 236,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8956,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 346,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 540.372,
+      "run": 2,
+      "paid_through": 9,
+      "wallet": 32,
+      "heap": {
+        "usedSize": 9266528,
+        "totalSize": 12685312,
+        "embedderHeapUsedSize": 2479000,
+        "backingStorageSize": 682158
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 99136,
+          "Pss_KiB": 21857,
+          "Pss_Anon_KiB": 14268,
+          "Pss_File_KiB": 151,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 14312,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 307580,
+          "Pss_KiB": 212157,
+          "Pss_Anon_KiB": 193870,
+          "Pss_File_KiB": 29,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 190268,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 215192,
+          "Pss_KiB": 155629,
+          "Pss_Anon_KiB": 147518,
+          "Pss_File_KiB": 43,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 143884,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 66444,
+          "Pss_KiB": 13558,
+          "Pss_Anon_KiB": 10048,
+          "Pss_File_KiB": 102,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10108,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56116,
+          "Pss_KiB": 11597,
+          "Pss_Anon_KiB": 8956,
+          "Pss_File_KiB": 236,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8960,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 346,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 600.322,
+      "run": 3,
+      "paid_through": 0,
+      "wallet": 50,
+      "heap": {
+        "usedSize": 9860040,
+        "totalSize": 11112448,
+        "embedderHeapUsedSize": 4420000,
+        "backingStorageSize": 682841
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 99264,
+          "Pss_KiB": 21880,
+          "Pss_Anon_KiB": 14288,
+          "Pss_File_KiB": 151,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 14332,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 296436,
+          "Pss_KiB": 200785,
+          "Pss_Anon_KiB": 182694,
+          "Pss_File_KiB": 29,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 179076,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 215164,
+          "Pss_KiB": 155493,
+          "Pss_Anon_KiB": 147434,
+          "Pss_File_KiB": 43,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 143776,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 66444,
+          "Pss_KiB": 13550,
+          "Pss_Anon_KiB": 10048,
+          "Pss_File_KiB": 102,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10108,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56092,
+          "Pss_KiB": 11576,
+          "Pss_Anon_KiB": 8956,
+          "Pss_File_KiB": 236,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8960,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 347,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 660.265,
+      "run": 3,
+      "paid_through": 2,
+      "wallet": 56,
+      "heap": {
+        "usedSize": 9418948,
+        "totalSize": 10063872,
+        "embedderHeapUsedSize": 2452840,
+        "backingStorageSize": 682507
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 99212,
+          "Pss_KiB": 21859,
+          "Pss_Anon_KiB": 14280,
+          "Pss_File_KiB": 151,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 14324,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 293176,
+          "Pss_KiB": 197544,
+          "Pss_Anon_KiB": 179542,
+          "Pss_File_KiB": 29,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 175924,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 214944,
+          "Pss_KiB": 155336,
+          "Pss_Anon_KiB": 147382,
+          "Pss_File_KiB": 43,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 143704,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 66444,
+          "Pss_KiB": 13549,
+          "Pss_Anon_KiB": 10048,
+          "Pss_File_KiB": 102,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10108,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56092,
+          "Pss_KiB": 11575,
+          "Pss_Anon_KiB": 8956,
+          "Pss_File_KiB": 236,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8960,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 347,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 720.059,
+      "run": 3,
+      "paid_through": 3,
+      "wallet": 59,
+      "heap": {
+        "usedSize": 11372188,
+        "totalSize": 12423168,
+        "embedderHeapUsedSize": 9794856,
+        "backingStorageSize": 684939
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 99196,
+          "Pss_KiB": 25175,
+          "Pss_Anon_KiB": 14280,
+          "Pss_File_KiB": 182,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 15068,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 307264,
+          "Pss_KiB": 217627,
+          "Pss_Anon_KiB": 193694,
+          "Pss_File_KiB": 36,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 190184,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 216484,
+          "Pss_KiB": 159054,
+          "Pss_Anon_KiB": 148974,
+          "Pss_File_KiB": 52,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 145532,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 66436,
+          "Pss_KiB": 14663,
+          "Pss_Anon_KiB": 10048,
+          "Pss_File_KiB": 124,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10160,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56092,
+          "Pss_KiB": 12266,
+          "Pss_Anon_KiB": 8956,
+          "Pss_File_KiB": 291,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8956,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 347,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    },
+    {
+      "elapsed_s": 780.165,
+      "run": 3,
+      "paid_through": 4,
+      "wallet": 62,
+      "heap": {
+        "usedSize": 9753556,
+        "totalSize": 11636736,
+        "embedderHeapUsedSize": 3801664,
+        "backingStorageSize": 682854
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "processes": [
+        {
+          "pid": 19,
+          "type": "browser",
+          "Rss_KiB": 99168,
+          "Pss_KiB": 29349,
+          "Pss_Anon_KiB": 14280,
+          "Pss_File_KiB": 232,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 14996,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 69,
+          "type": "renderer",
+          "Rss_KiB": 303264,
+          "Pss_KiB": 224816,
+          "Pss_Anon_KiB": 189878,
+          "Pss_File_KiB": 48,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 190560,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 46,
+          "type": "GPU",
+          "Rss_KiB": 214876,
+          "Pss_KiB": 161409,
+          "Pss_Anon_KiB": 147558,
+          "Pss_File_KiB": 65,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 144716,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 48,
+          "type": "network.mojom.NetworkService",
+          "Rss_KiB": 66436,
+          "Pss_KiB": 16717,
+          "Pss_Anon_KiB": 10048,
+          "Pss_File_KiB": 160,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 10112,
+          "SwapPss_KiB": 0
+        },
+        {
+          "pid": 103,
+          "type": "audio.mojom.AudioService",
+          "Rss_KiB": 56092,
+          "Pss_KiB": 13884,
+          "Pss_Anon_KiB": 8956,
+          "Pss_File_KiB": 382,
+          "Private_Clean_KiB": 0,
+          "Private_Dirty_KiB": 8972,
+          "SwapPss_KiB": 0
+        }
+      ],
+      "profile_bytes": 347,
+      "canvas": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false,
+        "density": "1.5",
+        "owns": true
+      }
+    }
+  ],
+  "receipt_events": [
+    {
+      "elapsed_s": 0.131,
+      "run": 2,
+      "wave": 0,
+      "coins": 5,
+      "cleared": 10,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 38.775,
+      "run": 2,
+      "wave": 1,
+      "coins": 8,
+      "cleared": 11,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 89.77,
+      "run": 2,
+      "wave": 2,
+      "coins": 11,
+      "cleared": 12,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 139.922,
+      "run": 2,
+      "wave": 3,
+      "coins": 14,
+      "cleared": 13,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 203.101,
+      "run": 2,
+      "wave": 4,
+      "coins": 17,
+      "cleared": 14,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 257.686,
+      "run": 2,
+      "wave": 5,
+      "coins": 20,
+      "cleared": 15,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 317.415,
+      "run": 2,
+      "wave": 6,
+      "coins": 23,
+      "cleared": 16,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 382.545,
+      "run": 2,
+      "wave": 7,
+      "coins": 26,
+      "cleared": 17,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 441.683,
+      "run": 2,
+      "wave": 8,
+      "coins": 29,
+      "cleared": 18,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 498.841,
+      "run": 2,
+      "wave": 9,
+      "coins": 32,
+      "cleared": 19,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 567.787,
+      "run": 2,
+      "wave": 10,
+      "coins": 50,
+      "cleared": 20,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 571.139,
+      "run": 3,
+      "wave": 0,
+      "coins": 50,
+      "cleared": 20,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 606.636,
+      "run": 3,
+      "wave": 1,
+      "coins": 53,
+      "cleared": 21,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 657.969,
+      "run": 3,
+      "wave": 2,
+      "coins": 56,
+      "cleared": 22,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 707.866,
+      "run": 3,
+      "wave": 3,
+      "coins": 59,
+      "cleared": 23,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 770.555,
+      "run": 3,
+      "wave": 4,
+      "coins": 62,
+      "cleared": 24,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    }
+  ],
+  "violations": [],
+  "browser_errors": [],
+  "unsupported_observations": [],
+  "complete": false,
+  "browser_version": "159.0.8154.112",
+  "gpu": {
+    "devices": [
+      {
+        "vendorId": 65535,
+        "deviceId": 65535,
+        "vendorString": "Google Inc. (Google)",
+        "deviceString": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+        "driverVendor": "SwANGLE",
+        "driverVersion": "5.0.0"
+      }
+    ],
+    "auxAttributes": {
+      "amdSwitchable": false,
+      "canSupportThreadedTextureMailbox": false,
+      "directRenderingVersion": "",
+      "displayType": "ANGLE_SWIFTSHADER",
+      "glExtensions": "GL_AMD_performance_monitor GL_ANGLE_base_vertex_base_instance_shader_builtin GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_copy_texture_3d GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_image GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_object_flags GL_ANGLE_memory_size GL_ANGLE_multi_draw GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_read_only_depth_stencil_feedback_loops GL_ANGLE_relaxed_vertex_attribute_type GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_rgbx_internal_format GL_ANGLE_robust_client_memory GL_ANGLE_robust_fragment_shader_output GL_ANGLE_robust_resource_initialization GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_texture_compression_dxt3 GL_ANGLE_texture_compression_dxt5 GL_ANGLE_texture_multisample GL_ANGLE_texture_usage GL_ANGLE_translated_shader_source GL_ANGLE_vulkan_image GL_ANGLE_yuv_internal_format GL_APPLE_clip_distance GL_ARM_rgba8 GL_ARM_shader_framebuffer_fetch GL_ARM_shader_framebuffer_fetch_depth_stencil GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_compressed_texture GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_EGL_image_array GL_EXT_EGL_image_external_wrap_modes GL_EXT_EGL_image_storage GL_EXT_base_instance GL_EXT_blend_minmax GL_EXT_buffer_storage GL_EXT_clear_texture GL_EXT_clip_control GL_EXT_clip_cull_distance GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_compressed_ETC1_RGB8_sub_texture GL_EXT_conservative_depth GL_EXT_copy_image GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_buffers_indexed GL_EXT_draw_elements_base_vertex GL_EXT_float_blend GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_memory_object GL_EXT_memory_object_fd GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_read_format_bgra GL_EXT_robustness GL_EXT_sRGB GL_EXT_sRGB_write_control GL_EXT_semaphore GL_EXT_semaphore_fd GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shader_framebuffer_fetch_non_coherent GL_EXT_shader_non_constant_global_initializers GL_EXT_shader_texture_lod GL_EXT_shadow_samplers GL_EXT_texture_border_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc_srgb GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_lod_bias GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_rg GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_EXT_texture_sRGB_decode GL_EXT_texture_shadow_lod GL_EXT_texture_storage GL_EXT_texture_type_2_10_10_10_REV GL_EXT_unpack_subimage GL_KHR_blend_equation_advanced GL_KHR_debug GL_KHR_robust_buffer_access_behavior GL_KHR_robustness GL_KHR_texture_compression_astc_ldr GL_NV_fence GL_NV_framebuffer_blit GL_NV_pack_subimage GL_NV_pixel_buffer_object GL_NV_polygon_mode GL_NV_read_depth GL_NV_read_depth_stencil GL_NV_read_stencil GL_NV_shader_noperspective_interpolation GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_EGL_sync GL_OES_compressed_ETC1_RGB8_texture GL_OES_compressed_paletted_texture GL_OES_copy_image GL_OES_depth24 GL_OES_depth32 GL_OES_depth_texture GL_OES_depth_texture_cube_map GL_OES_draw_buffers_indexed GL_OES_draw_elements_base_vertex GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_shading GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_3D GL_OES_texture_border_clamp GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_texture_storage_multisample_2d_array GL_OES_vertex_array_object GL_OES_vertex_half_float GL_OES_vertex_type_10_10_10_2 GL_OVR_multiview GL_OVR_multiview2 GL_QCOM_texture_lod_bias ",
+      "glImplementationParts": "(gl=egl-angle,angle=swiftshader)",
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "glResetNotificationStrategy": 33362,
+      "glVendor": "Google Inc. (Google)",
+      "glVersion": "OpenGL ES 3.0 (ANGLE 2.1.29422 git hash: a7c669049dfa)",
+      "glWsExtensions": "EGL_EXT_create_context_robustness EGL_ANGLE_surface_orientation EGL_KHR_create_context EGL_KHR_image EGL_KHR_image_base EGL_EXT_image_gl_colorspace EGL_KHR_gl_colorspace EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_gl_renderbuffer_image EGL_KHR_get_all_proc_addresses EGL_KHR_fence_sync EGL_KHR_wait_sync EGL_ANGLE_create_context_webgl_compatibility EGL_CHROMIUM_create_context_bind_generates_resource EGL_KHR_swap_buffers_with_damage EGL_EXT_pixel_format_float EGL_KHR_surfaceless_context EGL_ANGLE_display_texture_share_group EGL_ANGLE_display_semaphore_share_group EGL_ANGLE_create_context_client_arrays EGL_ANGLE_program_cache_control EGL_ANGLE_robust_resource_initialization EGL_ANGLE_create_context_extensions_enabled EGL_ANDROID_blob_cache EGL_ANDROID_recordable EGL_ANGLE_create_context_backwards_compatible EGL_KHR_no_config_context EGL_IMG_context_priority EGL_KHR_create_context_no_error EGL_KHR_reusable_sync EGL_EXT_buffer_age EGL_ANGLE_create_surface_swap_interval EGL_ANGLE_vulkan_image EGL_KHR_partial_update EGL_ANGLE_global_fence_sync EGL_ANGLE_memory_usage_report EGL_ANGLE_query_renderer_strings ",
+      "glWsVendor": "Google Inc. (Google)",
+      "glWsVersion": "1.5 (ANGLE 2.1.29422 git hash: a7c669049dfa)",
+      "hardwareSupportsVulkan": false,
+      "inProcessGpu": false,
+      "initializationTime": 0.022928,
+      "isAsan": false,
+      "isClangCoverage": false,
+      "jpegDecodeAcceleratorSupported": false,
+      "optimus": false,
+      "passthroughCmdDecoder": true,
+      "pixelShaderVersion": "3.00",
+      "processCrashCount": 0,
+      "sandboxed": false,
+      "skiaBackendType": "GaneshGL",
+      "subpixelFontRendering": true,
+      "targetCpuBits": 64,
+      "vertexShaderVersion": "3.00",
+      "visibilityCallbackCallCount": 0
+    },
+    "featureStatus": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "skia_graphite": "disabled_off",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "disabled_software",
+      "vulkan": "disabled_off",
+      "webgl": "enabled",
+      "webgpu": "unavailable_software",
+      "webgpu_on_vk_via_gl_interop": "disabled_off",
+      "webnn": "disabled_off"
+    },
+    "driverBugWorkarounds": [
+      "enable_webgl_timer_query_extensions",
+      "exit_on_context_lost",
+      "disabled_extension_GL_KHR_blend_equation_advanced",
+      "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+    ],
+    "videoDecoding": [],
+    "videoEncoding": []
+  }
+}

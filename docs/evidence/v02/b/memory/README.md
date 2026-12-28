@@ -55,3 +55,7 @@ Exact Godot main scene headless, accelerated simulated combat delta and real mon
 [Raw primary route](raw/memory-progress.json) · [Primary event log](raw/memory-run.txt) · [Polling and sparse control](raw/control-progress.json) · [Heap snapshot route](raw/classes-progress.json) · [Heap ownership analysis](raw/heap_class_analysis.json) · [Native lifecycle log](raw/native-run.txt) · [Selected file SHA256s](raw/SHA256SUMS).
 
 All original QA artifact hashes verified before selecting this bounded evidence set. Three original large snapshots retained separately, SHA256: first f31e95363e4357f4ae99ee7c7fe79965e4dd6144f55d9eaaabed8edd19bf022c; second 1b5027023574a1cbf56a1c479dd6019cc7fe5c734ac181e0d1bfce33dd1ca077; third 4e9ca72460d1b5b51fabf299a91940d498cb59f75007dfdb3413f07196c8a0ad. They are not committed (about54 MiB); bounded raw measurements/derived counts suffice for this receipt. Independent QA report hash abcb210cbe5463344b36016c809810ed3a05bbab03bb0699682f6943a5ad38d6. This is documentation only; no production change, rebuild or deploy.
+
+## Subsequent authorized mitigation
+
+See the [separate exact source and primary repair evidence](../memory-fix/README.md). The historical baseline observations above are unchanged; the repair is a scoped GL bookkeeping mitigation, not a general Web leak-free certification.

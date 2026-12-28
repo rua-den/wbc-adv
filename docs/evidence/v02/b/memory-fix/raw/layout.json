@@ -1,0 +1,48 @@
+{
+  "source_sha": "96ae7b4dac604199b677c635f885936a59c87b95",
+  "lane": "layout",
+  "checks": [
+    [
+      "320_actual_stage02I",
+      true,
+      null
+    ],
+    [
+      "320_preview_no_selection",
+      true,
+      null
+    ],
+    [
+      "360_actual_stage02I",
+      true,
+      null
+    ],
+    [
+      "360_preview_no_selection",
+      true,
+      null
+    ],
+    [
+      "390_actual_stage02I",
+      true,
+      null
+    ],
+    [
+      "390_preview_no_selection",
+      true,
+      null
+    ],
+    [
+      "desktop_actual_stage02I",
+      true,
+      null
+    ],
+    [
+      "desktop_preview_no_selection",
+      true,
+      null
+    ]
+  ],
+  "errors": [],
+  "events": []
+}

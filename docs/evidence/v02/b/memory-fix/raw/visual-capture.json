@@ -1,0 +1,96 @@
+{
+  "source_sha": "96ae7b4dac604199b677c635f885936a59c87b95",
+  "fixture": {
+    "schema": 1,
+    "rev": 31,
+    "coins": 5,
+    "rank": 1,
+    "cleared": 10,
+    "tier": 2,
+    "chosen_tier": 1,
+    "run": 1,
+    "run_tier": 1,
+    "paid_through": 10,
+    "class_mask": 0,
+    "perk_preset": "balanced",
+    "wall": 1798461869,
+    "carry": 0,
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "tier2_bonus_claimed": false,
+    "chosen_stage": "stage02",
+    "run_stage": "stage01",
+    "stage2_tier": 1,
+    "stage2_bonus_mask": 0
+  },
+  "clips": [
+    {
+      "tag": "ingress",
+      "kept": 77,
+      "span": 8.366332054138184,
+      "decoded": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 360,
+            "height": 640,
+            "nb_frames": "253"
+          }
+        ],
+        "format": {
+          "duration": "8.433333"
+        }
+      }
+    },
+    {
+      "tag": "nang-chua-boss",
+      "kept": 110,
+      "span": 11.216217994689941,
+      "decoded": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "width": 360,
+            "height": 640,
+            "nb_frames": "338"
+          }
+        ],
+        "format": {
+          "duration": "11.266667"
+        }
+      }
+    }
+  ],
+  "post_profile": {
+    "carry": 5,
+    "chosen_stage": "stage02",
+    "chosen_tier": 1,
+    "class_mask": 0,
+    "cleared": 20,
+    "coins": 50,
+    "paid_through": 10,
+    "perk_preset": "balanced",
+    "rank": 1,
+    "rev": 59,
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "run": 2,
+    "run_stage": "stage02",
+    "run_tier": 1,
+    "schema": 1,
+    "stage2_bonus_mask": 1,
+    "stage2_tier": 2,
+    "tier": 2,
+    "tier2_bonus_claimed": false,
+    "wall": 1798462034
+  },
+  "errors": []
+}

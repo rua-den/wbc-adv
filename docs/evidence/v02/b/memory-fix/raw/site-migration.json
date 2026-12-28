@@ -1,0 +1,246 @@
+{
+  "checks": [
+    {
+      "id": "old V6 worker and original JS hash",
+      "pass": true,
+      "detail": {
+        "worker": "http://127.0.0.1:41091/wbc-wasm-sw-a921418-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:41091"
+      }
+    },
+    {
+      "id": "old actual Site02I W1 +3",
+      "pass": true,
+      "detail": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 11,
+        "coins": 8,
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 35,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461160
+      }
+    },
+    {
+      "id": "new exact memory worker and original decoded WASM",
+      "pass": true,
+      "detail": {
+        "worker": "http://127.0.0.1:41091/wbc-wasm-sw-a921418-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:41091"
+      }
+    },
+    {
+      "id": "same-origin full profile unchanged",
+      "pass": true,
+      "detail": {
+        "coins": [
+          8,
+          8
+        ],
+        "rank": [
+          1,
+          1
+        ],
+        "class_mask": [
+          0,
+          0
+        ],
+        "cleared": [
+          11,
+          11
+        ],
+        "tier": [
+          2,
+          2
+        ],
+        "chosen_tier": [
+          1,
+          1
+        ],
+        "run": [
+          2,
+          2
+        ],
+        "run_tier": [
+          1,
+          1
+        ],
+        "paid_through": [
+          1,
+          1
+        ],
+        "roster": [
+          [
+            "neutrophil",
+            "monocyte",
+            "lymphocyte"
+          ],
+          [
+            "neutrophil",
+            "monocyte",
+            "lymphocyte"
+          ]
+        ],
+        "perk_preset": [
+          "balanced",
+          "balanced"
+        ],
+        "schema": [
+          1,
+          1
+        ],
+        "tier2_bonus_claimed": [
+          false,
+          false
+        ],
+        "chosen_stage": [
+          "stage02",
+          "stage02"
+        ],
+        "run_stage": [
+          "stage02",
+          "stage02"
+        ],
+        "stage2_tier": [
+          1,
+          1
+        ],
+        "stage2_bonus_mask": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "served exact patched loader",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "served same exact PCK",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "patched actual next W1 +3",
+      "pass": true,
+      "detail": {
+        "carry": 6,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 12,
+        "coins": 11,
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 39,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461175
+      }
+    },
+    {
+      "id": "second tab lock and no write",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "takeover same worker no extra receipt",
+      "pass": true,
+      "detail": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 12,
+        "coins": 11,
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 41,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461180
+      }
+    },
+    {
+      "id": "cold reload preserves profile",
+      "pass": true,
+      "detail": {
+        "carry": 13,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 12,
+        "coins": 11,
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 43,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798461185
+      }
+    },
+    {
+      "id": "unchanged wiki route and 24 actual images",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "scope": "actual local Chromium lossless same-origin original V6→memory bridge, QA fixture"
+}

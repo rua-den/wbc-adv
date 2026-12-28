@@ -1,0 +1,159 @@
+
+### battle_slice_suite.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS valid slice setup at 1x
+PASS only the three selected allies start at full health
+PASS valid slice setup at 4x
+PASS only the three selected allies start at full health
+PASS 1× and 4× reach identical fixed-tick state
+PASS complete seeded event streams match across speed and frame cadence
+PASS unassisted three-wave slice wins
+PASS three unique clear callbacks and one terminal result
+PASS S1 uses spike and rod only
+PASS terminal slice wave grants no inert perk
+PASS live ranged projectiles are visible in snapshots
+PASS living allies reacquire different enemy targets after kills
+PASS snapshot actors/projectiles stay bounded
+PASS snapshots have unique IDs, finite arena positions, bounded HP and valid animation flags
+WBC battle slice: 14/14 checks. Natural simulated duration (seconds): 135.05
+
+### battle_suite.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS unsupported tiers and invalid lineups are rejected
+PASS known three-unit lineup starts
+PASS invalid speed and perk preset rejected
+PASS view snapshot cannot mutate HP authority
+PASS reject invalid gameplay commands
+PASS rally applies once during cooldown
+PASS elapsed below fixed tick never steps combat
+PASS elapsed carry executes one tick and rallies a live ally towards the cue
+PASS rally expires while cooldown persists
+PASS rally unlocks after 12 seconds and validly clamps arena point
+PASS attack ranks clamp exactly to 0..5
+PASS team rank never scales ally HP or core HP
+PASS rank 5 is exactly +20% on the live neutrophil strike
+PASS pre-offer frame hitch cannot consume any of the displayed ten seconds
+PASS one unscaled post-offer ten-second update resolves exactly once
+PASS 1x wave 3 offers the three expected perks for ten elapsed seconds
+PASS 1x preset does not resolve at 9.999s and combat does not advance
+PASS 1x picks only the selected preset at exactly 10.000s
+PASS 1x wave 6 uses distinct choices and rejects stale wave-3 ids
+PASS 1x explicit selection wins once and cannot be repeated
+PASS 2x wave 3 offers the three expected perks for ten elapsed seconds
+PASS 2x preset does not resolve at 9.999s and combat does not advance
+PASS 2x picks only the selected preset at exactly 10.000s
+PASS 2x wave 6 uses distinct choices and rejects stale wave-3 ids
+PASS 2x explicit selection wins once and cannot be repeated
+PASS 4x wave 3 offers the three expected perks for ten elapsed seconds
+PASS 4x preset does not resolve at 9.999s and combat does not advance
+PASS 4x picks only the selected preset at exactly 10.000s
+PASS 4x wave 6 uses distinct choices and rejects stale wave-3 ids
+PASS 4x explicit selection wins once and cannot be repeated
+PASS rank-0 tier I wins all ten waves with one result and a living core
+PASS rank-0 tier I takes 8–12 min at 1x including both choice windows (559.10s)
+PASS full-run seeded event stream deterministic at 1x/2x/4x and uneven delta
+PASS only one live final boss, both health phases and a real telegraph/burst
+PASS prism fires only after its live seven-tick warning
+PASS only the scheduled two preset decisions across the ten-wave run
+PASS tier II can defeat the initial lineup at seed 104
+PASS tier II is winnable with rank-5 defense at seed 104
+PASS tier II can defeat the initial lineup at seed 271
+PASS tier II is winnable with rank-5 defense at seed 271
+PASS tier II can defeat the initial lineup at seed 313
+PASS tier II is winnable with rank-5 defense at seed 313
+PASS unlocked support grants real shields without blocking a full clear
+PASS unlocked area strike damages multiple unique enemies on the same real attack tick
+WBC combat: 44/44 checks
+
+### entry-full.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC native entrypoint S2: 51/51 PASS
+
+### entry-returning-stage2.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC native returning-V1 UI: 18/18 PASS
+
+### entry-returning.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC native returning-V1 UI: 13/13 PASS
+
+### entrypoint_test.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC native entrypoint S1: 33/33 PASS
+
+### presentation.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS pixel background retained behind dynamic overlay
+PASS first observation uses exact authoritative endpoints
+PASS 60Hz first render interpolates inside 20Hz actor segment
+PASS projectile visual interpolation and orientation use observed displacement
+PASS second unchanged tick has distinct intermediate visual position
+PASS third 60Hz render reaches actual 20Hz endpoint
+PASS no extrapolation or mutation of authority
+PASS despawn drops tracks immediately; spawned actor starts exact
+PASS wave relocation snaps; no invented travel
+PASS perk modal freezes visual clock and has exact position
+PASS multi-tick catchup/high-speed jumps to latest endpoint
+PASS new run reusing IDs has no previous ghost
+WBC presentation: 12/12 PASS
+
+### profile_test.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC profile: 233/233 PASS
+
+### route-clear02i.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC stage routing clear02i: 12/12 PASS (paid 10, +45; result win)
+
+### route-clear02ii.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC stage routing clear02ii: 12/12 PASS (paid 10, +55; result win)
+
+### route-queue-loss.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC stage routing queue-loss: 17/17 PASS (paid 8, +24; result lose)
+
+### route-queue-win.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC stage routing queue-win: 17/17 PASS (paid 10, +45; result win)
+
+### route-reverse-loss.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC stage routing reverse-loss: 17/17 PASS (paid 9, +36; result lose)
+
+### route-same-loss.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC stage routing same-loss: 12/12 PASS (paid 9, +36; result lose)
+
+### stage_suite.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MATRIX 02I rank1 balanced seed 104 ticks=10808 elapsed1x=560.400000000038 payout=35 ratio/min=3.74732334047084 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1]
+MATRIX 02II rank5 defense seed 104 ticks=10908 elapsed1x=565.400000000034 payout=45 ratio/min=4.7753802617613 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1, 1]
+MATRIX 02II rank5 support+balanced seed 104 ticks=10927 elapsed1x=566.350000000033 payout=45 ratio/min=4.76737000088257 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1]
+MATRIX 02I rank1 balanced seed 271 ticks=10808 elapsed1x=560.400000000038 payout=35 ratio/min=3.74732334047084 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1]
+MATRIX 02II rank5 defense seed 271 ticks=10907 elapsed1x=565.350000000034 payout=45 ratio/min=4.77580260015891 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1]
+MATRIX 02II rank5 support+balanced seed 271 ticks=10918 elapsed1x=565.900000000033 payout=45 ratio/min=4.77116098250546 max_alive=3 max_shots=4 max_hazards=1 phase2=[-1, 1, -1, 1, -1]
+MATRIX 02I rank1 balanced seed 313 ticks=10807 elapsed1x=560.350000000038 payout=35 ratio/min=3.74765771392854 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1]
+MATRIX 02II rank5 defense seed 313 ticks=10906 elapsed1x=565.300000000034 payout=45 ratio/min=4.77622501326701 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1, 1]
+MATRIX 02II rank5 support+balanced seed 313 ticks=10928 elapsed1x=566.400000000033 payout=45 ratio/min=4.7669491525421 max_alive=3 max_shots=4 max_hazards=1 phase2=[-1, 1, -1, 1, -1]
+WBC Stage02: 51/51 PASS
+
+### trace.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STAGE01_TRACE_JSON [{"core":320,"events_sha256":"2dfc867515ef1e23705d811953402553a14e4a0dd6393465816c7ec644b5b143","preset":"balanced","rank":0,"roster":["neutrophil","monocyte","lymphocyte"],"seed":104,"snapshots_sha256":"f2808194948e24b3372050e5603087f805f991356edd5efa795268698c9dc729","ticks":10782,"tier":1,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true},{"core":0,"events_sha256":"74e29add8f18d6972adddba47a23d7df2c1b38d810aebaff3aa36a2c4a2142eb","preset":"balanced","rank":0,"roster":["neutrophil","monocyte","lymphocyte"],"seed":104,"snapshots_sha256":"8499c03d34496797e4163537b491d68f896e53f2e9d20b6018d6ae23d9990f4d","ticks":9919,"tier":2,"waves":[1,2,3,4,5,6,7,8],"win":false},{"core":320,"events_sha256":"83733608a983d0c0584105510c6edf7bc1201b58c024145e70e33df34a1d2678","preset":"defense","rank":5,"roster":["neutrophil","monocyte","lymphocyte"],"seed":104,"snapshots_sha256":"bead397781a409c4fd060dd68af13cf89cfdd3b172dc8dce5734d181ed687dad","ticks":10921,"tier":2,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true},{"core":320,"events_sha256":"0a649e0e521abbbee1db300d9b34fa3afae95bb374f1c2a860d924538e616926","preset":"balanced","rank":0,"roster":["neutrophil","monocyte","lymphocyte"],"seed":271,"snapshots_sha256":"79b59ee64da34a85d931fbd53fab37a77bd1da41436080b02df831f22d18bd18","ticks":10798,"tier":1,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true},{"core":0,"events_sha256":"2a2311008975b54797ce2230d4f584c747eab3341f9bb03b94a23ff53d721ec6","preset":"balanced","rank":0,"roster":["neutrophil","monocyte","lymphocyte"],"seed":271,"snapshots_sha256":"cc49a6ba200af8db56e6bedd921442bc9c14ba62cd7d10f05c45482c0731acbc","ticks":10860,"tier":2,"waves":[1,2,3,4,5,6,7,8,9],"win":false},{"core":320,"events_sha256":"942f502d7e1ef05eb41a85881678c838472375ff23c746a78c5335131e47320d","preset":"defense","rank":5,"roster":["neutrophil","monocyte","lymphocyte"],"seed":271,"snapshots_sha256":"06375723a3f8988c9b665c45d88ee3fbefa64fa00ff6fb3bedfbbcf1698445ef","ticks":10940,"tier":2,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true},{"core":320,"events_sha256":"bfa1e640d622bab66ba2ec4e586276b95287656fb51d3aea6954b2ca7f32ca2c","preset":"balanced","rank":0,"roster":["neutrophil","monocyte","lymphocyte"],"seed":313,"snapshots_sha256":"8794550e72bea8adcc8b7aaba2602679dd0bff5812d1def64f2d424e4d8fa0f2","ticks":10792,"tier":1,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true},{"core":0,"events_sha256":"01837f2bad11b48cdf4b4f5a564ebad3b4f70a0fe439a158dbc0e8930a3d54f9","preset":"balanced","rank":0,"roster":["neutrophil","monocyte","lymphocyte"],"seed":313,"snapshots_sha256":"3f2039aeda7c54fe65fc54ec9858ad5d424f0f12915427e1d7e5b7e5622c4eed","ticks":9681,"tier":2,"waves":[1,2,3,4,5,6,7,8],"win":false},{"core":320,"events_sha256":"c4fa3e196d03c0f505064818362ae3bc088045865b4da585fab4724e4a78272a","preset":"defense","rank":5,"roster":["neutrophil","monocyte","lymphocyte"],"seed":313,"snapshots_sha256":"6ce71d27b4bb255c6a545268408441e6dbbf2bfbc4beab52e8a89e73c9e11f37","ticks":10932,"tier":2,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true},{"core":320,"events_sha256":"14dde757430c166f29f43369578c6a672c21ba20c80bbc0e73578ad04a8de7a3","preset":"defense","rank":0,"roster":["basophil","monocyte","eosinophil"],"seed":104,"snapshots_sha256":"dd74b695d818472b99466871ca9f0ffea189e7123516aaa0e266a98a1e8b7462","ticks":10986,"tier":1,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true}]
