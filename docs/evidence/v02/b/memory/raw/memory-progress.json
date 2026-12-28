@@ -1,0 +1,3621 @@
+{
+  "version": "memory-v1",
+  "source_sha": "a9214183d4df08011a263acb4c3e995c96a2c04f",
+  "pck": "abd107e57428aaa2c5f28bbb114410e0ccf339bf8d39d5a5ae08e02601856791",
+  "fixture": {
+    "schema": 1,
+    "rev": 31,
+    "coins": 5,
+    "rank": 1,
+    "cleared": 10,
+    "tier": 2,
+    "chosen_tier": 1,
+    "run": 1,
+    "run_tier": 1,
+    "paid_through": 10,
+    "class_mask": 0,
+    "perk_preset": "balanced",
+    "wall": 1798457881,
+    "carry": 0,
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "tier2_bonus_claimed": false,
+    "chosen_stage": "stage02",
+    "run_stage": "stage01",
+    "stage2_tier": 1,
+    "stage2_bonus_mask": 0
+  },
+  "viewport": [
+    390,
+    844,
+    3
+  ],
+  "target_full_cycles": 6,
+  "method": "exact raw Web instance; Start then x2 x4 touches; no subsequent controls through six cycles; forced GC comparable W1 checkpoints; bounded rAF histogram; same-origin cold document reload after cycles, no restart or game-state injections during route",
+  "checkpoints": [
+    {
+      "label": "ready_home",
+      "s": null,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 32,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798457884
+      },
+      "before_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 9619816,
+          "totalSize": 13152256,
+          "embedderHeapUsedSize": 2066536,
+          "backingStorageSize": 33777005
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 43,
+          "jsEventListeners": 57
+        },
+        "performance": {
+          "JSHeapUsedSize": 9610020,
+          "JSHeapTotalSize": 13152256,
+          "Nodes": 43,
+          "Documents": 1,
+          "JSEventListeners": 57,
+          "Frames": 1,
+          "TaskDuration": 0.133391,
+          "ScriptDuration": 0.123705
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 97748,
+            "Pss_KiB": 42769,
+            "Pss_Anon_KiB": 14700,
+            "Pss_File_KiB": 325,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 23552,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 335796,
+            "Pss_KiB": 287236,
+            "Pss_Anon_KiB": 223312,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 263588,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 205564,
+            "Pss_KiB": 163837,
+            "Pss_Anon_KiB": 139136,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 145852,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 67976,
+            "Pss_KiB": 24296,
+            "Pss_Anon_KiB": 10340,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 12132,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 56272,
+            "Pss_KiB": 18527,
+            "Pss_Anon_KiB": 9024,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9308,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 346,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "forced_gc": true,
+      "after_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 8055724,
+          "totalSize": 8957952,
+          "embedderHeapUsedSize": 789832,
+          "backingStorageSize": 676685
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 40,
+          "jsEventListeners": 52
+        },
+        "performance": {
+          "JSHeapUsedSize": 8046328,
+          "JSHeapTotalSize": 8957952,
+          "Nodes": 40,
+          "Documents": 1,
+          "JSEventListeners": 52,
+          "Frames": 1,
+          "TaskDuration": 0.531278,
+          "ScriptDuration": 0.474585
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 97760,
+            "Pss_KiB": 42745,
+            "Pss_Anon_KiB": 14712,
+            "Pss_File_KiB": 325,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 23536,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 305176,
+            "Pss_KiB": 256457,
+            "Pss_Anon_KiB": 192004,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 232736,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 206068,
+            "Pss_KiB": 164204,
+            "Pss_Anon_KiB": 139400,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 146156,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 67976,
+            "Pss_KiB": 24288,
+            "Pss_Anon_KiB": 10340,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 12132,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 56272,
+            "Pss_KiB": 18517,
+            "Pss_Anon_KiB": 9024,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9308,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 346,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "alive_wasm_memories": [
+        {
+          "byteLength": 58064896,
+          "shared": false
+        }
+      ],
+      "receipt_after": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 32,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798457884
+      },
+      "duration_s": 0.913
+    },
+    {
+      "label": "run_2_start",
+      "s": 0.414,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 34,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798457894
+      },
+      "rAF_since_last_checkpoint": {
+        "count": 16,
+        "sum_ms": 383.39999999999964,
+        "max_ms": 50.100000000000364,
+        "p50_ms_rounded": 17,
+        "p95_ms_rounded": 50,
+        "p99_ms_rounded": 50,
+        "opportunities_per_s": 41.73187271778825,
+        "share_over_25ms": 0.3125,
+        "share_over_50ms": 0.0
+      },
+      "before_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 9077180,
+          "totalSize": 11112448,
+          "embedderHeapUsedSize": 1415552,
+          "backingStorageSize": 679957
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 9068020,
+          "JSHeapTotalSize": 11112448,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 2.937706,
+          "ScriptDuration": 2.658122
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 100588,
+            "Pss_KiB": 44525,
+            "Pss_Anon_KiB": 15172,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 24796,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 332572,
+            "Pss_KiB": 283214,
+            "Pss_Anon_KiB": 218504,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 259344,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 208260,
+            "Pss_KiB": 165290,
+            "Pss_Anon_KiB": 140056,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 146696,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 67976,
+            "Pss_KiB": 24237,
+            "Pss_Anon_KiB": 10340,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 12108,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 56272,
+            "Pss_KiB": 18459,
+            "Pss_Anon_KiB": 9024,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9252,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 345,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "forced_gc": true,
+      "after_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 8820260,
+          "totalSize": 9539584,
+          "embedderHeapUsedSize": 792704,
+          "backingStorageSize": 678588
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 8808292,
+          "JSHeapTotalSize": 9539584,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 3.250477,
+          "ScriptDuration": 2.940121
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 100588,
+            "Pss_KiB": 44525,
+            "Pss_Anon_KiB": 15172,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 24796,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 334396,
+            "Pss_KiB": 285038,
+            "Pss_Anon_KiB": 220264,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 261168,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 208912,
+            "Pss_KiB": 165942,
+            "Pss_Anon_KiB": 140708,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 147348,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 67976,
+            "Pss_KiB": 24237,
+            "Pss_Anon_KiB": 10340,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 12108,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 56272,
+            "Pss_KiB": 18459,
+            "Pss_Anon_KiB": 9024,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9252,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 345,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "alive_wasm_memories": [
+        {
+          "byteLength": 58064896,
+          "shared": false
+        }
+      ],
+      "receipt_after": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 34,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798457894
+      },
+      "duration_s": 0.692
+    },
+    {
+      "label": "run_3_start",
+      "s": 158.75,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 20,
+        "coins": 50,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 60,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458052
+      },
+      "rAF_since_last_checkpoint": {
+        "count": 7411,
+        "sum_ms": 157643.69999999998,
+        "max_ms": 316.6999999999971,
+        "p50_ms_rounded": 17,
+        "p95_ms_rounded": 33,
+        "p99_ms_rounded": 50,
+        "opportunities_per_s": 47.011076243452806,
+        "share_over_25ms": 0.23910403454324652,
+        "share_over_50ms": 0.005667251383079206
+      },
+      "before_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 11931956,
+          "totalSize": 13275136,
+          "embedderHeapUsedSize": 8192456,
+          "backingStorageSize": 680665
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 11922768,
+          "JSHeapTotalSize": 13275136,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 156.150318,
+          "ScriptDuration": 152.635338
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 94684,
+            "Pss_KiB": 41733,
+            "Pss_Anon_KiB": 14228,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 22984,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 296752,
+            "Pss_KiB": 249270,
+            "Pss_Anon_KiB": 184998,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 226100,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 211140,
+            "Pss_KiB": 169704,
+            "Pss_Anon_KiB": 146916,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 151652,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 64568,
+            "Pss_KiB": 23322,
+            "Pss_Anon_KiB": 10112,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 11860,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 53836,
+            "Pss_KiB": 17926,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9184,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 346,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "forced_gc": true,
+      "after_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 10280620,
+          "totalSize": 11177984,
+          "embedderHeapUsedSize": 1123048,
+          "backingStorageSize": 678588
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 10275108,
+          "JSHeapTotalSize": 11177984,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 156.416645,
+          "ScriptDuration": 152.846905
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 94684,
+            "Pss_KiB": 41733,
+            "Pss_Anon_KiB": 14228,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 22984,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 266716,
+            "Pss_KiB": 219234,
+            "Pss_Anon_KiB": 154962,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 196064,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 211140,
+            "Pss_KiB": 169704,
+            "Pss_Anon_KiB": 146916,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 151652,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 64568,
+            "Pss_KiB": 23322,
+            "Pss_Anon_KiB": 10112,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 11860,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 53836,
+            "Pss_KiB": 17926,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9184,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 346,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "alive_wasm_memories": [
+        {
+          "byteLength": 58064896,
+          "shared": false
+        }
+      ],
+      "receipt_after": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 20,
+        "coins": 50,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 60,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458052
+      },
+      "duration_s": 0.656
+    },
+    {
+      "label": "run_4_start",
+      "s": 317.456,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 30,
+        "coins": 85,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 86,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458211
+      },
+      "rAF_since_last_checkpoint": {
+        "count": 7391,
+        "sum_ms": 158060.30000000002,
+        "max_ms": 600,
+        "p50_ms_rounded": 17,
+        "p95_ms_rounded": 33,
+        "p99_ms_rounded": 50,
+        "opportunities_per_s": 46.760635023468886,
+        "share_over_25ms": 0.2358273575970775,
+        "share_over_50ms": 0.008794479772696522
+      },
+      "before_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 13014204,
+          "totalSize": 15257600,
+          "embedderHeapUsedSize": 5769104,
+          "backingStorageSize": 679636
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 13012648,
+          "JSHeapTotalSize": 15257600,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 309.280673,
+          "ScriptDuration": 302.588371
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 69880,
+            "Pss_KiB": 31955,
+            "Pss_Anon_KiB": 14224,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 19144,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 266264,
+            "Pss_KiB": 230649,
+            "Pss_Anon_KiB": 182726,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 213116,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 194460,
+            "Pss_KiB": 162546,
+            "Pss_Anon_KiB": 146808,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 148332,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 49124,
+            "Pss_KiB": 19107,
+            "Pss_Anon_KiB": 10112,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 11068,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 41560,
+            "Pss_KiB": 15222,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9016,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 346,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "forced_gc": true,
+      "after_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 11899672,
+          "totalSize": 12898304,
+          "embedderHeapUsedSize": 1258216,
+          "backingStorageSize": 677905
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 11889820,
+          "JSHeapTotalSize": 12898304,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 309.571989,
+          "ScriptDuration": 302.822036
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 69880,
+            "Pss_KiB": 31955,
+            "Pss_Anon_KiB": 14224,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 19144,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 257520,
+            "Pss_KiB": 221905,
+            "Pss_Anon_KiB": 173870,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 204372,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 194460,
+            "Pss_KiB": 162546,
+            "Pss_Anon_KiB": 146808,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 148332,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 49124,
+            "Pss_KiB": 19107,
+            "Pss_Anon_KiB": 10112,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 11068,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 41560,
+            "Pss_KiB": 15222,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9016,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 346,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "alive_wasm_memories": [
+        {
+          "byteLength": 58064896,
+          "shared": false
+        }
+      ],
+      "receipt_after": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 30,
+        "coins": 85,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 86,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458211
+      },
+      "duration_s": 0.627
+    },
+    {
+      "label": "run_5_start",
+      "s": 475.891,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 40,
+        "coins": 120,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 113,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458369
+      },
+      "rAF_since_last_checkpoint": {
+        "count": 7320,
+        "sum_ms": 157793.8,
+        "max_ms": 183.29999999998836,
+        "p50_ms_rounded": 17,
+        "p95_ms_rounded": 33,
+        "p99_ms_rounded": 50,
+        "opportunities_per_s": 46.38965536035003,
+        "share_over_25ms": 0.25245901639344265,
+        "share_over_50ms": 0.00778688524590164
+      },
+      "before_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 14276552,
+          "totalSize": 16805888,
+          "embedderHeapUsedSize": 2603064,
+          "backingStorageSize": 679298
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 14267412,
+          "JSHeapTotalSize": 16805888,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 461.167781,
+          "ScriptDuration": 451.224135
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 58368,
+            "Pss_KiB": 26952,
+            "Pss_Anon_KiB": 14224,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 16924,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 245672,
+            "Pss_KiB": 216070,
+            "Pss_Anon_KiB": 173494,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 201504,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 187100,
+            "Pss_KiB": 160058,
+            "Pss_Anon_KiB": 146960,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 147884,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 41888,
+            "Pss_KiB": 16690,
+            "Pss_Anon_KiB": 10112,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10280,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 36816,
+            "Pss_KiB": 14219,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 8988,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 348,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "forced_gc": true,
+      "after_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 13450976,
+          "totalSize": 14446592,
+          "embedderHeapUsedSize": 1164528,
+          "backingStorageSize": 677905
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 13443468,
+          "JSHeapTotalSize": 14446592,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 461.484415,
+          "ScriptDuration": 451.510219
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 58368,
+            "Pss_KiB": 26952,
+            "Pss_Anon_KiB": 14224,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 16924,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 237876,
+            "Pss_KiB": 208274,
+            "Pss_Anon_KiB": 165534,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 193708,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 187100,
+            "Pss_KiB": 160058,
+            "Pss_Anon_KiB": 146960,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 147884,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 41888,
+            "Pss_KiB": 16690,
+            "Pss_Anon_KiB": 10112,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10280,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 36816,
+            "Pss_KiB": 14219,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 8988,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 348,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "alive_wasm_memories": [
+        {
+          "byteLength": 58064896,
+          "shared": false
+        }
+      ],
+      "receipt_after": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 40,
+        "coins": 120,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 113,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458369
+      },
+      "duration_s": 0.774
+    },
+    {
+      "label": "run_6_start",
+      "s": 634.307,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 50,
+        "coins": 155,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 140,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458527
+      },
+      "rAF_since_last_checkpoint": {
+        "count": 7412,
+        "sum_ms": 157643.59999999998,
+        "max_ms": 100.09999999997672,
+        "p50_ms_rounded": 17,
+        "p95_ms_rounded": 33,
+        "p99_ms_rounded": 50,
+        "opportunities_per_s": 47.017449487324576,
+        "share_over_25ms": 0.24662709120345386,
+        "share_over_50ms": 0.0052617377226119805
+      },
+      "before_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 14154224,
+          "totalSize": 15233024,
+          "embedderHeapUsedSize": 3472320,
+          "backingStorageSize": 679298
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 14144296,
+          "JSHeapTotalSize": 15233024,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 614.449929,
+          "ScriptDuration": 601.222768
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 38684,
+            "Pss_KiB": 21435,
+            "Pss_Anon_KiB": 14224,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 16040,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 224508,
+            "Pss_KiB": 206235,
+            "Pss_Anon_KiB": 176354,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 196288,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 172140,
+            "Pss_KiB": 155194,
+            "Pss_Anon_KiB": 147592,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 146784,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 26872,
+            "Pss_KiB": 13340,
+            "Pss_Anon_KiB": 10112,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10188,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 23756,
+            "Pss_KiB": 11538,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 8960,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 348,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "forced_gc": true,
+      "after_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 13446932,
+          "totalSize": 14446592,
+          "embedderHeapUsedSize": 1215896,
+          "backingStorageSize": 677905
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 13440284,
+          "JSHeapTotalSize": 14446592,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 614.698523,
+          "ScriptDuration": 601.446424
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 38744,
+            "Pss_KiB": 21495,
+            "Pss_Anon_KiB": 14224,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 16100,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 223616,
+            "Pss_KiB": 205343,
+            "Pss_Anon_KiB": 175274,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 195396,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 172140,
+            "Pss_KiB": 155194,
+            "Pss_Anon_KiB": 147592,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 146784,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 26872,
+            "Pss_KiB": 13340,
+            "Pss_Anon_KiB": 10112,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10188,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 23756,
+            "Pss_KiB": 11538,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 8960,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 348,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "alive_wasm_memories": [
+        {
+          "byteLength": 69730304,
+          "shared": false
+        }
+      ],
+      "receipt_after": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 50,
+        "coins": 155,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 140,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458527
+      },
+      "duration_s": 0.634
+    },
+    {
+      "label": "run_7_start",
+      "s": 792.35,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 60,
+        "coins": 190,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 167,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458686
+      },
+      "rAF_since_last_checkpoint": {
+        "count": 7291,
+        "sum_ms": 157410.3999999999,
+        "max_ms": 183.29999999993015,
+        "p50_ms_rounded": 17,
+        "p95_ms_rounded": 33,
+        "p99_ms_rounded": 50,
+        "opportunities_per_s": 46.31841352286764,
+        "share_over_25ms": 0.25730352489370456,
+        "share_over_50ms": 0.006171992867919353
+      },
+      "before_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 17509924,
+          "totalSize": 20701184,
+          "embedderHeapUsedSize": 6750320,
+          "backingStorageSize": 679995
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 17500712,
+          "JSHeapTotalSize": 20701184,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 766.269983,
+          "ScriptDuration": 749.729233
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 37472,
+            "Pss_KiB": 20881,
+            "Pss_Anon_KiB": 14224,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 15756,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 238020,
+            "Pss_KiB": 220471,
+            "Pss_Anon_KiB": 191554,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 210820,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 171444,
+            "Pss_KiB": 155019,
+            "Pss_Anon_KiB": 147760,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 146796,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 26256,
+            "Pss_KiB": 13194,
+            "Pss_Anon_KiB": 10112,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10180,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 23336,
+            "Pss_KiB": 11457,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 8960,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 348,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "forced_gc": true,
+      "after_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 15765828,
+          "totalSize": 16769024,
+          "embedderHeapUsedSize": 1159480,
+          "backingStorageSize": 677905
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 15755344,
+          "JSHeapTotalSize": 16769024,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 766.593957,
+          "ScriptDuration": 750.019058
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 37472,
+            "Pss_KiB": 20881,
+            "Pss_Anon_KiB": 14224,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 15756,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 220176,
+            "Pss_KiB": 202627,
+            "Pss_Anon_KiB": 173710,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 192976,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 171444,
+            "Pss_KiB": 155019,
+            "Pss_Anon_KiB": 147760,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 146796,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 26256,
+            "Pss_KiB": 13194,
+            "Pss_Anon_KiB": 10112,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10180,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 23336,
+            "Pss_KiB": 11457,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 8960,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 348,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "alive_wasm_memories": [
+        {
+          "byteLength": 69730304,
+          "shared": false
+        }
+      ],
+      "receipt_after": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 60,
+        "coins": 190,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 167,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458686
+      },
+      "duration_s": 0.748
+    },
+    {
+      "label": "run_8_start",
+      "s": 949.732,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 70,
+        "coins": 225,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 194,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 8,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458844
+      },
+      "rAF_since_last_checkpoint": {
+        "count": 7517,
+        "sum_ms": 156627.1000000001,
+        "max_ms": 116.70000000006985,
+        "p50_ms_rounded": 17,
+        "p95_ms_rounded": 33,
+        "p99_ms_rounded": 50,
+        "opportunities_per_s": 47.99297184203753,
+        "share_over_25ms": 0.2169748569908208,
+        "share_over_50ms": 0.0061194625515498206
+      },
+      "before_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 18105968,
+          "totalSize": 20439040,
+          "embedderHeapUsedSize": 9743584,
+          "backingStorageSize": 680690
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 18097240,
+          "JSHeapTotalSize": 20439040,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 917.024875,
+          "ScriptDuration": 897.326284
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 33716,
+            "Pss_KiB": 20932,
+            "Pss_Anon_KiB": 14220,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 17304,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 233188,
+            "Pss_KiB": 218507,
+            "Pss_Anon_KiB": 197366,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 210144,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 168000,
+            "Pss_KiB": 153732,
+            "Pss_Anon_KiB": 148324,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 146308,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 22748,
+            "Pss_KiB": 12430,
+            "Pss_Anon_KiB": 10112,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10124,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 20160,
+            "Pss_KiB": 10831,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 8956,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 348,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "forced_gc": true,
+      "after_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 15769128,
+          "totalSize": 16769024,
+          "embedderHeapUsedSize": 1170152,
+          "backingStorageSize": 677905
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "performance": {
+          "JSHeapUsedSize": 15763496,
+          "JSHeapTotalSize": 16769024,
+          "Nodes": 45,
+          "Documents": 1,
+          "JSEventListeners": 65,
+          "Frames": 1,
+          "TaskDuration": 917.316673,
+          "ScriptDuration": 897.571546
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 33716,
+            "Pss_KiB": 20928,
+            "Pss_Anon_KiB": 14220,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 17296,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 214440,
+            "Pss_KiB": 199755,
+            "Pss_Anon_KiB": 178346,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 191388,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 168000,
+            "Pss_KiB": 153732,
+            "Pss_Anon_KiB": 148324,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 146308,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 22748,
+            "Pss_KiB": 12430,
+            "Pss_Anon_KiB": 10112,
+            "Pss_File_KiB": 229,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 10124,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 20160,
+            "Pss_KiB": 10831,
+            "Pss_Anon_KiB": 8956,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 8956,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 348,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "alive_wasm_memories": [
+        {
+          "byteLength": 69730304,
+          "shared": false
+        }
+      ],
+      "receipt_after": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 70,
+        "coins": 225,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 194,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 8,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458844
+      },
+      "duration_s": 0.789
+    },
+    {
+      "label": "reloaded_home",
+      "s": null,
+      "receipt": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 70,
+        "coins": 225,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 196,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 8,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458846
+      },
+      "before_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 9332128,
+          "totalSize": 17346560,
+          "embedderHeapUsedSize": 2012096,
+          "backingStorageSize": 1764071
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 42,
+          "jsEventListeners": 54
+        },
+        "performance": {
+          "JSHeapUsedSize": 9323916,
+          "JSHeapTotalSize": 17346560,
+          "Nodes": 42,
+          "Documents": 1,
+          "JSEventListeners": 54,
+          "Frames": 1,
+          "TaskDuration": 8.246303,
+          "ScriptDuration": 5.782725
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 67808,
+            "Pss_KiB": 38058,
+            "Pss_Anon_KiB": 14400,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 24144,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 298364,
+            "Pss_KiB": 264872,
+            "Pss_Anon_KiB": 201246,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 244604,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 198660,
+            "Pss_KiB": 173107,
+            "Pss_Anon_KiB": 154312,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 159732,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 35588,
+            "Pss_KiB": 17687,
+            "Pss_Anon_KiB": 10152,
+            "Pss_File_KiB": 230,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 11800,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 27624,
+            "Pss_KiB": 13212,
+            "Pss_Anon_KiB": 8960,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9228,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 348,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "forced_gc": true,
+      "after_gc": {
+        "runtime_heap_usage": {
+          "usedSize": 7982256,
+          "totalSize": 8695808,
+          "embedderHeapUsedSize": 936656,
+          "backingStorageSize": 676685
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 40,
+          "jsEventListeners": 52
+        },
+        "performance": {
+          "JSHeapUsedSize": 7979640,
+          "JSHeapTotalSize": 8695808,
+          "Nodes": 40,
+          "Documents": 1,
+          "JSEventListeners": 52,
+          "Frames": 1,
+          "TaskDuration": 8.611353,
+          "ScriptDuration": 6.1039
+        },
+        "processes": [
+          {
+            "pid": 21,
+            "type": "browser",
+            "Rss_KiB": 67812,
+            "Pss_KiB": 38062,
+            "Pss_Anon_KiB": 14404,
+            "Pss_File_KiB": 326,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 24148,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 75,
+            "type": "renderer",
+            "Rss_KiB": 291664,
+            "Pss_KiB": 258172,
+            "Pss_Anon_KiB": 194546,
+            "Pss_File_KiB": 74,
+            "Private_Clean_KiB": 16,
+            "Private_Dirty_KiB": 237904,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 46,
+            "type": "GPU",
+            "Rss_KiB": 198932,
+            "Pss_KiB": 173379,
+            "Pss_Anon_KiB": 154584,
+            "Pss_File_KiB": 90,
+            "Private_Clean_KiB": 8,
+            "Private_Dirty_KiB": 160004,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 47,
+            "type": "network.mojom.NetworkService",
+            "Rss_KiB": 35588,
+            "Pss_KiB": 17687,
+            "Pss_Anon_KiB": 10152,
+            "Pss_File_KiB": 230,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 11800,
+            "SwapPss_KiB": 0
+          },
+          {
+            "pid": 105,
+            "type": "audio.mojom.AudioService",
+            "Rss_KiB": 27624,
+            "Pss_KiB": 13212,
+            "Pss_Anon_KiB": 8960,
+            "Pss_File_KiB": 560,
+            "Private_Clean_KiB": 0,
+            "Private_Dirty_KiB": 9228,
+            "SwapPss_KiB": 0
+          }
+        ],
+        "profile_bytes": 348,
+        "profile_keys": [
+          "carry",
+          "chosen_stage",
+          "chosen_tier",
+          "class_mask",
+          "cleared",
+          "coins",
+          "paid_through",
+          "perk_preset",
+          "rank",
+          "rev",
+          "roster",
+          "run",
+          "run_stage",
+          "run_tier",
+          "schema",
+          "stage2_bonus_mask",
+          "stage2_tier",
+          "tier",
+          "tier2_bonus_claimed",
+          "wall"
+        ],
+        "canvas": {
+          "w": 585,
+          "h": 1040,
+          "hidden": false,
+          "density": "1.5",
+          "owns": true
+        }
+      },
+      "alive_wasm_memories": [
+        {
+          "byteLength": 58064896,
+          "shared": false
+        }
+      ],
+      "receipt_after": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 70,
+        "coins": 225,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 196,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 8,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458846
+      },
+      "duration_s": 0.791
+    }
+  ],
+  "receipt_events": [
+    {
+      "s": 0.162,
+      "run": 2,
+      "wave": 0,
+      "coins": 5,
+      "cleared": 10,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 8.779,
+      "run": 2,
+      "wave": 1,
+      "coins": 8,
+      "cleared": 11,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 21.254,
+      "run": 2,
+      "wave": 2,
+      "coins": 11,
+      "cleared": 12,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 34.115,
+      "run": 2,
+      "wave": 3,
+      "coins": 14,
+      "cleared": 13,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 57.282,
+      "run": 2,
+      "wave": 4,
+      "coins": 17,
+      "cleared": 14,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 71.119,
+      "run": 2,
+      "wave": 5,
+      "coins": 20,
+      "cleared": 15,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 85.934,
+      "run": 2,
+      "wave": 6,
+      "coins": 23,
+      "cleared": 16,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 109.384,
+      "run": 2,
+      "wave": 7,
+      "coins": 26,
+      "cleared": 17,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 124.15,
+      "run": 2,
+      "wave": 8,
+      "coins": 29,
+      "cleared": 18,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 138.408,
+      "run": 2,
+      "wave": 9,
+      "coins": 32,
+      "cleared": 19,
+      "stage2_bonus_mask": 0,
+      "stage2_tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 155.633,
+      "run": 2,
+      "wave": 10,
+      "coins": 50,
+      "cleared": 20,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 158.496,
+      "run": 3,
+      "wave": 0,
+      "coins": 50,
+      "cleared": 20,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 167.038,
+      "run": 3,
+      "wave": 1,
+      "coins": 53,
+      "cleared": 21,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 180.017,
+      "run": 3,
+      "wave": 2,
+      "coins": 56,
+      "cleared": 22,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 192.364,
+      "run": 3,
+      "wave": 3,
+      "coins": 59,
+      "cleared": 23,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 215.497,
+      "run": 3,
+      "wave": 4,
+      "coins": 62,
+      "cleared": 24,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 229.357,
+      "run": 3,
+      "wave": 5,
+      "coins": 65,
+      "cleared": 25,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 243.714,
+      "run": 3,
+      "wave": 6,
+      "coins": 68,
+      "cleared": 26,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 267.808,
+      "run": 3,
+      "wave": 7,
+      "coins": 71,
+      "cleared": 27,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 282.556,
+      "run": 3,
+      "wave": 8,
+      "coins": 74,
+      "cleared": 28,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 296.4,
+      "run": 3,
+      "wave": 9,
+      "coins": 77,
+      "cleared": 29,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 314.352,
+      "run": 3,
+      "wave": 10,
+      "coins": 85,
+      "cleared": 30,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 317.202,
+      "run": 4,
+      "wave": 0,
+      "coins": 85,
+      "cleared": 30,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 325.653,
+      "run": 4,
+      "wave": 1,
+      "coins": 88,
+      "cleared": 31,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 338.518,
+      "run": 4,
+      "wave": 2,
+      "coins": 91,
+      "cleared": 32,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 351.393,
+      "run": 4,
+      "wave": 3,
+      "coins": 94,
+      "cleared": 33,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 374.087,
+      "run": 4,
+      "wave": 4,
+      "coins": 97,
+      "cleared": 34,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 387.98,
+      "run": 4,
+      "wave": 5,
+      "coins": 100,
+      "cleared": 35,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 402.89,
+      "run": 4,
+      "wave": 6,
+      "coins": 103,
+      "cleared": 36,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 426.348,
+      "run": 4,
+      "wave": 7,
+      "coins": 106,
+      "cleared": 37,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 441.155,
+      "run": 4,
+      "wave": 8,
+      "coins": 109,
+      "cleared": 38,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 455.571,
+      "run": 4,
+      "wave": 9,
+      "coins": 112,
+      "cleared": 39,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 472.733,
+      "run": 4,
+      "wave": 10,
+      "coins": 120,
+      "cleared": 40,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 475.636,
+      "run": 5,
+      "wave": 0,
+      "coins": 120,
+      "cleared": 40,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 484.304,
+      "run": 5,
+      "wave": 1,
+      "coins": 123,
+      "cleared": 41,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 497.218,
+      "run": 5,
+      "wave": 2,
+      "coins": 126,
+      "cleared": 42,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 509.661,
+      "run": 5,
+      "wave": 3,
+      "coins": 129,
+      "cleared": 43,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 532.7,
+      "run": 5,
+      "wave": 4,
+      "coins": 132,
+      "cleared": 44,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 546.04,
+      "run": 5,
+      "wave": 5,
+      "coins": 135,
+      "cleared": 45,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 560.829,
+      "run": 5,
+      "wave": 6,
+      "coins": 138,
+      "cleared": 46,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 584.88,
+      "run": 5,
+      "wave": 7,
+      "coins": 141,
+      "cleared": 47,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 599.226,
+      "run": 5,
+      "wave": 8,
+      "coins": 144,
+      "cleared": 48,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 613.512,
+      "run": 5,
+      "wave": 9,
+      "coins": 147,
+      "cleared": 49,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 630.699,
+      "run": 5,
+      "wave": 10,
+      "coins": 155,
+      "cleared": 50,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 634.05,
+      "run": 6,
+      "wave": 0,
+      "coins": 155,
+      "cleared": 50,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 642.618,
+      "run": 6,
+      "wave": 1,
+      "coins": 158,
+      "cleared": 51,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 654.989,
+      "run": 6,
+      "wave": 2,
+      "coins": 161,
+      "cleared": 52,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 667.891,
+      "run": 6,
+      "wave": 3,
+      "coins": 164,
+      "cleared": 53,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 691.043,
+      "run": 6,
+      "wave": 4,
+      "coins": 167,
+      "cleared": 54,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 704.447,
+      "run": 6,
+      "wave": 5,
+      "coins": 170,
+      "cleared": 55,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 719.247,
+      "run": 6,
+      "wave": 6,
+      "coins": 173,
+      "cleared": 56,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 742.739,
+      "run": 6,
+      "wave": 7,
+      "coins": 176,
+      "cleared": 57,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 757.628,
+      "run": 6,
+      "wave": 8,
+      "coins": 179,
+      "cleared": 58,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 771.953,
+      "run": 6,
+      "wave": 9,
+      "coins": 182,
+      "cleared": 59,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 789.239,
+      "run": 6,
+      "wave": 10,
+      "coins": 190,
+      "cleared": 60,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 792.092,
+      "run": 7,
+      "wave": 0,
+      "coins": 190,
+      "cleared": 60,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 800.755,
+      "run": 7,
+      "wave": 1,
+      "coins": 193,
+      "cleared": 61,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 813.705,
+      "run": 7,
+      "wave": 2,
+      "coins": 196,
+      "cleared": 62,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 826.177,
+      "run": 7,
+      "wave": 3,
+      "coins": 199,
+      "cleared": 63,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 849.086,
+      "run": 7,
+      "wave": 4,
+      "coins": 202,
+      "cleared": 64,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 862.45,
+      "run": 7,
+      "wave": 5,
+      "coins": 205,
+      "cleared": 65,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 877.231,
+      "run": 7,
+      "wave": 6,
+      "coins": 208,
+      "cleared": 66,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 900.859,
+      "run": 7,
+      "wave": 7,
+      "coins": 211,
+      "cleared": 67,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 915.664,
+      "run": 7,
+      "wave": 8,
+      "coins": 214,
+      "cleared": 68,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 929.927,
+      "run": 7,
+      "wave": 9,
+      "coins": 217,
+      "cleared": 69,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 946.604,
+      "run": 7,
+      "wave": 10,
+      "coins": 225,
+      "cleared": 70,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "s": 949.475,
+      "run": 8,
+      "wave": 0,
+      "coins": 225,
+      "cleared": 70,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    }
+  ],
+  "violations": [],
+  "browser_errors": [],
+  "unsupported_observations": [],
+  "complete": true,
+  "browser_version": "159.0.8154.112",
+  "gpu": {
+    "devices": [
+      {
+        "vendorId": 65535,
+        "deviceId": 65535,
+        "vendorString": "Google Inc. (Google)",
+        "deviceString": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+        "driverVendor": "SwANGLE",
+        "driverVersion": "5.0.0"
+      }
+    ],
+    "auxAttributes": {
+      "amdSwitchable": false,
+      "canSupportThreadedTextureMailbox": false,
+      "directRenderingVersion": "",
+      "displayType": "ANGLE_SWIFTSHADER",
+      "glExtensions": "GL_AMD_performance_monitor GL_ANGLE_base_vertex_base_instance_shader_builtin GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_compressed_texture_etc GL_ANGLE_copy_texture_3d GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_image GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_object_flags GL_ANGLE_memory_size GL_ANGLE_multi_draw GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_read_only_depth_stencil_feedback_loops GL_ANGLE_relaxed_vertex_attribute_type GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_rgbx_internal_format GL_ANGLE_robust_client_memory GL_ANGLE_robust_fragment_shader_output GL_ANGLE_robust_resource_initialization GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_texture_compression_dxt3 GL_ANGLE_texture_compression_dxt5 GL_ANGLE_texture_multisample GL_ANGLE_texture_usage GL_ANGLE_translated_shader_source GL_ANGLE_vulkan_image GL_ANGLE_yuv_internal_format GL_APPLE_clip_distance GL_ARM_rgba8 GL_ARM_shader_framebuffer_fetch GL_ARM_shader_framebuffer_fetch_depth_stencil GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_compressed_texture GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_EGL_image_array GL_EXT_EGL_image_external_wrap_modes GL_EXT_EGL_image_storage GL_EXT_base_instance GL_EXT_blend_minmax GL_EXT_buffer_storage GL_EXT_clear_texture GL_EXT_clip_control GL_EXT_clip_cull_distance GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_compressed_ETC1_RGB8_sub_texture GL_EXT_conservative_depth GL_EXT_copy_image GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_buffers_indexed GL_EXT_draw_elements_base_vertex GL_EXT_float_blend GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_memory_object GL_EXT_memory_object_fd GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_read_format_bgra GL_EXT_robustness GL_EXT_sRGB GL_EXT_sRGB_write_control GL_EXT_semaphore GL_EXT_semaphore_fd GL_EXT_separate_shader_objects GL_EXT_shader_framebuffer_fetch GL_EXT_shader_framebuffer_fetch_non_coherent GL_EXT_shader_non_constant_global_initializers GL_EXT_shader_texture_lod GL_EXT_shadow_samplers GL_EXT_texture_border_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc_srgb GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_lod_bias GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_rg GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_EXT_texture_sRGB_decode GL_EXT_texture_shadow_lod GL_EXT_texture_storage GL_EXT_texture_type_2_10_10_10_REV GL_EXT_unpack_subimage GL_KHR_blend_equation_advanced GL_KHR_debug GL_KHR_robust_buffer_access_behavior GL_KHR_robustness GL_KHR_texture_compression_astc_ldr GL_NV_fence GL_NV_framebuffer_blit GL_NV_pack_subimage GL_NV_pixel_buffer_object GL_NV_polygon_mode GL_NV_read_depth GL_NV_read_depth_stencil GL_NV_read_stencil GL_NV_shader_noperspective_interpolation GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_EGL_sync GL_OES_compressed_ETC1_RGB8_texture GL_OES_compressed_paletted_texture GL_OES_copy_image GL_OES_depth24 GL_OES_depth32 GL_OES_depth_texture GL_OES_depth_texture_cube_map GL_OES_draw_buffers_indexed GL_OES_draw_elements_base_vertex GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_shading GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_3D GL_OES_texture_border_clamp GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_texture_storage_multisample_2d_array GL_OES_vertex_array_object GL_OES_vertex_half_float GL_OES_vertex_type_10_10_10_2 GL_OVR_multiview GL_OVR_multiview2 GL_QCOM_texture_lod_bias ",
+      "glImplementationParts": "(gl=egl-angle,angle=swiftshader)",
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "glResetNotificationStrategy": 33362,
+      "glVendor": "Google Inc. (Google)",
+      "glVersion": "OpenGL ES 3.0 (ANGLE 2.1.29422 git hash: a7c669049dfa)",
+      "glWsExtensions": "EGL_EXT_create_context_robustness EGL_ANGLE_surface_orientation EGL_KHR_create_context EGL_KHR_image EGL_KHR_image_base EGL_EXT_image_gl_colorspace EGL_KHR_gl_colorspace EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_gl_renderbuffer_image EGL_KHR_get_all_proc_addresses EGL_KHR_fence_sync EGL_KHR_wait_sync EGL_ANGLE_create_context_webgl_compatibility EGL_CHROMIUM_create_context_bind_generates_resource EGL_KHR_swap_buffers_with_damage EGL_EXT_pixel_format_float EGL_KHR_surfaceless_context EGL_ANGLE_display_texture_share_group EGL_ANGLE_display_semaphore_share_group EGL_ANGLE_create_context_client_arrays EGL_ANGLE_program_cache_control EGL_ANGLE_robust_resource_initialization EGL_ANGLE_create_context_extensions_enabled EGL_ANDROID_blob_cache EGL_ANDROID_recordable EGL_ANGLE_create_context_backwards_compatible EGL_KHR_no_config_context EGL_IMG_context_priority EGL_KHR_create_context_no_error EGL_KHR_reusable_sync EGL_EXT_buffer_age EGL_ANGLE_create_surface_swap_interval EGL_ANGLE_vulkan_image EGL_KHR_partial_update EGL_ANGLE_global_fence_sync EGL_ANGLE_memory_usage_report EGL_ANGLE_query_renderer_strings ",
+      "glWsVendor": "Google Inc. (Google)",
+      "glWsVersion": "1.5 (ANGLE 2.1.29422 git hash: a7c669049dfa)",
+      "hardwareSupportsVulkan": false,
+      "inProcessGpu": false,
+      "initializationTime": 0.024063,
+      "isAsan": false,
+      "isClangCoverage": false,
+      "jpegDecodeAcceleratorSupported": false,
+      "optimus": false,
+      "passthroughCmdDecoder": true,
+      "pixelShaderVersion": "3.00",
+      "processCrashCount": 0,
+      "sandboxed": false,
+      "skiaBackendType": "GaneshGL",
+      "subpixelFontRendering": true,
+      "targetCpuBits": 64,
+      "vertexShaderVersion": "3.00",
+      "visibilityCallbackCallCount": 0
+    },
+    "featureStatus": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "skia_graphite": "disabled_off",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "disabled_software",
+      "vulkan": "disabled_off",
+      "webgl": "enabled",
+      "webgpu": "unavailable_software",
+      "webgpu_on_vk_via_gl_interop": "disabled_off",
+      "webnn": "disabled_off"
+    },
+    "driverBugWorkarounds": [
+      "enable_webgl_timer_query_extensions",
+      "exit_on_context_lost",
+      "disabled_extension_GL_KHR_blend_equation_advanced",
+      "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+    ],
+    "videoDecoding": [],
+    "videoEncoding": []
+  },
+  "route_seconds": 950.538,
+  "full_clears": 6
+}

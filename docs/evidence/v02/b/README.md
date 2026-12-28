@@ -49,3 +49,6 @@ OC independently reconciled all 71 chronological observations (7 run starts + 64
 - Final scoped technical and actual-Web visual DOD GO. Physical Windows/Android/iOS performance, real OS background lifecycle, native graphical display and owner acceptance remain NOT_RUN or independently evaluated. The measured emulated-mobile −9.17% cadence dip at equal p95 remains disclosed above.
 
 The existing Site V6 conditional playtest already serves the exact verified a921418 runtime; this final receipt changes documentation/evidence only, no rebuild or republish.
+
+## Separate targeted memory diagnostic
+[Final exact runtime memory diagnosis](memory/README.md): functional/visual and literal-hour soak GO unchanged; native scene lifecycle28/28 PASS, actual six-cycle Web replay/reload PASS, **Web memory leak-free HOLD**. Measured post-GC JS growth includes a confirmed dense GL handle-table backing retention path, not a proven live GPU leak. Physical hardware NOT_RUN. No production change or deploy.

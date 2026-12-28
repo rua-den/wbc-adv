@@ -1,0 +1,414 @@
+{
+  "method": "Blank storage control exact expression repeated: 330 calls per block, three blocks, comparing Playwright eval vs direct CDP eval. Separate exact game sparse checkpoint-only CDP route, no frequent polling/RAF probe; three full cycles ×4; no game input after Start/speed taps. Memory only, not performance benchmark.",
+  "source_sha": "a9214183d4df08011a263acb4c3e995c96a2c04f",
+  "pck": "abd107e57428aaa2c5f28bbb114410e0ccf339bf8d39d5a5ae08e02601856791",
+  "blank": {
+    "playwright": [
+      {
+        "reads": 0,
+        "heap": {
+          "usedSize": 612160,
+          "totalSize": 1048576,
+          "embedderHeapUsedSize": 305352,
+          "backingStorageSize": 0
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 7,
+          "jsEventListeners": 0
+        }
+      },
+      {
+        "reads": 330,
+        "heap": {
+          "usedSize": 704760,
+          "totalSize": 1572864,
+          "embedderHeapUsedSize": 304600,
+          "backingStorageSize": 9
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 7,
+          "jsEventListeners": 0
+        }
+      },
+      {
+        "reads": 660,
+        "heap": {
+          "usedSize": 711364,
+          "totalSize": 1572864,
+          "embedderHeapUsedSize": 304600,
+          "backingStorageSize": 9
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 7,
+          "jsEventListeners": 0
+        }
+      },
+      {
+        "reads": 990,
+        "heap": {
+          "usedSize": 711396,
+          "totalSize": 1572864,
+          "embedderHeapUsedSize": 304600,
+          "backingStorageSize": 9
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 7,
+          "jsEventListeners": 0
+        }
+      }
+    ],
+    "cdp": [
+      {
+        "reads": 0,
+        "heap": {
+          "usedSize": 612160,
+          "totalSize": 1048576,
+          "embedderHeapUsedSize": 305352,
+          "backingStorageSize": 0
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 7,
+          "jsEventListeners": 0
+        }
+      },
+      {
+        "reads": 330,
+        "heap": {
+          "usedSize": 612160,
+          "totalSize": 1048576,
+          "embedderHeapUsedSize": 304328,
+          "backingStorageSize": 0
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 7,
+          "jsEventListeners": 0
+        }
+      },
+      {
+        "reads": 660,
+        "heap": {
+          "usedSize": 612160,
+          "totalSize": 1048576,
+          "embedderHeapUsedSize": 304328,
+          "backingStorageSize": 0
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 7,
+          "jsEventListeners": 0
+        }
+      },
+      {
+        "reads": 990,
+        "heap": {
+          "usedSize": 612160,
+          "totalSize": 1048576,
+          "embedderHeapUsedSize": 304328,
+          "backingStorageSize": 0
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 7,
+          "jsEventListeners": 0
+        }
+      }
+    ]
+  },
+  "sparse": [
+    {
+      "label": "home",
+      "seconds": null,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 32,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458880
+      },
+      "metrics": {
+        "before_gc": {
+          "usedSize": 9628008,
+          "totalSize": 13152256,
+          "embedderHeapUsedSize": 2069048,
+          "backingStorageSize": 33777010
+        },
+        "after_gc": {
+          "usedSize": 7991736,
+          "totalSize": 8957952,
+          "embedderHeapUsedSize": 786760,
+          "backingStorageSize": 676685
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 40,
+          "jsEventListeners": 52
+        },
+        "wasm_memories_bytes": [
+          58064896
+        ]
+      },
+      "viewport": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false
+      }
+    },
+    {
+      "label": "run_2_start",
+      "seconds": 0.8,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 33,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458887
+      },
+      "metrics": {
+        "before_gc": {
+          "usedSize": 9590692,
+          "totalSize": 10326016,
+          "embedderHeapUsedSize": 1422256,
+          "backingStorageSize": 677166
+        },
+        "after_gc": {
+          "usedSize": 8758036,
+          "totalSize": 9539584,
+          "embedderHeapUsedSize": 694616,
+          "backingStorageSize": 676572
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "wasm_memories_bytes": [
+          58064896
+        ]
+      },
+      "viewport": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false
+      }
+    },
+    {
+      "label": "run_3_start",
+      "seconds": 159.696,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 20,
+        "coins": 50,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 60,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798459046
+      },
+      "metrics": {
+        "before_gc": {
+          "usedSize": 11685292,
+          "totalSize": 13344768,
+          "embedderHeapUsedSize": 8639520,
+          "backingStorageSize": 679341
+        },
+        "after_gc": {
+          "usedSize": 9720968,
+          "totalSize": 11247616,
+          "embedderHeapUsedSize": 1179904,
+          "backingStorageSize": 676572
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "wasm_memories_bytes": [
+          58064896
+        ]
+      },
+      "viewport": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false
+      }
+    },
+    {
+      "label": "run_4_start",
+      "seconds": 316.869,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 30,
+        "coins": 85,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 87,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798459205
+      },
+      "metrics": {
+        "before_gc": {
+          "usedSize": 13649060,
+          "totalSize": 14553088,
+          "embedderHeapUsedSize": 8244808,
+          "backingStorageSize": 678658
+        },
+        "after_gc": {
+          "usedSize": 10758580,
+          "totalSize": 11866112,
+          "embedderHeapUsedSize": 1070984,
+          "backingStorageSize": 675889
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "wasm_memories_bytes": [
+          58064896
+        ]
+      },
+      "viewport": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false
+      }
+    },
+    {
+      "label": "run_5_start",
+      "seconds": 476.464,
+      "receipt": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 40,
+        "coins": 120,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 114,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798459363
+      },
+      "metrics": {
+        "before_gc": {
+          "usedSize": 13067668,
+          "totalSize": 14995456,
+          "embedderHeapUsedSize": 6533408,
+          "backingStorageSize": 677630
+        },
+        "after_gc": {
+          "usedSize": 11781648,
+          "totalSize": 12898304,
+          "embedderHeapUsedSize": 1067384,
+          "backingStorageSize": 675889
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 45,
+          "jsEventListeners": 65
+        },
+        "wasm_memories_bytes": [
+          58064896
+        ]
+      },
+      "viewport": {
+        "w": 585,
+        "h": 1040,
+        "hidden": false
+      }
+    }
+  ],
+  "violations": [],
+  "errors": [],
+  "complete": true,
+  "sparse_extra_profile_checks": 17
+}

@@ -1,0 +1,700 @@
+{
+  "source_sha": "a9214183d4df08011a263acb4c3e995c96a2c04f",
+  "artifact_js_sha256": "c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16",
+  "scope": "post-GC exact exported Godot mobile-shaped Web, matched W1, actual natural cycles; heap snapshots include browser/engine native memory and QA overhead, sums not identical Runtime.getHeapUsage; this is dominant retained bookkeeping path, not evidence of GPU object leak.",
+  "gl_source_fragments": {
+    "getNewId:table=>": "getNewId:table=>{var ret=GL.counter++;for(var i=table.length;i<ret;i++){table[i]=null}return ret},genObject:(n,buffers,createFunction,objectTable)=>{for(var i=0;i<n;i++){var buffer=GLctx[createFunction]();var id=buffer&&",
+    "_emscripten_glDeleteBuffers=(n,buffers)=>": "_emscripten_glDeleteBuffers=(n,buffers)=>{for(var i=0;i<n;i++){var id=HEAP32[buffers+i*4>>2];var buffer=GL.buffers[id];if(!buffer)continue;GLctx.deleteBuffer(buffer);buffer.name=0;GL.buffers[id]=null;if(id==GLctx.current",
+    "_emscripten_glDeleteVertexArrays=(n,vaos)=>": "_emscripten_glDeleteVertexArrays=(n,vaos)=>{for(var i=0;i<n;i++){var id=HEAP32[vaos+i*4>>2];GLctx.deleteVertexArray(GL.vaos[id]);GL.vaos[id]=null}};var _glDeleteVertexArrays=_emscripten_glDeleteVertexArrays;var _emscript",
+    "_emscripten_glDeleteSync=id=>": "_emscripten_glDeleteSync=id=>{if(!id)return;var sync=GL.syncs[id];if(!sync){GL.recordError(1281);return}GLctx.deleteSync(sync);sync.name=0;GL.syncs[id]=null};var _glDeleteSync=_emscripten_glDeleteSync;var _emscripten_glD"
+  },
+  "samples": [
+    {
+      "file": "heap-run2.heapsnapshot",
+      "sha256": "f31e95363e4357f4ae99ee7c7fe79965e4dd6144f55d9eaaabed8edd19bf022c",
+      "node_count": 187667,
+      "edge_count": 760772,
+      "by_node_type_count_self_bytes": {
+        "synthetic": [
+          31,
+          0
+        ],
+        "native": [
+          111154,
+          106051986
+        ],
+        "string": [
+          18498,
+          903296
+        ],
+        "object shape": [
+          5598,
+          324780
+        ],
+        "code": [
+          19312,
+          836004
+        ],
+        "array": [
+          14870,
+          3675392
+        ],
+        "number": [
+          6762,
+          2388
+        ],
+        "symbol": [
+          61,
+          144
+        ],
+        "concatenated string": [
+          766,
+          15320
+        ],
+        "object": [
+          5395,
+          133876
+        ],
+        "closure": [
+          5220,
+          151412
+        ]
+      },
+      "selected_group_count_self_bytes": {
+        "array_object_elements": [
+          3303,
+          159820
+        ],
+        "native_WASM_module": [
+          1,
+          43969034
+        ],
+        "code_instruction_stream": [
+          269,
+          215936
+        ],
+        "PerformanceLongTaskTiming": [
+          70,
+          7280
+        ],
+        "PerformanceLongAnimationFrameTiming": [
+          80,
+          14080
+        ]
+      },
+      "native_WebGL_classes_count_self_bytes": {
+        "WebGLVertexArrayObject": [
+          21,
+          2672
+        ],
+        "WebGLShader": [
+          44,
+          3488
+        ],
+        "WebGLProgram": [
+          22,
+          2112
+        ],
+        "WebGLBuffer": [
+          50,
+          4000
+        ],
+        "WebGLFramebuffer": [
+          5,
+          880
+        ],
+        "WebGLQuery": [
+          768,
+          73728
+        ],
+        "WebGLTexture": [
+          39,
+          2808
+        ],
+        "WebGLUniformLocation": [
+          90,
+          5040
+        ],
+        "WebGLSync": [
+          4,
+          352
+        ]
+      },
+      "GL": {
+        "owner_id": 334689,
+        "counter_value": 1581,
+        "tables": {
+          "buffers": {
+            "array_id": 335891,
+            "indexed_slots": 1580,
+            "highest_slot": 1579,
+            "nonnull_WebGL_handles": 49,
+            "highest_nonnull_WebGL_handle": 1579,
+            "backing_id": 335911,
+            "backing_self_bytes": 7812
+          },
+          "programs": {
+            "array_id": 335913,
+            "indexed_slots": 948,
+            "highest_slot": 947,
+            "nonnull_WebGL_handles": 21,
+            "highest_nonnull_WebGL_handle": 947,
+            "backing_id": 333505,
+            "backing_self_bytes": 5164
+          },
+          "framebuffers": {
+            "array_id": 335915,
+            "indexed_slots": 1017,
+            "highest_slot": 1016,
+            "nonnull_WebGL_handles": 4,
+            "highest_nonnull_WebGL_handle": 1016,
+            "backing_id": 216523,
+            "backing_self_bytes": 5164
+          },
+          "renderbuffers": {
+            "array_id": 335917,
+            "indexed_slots": 0,
+            "highest_slot": -1,
+            "nonnull_WebGL_handles": 0,
+            "highest_nonnull_WebGL_handle": -1,
+            "backing_id": null,
+            "backing_self_bytes": 0
+          },
+          "textures": {
+            "array_id": 335919,
+            "indexed_slots": 1019,
+            "highest_slot": 1018,
+            "nonnull_WebGL_handles": 38,
+            "highest_nonnull_WebGL_handle": 1018,
+            "backing_id": 335923,
+            "backing_self_bytes": 5164
+          },
+          "shaders": {
+            "array_id": 335925,
+            "indexed_slots": 950,
+            "highest_slot": 949,
+            "nonnull_WebGL_handles": 42,
+            "highest_nonnull_WebGL_handle": 949,
+            "backing_id": 333615,
+            "backing_self_bytes": 5164
+          },
+          "vaos": {
+            "array_id": 335927,
+            "indexed_slots": 1579,
+            "highest_slot": 1578,
+            "nonnull_WebGL_handles": 19,
+            "highest_nonnull_WebGL_handle": 1578,
+            "backing_id": 335939,
+            "backing_self_bytes": 7812
+          },
+          "contexts": {
+            "array_id": 335941,
+            "indexed_slots": 2,
+            "highest_slot": 1,
+            "nonnull_WebGL_handles": 0,
+            "highest_nonnull_WebGL_handle": -1,
+            "backing_id": 333763,
+            "backing_self_bytes": 76
+          },
+          "queries": {
+            "array_id": 335945,
+            "indexed_slots": 770,
+            "highest_slot": 769,
+            "nonnull_WebGL_handles": 768,
+            "highest_nonnull_WebGL_handle": 769,
+            "backing_id": 333765,
+            "backing_self_bytes": 3400
+          },
+          "samplers": {
+            "array_id": 335947,
+            "indexed_slots": 0,
+            "highest_slot": -1,
+            "nonnull_WebGL_handles": 0,
+            "highest_nonnull_WebGL_handle": -1,
+            "backing_id": null,
+            "backing_self_bytes": 0
+          },
+          "transformFeedbacks": {
+            "array_id": 335949,
+            "indexed_slots": 0,
+            "highest_slot": -1,
+            "nonnull_WebGL_handles": 0,
+            "highest_nonnull_WebGL_handle": -1,
+            "backing_id": null,
+            "backing_self_bytes": 0
+          },
+          "syncs": {
+            "array_id": 335951,
+            "indexed_slots": 1581,
+            "highest_slot": 1580,
+            "nonnull_WebGL_handles": 4,
+            "highest_nonnull_WebGL_handle": 1580,
+            "backing_id": 335961,
+            "backing_self_bytes": 7812
+          }
+        },
+        "retainer_contexts": [
+          214865
+        ]
+      }
+    },
+    {
+      "file": "heap-run3.heapsnapshot",
+      "sha256": "1b5027023574a1cbf56a1c479dd6019cc7fe5c734ac181e0d1bfce33dd1ca077",
+      "node_count": 189149,
+      "edge_count": 926291,
+      "by_node_type_count_self_bytes": {
+        "synthetic": [
+          31,
+          0
+        ],
+        "native": [
+          112209,
+          106424032
+        ],
+        "string": [
+          18505,
+          903296
+        ],
+        "object shape": [
+          5601,
+          324824
+        ],
+        "code": [
+          19704,
+          915104
+        ],
+        "array": [
+          14889,
+          4568876
+        ],
+        "number": [
+          6769,
+          2388
+        ],
+        "symbol": [
+          61,
+          144
+        ],
+        "concatenated string": [
+          766,
+          15320
+        ],
+        "object": [
+          5394,
+          133856
+        ],
+        "closure": [
+          5220,
+          151412
+        ]
+      },
+      "selected_group_count_self_bytes": {
+        "array_object_elements": [
+          3303,
+          1052320
+        ],
+        "native_WASM_module": [
+          1,
+          44246448
+        ],
+        "code_instruction_stream": [
+          322,
+          262592
+        ],
+        "PerformanceLongTaskTiming": [
+          200,
+          20800
+        ],
+        "PerformanceLongAnimationFrameTiming": [
+          200,
+          35200
+        ]
+      },
+      "native_WebGL_classes_count_self_bytes": {
+        "WebGLUniformLocation": [
+          90,
+          5040
+        ],
+        "WebGLProgram": [
+          22,
+          2112
+        ],
+        "WebGLShader": [
+          44,
+          3488
+        ],
+        "WebGLQuery": [
+          768,
+          73728
+        ],
+        "WebGLVertexArrayObject": [
+          22,
+          2800
+        ],
+        "WebGLBuffer": [
+          52,
+          4160
+        ],
+        "WebGLFramebuffer": [
+          5,
+          880
+        ],
+        "WebGLTexture": [
+          39,
+          2808
+        ],
+        "WebGLSync": [
+          4,
+          352
+        ]
+      },
+      "GL": {
+        "owner_id": 334689,
+        "counter_value": 55378,
+        "tables": {
+          "buffers": {
+            "array_id": 335891,
+            "indexed_slots": 55376,
+            "highest_slot": 55375,
+            "nonnull_WebGL_handles": 51,
+            "highest_nonnull_WebGL_handle": 55375,
+            "backing_id": 387701,
+            "backing_self_bytes": 305208
+          },
+          "programs": {
+            "array_id": 335913,
+            "indexed_slots": 948,
+            "highest_slot": 947,
+            "nonnull_WebGL_handles": 21,
+            "highest_nonnull_WebGL_handle": 947,
+            "backing_id": 333505,
+            "backing_self_bytes": 5164
+          },
+          "framebuffers": {
+            "array_id": 335915,
+            "indexed_slots": 1017,
+            "highest_slot": 1016,
+            "nonnull_WebGL_handles": 4,
+            "highest_nonnull_WebGL_handle": 1016,
+            "backing_id": 216523,
+            "backing_self_bytes": 5164
+          },
+          "renderbuffers": {
+            "array_id": 335917,
+            "indexed_slots": 0,
+            "highest_slot": -1,
+            "nonnull_WebGL_handles": 0,
+            "highest_nonnull_WebGL_handle": -1,
+            "backing_id": null,
+            "backing_self_bytes": 0
+          },
+          "textures": {
+            "array_id": 335919,
+            "indexed_slots": 1019,
+            "highest_slot": 1018,
+            "nonnull_WebGL_handles": 38,
+            "highest_nonnull_WebGL_handle": 1018,
+            "backing_id": 335923,
+            "backing_self_bytes": 5164
+          },
+          "shaders": {
+            "array_id": 335925,
+            "indexed_slots": 950,
+            "highest_slot": 949,
+            "nonnull_WebGL_handles": 42,
+            "highest_nonnull_WebGL_handle": 949,
+            "backing_id": 333615,
+            "backing_self_bytes": 5164
+          },
+          "vaos": {
+            "array_id": 335927,
+            "indexed_slots": 55375,
+            "highest_slot": 55374,
+            "nonnull_WebGL_handles": 20,
+            "highest_nonnull_WebGL_handle": 55374,
+            "backing_id": 387721,
+            "backing_self_bytes": 305208
+          },
+          "contexts": {
+            "array_id": 335941,
+            "indexed_slots": 2,
+            "highest_slot": 1,
+            "nonnull_WebGL_handles": 0,
+            "highest_nonnull_WebGL_handle": -1,
+            "backing_id": 333763,
+            "backing_self_bytes": 76
+          },
+          "queries": {
+            "array_id": 335945,
+            "indexed_slots": 770,
+            "highest_slot": 769,
+            "nonnull_WebGL_handles": 768,
+            "highest_nonnull_WebGL_handle": 769,
+            "backing_id": 333765,
+            "backing_self_bytes": 3400
+          },
+          "samplers": {
+            "array_id": 335947,
+            "indexed_slots": 0,
+            "highest_slot": -1,
+            "nonnull_WebGL_handles": 0,
+            "highest_nonnull_WebGL_handle": -1,
+            "backing_id": null,
+            "backing_self_bytes": 0
+          },
+          "transformFeedbacks": {
+            "array_id": 335949,
+            "indexed_slots": 0,
+            "highest_slot": -1,
+            "nonnull_WebGL_handles": 0,
+            "highest_nonnull_WebGL_handle": -1,
+            "backing_id": null,
+            "backing_self_bytes": 0
+          },
+          "syncs": {
+            "array_id": 335951,
+            "indexed_slots": 55378,
+            "highest_slot": 55377,
+            "nonnull_WebGL_handles": 4,
+            "highest_nonnull_WebGL_handle": 55377,
+            "backing_id": 387731,
+            "backing_self_bytes": 305208
+          }
+        },
+        "retainer_contexts": [
+          214865
+        ]
+      }
+    },
+    {
+      "file": "heap-run4.heapsnapshot",
+      "sha256": "4e9ca72460d1b5b51fabf299a91940d498cb59f75007dfdb3413f07196c8a0ad",
+      "node_count": 186756,
+      "edge_count": 1070105,
+      "by_node_type_count_self_bytes": {
+        "synthetic": [
+          31,
+          0
+        ],
+        "native": [
+          112135,
+          106514503
+        ],
+        "string": [
+          18090,
+          895960
+        ],
+        "object shape": [
+          5601,
+          324824
+        ],
+        "code": [
+          18052,
+          825684
+        ],
+        "array": [
+          14890,
+          5026892
+        ],
+        "number": [
+          6562,
+          2352
+        ],
+        "symbol": [
+          61,
+          144
+        ],
+        "concatenated string": [
+          720,
+          14400
+        ],
+        "object": [
+          5394,
+          133856
+        ],
+        "closure": [
+          5220,
+          151412
+        ]
+      },
+      "selected_group_count_self_bytes": {
+        "array_object_elements": [
+          3304,
+          1510336
+        ],
+        "native_WASM_module": [
+          1,
+          44339126
+        ],
+        "code_instruction_stream": [
+          322,
+          262528
+        ],
+        "PerformanceLongTaskTiming": [
+          200,
+          20800
+        ],
+        "PerformanceLongAnimationFrameTiming": [
+          200,
+          35200
+        ]
+      },
+      "native_WebGL_classes_count_self_bytes": {
+        "WebGLUniformLocation": [
+          90,
+          5040
+        ],
+        "WebGLVertexArrayObject": [
+          21,
+          2672
+        ],
+        "WebGLShader": [
+          44,
+          3488
+        ],
+        "WebGLProgram": [
+          22,
+          2112
+        ],
+        "WebGLBuffer": [
+          50,
+          4000
+        ],
+        "WebGLFramebuffer": [
+          5,
+          880
+        ],
+        "WebGLQuery": [
+          768,
+          73728
+        ],
+        "WebGLTexture": [
+          39,
+          2808
+        ],
+        "WebGLSync": [
+          4,
+          352
+        ]
+      },
+      "GL": {
+        "owner_id": 334689,
+        "counter_value": 106147,
+        "tables": {
+          "buffers": {
+            "array_id": 335891,
+            "indexed_slots": 106146,
+            "highest_slot": 106145,
+            "nonnull_WebGL_handles": 49,
+            "highest_nonnull_WebGL_handle": 106145,
+            "backing_id": 420565,
+            "backing_self_bytes": 457876
+          },
+          "programs": {
+            "array_id": 335913,
+            "indexed_slots": 948,
+            "highest_slot": 947,
+            "nonnull_WebGL_handles": 21,
+            "highest_nonnull_WebGL_handle": 947,
+            "backing_id": 333505,
+            "backing_self_bytes": 5164
+          },
+          "framebuffers": {
+            "array_id": 335915,
+            "indexed_slots": 1017,
+            "highest_slot": 1016,
+            "nonnull_WebGL_handles": 4,
+            "highest_nonnull_WebGL_handle": 1016,
+            "backing_id": 216523,
+            "backing_self_bytes": 5164
+          },
+          "renderbuffers": {
+            "array_id": 335917,
+            "indexed_slots": 0,
+            "highest_slot": -1,
+            "nonnull_WebGL_handles": 0,
+            "highest_nonnull_WebGL_handle": -1,
+            "backing_id": null,
+            "backing_self_bytes": 0
+          },
+          "textures": {
+            "array_id": 335919,
+            "indexed_slots": 1019,
+            "highest_slot": 1018,
+            "nonnull_WebGL_handles": 38,
+            "highest_nonnull_WebGL_handle": 1018,
+            "backing_id": 335923,
+            "backing_self_bytes": 5164
+          },
+          "shaders": {
+            "array_id": 335925,
+            "indexed_slots": 950,
+            "highest_slot": 949,
+            "nonnull_WebGL_handles": 42,
+            "highest_nonnull_WebGL_handle": 949,
+            "backing_id": 333615,
+            "backing_self_bytes": 5164
+          },
+          "vaos": {
+            "array_id": 335927,
+            "indexed_slots": 106145,
+            "highest_slot": 106144,
+            "nonnull_WebGL_handles": 19,
+            "highest_nonnull_WebGL_handle": 106144,
+            "backing_id": 420583,
+            "backing_self_bytes": 457876
+          },
+          "contexts": {
+            "array_id": 335941,
+            "indexed_slots": 2,
+            "highest_slot": 1,
+            "nonnull_WebGL_handles": 0,
+            "highest_nonnull_WebGL_handle": -1,
+            "backing_id": 333763,
+            "backing_self_bytes": 76
+          },
+          "queries": {
+            "array_id": 335945,
+            "indexed_slots": 770,
+            "highest_slot": 769,
+            "nonnull_WebGL_handles": 768,
+            "highest_nonnull_WebGL_handle": 769,
+            "backing_id": 333765,
+            "backing_self_bytes": 3400
+          },
+          "samplers": {
+            "array_id": 335947,
+            "indexed_slots": 0,
+            "highest_slot": -1,
+            "nonnull_WebGL_handles": 0,
+            "highest_nonnull_WebGL_handle": -1,
+            "backing_id": null,
+            "backing_self_bytes": 0
+          },
+          "transformFeedbacks": {
+            "array_id": 335949,
+            "indexed_slots": 0,
+            "highest_slot": -1,
+            "nonnull_WebGL_handles": 0,
+            "highest_nonnull_WebGL_handle": -1,
+            "backing_id": null,
+            "backing_self_bytes": 0
+          },
+          "syncs": {
+            "array_id": 335951,
+            "indexed_slots": 106147,
+            "highest_slot": 106146,
+            "nonnull_WebGL_handles": 4,
+            "highest_nonnull_WebGL_handle": 106146,
+            "backing_id": 420593,
+            "backing_self_bytes": 457876
+          }
+        },
+        "retainer_contexts": [
+          214865
+        ]
+      }
+    }
+  ]
+}

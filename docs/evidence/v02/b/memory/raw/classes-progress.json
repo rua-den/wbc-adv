@@ -1,0 +1,202 @@
+{
+  "source_sha": "a9214183d4df08011a263acb4c3e995c96a2c04f",
+  "pck": "abd107e57428aaa2c5f28bbb114410e0ccf339bf8d39d5a5ae08e02601856791",
+  "method": "exact same mobile-shaped Web build; actual Start + speed x4 then no control; three phase matched W1 post-GC heap snapshots, own fixture, two wins. No rAF/perf claim; concurrent independent sparse/native diagnostic and profiler overhead.",
+  "samples": [
+    {
+      "label": "run2",
+      "elapsed_s": 3.486,
+      "profile_before": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 34,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458953
+      },
+      "profile_after": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 34,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798458953
+      },
+      "heap_usage_before_snapshot": {
+        "usedSize": 8740932,
+        "totalSize": 9539584,
+        "embedderHeapUsedSize": 973712,
+        "backingStorageSize": 676917
+      },
+      "snapshot_bytes": 16652370,
+      "file": "heap-run2.heapsnapshot"
+    },
+    {
+      "label": "run3",
+      "elapsed_s": 166.756,
+      "profile_before": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 20,
+        "coins": 50,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 61,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798459114
+      },
+      "profile_after": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 20,
+        "coins": 50,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 61,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798459114
+      },
+      "heap_usage_before_snapshot": {
+        "usedSize": 9717636,
+        "totalSize": 10723328,
+        "embedderHeapUsedSize": 1187176,
+        "backingStorageSize": 676918
+      },
+      "snapshot_bytes": 18644936,
+      "file": "heap-run3.heapsnapshot"
+    },
+    {
+      "label": "run4",
+      "elapsed_s": 327.404,
+      "profile_before": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 30,
+        "coins": 85,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 88,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798459275
+      },
+      "profile_after": {
+        "carry": 3,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 30,
+        "coins": 85,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 88,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798459275
+      },
+      "heap_usage_before_snapshot": {
+        "usedSize": 10078616,
+        "totalSize": 11177984,
+        "embedderHeapUsedSize": 1106544,
+        "backingStorageSize": 676235
+      },
+      "snapshot_bytes": 20422981,
+      "file": "heap-run4.heapsnapshot"
+    }
+  ],
+  "violations": [],
+  "errors": [],
+  "complete": true
+}
