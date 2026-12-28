@@ -1,0 +1,281 @@
+{
+  "baseline_remote": "e7b706baca7edbe9c2d7cdb42590e98eb740957d",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "trace": [
+    {
+      "core": 320,
+      "events_sha256": "2dfc867515ef1e23705d811953402553a14e4a0dd6393465816c7ec644b5b143",
+      "preset": "balanced",
+      "rank": 0,
+      "roster": [
+        "neutrophil",
+        "monocyte",
+        "lymphocyte"
+      ],
+      "seed": 104,
+      "snapshots_sha256": "f2808194948e24b3372050e5603087f805f991356edd5efa795268698c9dc729",
+      "ticks": 10782,
+      "tier": 1,
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "win": true
+    },
+    {
+      "core": 0,
+      "events_sha256": "74e29add8f18d6972adddba47a23d7df2c1b38d810aebaff3aa36a2c4a2142eb",
+      "preset": "balanced",
+      "rank": 0,
+      "roster": [
+        "neutrophil",
+        "monocyte",
+        "lymphocyte"
+      ],
+      "seed": 104,
+      "snapshots_sha256": "8499c03d34496797e4163537b491d68f896e53f2e9d20b6018d6ae23d9990f4d",
+      "ticks": 9919,
+      "tier": 2,
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "win": false
+    },
+    {
+      "core": 320,
+      "events_sha256": "83733608a983d0c0584105510c6edf7bc1201b58c024145e70e33df34a1d2678",
+      "preset": "defense",
+      "rank": 5,
+      "roster": [
+        "neutrophil",
+        "monocyte",
+        "lymphocyte"
+      ],
+      "seed": 104,
+      "snapshots_sha256": "bead397781a409c4fd060dd68af13cf89cfdd3b172dc8dce5734d181ed687dad",
+      "ticks": 10921,
+      "tier": 2,
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "win": true
+    },
+    {
+      "core": 320,
+      "events_sha256": "0a649e0e521abbbee1db300d9b34fa3afae95bb374f1c2a860d924538e616926",
+      "preset": "balanced",
+      "rank": 0,
+      "roster": [
+        "neutrophil",
+        "monocyte",
+        "lymphocyte"
+      ],
+      "seed": 271,
+      "snapshots_sha256": "79b59ee64da34a85d931fbd53fab37a77bd1da41436080b02df831f22d18bd18",
+      "ticks": 10798,
+      "tier": 1,
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "win": true
+    },
+    {
+      "core": 0,
+      "events_sha256": "2a2311008975b54797ce2230d4f584c747eab3341f9bb03b94a23ff53d721ec6",
+      "preset": "balanced",
+      "rank": 0,
+      "roster": [
+        "neutrophil",
+        "monocyte",
+        "lymphocyte"
+      ],
+      "seed": 271,
+      "snapshots_sha256": "cc49a6ba200af8db56e6bedd921442bc9c14ba62cd7d10f05c45482c0731acbc",
+      "ticks": 10860,
+      "tier": 2,
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "win": false
+    },
+    {
+      "core": 320,
+      "events_sha256": "942f502d7e1ef05eb41a85881678c838472375ff23c746a78c5335131e47320d",
+      "preset": "defense",
+      "rank": 5,
+      "roster": [
+        "neutrophil",
+        "monocyte",
+        "lymphocyte"
+      ],
+      "seed": 271,
+      "snapshots_sha256": "06375723a3f8988c9b665c45d88ee3fbefa64fa00ff6fb3bedfbbcf1698445ef",
+      "ticks": 10940,
+      "tier": 2,
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "win": true
+    },
+    {
+      "core": 320,
+      "events_sha256": "bfa1e640d622bab66ba2ec4e586276b95287656fb51d3aea6954b2ca7f32ca2c",
+      "preset": "balanced",
+      "rank": 0,
+      "roster": [
+        "neutrophil",
+        "monocyte",
+        "lymphocyte"
+      ],
+      "seed": 313,
+      "snapshots_sha256": "8794550e72bea8adcc8b7aaba2602679dd0bff5812d1def64f2d424e4d8fa0f2",
+      "ticks": 10792,
+      "tier": 1,
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "win": true
+    },
+    {
+      "core": 0,
+      "events_sha256": "01837f2bad11b48cdf4b4f5a564ebad3b4f70a0fe439a158dbc0e8930a3d54f9",
+      "preset": "balanced",
+      "rank": 0,
+      "roster": [
+        "neutrophil",
+        "monocyte",
+        "lymphocyte"
+      ],
+      "seed": 313,
+      "snapshots_sha256": "3f2039aeda7c54fe65fc54ec9858ad5d424f0f12915427e1d7e5b7e5622c4eed",
+      "ticks": 9681,
+      "tier": 2,
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "win": false
+    },
+    {
+      "core": 320,
+      "events_sha256": "c4fa3e196d03c0f505064818362ae3bc088045865b4da585fab4724e4a78272a",
+      "preset": "defense",
+      "rank": 5,
+      "roster": [
+        "neutrophil",
+        "monocyte",
+        "lymphocyte"
+      ],
+      "seed": 313,
+      "snapshots_sha256": "6ce71d27b4bb255c6a545268408441e6dbbf2bfbc4beab52e8a89e73c9e11f37",
+      "ticks": 10932,
+      "tier": 2,
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "win": true
+    },
+    {
+      "core": 320,
+      "events_sha256": "14dde757430c166f29f43369578c6a672c21ba20c80bbc0e73578ad04a8de7a3",
+      "preset": "defense",
+      "rank": 0,
+      "roster": [
+        "basophil",
+        "monocyte",
+        "eosinophil"
+      ],
+      "seed": 104,
+      "snapshots_sha256": "dd74b695d818472b99466871ca9f0ffea189e7123516aaa0e266a98a1e8b7462",
+      "ticks": 10986,
+      "tier": 1,
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "win": true
+    }
+  ]
+}
