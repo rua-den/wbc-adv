@@ -48,6 +48,8 @@ var draft_roster: Array[String] = []
 var wave_limit := 3
 
 func _ready() -> void:
+	# UI is rendered at display density; only ArenaView and atlas thumbnails use nearest.
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_setup_ui()
 	if ProjectSettings.has_setting("wbc/production/wave_limit"):
 		wave_limit = clampi(int(ProjectSettings.get_setting("wbc/production/wave_limit")), 3, 10)
@@ -254,9 +256,9 @@ func _notice(message: String, seconds: float = 3.0) -> void:
 func _update_hint(cooldown: float = 0.0) -> void:
 	if toast_left > 0.0:
 		hint_label.text = toast
-		hint_label.modulate = MINT
+		hint_label.add_theme_color_override("font_color", MINT)
 		return
-	hint_label.modulate = SUB
+	hint_label.add_theme_color_override("font_color", SUB)
 	if battle == null:
 		hint_label.text = "Tế bào tự chiến đấu"
 	elif rendered_phase == "perk":
@@ -309,7 +311,7 @@ func _setup_ui() -> void:
 	speed_button = _button(self, "×1", Rect2(304,3,44,44), _set_speed)
 	_color(self, Rect2(14,49,332,14), Color("#0e1728"))
 	hp_bar = _color(self, Rect2(15,50,330,12), MINT)
-	hp_label = _label(self, "LÕI", Rect2(14,47,332,17), 10, INK, HORIZONTAL_ALIGNMENT_CENTER)
+	hp_label = _label(self, "LÕI", Rect2(14,47,332,17), 12, INK, HORIZONTAL_ALIGNMENT_CENTER)
 	field = ArenaView.new()
 	_place(field, Rect2(0,70,360,440))
 	field.gui_input.connect(_field_input)
@@ -349,7 +351,7 @@ func _show_perks(options: Array) -> void:
 		var btn := _button(box, "", Rect2(20,68 + i * 76,264,66), func() -> void: _pick_perk(id), auto_default)
 		_label(btn, title, Rect2(10,5,167,22), 16, INK if auto_default else TEXT)
 		if auto_default:
-			_label(btn, "TỰ CHỌN", Rect2(175,5,78,22), 10, INK, HORIZONTAL_ALIGNMENT_RIGHT)
+			_label(btn, "TỰ CHỌN", Rect2(175,5,78,22), 11, INK, HORIZONTAL_ALIGNMENT_RIGHT)
 		var desc := _label(btn, String(option.get("description","")), Rect2(10,26,244,34), 12, INK if auto_default else SUB)
 		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		desc.size = Vector2(244,34)

@@ -13,7 +13,7 @@ body {font:16px/1.4 system-ui,sans-serif; overflow:hidden}
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #stage {position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;min-width:0;container-type:size}
 canvas {vertical-align:top;width:min(100cqw,56.25cqh);height:min(100cqh,177.7778cqw);
-  max-width:100%;max-height:100%;object-fit:contain;outline:none;touch-action:none;image-rendering:pixelated}
+  max-width:100%;max-height:100%;object-fit:contain;outline:none;touch-action:none;image-rendering:auto}
 #status {position:absolute;max-width:320px;margin:16px;padding:20px;background:#111d2e;border:2px solid #436884;text-align:center}
 #retry {min-width:120px;min-height:48px;margin-top:14px;background:#76d8c9;border:0;color:#132237;font-weight:700;cursor:pointer}
 [hidden] {display:none !important}
@@ -38,6 +38,29 @@ Trình duyệt này không hỗ trợ canvas.
   const retry = document.getElementById("retry");
   const canvas = document.getElementById("canvas");
   let owns = false, release = null, listener = null, requesting = false;
+  // Keep 360x640 logical geometry; render it directly at the CSS display's
+  // real density. The arena and sprite TextureRects select nearest themselves.
+  // Cap at 2x DPR / 2.5M pixels to protect mobile/iGPU fill-rate.
+  const MAX_DPR = 2;
+  const MAX_PIXELS = 2500000;
+  function syncCanvasResolution() {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const density = Math.min(Math.max(window.devicePixelRatio || 1, 1), MAX_DPR,
+      Math.sqrt(MAX_PIXELS / (rect.width * rect.height)));
+    const units = Math.max(1, Math.round(Math.min(rect.width / 9, rect.height / 16) * density));
+    const w = units * 9, h = units * 16;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }
+  const resizeObserver = new ResizeObserver(syncCanvasResolution);
+  resizeObserver.observe(document.getElementById("stage"));
+  window.addEventListener("resize", syncCanvasResolution, {passive: true});
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", syncCanvasResolution, {passive: true});
+  syncCanvasResolution();
+
   function show(message, canRetry = false) {
     status.hidden = false;
     label.textContent = message;

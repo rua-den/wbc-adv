@@ -16,7 +16,10 @@ window/handheld/orientation=1
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/default_filters/use_nearest_mipmap_filter=false
-textures/canvas_textures/default_texture_filter=0
+textures/canvas_textures/default_texture_filter=1
+
+[gui]
+theme/default_font_multichannel_signed_distance_field=true
 
 [wbc]
 production/wave_limit=10
