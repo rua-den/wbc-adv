@@ -1,0 +1,159 @@
+{
+  "source_sha": "a9214183d4df08011a263acb4c3e995c96a2c04f",
+  "lane": "upgrade-A",
+  "checks": [
+    [
+      "actual_A_prior_I_win",
+      true,
+      {
+        "carry": 0,
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 25,
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 27,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_tier": 1,
+        "schema": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798453464
+      }
+    ],
+    [
+      "actual_same_origin_A_B_migration_eligible",
+      true,
+      {
+        "carry": 2,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 25,
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 28,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798453466
+      }
+    ],
+    [
+      "B_lock_second_tab",
+      true,
+      null
+    ],
+    [
+      "B_takeover_no_extra",
+      true,
+      {
+        "carry": 4,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 25,
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 30,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798453470
+      }
+    ],
+    [
+      "B_eligible_offline_1_no_waves",
+      true,
+      {
+        "carry": 3,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 26,
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 28,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798453474
+      }
+    ],
+    [
+      "B_offline_reload_idempotent",
+      true,
+      {
+        "carry": 5,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 26,
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 30,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798453477
+      }
+    ]
+  ],
+  "errors": [],
+  "events": []
+}

@@ -1,0 +1,1829 @@
+{
+  "source_sha": "a9214183d4df08011a263acb4c3e995c96a2c04f",
+  "artifact": "actual exported Godot Web, Chromium 390×844 DPR3 touch profile",
+  "fixture": {
+    "schema": 1,
+    "rev": 31,
+    "coins": 5,
+    "rank": 1,
+    "cleared": 10,
+    "tier": 2,
+    "chosen_tier": 1,
+    "run": 1,
+    "run_tier": 1,
+    "paid_through": 10,
+    "class_mask": 0,
+    "perk_preset": "balanced",
+    "wall": 1798452844,
+    "carry": 0,
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "tier2_bonus_claimed": false,
+    "chosen_stage": "stage02",
+    "run_stage": "stage01",
+    "stage2_tier": 1,
+    "stage2_bonus_mask": 0
+  },
+  "input": "single real Start tap; no controls after that; 1x baseline",
+  "target_seconds": 3600.0,
+  "actual_elapsed_seconds": 3600.742,
+  "complete": true,
+  "events": [
+    {
+      "s": 0.391,
+      "run": 2,
+      "wave": 0,
+      "coins": 5,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 1,
+      "stage2_bonus_mask": 0,
+      "cleared": 10
+    },
+    {
+      "s": 36.248,
+      "run": 2,
+      "wave": 1,
+      "coins": 8,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 1,
+      "stage2_bonus_mask": 0,
+      "cleared": 11
+    },
+    {
+      "s": 88.051,
+      "run": 2,
+      "wave": 2,
+      "coins": 11,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 1,
+      "stage2_bonus_mask": 0,
+      "cleared": 12
+    },
+    {
+      "s": 138.877,
+      "run": 2,
+      "wave": 3,
+      "coins": 14,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 1,
+      "stage2_bonus_mask": 0,
+      "cleared": 13
+    },
+    {
+      "s": 201.961,
+      "run": 2,
+      "wave": 4,
+      "coins": 17,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 1,
+      "stage2_bonus_mask": 0,
+      "cleared": 14
+    },
+    {
+      "s": 257.019,
+      "run": 2,
+      "wave": 5,
+      "coins": 20,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 1,
+      "stage2_bonus_mask": 0,
+      "cleared": 15
+    },
+    {
+      "s": 317.035,
+      "run": 2,
+      "wave": 6,
+      "coins": 23,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 1,
+      "stage2_bonus_mask": 0,
+      "cleared": 16
+    },
+    {
+      "s": 383.551,
+      "run": 2,
+      "wave": 7,
+      "coins": 26,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 1,
+      "stage2_bonus_mask": 0,
+      "cleared": 17
+    },
+    {
+      "s": 443.403,
+      "run": 2,
+      "wave": 8,
+      "coins": 29,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 1,
+      "stage2_bonus_mask": 0,
+      "cleared": 18
+    },
+    {
+      "s": 500.552,
+      "run": 2,
+      "wave": 9,
+      "coins": 32,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 1,
+      "stage2_bonus_mask": 0,
+      "cleared": 19
+    },
+    {
+      "s": 569.278,
+      "run": 2,
+      "wave": 10,
+      "coins": 50,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 20
+    },
+    {
+      "s": 572.821,
+      "run": 3,
+      "wave": 0,
+      "coins": 50,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 20
+    },
+    {
+      "s": 607.794,
+      "run": 3,
+      "wave": 1,
+      "coins": 53,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 21
+    },
+    {
+      "s": 658.351,
+      "run": 3,
+      "wave": 2,
+      "coins": 56,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 22
+    },
+    {
+      "s": 708.784,
+      "run": 3,
+      "wave": 3,
+      "coins": 59,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 23
+    },
+    {
+      "s": 770.17,
+      "run": 3,
+      "wave": 4,
+      "coins": 62,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 24
+    },
+    {
+      "s": 824.992,
+      "run": 3,
+      "wave": 5,
+      "coins": 65,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 25
+    },
+    {
+      "s": 883.374,
+      "run": 3,
+      "wave": 6,
+      "coins": 68,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 26
+    },
+    {
+      "s": 949.258,
+      "run": 3,
+      "wave": 7,
+      "coins": 71,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 27
+    },
+    {
+      "s": 1007.488,
+      "run": 3,
+      "wave": 8,
+      "coins": 74,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 28
+    },
+    {
+      "s": 1064.513,
+      "run": 3,
+      "wave": 9,
+      "coins": 77,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 29
+    },
+    {
+      "s": 1133.871,
+      "run": 3,
+      "wave": 10,
+      "coins": 85,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 30
+    },
+    {
+      "s": 1137.07,
+      "run": 4,
+      "wave": 0,
+      "coins": 85,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 30
+    },
+    {
+      "s": 1171.758,
+      "run": 4,
+      "wave": 1,
+      "coins": 88,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 31
+    },
+    {
+      "s": 1222.144,
+      "run": 4,
+      "wave": 2,
+      "coins": 91,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 32
+    },
+    {
+      "s": 1272.531,
+      "run": 4,
+      "wave": 3,
+      "coins": 94,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 33
+    },
+    {
+      "s": 1334.164,
+      "run": 4,
+      "wave": 4,
+      "coins": 97,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 34
+    },
+    {
+      "s": 1388.993,
+      "run": 4,
+      "wave": 5,
+      "coins": 100,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 35
+    },
+    {
+      "s": 1448.343,
+      "run": 4,
+      "wave": 6,
+      "coins": 103,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 36
+    },
+    {
+      "s": 1512.251,
+      "run": 4,
+      "wave": 7,
+      "coins": 106,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 37
+    },
+    {
+      "s": 1571.567,
+      "run": 4,
+      "wave": 8,
+      "coins": 109,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 38
+    },
+    {
+      "s": 1628.541,
+      "run": 4,
+      "wave": 9,
+      "coins": 112,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 39
+    },
+    {
+      "s": 1696.764,
+      "run": 4,
+      "wave": 10,
+      "coins": 120,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 40
+    },
+    {
+      "s": 1699.864,
+      "run": 5,
+      "wave": 0,
+      "coins": 120,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 40
+    },
+    {
+      "s": 1734.599,
+      "run": 5,
+      "wave": 1,
+      "coins": 123,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 41
+    },
+    {
+      "s": 1784.893,
+      "run": 5,
+      "wave": 2,
+      "coins": 126,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 42
+    },
+    {
+      "s": 1835.244,
+      "run": 5,
+      "wave": 3,
+      "coins": 129,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 43
+    },
+    {
+      "s": 1898.048,
+      "run": 5,
+      "wave": 4,
+      "coins": 132,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 44
+    },
+    {
+      "s": 1952.879,
+      "run": 5,
+      "wave": 5,
+      "coins": 135,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 45
+    },
+    {
+      "s": 2011.107,
+      "run": 5,
+      "wave": 6,
+      "coins": 138,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 46
+    },
+    {
+      "s": 2076.06,
+      "run": 5,
+      "wave": 7,
+      "coins": 141,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 47
+    },
+    {
+      "s": 2134.251,
+      "run": 5,
+      "wave": 8,
+      "coins": 144,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 48
+    },
+    {
+      "s": 2191.253,
+      "run": 5,
+      "wave": 9,
+      "coins": 147,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 49
+    },
+    {
+      "s": 2260.719,
+      "run": 5,
+      "wave": 10,
+      "coins": 155,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 50
+    },
+    {
+      "s": 2263.828,
+      "run": 6,
+      "wave": 0,
+      "coins": 155,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 50
+    },
+    {
+      "s": 2298.559,
+      "run": 6,
+      "wave": 1,
+      "coins": 158,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 51
+    },
+    {
+      "s": 2348.983,
+      "run": 6,
+      "wave": 2,
+      "coins": 161,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 52
+    },
+    {
+      "s": 2399.376,
+      "run": 6,
+      "wave": 3,
+      "coins": 164,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 53
+    },
+    {
+      "s": 2461.07,
+      "run": 6,
+      "wave": 4,
+      "coins": 167,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 54
+    },
+    {
+      "s": 2515.857,
+      "run": 6,
+      "wave": 5,
+      "coins": 170,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 55
+    },
+    {
+      "s": 2575.056,
+      "run": 6,
+      "wave": 6,
+      "coins": 173,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 56
+    },
+    {
+      "s": 2638.891,
+      "run": 6,
+      "wave": 7,
+      "coins": 176,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 57
+    },
+    {
+      "s": 2698.196,
+      "run": 6,
+      "wave": 8,
+      "coins": 179,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 58
+    },
+    {
+      "s": 2755.299,
+      "run": 6,
+      "wave": 9,
+      "coins": 182,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 59
+    },
+    {
+      "s": 2823.643,
+      "run": 6,
+      "wave": 10,
+      "coins": 190,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 60
+    },
+    {
+      "s": 2826.837,
+      "run": 7,
+      "wave": 0,
+      "coins": 190,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 60
+    },
+    {
+      "s": 2861.496,
+      "run": 7,
+      "wave": 1,
+      "coins": 193,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 61
+    },
+    {
+      "s": 2911.877,
+      "run": 7,
+      "wave": 2,
+      "coins": 196,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 62
+    },
+    {
+      "s": 2963.372,
+      "run": 7,
+      "wave": 3,
+      "coins": 199,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 63
+    },
+    {
+      "s": 3025.05,
+      "run": 7,
+      "wave": 4,
+      "coins": 202,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 64
+    },
+    {
+      "s": 3079.933,
+      "run": 7,
+      "wave": 5,
+      "coins": 205,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 65
+    },
+    {
+      "s": 3138.244,
+      "run": 7,
+      "wave": 6,
+      "coins": 208,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 66
+    },
+    {
+      "s": 3203.273,
+      "run": 7,
+      "wave": 7,
+      "coins": 211,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 67
+    },
+    {
+      "s": 3261.478,
+      "run": 7,
+      "wave": 8,
+      "coins": 214,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 68
+    },
+    {
+      "s": 3318.673,
+      "run": 7,
+      "wave": 9,
+      "coins": 217,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 69
+    },
+    {
+      "s": 3388.099,
+      "run": 7,
+      "wave": 10,
+      "coins": 225,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 70
+    },
+    {
+      "s": 3390.2,
+      "run": 8,
+      "wave": 0,
+      "coins": 225,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 70
+    },
+    {
+      "s": 3424.991,
+      "run": 8,
+      "wave": 1,
+      "coins": 228,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 71
+    },
+    {
+      "s": 3476.435,
+      "run": 8,
+      "wave": 2,
+      "coins": 231,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 72
+    },
+    {
+      "s": 3526.895,
+      "run": 8,
+      "wave": 3,
+      "coins": 234,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 73
+    },
+    {
+      "s": 3588.456,
+      "run": 8,
+      "wave": 4,
+      "coins": 237,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 74
+    }
+  ],
+  "violations": [],
+  "browser_errors": [],
+  "samples": [
+    {
+      "s": 0.391,
+      "js_heap": 9989504,
+      "dom_nodes": 48,
+      "task_duration": 0.232171,
+      "frames": 1,
+      "storage_bytes": 345,
+      "canvas": [
+        783,
+        1392,
+        false,
+        "2"
+      ]
+    },
+    {
+      "s": 60.427,
+      "js_heap": 10318708,
+      "dom_nodes": 45,
+      "task_duration": 56.495621,
+      "frames": 1,
+      "storage_bytes": 345,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 120.342,
+      "js_heap": 10181344,
+      "dom_nodes": 45,
+      "task_duration": 111.84899,
+      "frames": 1,
+      "storage_bytes": 346,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 180.988,
+      "js_heap": 11068424,
+      "dom_nodes": 45,
+      "task_duration": 169.595464,
+      "frames": 1,
+      "storage_bytes": 346,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 241.039,
+      "js_heap": 11027936,
+      "dom_nodes": 45,
+      "task_duration": 226.282707,
+      "frames": 1,
+      "storage_bytes": 346,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 300.919,
+      "js_heap": 11118836,
+      "dom_nodes": 45,
+      "task_duration": 282.415037,
+      "frames": 1,
+      "storage_bytes": 346,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 360.416,
+      "js_heap": 9974528,
+      "dom_nodes": 45,
+      "task_duration": 337.886659,
+      "frames": 1,
+      "storage_bytes": 346,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 420.438,
+      "js_heap": 12991708,
+      "dom_nodes": 45,
+      "task_duration": 394.235521,
+      "frames": 1,
+      "storage_bytes": 346,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 480.005,
+      "js_heap": 11412504,
+      "dom_nodes": 45,
+      "task_duration": 450.746677,
+      "frames": 1,
+      "storage_bytes": 346,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 541.084,
+      "js_heap": 11335676,
+      "dom_nodes": 45,
+      "task_duration": 509.942872,
+      "frames": 1,
+      "storage_bytes": 346,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 600.955,
+      "js_heap": 11775268,
+      "dom_nodes": 45,
+      "task_duration": 567.480591,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 660.59,
+      "js_heap": 16430940,
+      "dom_nodes": 45,
+      "task_duration": 624.996601,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 720.894,
+      "js_heap": 13701208,
+      "dom_nodes": 45,
+      "task_duration": 682.937378,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 780.245,
+      "js_heap": 13866488,
+      "dom_nodes": 45,
+      "task_duration": 740.267634,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 840.678,
+      "js_heap": 16074372,
+      "dom_nodes": 45,
+      "task_duration": 798.708887,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 901.07,
+      "js_heap": 15104668,
+      "dom_nodes": 45,
+      "task_duration": 856.623527,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 960.561,
+      "js_heap": 14621572,
+      "dom_nodes": 45,
+      "task_duration": 914.191949,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1020.889,
+      "js_heap": 14321576,
+      "dom_nodes": 45,
+      "task_duration": 972.87659,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1080.185,
+      "js_heap": 17724936,
+      "dom_nodes": 45,
+      "task_duration": 1029.7808,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1140.42,
+      "js_heap": 17855612,
+      "dom_nodes": 45,
+      "task_duration": 1087.218241,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1200.908,
+      "js_heap": 17667044,
+      "dom_nodes": 45,
+      "task_duration": 1145.514909,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1260.172,
+      "js_heap": 17693676,
+      "dom_nodes": 45,
+      "task_duration": 1202.774408,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1320.672,
+      "js_heap": 17649160,
+      "dom_nodes": 45,
+      "task_duration": 1260.988522,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1380.007,
+      "js_heap": 19967248,
+      "dom_nodes": 45,
+      "task_duration": 1318.702895,
+      "frames": 1,
+      "storage_bytes": 347,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1440.478,
+      "js_heap": 20123128,
+      "dom_nodes": 45,
+      "task_duration": 1377.029987,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1501.012,
+      "js_heap": 19498960,
+      "dom_nodes": 45,
+      "task_duration": 1435.488301,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1560.386,
+      "js_heap": 19739668,
+      "dom_nodes": 45,
+      "task_duration": 1492.770466,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1620.652,
+      "js_heap": 19639544,
+      "dom_nodes": 45,
+      "task_duration": 1550.954681,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1681.091,
+      "js_heap": 19848704,
+      "dom_nodes": 45,
+      "task_duration": 1609.41022,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1740.192,
+      "js_heap": 22708780,
+      "dom_nodes": 45,
+      "task_duration": 1665.597922,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1800.537,
+      "js_heap": 22572164,
+      "dom_nodes": 45,
+      "task_duration": 1722.654482,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1860.016,
+      "js_heap": 28357204,
+      "dom_nodes": 45,
+      "task_duration": 1780.287095,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1920.455,
+      "js_heap": 27013816,
+      "dom_nodes": 45,
+      "task_duration": 1838.980255,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 1980.884,
+      "js_heap": 26534428,
+      "dom_nodes": 45,
+      "task_duration": 1897.218941,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2040.283,
+      "js_heap": 26397216,
+      "dom_nodes": 45,
+      "task_duration": 1954.64188,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2100.652,
+      "js_heap": 25854736,
+      "dom_nodes": 45,
+      "task_duration": 2012.381237,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2161.031,
+      "js_heap": 25642192,
+      "dom_nodes": 45,
+      "task_duration": 2069.931489,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2220.344,
+      "js_heap": 25740928,
+      "dom_nodes": 45,
+      "task_duration": 2127.226754,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2280.602,
+      "js_heap": 25819564,
+      "dom_nodes": 45,
+      "task_duration": 2183.787564,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2341.104,
+      "js_heap": 25335620,
+      "dom_nodes": 45,
+      "task_duration": 2241.9786,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2400.511,
+      "js_heap": 25012768,
+      "dom_nodes": 45,
+      "task_duration": 2299.652798,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2461.07,
+      "js_heap": 27849236,
+      "dom_nodes": 45,
+      "task_duration": 2357.854535,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2520.317,
+      "js_heap": 27507312,
+      "dom_nodes": 45,
+      "task_duration": 2414.443457,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2580.644,
+      "js_heap": 27091632,
+      "dom_nodes": 45,
+      "task_duration": 2471.687764,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2640.009,
+      "js_heap": 39808224,
+      "dom_nodes": 45,
+      "task_duration": 2529.005717,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2700.422,
+      "js_heap": 34131460,
+      "dom_nodes": 45,
+      "task_duration": 2587.528873,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2760.9,
+      "js_heap": 33761540,
+      "dom_nodes": 45,
+      "task_duration": 2646.294187,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2820.244,
+      "js_heap": 33313272,
+      "dom_nodes": 45,
+      "task_duration": 2703.779489,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2880.504,
+      "js_heap": 32697696,
+      "dom_nodes": 45,
+      "task_duration": 2760.98491,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 2940.966,
+      "js_heap": 32663944,
+      "dom_nodes": 45,
+      "task_duration": 2819.226378,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 3000.448,
+      "js_heap": 35310892,
+      "dom_nodes": 45,
+      "task_duration": 2876.821781,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 3060.904,
+      "js_heap": 34847268,
+      "dom_nodes": 45,
+      "task_duration": 2935.569733,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 3120.281,
+      "js_heap": 34575388,
+      "dom_nodes": 45,
+      "task_duration": 2992.42595,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 3180.902,
+      "js_heap": 34571704,
+      "dom_nodes": 45,
+      "task_duration": 3050.653158,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 3240.149,
+      "js_heap": 33594084,
+      "dom_nodes": 45,
+      "task_duration": 3107.907104,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 3300.722,
+      "js_heap": 33275600,
+      "dom_nodes": 45,
+      "task_duration": 3166.204439,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 3360.099,
+      "js_heap": 33153408,
+      "dom_nodes": 45,
+      "task_duration": 3222.984021,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 3420.448,
+      "js_heap": 32866572,
+      "dom_nodes": 45,
+      "task_duration": 3280.816987,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 3480.934,
+      "js_heap": 35717652,
+      "dom_nodes": 45,
+      "task_duration": 3338.789881,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    },
+    {
+      "s": 3540.42,
+      "js_heap": 34967284,
+      "dom_nodes": 45,
+      "task_duration": 3396.444853,
+      "frames": 1,
+      "storage_bytes": 348,
+      "canvas": [
+        585,
+        1040,
+        false,
+        "1.5"
+      ]
+    }
+  ],
+  "last_receipt": {
+    "carry": 4,
+    "chosen_stage": "stage02",
+    "chosen_tier": 1,
+    "class_mask": 0,
+    "cleared": 74,
+    "coins": 237,
+    "paid_through": 4,
+    "perk_preset": "balanced",
+    "rank": 1,
+    "rev": 463,
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "run": 8,
+    "run_stage": "stage02",
+    "run_tier": 1,
+    "schema": 1,
+    "stage2_bonus_mask": 1,
+    "stage2_tier": 2,
+    "tier": 2,
+    "tier2_bonus_claimed": false,
+    "wall": 1798456448
+  }
+}

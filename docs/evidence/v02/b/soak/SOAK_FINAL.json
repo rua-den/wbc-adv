@@ -1,0 +1,151 @@
+{
+  "runtime_source_sha": "a9214183d4df08011a263acb4c3e995c96a2c04f",
+  "deploy_pck_sha256": "abd107e57428aaa2c5f28bbb114410e0ccf339bf8d39d5a5ae08e02601856791",
+  "target_wall_seconds": 3600.0,
+  "observed_wall_seconds": 3600.742,
+  "complete": true,
+  "scope": "Chrome for Testing 159.0.8154.112, SwiftShader WebGL2, 390×844 DPR3 emulated touch, visible Stage02I rank1 at 1×, one actual Start only, no restart or subsequent controls",
+  "start_wallet": 5,
+  "wallet_gain": 232,
+  "end_receipt": {
+    "carry": 4,
+    "chosen_stage": "stage02",
+    "chosen_tier": 1,
+    "class_mask": 0,
+    "cleared": 74,
+    "coins": 237,
+    "paid_through": 4,
+    "perk_preset": "balanced",
+    "rank": 1,
+    "rev": 463,
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "run": 8,
+    "run_stage": "stage02",
+    "run_tier": 1,
+    "schema": 1,
+    "stage2_bonus_mask": 1,
+    "stage2_tier": 2,
+    "tier": 2,
+    "tier2_bonus_claimed": false,
+    "wall": 1798456448
+  },
+  "full_clears": 6,
+  "paid_waves": 64,
+  "full_clear_receipts": [
+    {
+      "s": 569.278,
+      "run": 2,
+      "wave": 10,
+      "coins": 50,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 20
+    },
+    {
+      "s": 1133.871,
+      "run": 3,
+      "wave": 10,
+      "coins": 85,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 30
+    },
+    {
+      "s": 1696.764,
+      "run": 4,
+      "wave": 10,
+      "coins": 120,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 40
+    },
+    {
+      "s": 2260.719,
+      "run": 5,
+      "wave": 10,
+      "coins": 155,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 50
+    },
+    {
+      "s": 2823.643,
+      "run": 6,
+      "wave": 10,
+      "coins": 190,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 60
+    },
+    {
+      "s": 3388.099,
+      "run": 7,
+      "wave": 10,
+      "coins": 225,
+      "stage": "stage02",
+      "tier": 1,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "stage2_tier": 2,
+      "stage2_bonus_mask": 1,
+      "cleared": 70
+    }
+  ],
+  "violations": [],
+  "browser_errors": [],
+  "minute_samples": 60,
+  "samples_hidden_count": 0,
+  "dom_nodes_min_max_final": [
+    45,
+    48,
+    45
+  ],
+  "serialized_profile_bytes_min_max_final": [
+    345,
+    348,
+    348
+  ],
+  "js_heap_mib_first_min_max_last": [
+    9.527,
+    9.512,
+    37.964,
+    33.347
+  ],
+  "render_size_samples": [
+    [
+      585,
+      1040,
+      "1.5"
+    ],
+    [
+      783,
+      1392,
+      "2"
+    ]
+  ],
+  "limits": "JS heap sample grew and was not a leak attribution or certification; QA polling/instrumentation contributes. Native graphical/hardware physical device/OS background lifecycle NOT_RUN. Manual user acceptance not inferred."
+}
