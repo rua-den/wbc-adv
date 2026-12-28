@@ -1,0 +1,912 @@
+{
+  "schema_version": 1,
+  "project": "WBC ADV",
+  "source": "Original OpenAI ImageGen artwork, not real biological models.",
+  "layout": {
+    "cols": 4,
+    "rows": 2,
+    "row_0": "move/idle",
+    "row_1": "action",
+    "facing": "right",
+    "filter": "nearest",
+    "alpha": "binary",
+    "anchor": "fixed per-sheet contact, not top-left"
+  },
+  "sprites": {
+    "monocyte": {
+      "path": "res://assets/sprites/monocyte.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "pivot": [
+        24,
+        46
+      ],
+      "role": "guard",
+      "visual_cue": "paired scalloped mint shields, plum shoulder ring, low boots",
+      "source": "assets/source/pilot_mono_spike.png",
+      "prompt_key": "pilot",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "track": "move",
+          "source_rect": [
+            40,
+            45,
+            244,
+            230
+          ],
+          "source_contact": [
+            154,
+            274
+          ],
+          "packed_bounds": [
+            8,
+            14,
+            41,
+            45
+          ]
+        },
+        {
+          "index": 1,
+          "track": "move",
+          "source_rect": [
+            349,
+            30,
+            255,
+            245
+          ],
+          "source_contact": [
+            465,
+            274
+          ],
+          "packed_bounds": [
+            8,
+            11,
+            42,
+            44
+          ]
+        },
+        {
+          "index": 2,
+          "track": "move",
+          "source_rect": [
+            670,
+            50,
+            246,
+            224
+          ],
+          "source_contact": [
+            789,
+            273
+          ],
+          "packed_bounds": [
+            7,
+            15,
+            40,
+            45
+          ]
+        },
+        {
+          "index": 3,
+          "track": "move",
+          "source_rect": [
+            980,
+            43,
+            244,
+            232
+          ],
+          "source_contact": [
+            1095,
+            274
+          ],
+          "packed_bounds": [
+            8,
+            13,
+            41,
+            44
+          ]
+        },
+        {
+          "index": 4,
+          "track": "action",
+          "source_rect": [
+            30,
+            366,
+            263,
+            223
+          ],
+          "source_contact": [
+            151,
+            588
+          ],
+          "packed_bounds": [
+            7,
+            15,
+            43,
+            45
+          ]
+        },
+        {
+          "index": 5,
+          "track": "action",
+          "source_rect": [
+            340,
+            344,
+            277,
+            246
+          ],
+          "source_contact": [
+            466,
+            589
+          ],
+          "packed_bounds": [
+            7,
+            12,
+            44,
+            45
+          ]
+        },
+        {
+          "index": 6,
+          "track": "action",
+          "source_rect": [
+            666,
+            366,
+            274,
+            222
+          ],
+          "source_contact": [
+            779,
+            587
+          ],
+          "packed_bounds": [
+            8,
+            15,
+            45,
+            45
+          ]
+        },
+        {
+          "index": 7,
+          "track": "action",
+          "source_rect": [
+            979,
+            362,
+            252,
+            232
+          ],
+          "source_contact": [
+            1095,
+            593
+          ],
+          "packed_bounds": [
+            8,
+            14,
+            42,
+            45
+          ]
+        }
+      ]
+    },
+    "spike": {
+      "path": "res://assets/sprites/spike.png",
+      "frame_width": 32,
+      "frame_height": 32,
+      "pivot": [
+        16,
+        30
+      ],
+      "role": "runner",
+      "visual_cue": "six coral thorns around ruby orb, amber bead eyes",
+      "source": "assets/source/pilot_mono_spike.png",
+      "prompt_key": "pilot",
+      "source_size": [
+        1254,
+        1254
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "track": "move",
+          "source_rect": [
+            47,
+            672,
+            221,
+            211
+          ],
+          "source_contact": [
+            155,
+            882
+          ],
+          "packed_bounds": [
+            5,
+            8,
+            27,
+            29
+          ]
+        },
+        {
+          "index": 1,
+          "track": "move",
+          "source_rect": [
+            362,
+            655,
+            216,
+            212
+          ],
+          "source_contact": [
+            466,
+            866
+          ],
+          "packed_bounds": [
+            5,
+            7,
+            27,
+            28
+          ]
+        },
+        {
+          "index": 2,
+          "track": "move",
+          "source_rect": [
+            675,
+            676,
+            220,
+            206
+          ],
+          "source_contact": [
+            785,
+            881
+          ],
+          "packed_bounds": [
+            4,
+            8,
+            27,
+            29
+          ]
+        },
+        {
+          "index": 3,
+          "track": "move",
+          "source_rect": [
+            993,
+            670,
+            216,
+            211
+          ],
+          "source_contact": [
+            1098,
+            880
+          ],
+          "packed_bounds": [
+            5,
+            7,
+            27,
+            28
+          ]
+        },
+        {
+          "index": 4,
+          "track": "action",
+          "source_rect": [
+            47,
+            1008,
+            220,
+            185
+          ],
+          "source_contact": [
+            156,
+            1192
+          ],
+          "packed_bounds": [
+            4,
+            10,
+            27,
+            29
+          ]
+        },
+        {
+          "index": 5,
+          "track": "action",
+          "source_rect": [
+            356,
+            977,
+            223,
+            218
+          ],
+          "source_contact": [
+            463,
+            1194
+          ],
+          "packed_bounds": [
+            5,
+            7,
+            27,
+            29
+          ]
+        },
+        {
+          "index": 6,
+          "track": "action",
+          "source_rect": [
+            671,
+            990,
+            239,
+            202
+          ],
+          "source_contact": [
+            775,
+            1191
+          ],
+          "packed_bounds": [
+            5,
+            9,
+            29,
+            29
+          ]
+        },
+        {
+          "index": 7,
+          "track": "action",
+          "source_rect": [
+            990,
+            982,
+            218,
+            211
+          ],
+          "source_contact": [
+            1096,
+            1192
+          ],
+          "packed_bounds": [
+            5,
+            8,
+            27,
+            29
+          ]
+        }
+      ]
+    },
+    "neutrophil": {
+      "path": "res://assets/sprites/neutrophil.png",
+      "frame_width": 32,
+      "frame_height": 32,
+      "pivot": [
+        16,
+        30
+      ],
+      "role": "quick_melee",
+      "visual_cue": "two swept pearl fins, segmented dark-teal torso, low cyan foot fins",
+      "source": "assets/source/neutrophil.png",
+      "prompt_key": "neutrophil",
+      "source_size": [
+        1774,
+        887
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "track": "move",
+          "source_rect": [
+            57,
+            77,
+            326,
+            328
+          ],
+          "source_contact": [
+            232,
+            404
+          ],
+          "packed_bounds": [
+            7,
+            12,
+            23,
+            29
+          ]
+        },
+        {
+          "index": 1,
+          "track": "move",
+          "source_rect": [
+            499,
+            51,
+            317,
+            354
+          ],
+          "source_contact": [
+            649,
+            404
+          ],
+          "packed_bounds": [
+            8,
+            9,
+            24,
+            28
+          ]
+        },
+        {
+          "index": 2,
+          "track": "move",
+          "source_rect": [
+            935,
+            76,
+            334,
+            322
+          ],
+          "source_contact": [
+            1111,
+            397
+          ],
+          "packed_bounds": [
+            7,
+            12,
+            24,
+            29
+          ]
+        },
+        {
+          "index": 3,
+          "track": "move",
+          "source_rect": [
+            1394,
+            68,
+            317,
+            334
+          ],
+          "source_contact": [
+            1544,
+            401
+          ],
+          "packed_bounds": [
+            8,
+            10,
+            24,
+            28
+          ]
+        },
+        {
+          "index": 4,
+          "track": "action",
+          "source_rect": [
+            37,
+            558,
+            325,
+            274
+          ],
+          "source_contact": [
+            203,
+            831
+          ],
+          "packed_bounds": [
+            7,
+            15,
+            24,
+            29
+          ]
+        },
+        {
+          "index": 5,
+          "track": "action",
+          "source_rect": [
+            472,
+            523,
+            327,
+            310
+          ],
+          "source_contact": [
+            632,
+            832
+          ],
+          "packed_bounds": [
+            8,
+            13,
+            24,
+            29
+          ]
+        },
+        {
+          "index": 6,
+          "track": "action",
+          "source_rect": [
+            896,
+            548,
+            435,
+            285
+          ],
+          "source_contact": [
+            1075,
+            832
+          ],
+          "packed_bounds": [
+            6,
+            14,
+            29,
+            29
+          ]
+        },
+        {
+          "index": 7,
+          "track": "action",
+          "source_rect": [
+            1380,
+            532,
+            321,
+            300
+          ],
+          "source_contact": [
+            1546,
+            831
+          ],
+          "packed_bounds": [
+            7,
+            13,
+            24,
+            29
+          ]
+        }
+      ]
+    },
+    "lymphocyte": {
+      "path": "res://assets/sprites/lymphocyte.png",
+      "frame_width": 32,
+      "frame_height": 32,
+      "pivot": [
+        16,
+        30
+      ],
+      "role": "ranged",
+      "visual_cue": "indigo bell-shaped cape, tall crescent crest, mint focusing pearl",
+      "source": "assets/source/lymphocyte.png",
+      "prompt_key": "lymphocyte",
+      "source_size": [
+        1774,
+        887
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "track": "move",
+          "source_rect": [
+            44,
+            35,
+            327,
+            344
+          ],
+          "source_contact": [
+            209,
+            378
+          ],
+          "packed_bounds": [
+            4,
+            5,
+            27,
+            29
+          ]
+        },
+        {
+          "index": 1,
+          "track": "move",
+          "source_rect": [
+            491,
+            26,
+            319,
+            344
+          ],
+          "source_contact": [
+            659,
+            369
+          ],
+          "packed_bounds": [
+            4,
+            4,
+            26,
+            28
+          ]
+        },
+        {
+          "index": 2,
+          "track": "move",
+          "source_rect": [
+            943,
+            36,
+            317,
+            346
+          ],
+          "source_contact": [
+            1106,
+            381
+          ],
+          "packed_bounds": [
+            4,
+            5,
+            26,
+            29
+          ]
+        },
+        {
+          "index": 3,
+          "track": "move",
+          "source_rect": [
+            1384,
+            36,
+            318,
+            338
+          ],
+          "source_contact": [
+            1547,
+            373
+          ],
+          "packed_bounds": [
+            4,
+            4,
+            26,
+            28
+          ]
+        },
+        {
+          "index": 4,
+          "track": "action",
+          "source_rect": [
+            55,
+            485,
+            307,
+            347
+          ],
+          "source_contact": [
+            207,
+            831
+          ],
+          "packed_bounds": [
+            5,
+            4,
+            26,
+            29
+          ]
+        },
+        {
+          "index": 5,
+          "track": "action",
+          "source_rect": [
+            491,
+            485,
+            328,
+            342
+          ],
+          "source_contact": [
+            643,
+            826
+          ],
+          "packed_bounds": [
+            5,
+            5,
+            28,
+            29
+          ]
+        },
+        {
+          "index": 6,
+          "track": "action",
+          "source_rect": [
+            931,
+            480,
+            363,
+            341
+          ],
+          "source_contact": [
+            1101,
+            820
+          ],
+          "packed_bounds": [
+            3,
+            5,
+            29,
+            29
+          ]
+        },
+        {
+          "index": 7,
+          "track": "action",
+          "source_rect": [
+            1387,
+            485,
+            311,
+            342
+          ],
+          "source_contact": [
+            1543,
+            826
+          ],
+          "packed_bounds": [
+            5,
+            5,
+            26,
+            29
+          ]
+        }
+      ]
+    },
+    "rod": {
+      "path": "res://assets/sprites/rod.png",
+      "frame_width": 48,
+      "frame_height": 48,
+      "pivot": [
+        24,
+        46
+      ],
+      "role": "guarded",
+      "visual_cue": "long low ochre segmented capsule, blunt block nose, row of small footlets",
+      "source": "assets/source/rod.png",
+      "prompt_key": "rod",
+      "source_size": [
+        1774,
+        887
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "track": "move",
+          "source_rect": [
+            29,
+            129,
+            386,
+            211
+          ],
+          "source_contact": [
+            216,
+            339
+          ],
+          "packed_bounds": [
+            7,
+            27,
+            41,
+            45
+          ]
+        },
+        {
+          "index": 1,
+          "track": "move",
+          "source_rect": [
+            475,
+            122,
+            383,
+            215
+          ],
+          "source_contact": [
+            667,
+            336
+          ],
+          "packed_bounds": [
+            7,
+            25,
+            40,
+            44
+          ]
+        },
+        {
+          "index": 2,
+          "track": "move",
+          "source_rect": [
+            918,
+            129,
+            383,
+            215
+          ],
+          "source_contact": [
+            1098,
+            343
+          ],
+          "packed_bounds": [
+            8,
+            26,
+            41,
+            45
+          ]
+        },
+        {
+          "index": 3,
+          "track": "move",
+          "source_rect": [
+            1363,
+            129,
+            382,
+            215
+          ],
+          "source_contact": [
+            1544,
+            343
+          ],
+          "packed_bounds": [
+            8,
+            25,
+            41,
+            44
+          ]
+        },
+        {
+          "index": 4,
+          "track": "action",
+          "source_rect": [
+            30,
+            603,
+            385,
+            185
+          ],
+          "source_contact": [
+            222,
+            787
+          ],
+          "packed_bounds": [
+            7,
+            29,
+            40,
+            45
+          ]
+        },
+        {
+          "index": 5,
+          "track": "action",
+          "source_rect": [
+            475,
+            571,
+            380,
+            215
+          ],
+          "source_contact": [
+            653,
+            785
+          ],
+          "packed_bounds": [
+            8,
+            27,
+            41,
+            45
+          ]
+        },
+        {
+          "index": 6,
+          "track": "action",
+          "source_rect": [
+            904,
+            579,
+            427,
+            205
+          ],
+          "source_contact": [
+            1086,
+            783
+          ],
+          "packed_bounds": [
+            7,
+            27,
+            45,
+            45
+          ]
+        },
+        {
+          "index": 7,
+          "track": "action",
+          "source_rect": [
+            1363,
+            585,
+            382,
+            206
+          ],
+          "source_contact": [
+            1547,
+            790
+          ],
+          "packed_bounds": [
+            7,
+            27,
+            41,
+            45
+          ]
+        }
+      ]
+    }
+  }
+}

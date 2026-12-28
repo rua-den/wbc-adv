@@ -1,0 +1,7 @@
+.godot/
+*.tmp
+*.log
+build/
+exports/
+__pycache__/
+.DS_Store

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>WBC ADV · Sổ tay tân binh</title>
+<style>
+:root{--bg:#081822;--paper:#112b35;--card:#173442;--ink:#eefcf7;--muted:#b3c8cb;--line:#315360;--green:#8cefc3;--yellow:#ffdb83;--red:#ff9e9e;--purple:#c4b3ff;--blue:#a0dfff;--shadow:#041019}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 15% 0,#244651 0,#081822 42rem);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--green)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.25} h2{font-size:clamp(1.45rem,3vw,2rem);margin:.4rem 0 1rem} h3{font-size:1.08rem}
+header,main,footer{max-width:1120px;margin:auto;padding:0 clamp(16px,4vw,42px)}
+header{padding-top:36px}
+.brand{font:900 .95rem/1.1 monospace;letter-spacing:.16em;color:var(--green);display:flex;align-items:center;gap:12px}
+.brand::before{content:"";width:16px;height:16px;background:var(--green);box-shadow:4px 0 #8cefc3,-4px 0 #8cefc3,0 4px #8cefc3,0 -4px #8cefc3,inset 4px 4px #dbffee;transform:rotate(45deg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(180px,.65fr);gap:24px;margin:24px 0 20px;align-items:center}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:950;letter-spacing:-.045em;text-shadow:4px 4px var(--shadow)}
+.lead{font-size:1.06rem;color:var(--muted);max-width:62ch;margin-top:14px}
+.tagline{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tag,.eyebrow{font:700 .76rem/1.2 monospace;letter-spacing:.055em;text-transform:uppercase}
+.tag{display:inline-block;border:1px solid var(--line);padding:7px 9px;background:#122b34;color:var(--muted)}
+.tag.ok{color:var(--green);border-color:#4b987c}.tag.warn{color:var(--yellow);border-color:#986e37}
+.arena{margin:0;background:#15323d;border:2px solid var(--line);padding:8px;box-shadow:6px 6px var(--shadow);position:relative;max-width:240px;justify-self:end}
+.arena img{display:block;width:100%;image-rendering:pixelated;aspect-ratio:360/440;object-fit:contain}
+.arena .fallback{display:flex;align-items:center;justify-content:center;text-align:center;height:200px;color:var(--muted);font-size:.85rem}
+.arena figcaption{font-size:.75rem;line-height:1.4;color:var(--muted);padding:8px}
+nav{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:28px}
+nav a{display:inline-flex;min-height:44px;align-items:center;padding:0 12px;text-decoration:none;font-weight:700;background:#1c3b46;border:1px solid var(--line)}
+nav a:hover{background:#28505a}
+section{padding:26px 0 34px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+section>p{color:var(--muted);max-width:78ch;margin:0 0 18px}
+.eyebrow{color:var(--green);margin-bottom:7px}
+.notice{padding:12px 15px;background:#283845;border-left:4px solid var(--yellow);color:#edf1db;font-size:.88rem;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.panel,.card{background:var(--paper);border:1px solid var(--line);padding:16px;box-shadow:4px 4px #07151b}
+.panel p,.card p{font-size:.9rem;color:var(--muted);margin-top:7px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.num{font:900 1.4rem/1 monospace;color:var(--green);display:block;margin-bottom:9px}
+.sprite{--size:72px;position:relative;width:var(--size);height:var(--size);display:grid;place-items:center;margin:0 auto 14px;overflow:hidden;background:repeating-linear-gradient(45deg,#102933 0 6px,#132f38 6px 12px);border:1px solid #365360}
+.sprite img{position:absolute;width:400%;height:200%;max-width:none;top:0;left:0;image-rendering:pixelated;display:block}
+.sprite .fallback{color:var(--muted);font-size:.68rem;text-align:center;padding:4px}
+.sprite.large{--size:84px}.sprite.boss{--size:108px}
+.ally .sprite{border-bottom:3px solid var(--green)} .foe .sprite{border-bottom:3px solid var(--red)}
+.card .label{display:block;color:var(--yellow);font:700 .74rem/1.4 monospace;margin-bottom:5px}
+.card.ally{border-top:3px solid var(--green)} .card.foe{border-top:3px solid var(--red)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.meta span{font-size:.76rem;font-weight:650;border:1px solid var(--line);padding:3px 6px;color:var(--ink);white-space:nowrap}
+.mini{font-size:.77rem;color:var(--muted);margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.scroll{overflow:auto;border:1px solid var(--line);background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:left}
+th,td{border-bottom:1px solid var(--line);padding:11px 12px;white-space:nowrap}
+th{color:#d8eee7;background:#1e3b48;font-weight:700} td:first-child{font-weight:800;color:var(--green)}
+tr:last-child td{border-bottom:0} .boss-row{background:#382c3d}.perk-row{background:#203842}
+.perk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.perk{background:var(--card);border:1px solid var(--line);padding:14px}
+.perk strong{font-size:.92rem}.perk p{color:var(--muted);font-size:.86rem;margin-top:6px}
+.perk .tag{padding:4px 6px;margin-bottom:10px;border:0;background:#091e28}
+.perk.attack .tag{color:var(--red)}.perk.defense .tag{color:var(--blue)}.perk.balanced .tag{color:var(--green)}
+.economy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.big-stat{display:block;color:var(--yellow);font:900 clamp(1.3rem,4vw,2rem)/1.1 monospace;margin-bottom:10px}
+details{border:1px solid var(--line);padding:12px 14px;margin-top:12px;background:#122d37}
+summary{cursor:pointer;color:var(--green);font-weight:750;min-height:44px;display:list-item;padding:8px 0}
+details p,details li{color:var(--muted);font-size:.9rem}
+footer{padding-top:30px;padding-bottom:36px;color:var(--muted);font-size:.83rem}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.arena{max-width:160px;justify-self:start;display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.economy{grid-template-columns:1fr}.perk-cards{grid-template-columns:1fr}header{padding-top:24px}.nav{gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">WBC ADV / HANDBOOK</div>
+<div class="hero">
+<div>
+<h1>Sổ tay tân binh</h1>
+<p class="lead">Tập hợp đội bạch cầu, bảo vệ Lõi, vượt 10 đợt địch và tự động chiến đấu tiếp. Đổi đội hình, chọn perk khi muốn; để game tự chọn khi bận.</p>
+<div class="tagline"><span class="tag ok">Portrait 360 × 640</span><span class="tag">3 / 5 anh hùng</span><span class="tag">1 sân · 2 cấp</span><span class="tag warn">Thông số đang nghiệm thu</span></div>
+<p class="mini">WBC ADV là game fantasy hư cấu lấy cảm hứng từ tên các nhóm bạch cầu, không phải mô phỏng hệ miễn dịch thật hay tài liệu y khoa.</p>
+</div>
+<figure class="arena"><img src="../../assets/arena.png" alt="Sân chiến đấu pixel art trong project" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="fallback" hidden>Chờ ảnh sân từ build tích hợp.</div><figcaption>Asset sân trong repo; không phải ảnh gameplay được xác nhận.</figcaption></figure>
+</div>
+<nav aria-label="Mục lục"><a href="#bat-dau">Bắt đầu</a><a href="#wbc">Bạch cầu</a><a href="#dich">Quái &amp; boss</a><a href="#wave">Wave &amp; độ khó</a><a href="#perk">Perk</a><a href="#token">Token &amp; offline</a><a href="#status">Trạng thái</a></nav>
+</header>
+<main>
+<section id="bat-dau">
+<div class="eyebrow">01 / Vòng lặp</div><h2>Vào chơi trong vài giây</h2>
+<div class="steps">
+<article class="panel"><span class="num">01</span><h3>Đội hình</h3><p>Bấm Bắt đầu. Đội mặc định: Neutrophil, Monocyte và Lymphocyte. Luôn chọn đúng 3 lớp khác nhau đã mở khóa.</p></article>
+<article class="panel"><span class="num">02</span><h3>Tự phòng thủ</h3><p>Đồng đội tự di chuyển, tự chọn mục tiêu và đánh. Lõi có 320 HP, hết HP là thua. Chạm sân để Rally là thao tác hỗ trợ, không bắt buộc.</p></article>
+<article class="panel"><span class="num">03</span><h3>Chọn perk</h3><p>Sau wave 3 và 6, chọn một trong 3 hiệu ứng cho lần chơi hiện tại. Không chọn trong 10 giây thì game chọn giúp.</p></article>
+<article class="panel"><span class="num">04</span><h3>Chơi tiếp</h3><p>Qua 10 wave để thắng. Sau kết quả 3 giây, game tự chạy trận mới; khi thua ở cấp cao thì lùi một cấp để farm.</p></article>
+</div>
+<div class="notice">Chỉ khi game đang mở và hiển thị mới diễn ra trận đấu. Tắt hoặc ẩn tab thì không có thắng/thua, wave hay perk chạy ngầm; lúc trở lại chỉ nhận tài nguyên offline.</div>
+</section>
+<section id="wbc">
+<div class="eyebrow">02 / Đội phòng thủ</div><h2>5 anh hùng, 3 vị trí</h2>
+<p>Mỗi lớp có một nhiệm vụ dễ nhận ra từ vị trí và cách đánh. Đội mặc định gồm cận chiến nhanh + chống đòn + tầm xa.</p>
+<div class="grid" id="allies"></div>
+<p class="mini">HP, DMG và tầm đánh bên trên là số gốc đọc từ nguồn tích hợp 069f37f, chưa cộng rank/tier/perk. Tầm là pixel logic, không phải khoảng cách trong cơ thể.</p>
+</section>
+<section id="dich">
+<div class="eyebrow">03 / Địch</div><h2>Nhận ra mối đe dọa trong một nhịp</h2>
+<p>Ba loại quái thường và một boss. Tên &amp; hình dáng đều hư cấu. Ảnh cắt từ frame đầu của atlas thật khi asset có trong repo; không dùng hình thay thế làm bằng chứng gameplay.</p>
+<div class="grid" id="enemies"></div>
+</section>
+<section id="wave">
+<div class="eyebrow">04 / Arena</div><h2>10 wave · 2 độ khó</h2>
+<div class="two">
+<article class="panel"><span class="tag ok">Tier I</span><h3 style="margin-top:10px">Tuyến đầu</h3><p>Mức mặc định cho đội mới. Thiết kế để tự vượt khi không thao tác, dùng để farm ổn định.</p></article>
+<article class="panel"><span class="tag warn">Tier II</span><h3 style="margin-top:10px">Thử thách</h3><p>Mở khi thắng đủ 10 wave ở Tier I. Người chơi tự chọn lên cấp; hãy farm Tier I, nâng rank và cân nhắc preset phòng thủ trước. Khi thất bại tự lùi xuống. Vẫn chung sân và bộ wave; HP địch ×1,27 và DMG ×1,17 so với Tier I trong build tích hợp hiện tại.</p></article>
+</div>
+<div class="notice">Giữa các wave: đội trở về vị trí ban đầu, đồng đội sống hồi 66% HP tối đa, đồng đội gục dậy với 57% HP, Lõi hồi 11% HP tối đa. Game vẫn có thể thua nếu Lõi về 0 trước khi hoàn tất wave.</div><h3 style="margin:20px 0 9px">Đợt tấn công (dữ liệu thiết kế hiện tại)</h3>
+<div class="scroll"><table><thead><tr><th>Wave</th><th>Spike</th><th>Rod</th><th>Prism</th><th>Boss</th><th>Tổng</th><th>Mốc</th></tr></thead><tbody id="waves"></tbody></table></div>
+<p class="mini">Số lượng là tổng spawn được khai báo trong một wave, không phải số địch đứng trên sân cùng lúc. Quái thường tăng 4% HP và 2% DMG mỗi wave kể từ wave 1; boss có mức gốc riêng. Giới hạn cùng lúc: 24 địch và 40 projectile. Mục tiêu tùy chọn 1×/2×/4×; timeout perk vẫn 10 giây thực, không bị nhân tốc độ. Mục tiêu 8–12 phút/lượt 1×; thời lượng thực tế chờ QA.</p>
+</section>
+<section id="perk">
+<div class="eyebrow">05 / Tăng sức mạnh trong trận</div><h2>Chọn kiểu Archero, không chặn treo game</h2>
+<p>Ở mỗi mốc dưới đây sẽ xuất hiện 3 lựa chọn cùng lúc. Đếm lùi 10 giây, tô nổi lựa chọn tự động. Khi cửa sổ đang mở thì combat tạm dừng; hiệu ứng chỉ tồn tại trong trận này.</p>
+<h3 style="margin:14px 0 9px">Sau wave 3</h3><div class="perk-cards" id="p3"></div>
+<h3 style="margin:14px 0 9px">Sau wave 6</h3><div class="perk-cards" id="p6"></div>
+</section>
+<section id="token">
+<div class="eyebrow">06 / Tiến trình</div><h2>1 ví mảnh (token) chung cho phần thưởng và nâng đội</h2>
+<div class="economy">
+<article class="panel"><span class="big-stat">+2</span><h3>Mỗi wave thắng</h3><p>Nhận một lần trên mỗi wave được ghi nhận thành công trong trận. Trận mới có thể farm lại.</p></article>
+<article class="panel"><span class="big-stat">+5</span><h3>Thưởng boss</h3><p>Thêm 5 token khi hoàn tất wave 10. Kế hoạch tổng 25 token cho đủ 10 wave.</p></article>
+<article class="panel"><span class="big-stat">+1 / 10′</span><h3>Thưởng offline</h3><p>Sau lần đầu thắng wave, nhận 1 token mỗi 10 phút vắng mặt, tối đa 4 giờ (24 token) cho một lần vắng.</p></article>
+</div>
+<div class="two" style="margin-top:14px">
+<article class="panel"><h3>Mở lớp</h3><p>Eosinophil 15 token, Basophil 30 token. Không tự chi tiêu.</p></article>
+<article class="panel"><h3>Nâng đội</h3><p>5 rank, +4% ATK mỗi rank, tối đa +20%. Mỗi rank có giá 20 / 30 / 45 / 65 / 90 token. Áp dụng từ lượt sau; hoàn tất tiến trình tốn 295 token, phần dư để dành.</p></article>
+</div>
+<details><summary>Ví dụ nhận tài nguyên khi offline</summary><ul><li>Vắng 1 giờ: +6 token.</li><li>Vắng 6 giờ: +24 token (giới hạn 4 giờ).</li><li>Vắng 9 phút, rồi một lần vắng 1 phút nữa: +1 token nhờ giữ phần giây lẻ.</li><li>Reload ngay sau khi nhận: không cộng lại khoản đã nhận. Đồng hồ lùi: không tính thêm.</li></ul><p>Không tăng wave, không tự đánh boss, không nhận thưởng chiến đấu khi vắng mặt. Đây là cơ chế save cục bộ, không phải hệ thống chống gian lận trực tuyến.</p></details>
+</section>
+<section id="status">
+<div class="eyebrow">07 / Trạng thái tài liệu</div><h2>Phân biệt thiết kế &amp; bản đã kiểm chứng</h2>
+<div class="notice">Các thông số đã đối chiếu mã nguồn bước tích hợp S1 (069f37f); bản thiết kế full 10 wave đang được nghiệm thu. Một số tính năng chỉ có khi build S2 mở đủ 10 wave. Chưa tuyên bố build playable, visual PASS, browser PASS hay chạy ổn trên điện thoại thật. Sẽ đối chiếu khi OC tích hợp và QA kết thúc.</div>
+<details><summary>Đọc dữ liệu nguồn</summary><ul><li>Khóa gameplay: <code>docs/PLAN.md</code>, contract <code>docs/INTERFACES.md</code>.</li><li>Base stats, waves và perk: <code>game/data/battle_data.gd</code>.</li><li>Art: <code>assets/sprites/{id}.png</code>, atlas 4 × 2; <code>assets/arena.png</code>.</li></ul></details>
+</section>
+</main>
+<footer>WBC ADV · Wiki v0.1 / Tự chứa, không tải thư viện ngoài. Hình chỉ lấy từ asset thực có trong project.</footer>
+<script>
+const allies=[
+ ["neutrophil","Neutrophil","Cận chiến · Mở sẵn",157,25,23,"Nhanh, lao vào địch và đánh liên tục."],
+ ["monocyte","Monocyte","Chống đòn · Mở sẵn",305,24,26,"HP cao, được địch gần ưu tiên chọn mục tiêu; giảm 26% damage nhận."],
+ ["lymphocyte","Lymphocyte","Tầm xa · Mở sẵn",115,24,118,"Tầm đánh dài, bắn projectile hỗ trợ tuyến trước."],
+ ["eosinophil","Eosinophil","Diện rộng · Mở khóa",155,29,75,"Đánh lan 63% damage lên địch khác trong bán kính 43px quanh mục tiêu."],
+ ["basophil","Basophil","Hỗ trợ · Mở khóa",151,18,96,"Bắn tầm xa; tạo khiên 24 điểm cho đồng đội ít HP tương đối, tối đa 36."]
+];
+const enemies=[
+ ["spike","Spike","Địch thường · Nhanh",43,8,19,"Cận chiến, lao về tuyến phòng thủ; đông sẽ gây áp lực."],
+ ["rod","Rod","Địch thường · Trâu",91,13,25,"HP cao hơn Spike, chậm hơn; tuyến trước cần giữ nhịp đánh."],
+ ["prism","Prism","Địch thường · Tầm xa",62,12,92,"Xuất hiện từ wave 4; báo nhịp chuẩn bị rồi mới bắn projectile."],
+ ["boss","Boss","Wave 10 · Hai giai đoạn",1020,18,36,"Đòn vùng có vòng báo trước; dưới hoặc bằng 50% HP, phạm vi rộng hơn và nhịp tấn công nhanh hơn."]
+];
+const waves=[[6,1,0,0],[6,4,0,0],[7,5,0,0],[5,3,4,0],[5,5,4,0],[6,7,4,0],[7,6,4,0],[6,7,6,0],[6,8,6,0],[6,5,4,1]];
+const perks={
+ p3:[["attack","Tấn công","Xung lực","+28% sát thương toàn đội."],["defense","Phòng thủ","Khiên lõi","Giảm 22% sát thương nhận; hồi 25% HP Lõi."],["balanced","Cân bằng","Nhịp bền","Giảm 18% thời gian hồi đòn; hồi 25% HP đồng đội."]],
+ p6:[["attack","Tấn công","Chính xác","+34% sát thương toàn đội."],["defense","Phòng thủ","Giáp sáng","Giảm 26% sát thương nhận; hồi 35% HP Lõi."],["balanced","Cân bằng","Đồng nhịp","Giảm 20% thời gian hồi đòn; hồi 35% HP đồng đội."]]
+};
+function actorCard(a,side){
+ const [id,name,role,hp,dmg,range,desc]=a;
+ const size=id==="boss"?"boss":["rod","monocyte"].includes(id)?"large":"";
+ return `<article class="card ${side}"><div class="sprite ${size}"><span class="fallback">Chờ atlas</span><img loading="lazy" src="../../assets/sprites/${id}.png" alt="Frame đầu atlas ${name}" onload="this.previousElementSibling.hidden=true" onerror="this.hidden=true"></div><span class="label">${role}</span><h3>${name}</h3><p>${desc}</p><div class="meta"><span>HP ${hp}</span><span>DMG ${dmg}</span><span>Tầm ${range}</span></div></article>`;
+}
+document.getElementById("allies").innerHTML=allies.map(a=>actorCard(a,"ally")).join("");
+document.getElementById("enemies").innerHTML=enemies.map(a=>actorCard(a,"foe")).join("");
+document.getElementById("waves").innerHTML=waves.map((a,i)=>`<tr class="${i===9?"boss-row":[2,5].includes(i)?"perk-row":""}"><td>${i+1}</td>${a.map(n=>`<td>${n||"—"}</td>`).join("")}<td>${a.reduce((x,y)=>x+y,0)}</td><td>${i===9?"Boss + kết quả":[2,5].includes(i)?"Chọn perk":i===0?"Mở thưởng offline":i===3?"Prism xuất hiện":"—"}</td></tr>`).join("");
+for (const [key,items] of Object.entries(perks)) document.getElementById(key).innerHTML=items.map(([kind,tag,name,desc])=>`<article class="perk ${kind}"><span class="tag">${tag}</span><br><strong>${name}</strong><p>${desc}</p></article>`).join("");
+</script>
+<noscript><p style="padding:20px">Bật JavaScript để hiện bảng số và thẻ nhân vật trong wiki tĩnh.</p></noscript>
+</body>
+</html>

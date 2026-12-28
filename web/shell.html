@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>$GODOT_PROJECT_NAME</title>
+<style>
+* {box-sizing:border-box}
+html,body {margin:0;height:100%;background:#090e18;color:#e5f3f7}
+body {font:16px/1.4 system-ui,sans-serif; overflow:hidden}
+#safe {height:100%;height:100dvh;display:grid;place-items:center;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#stage {position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;min-width:0;container-type:size}
+canvas {vertical-align:top;width:min(100cqw,56.25cqh);height:min(100cqh,177.7778cqw);
+  max-width:100%;max-height:100%;object-fit:contain;outline:none;touch-action:none;image-rendering:pixelated}
+#status {position:absolute;max-width:320px;margin:16px;padding:20px;background:#111d2e;border:2px solid #436884;text-align:center}
+#retry {min-width:120px;min-height:48px;margin-top:14px;background:#76d8c9;border:0;color:#132237;font-weight:700;cursor:pointer}
+[hidden] {display:none !important}
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<div id="safe"><main id="stage">
+<canvas id="canvas" width="360" height="640" tabindex="0" aria-label="WBC ADV">
+Trình duyệt này không hỗ trợ canvas.
+</canvas>
+<div id="status" role="status"><div id="message">Đang nạp WBC ADV…</div><button id="retry" hidden>Thử lại</button></div>
+</main></div>
+<script src="$GODOT_URL"></script>
+<script>
+(() => {
+  "use strict";
+  const key = "wbc-adv-profile-v1";
+  const lockKey = "wbc-adv-active-session-v1";
+  const status = document.getElementById("status");
+  const label = document.getElementById("message");
+  const retry = document.getElementById("retry");
+  const canvas = document.getElementById("canvas");
+  let owns = false, release = null, listener = null, requesting = false;
+  function show(message, canRetry = false) {
+    status.hidden = false;
+    label.textContent = message;
+    retry.hidden = !canRetry;
+  }
+  window.WBCSession = Object.freeze({
+    owns_session: () => owns,
+    is_visible: () => owns && !document.hidden,
+    set_visibility_listener: callback => { listener = callback; },
+    read_profile() {
+      if (!owns) return "!";
+      try { return localStorage.getItem(key) ?? ""; }
+      catch (_) { return "!"; }
+    },
+    write_profile(value) {
+      if (!owns) return false;
+      try { localStorage.setItem(key, value); return true; }
+      catch (_) { return false; }
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (owns && listener) listener(document.hidden);
+  });
+  window.addEventListener("pagehide", () => {
+    if (owns && listener) listener(true);
+    owns = false;
+    if (release) release();
+  });
+  window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });
+  async function start() {
+    if (requesting || owns) return;
+    if (!navigator.locks) {
+      show("Không thể giữ phiên an toàn. Mở game bằng trình duyệt hỗ trợ Web Locks trên HTTPS.");
+      return;
+    }
+    requesting = true;
+    try {
+      await navigator.locks.request(lockKey, {mode:"exclusive", ifAvailable:true}, async lock => {
+        if (!lock) {
+          show("WBC ADV đang chạy ở tab khác. Đóng tab đó rồi bấm Thử lại.", true);
+          return;
+        }
+        owns = true;
+        const held = new Promise(resolve => { release = resolve; });
+        show("Đang nạp WBC ADV…");
+        try {
+          const engine = new Engine($GODOT_CONFIG);
+          await engine.startGame({
+            canvas, canvasResizePolicy: 0, focusCanvas: false,
+            onProgress: (loaded, total) => {
+              if (total > 0) label.textContent = "Đang nạp WBC ADV… " + Math.floor(100 * loaded / total) + "%";
+            }
+          });
+          if (owns) status.hidden = true;
+          await held;
+        } catch (error) {
+          console.error(error);
+          show("Không tải được WBC ADV. Tải lại trang để thử lại.");
+        } finally {
+          owns = false;
+          release = null;
+        }
+      });
+    } catch (error) {
+      console.error(error);
+      show("Không thể mở phiên chơi an toàn. Kiểm tra quyền lưu trữ của trình duyệt.");
+    } finally {
+      requesting = false;
+    }
+  }
+  retry.addEventListener("click", start);
+  start();
+})();
+</script>
+</body>
+</html>

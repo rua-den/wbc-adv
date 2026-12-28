@@ -1,0 +1,584 @@
+extends Control
+const ProfileModel = preload("res://game/profile/profile.gd")
+const ArenaView = preload("res://game/ui/arena.gd")
+const BattleModel = preload("res://game/combat/battle.gd")
+const INK := Color("#101829")
+const PANEL := Color("#17243a")
+const EDGE := Color("#37516e")
+const TEXT := Color("#eff6f8")
+const SUB := Color("#94afc8")
+const MINT := Color("#8ce6cb")
+const GOLD := Color("#ffda85")
+const ROSE := Color("#ff9494")
+const PRESET_NAMES := {"balanced": "Cân bằng", "attack": "Tấn công", "defense": "Phòng thủ"}
+const CLASS_NAMES := ["Neutrophil", "Monocyte", "Lymphocyte", "Eosinophil", "Basophil"]
+var profile := ProfileModel.new()
+var battle: Battle
+var field: ArenaView
+var wave_label: Label
+var coin_label: Label
+var hp_label: Label
+var hp_bar: ColorRect
+var status_label: Label
+var hint_label: Label
+var speed_button: Button
+var footer: Array[Button] = []
+var modal: Control
+var modal_kind := ""
+var perk_meter: ColorRect
+var perk_timer: Label
+var visibility_bridge: JavaScriptObject
+var visibility_callback: JavaScriptObject
+var visible_game := false
+var skip_delta := false
+var last_frame_usec := 0
+var initialized := false
+var native_paused := false
+var stopped := false
+var run_id := 0
+var speed := 1
+var run_tier := 1
+var replay_left := -1.0
+var rendered_phase := ""
+var next_checkpoint := 0
+var toast := ""
+var toast_left := 0.0
+var perk_labels := {}
+var draft_roster: Array[String] = []
+var wave_limit := 3
+
+func _ready() -> void:
+	_setup_ui()
+	if ProjectSettings.has_setting("wbc/production/wave_limit"):
+		wave_limit = clampi(int(ProjectSettings.get_setting("wbc/production/wave_limit")), 3, 10)
+	if OS.has_feature("web"):
+		visibility_bridge = JavaScriptBridge.get_interface("WBCSession")
+		if visibility_bridge != null:
+			visibility_callback = JavaScriptBridge.create_callback(_on_web_visibility)
+			visibility_bridge.set_visibility_listener(visibility_callback)
+	if not profile.open(_wall()):
+		_stop(profile.io_error)
+		return
+	initialized = true
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_set_visible(_is_visible())
+	_refresh_profile()
+	if not stopped:
+		_show_home()
+
+func _exit_tree() -> void:
+	if initialized and visible_game:
+		profile.touch(_wall())
+	if visibility_bridge != null:
+		visibility_bridge.set_visibility_listener(null)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED:
+		native_paused = true
+		if initialized and not OS.has_feature("web"):
+			_set_visible(false)
+	if what == NOTIFICATION_APPLICATION_RESUMED:
+		native_paused = false
+		if initialized and not OS.has_feature("web"):
+			_set_visible(_is_visible())
+
+func _wall() -> int:
+	return floori(Time.get_unix_time_from_system())
+
+func _on_web_visibility(args: Array) -> void:
+	if initialized and not args.is_empty():
+		_set_visible(not bool(args[0]) and _is_visible())
+
+func _is_visible() -> bool:
+	if OS.has_feature("web"):
+		return visibility_bridge != null and bool(visibility_bridge.is_visible())
+	return not native_paused and (DisplayServer.get_name() == "headless" or DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_MINIMIZED)
+
+func _set_visible(now_visible: bool) -> void:
+	if now_visible == visible_game:
+		return
+	visible_game = now_visible
+	if stopped or not initialized:
+		return
+	var wall := _wall()
+	if not now_visible:
+		if not profile.touch(wall):
+			_stop(profile.io_error)
+		return
+	var coins := profile.collect_offline(wall)
+	if coins < 0:
+		_stop(profile.io_error)
+		return
+	if coins > 0:
+		_notice("+%d mảnh khi vắng mặt" % coins, 5.0)
+	next_checkpoint = wall + 10
+	skip_delta = true
+	last_frame_usec = Time.get_ticks_usec()
+	_refresh_profile()
+
+func _process(raw_delta: float) -> void:
+	if not initialized or stopped:
+		return
+	_set_visible(_is_visible())
+	if not visible_game or stopped:
+		return
+	var frame_usec := Time.get_ticks_usec()
+	var visible_elapsed := 0.0 if skip_delta else float(frame_usec - last_frame_usec) / 1000000.0
+	last_frame_usec = frame_usec
+	var delta := 0.0 if skip_delta else clampf(raw_delta, 0.0, 0.25)
+	skip_delta = false
+	var wall := _wall()
+	if wall >= next_checkpoint:
+		next_checkpoint = wall + 10
+		if not profile.touch(wall):
+			_stop(profile.io_error)
+			return
+	if toast_left > 0.0:
+		toast_left = maxf(0.0, toast_left - delta)
+	if battle == null:
+		_update_hint()
+		return
+	if replay_left >= 0.0:
+		replay_left -= visible_elapsed
+		if replay_left <= 0.0:
+			_start_run()
+		_present(0.0)
+		return
+	if rendered_phase == "perk":
+		# A frame hitch spends real visible perk time but never fast-forwards the next wave.
+		var remaining := float(battle.snapshot().get("perk_remaining", 0.0))
+		battle.advance(minf(visible_elapsed, remaining))
+	else:
+		battle.advance(delta)
+	if not stopped:
+		_present(delta)
+
+func _start_run() -> void:
+	if not visible_game or stopped:
+		return
+	if modal_kind == "home":
+		_close_modal()
+	run_tier = int(profile.data.chosen_tier)
+	run_id = profile.begin_run(run_tier, _wall())
+	if run_id == 0:
+		_stop(profile.io_error)
+		return
+	replay_left = -1.0
+	rendered_phase = ""
+	battle = BattleModel.new()
+	battle.wave_limit = wave_limit
+	battle.wave_cleared.connect(_on_clear)
+	battle.run_finished.connect(_on_result)
+	battle.battle_event.connect(_on_battle_event)
+	perk_labels.clear()
+	if not battle.start_run(run_tier, profile.roster(), int(profile.data.rank), randi()):
+		_stop("Không thể bắt đầu trận với đội hình đã lưu.")
+		return
+	battle.set_perk_preset(String(profile.data.perk_preset))
+	battle.set_speed(speed)
+	_present(0.0)
+
+func _on_clear(wave: int) -> void:
+	var before_tier := int(profile.data.tier)
+	var reward := profile.credit_wave(run_id, wave, _wall())
+	if reward < 0:
+		_stop(profile.io_error)
+		return
+	if reward <= 0:
+		return
+	if int(profile.data.tier) > before_tier:
+		_notice("Mở Ải II • chọn ở nút Ải", 4.0)
+	else:
+		_notice("+%d mảnh %s" % [reward, "• thưởng Boss" if wave == 10 else "• hạ đợt %02d" % wave])
+	_refresh_profile()
+
+func _on_result(won: bool) -> void:
+	if stopped:
+		return
+	if not won and run_tier > 1:
+		if not profile.choose_tier(run_tier - 1, _wall()):
+			_stop(profile.io_error)
+			return
+		_notice("Về Ải I sau khi thất thủ", 4.0)
+	replay_left = 3.0
+
+func _on_battle_event(event: Dictionary) -> void:
+	if String(event.get("type", "")) == "perk_selected":
+		var id: String = event.get("id", "")
+		if perk_labels.has(id):
+			_notice("Đã nhận: " + String(perk_labels[id]), 3.0)
+
+func _present(delta: float) -> void:
+	var snap := battle.snapshot()
+	field.present(snap, delta * float(speed))
+	var phase := String(snap.get("phase", "battle"))
+	var wave := int(snap.get("wave", 1))
+	var hp := int(snap.get("core_hp", 0))
+	var cap := int(snap.get("core_max", 1))
+	wave_label.text = "%s  ·  %02d/%02d" % [_tier(run_tier), wave, wave_limit]
+	hp_label.text = "LÕI     %d/%d" % [hp, cap]
+	hp_bar.size.x = roundf(330.0 * clampf(float(hp) / float(maxi(1,cap)), 0.0, 1.0))
+	hp_bar.color = MINT if hp * 3 > cap else ROSE
+	if phase != rendered_phase:
+		rendered_phase = phase
+		if phase == "perk":
+			_close_modal()
+			_show_perks(snap.get("perk_choices", []))
+			last_frame_usec = Time.get_ticks_usec()
+		elif modal_kind == "perk":
+			_close_modal()
+		for item in footer:
+			item.disabled = phase == "perk"
+		speed_button.disabled = phase == "perk"
+	if phase == "perk":
+		var remaining := clampf(float(snap.get("perk_remaining", 0.0)), 0.0, 10.0)
+		if is_instance_valid(perk_timer):
+			perk_timer.text = "%d s" % ceili(remaining)
+			perk_meter.size.x = 264.0 * remaining / 10.0
+		status_label.text = "Chọn 1 trợ lực"
+	elif phase == "result":
+		var won := String(snap.get("result", "")) == "win"
+		var next := int(profile.data.chosen_tier)
+		status_label.text = "%s · Ải %s sau %d s" % ["Đã giữ được lõi" if won else "Lõi thất thủ", _tier(next), maxi(1, ceili(replay_left))]
+	elif phase == "intermission":
+		status_label.text = "Đợt tiếp theo đang tới"
+	else:
+		status_label.text = "Phòng thủ · Đợt %02d" % wave
+	_update_hint(float(snap.get("rally_cooldown", 0.0)))
+
+func _notice(message: String, seconds: float = 3.0) -> void:
+	toast = message
+	toast_left = seconds
+	_update_hint()
+
+func _update_hint(cooldown: float = 0.0) -> void:
+	if toast_left > 0.0:
+		hint_label.text = toast
+		hint_label.modulate = MINT
+		return
+	hint_label.modulate = SUB
+	if battle == null:
+		hint_label.text = "Tế bào tự chiến đấu"
+	elif rendered_phase == "perk":
+		hint_label.text = "Không chọn thì tự nhận sau 10 s"
+	elif rendered_phase == "result":
+		hint_label.text = "Tự chơi lại · không tự lên ải"
+	elif cooldown > 0.0:
+		hint_label.text = "Tập hợp hồi sau %d s" % ceili(cooldown)
+	else:
+		hint_label.text = "Chạm sân để tập hợp tế bào"
+
+func _set_speed() -> void:
+	if stopped or rendered_phase == "perk":
+		return
+	speed = 1 if speed == 4 else speed * 2
+	speed_button.text = "×%d" % speed
+	if battle != null:
+		battle.set_speed(speed)
+
+func _field_input(event: InputEvent) -> void:
+	if stopped or not visible_game or battle == null or modal != null or rendered_phase != "battle":
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if battle.rally(event.position):
+			_notice("Điểm tập hợp đã đặt", 1.3)
+		field.accept_event()
+
+func _tier(id: int) -> String:
+	return "I" if id == 1 else "II"
+
+func _refresh_profile() -> void:
+	if profile.data.is_empty():
+		return
+	coin_label.text = "%d" % int(profile.data.coins)
+	if battle == null:
+		wave_label.text = "%s  ·  —/%02d" % [_tier(int(profile.data.chosen_tier)), wave_limit]
+	_update_hint()
+
+func _setup_ui() -> void:
+	_color(self, Rect2(0,0,360,640), INK)
+	_color(self, Rect2(0,0,360,70), PANEL)
+	_color(self, Rect2(0,68,360,2), EDGE)
+	_label(self, "WBC  /  ADV", Rect2(14,8,105,37), 15, TEXT)
+	wave_label = _label(self, "I  ·  —/03", Rect2(112,8,94,37), 16, MINT, HORIZONTAL_ALIGNMENT_CENTER)
+	_color(self, Rect2(213,13,82,29), Color("#101a2b"))
+	var gem := _color(self, Rect2(225,23,8,8), GOLD)
+	gem.pivot_offset = Vector2(4,4)
+	gem.rotation = PI / 4.0
+	coin_label = _label(self, "0", Rect2(240,8,45,37), 16, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
+	speed_button = _button(self, "×1", Rect2(304,3,44,44), _set_speed)
+	_color(self, Rect2(14,49,332,14), Color("#0e1728"))
+	hp_bar = _color(self, Rect2(15,50,330,12), MINT)
+	hp_label = _label(self, "LÕI", Rect2(14,47,332,17), 10, INK, HORIZONTAL_ALIGNMENT_CENTER)
+	field = ArenaView.new()
+	_place(field, Rect2(0,70,360,440))
+	field.gui_input.connect(_field_input)
+	add_child(field)
+	_color(self, Rect2(0,510,360,2), EDGE)
+	_color(self, Rect2(0,512,360,58), PANEL)
+	status_label = _label(self, "Phòng tuyến của bạn", Rect2(14,514,332,27), 16, TEXT)
+	hint_label = _label(self, "", Rect2(14,540,332,23), 13, SUB)
+	footer.append(_button(self, "Đội hình", Rect2(12,578,104,46), _show_roster))
+	footer.append(_button(self, "Nâng cấp", Rect2(128,578,104,46), _show_upgrade))
+	footer.append(_button(self, "Ải", Rect2(244,578,104,46), _show_tiers))
+
+func _show_home() -> void:
+	var box := _open_modal("home", Rect2(28,148,304,334))
+	_label(box, "WBC ADV   /   01", Rect2(20,18,264,22), 13, MINT)
+	_label(box, "PHÒNG TUYẾN\nMẠCH MÁU", Rect2(20,46,264,77), 26, TEXT)
+	var desc := _label(box, "Tế bào tự đánh để giữ lõi.\nChạm sân để tập hợp.", Rect2(20,137,264,58), 15, SUB)
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc.size = Vector2(264,58)
+	_button(box, _preset_caption(), Rect2(20,211,264,44), func() -> void: _cycle_preset("home"))
+	_button(box, "Bắt đầu", Rect2(20,269,264,48), _start_run, true)
+
+func _show_perks(options: Array) -> void:
+	var box := _open_modal("perk", Rect2(28,143,304,350))
+	_label(box, "ĐỘT BIẾN   /   CHỌN 1", Rect2(20,13,220,30), 17, MINT)
+	perk_timer = _label(box, "10 s", Rect2(241,13,43,30), 16, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
+	_color(box, Rect2(20,49,264,4), EDGE)
+	perk_meter = _color(box, Rect2(20,49,264,4), GOLD)
+	perk_labels.clear()
+	var preset := String(profile.data.perk_preset)
+	for i in mini(3, options.size()):
+		var option: Dictionary = options[i]
+		var id := String(option.get("id", ""))
+		var title := String(option.get("label", id))
+		perk_labels[id] = title
+		var auto_default := String(option.get("preset", "")) == preset
+		var btn := _button(box, "", Rect2(20,68 + i * 76,264,66), func() -> void: _pick_perk(id), auto_default)
+		_label(btn, title, Rect2(10,5,167,22), 16, INK if auto_default else TEXT)
+		if auto_default:
+			_label(btn, "TỰ CHỌN", Rect2(175,5,78,22), 10, INK, HORIZONTAL_ALIGNMENT_RIGHT)
+		var desc := _label(btn, String(option.get("description","")), Rect2(10,26,244,34), 12, INK if auto_default else SUB)
+		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		desc.size = Vector2(244,34)
+	_label(box, "Hết giờ sẽ nhận lựa chọn được tô sáng.", Rect2(20,301,264,29), 13, SUB)
+
+func _preset_caption() -> String:
+	return "Tự chọn: %s" % PRESET_NAMES.get(String(profile.data.perk_preset), "Cân bằng")
+
+func _cycle_preset(restore: String) -> void:
+	if not visible_game or stopped or rendered_phase == "perk":
+		return
+	var order: Array = ProfileModel.PRESETS
+	var current := order.find(String(profile.data.perk_preset))
+	var next := String(order[(current + 1) % order.size()])
+	if not profile.set_preset(next, _wall()):
+		_stop(profile.io_error)
+		return
+	if battle != null:
+		battle.set_perk_preset(next)
+	if restore == "home":
+		_show_home()
+	else:
+		_show_tiers()
+
+func _pick_perk(id: String) -> void:
+	if visible_game and not stopped and battle != null and rendered_phase == "perk":
+		battle.choose_perk(id)
+		_present(0.0)
+
+func _show_roster() -> void:
+	if not _may_open():
+		return
+	draft_roster = profile.roster()
+	_render_roster()
+
+func _render_roster() -> void:
+	var box := _open_modal("roster", Rect2(28,99,304,422))
+	_label(box, "ĐỘI HÌNH", Rect2(20,12,190,30), 19, TEXT)
+	_button(box, "×", Rect2(244,7,44,44), _close_modal)
+	_label(box, "%d/3 đã chọn · Áp dụng lượt sau" % draft_roster.size(), Rect2(20,48,265,24), 13, SUB)
+	for i in CLASS_NAMES.size():
+		var id: String = ProfileModel.CLASSES[i]
+		var is_locked := not profile.is_class_unlocked(id)
+		var cost := int(ProfileModel.CLASS_COSTS[i])
+		var is_selected := id in draft_roster
+		var row := _button(box, "", Rect2(20,81 + i * 50,264,44), func() -> void: _toggle_class(id), is_selected)
+		row.disabled = is_locked and int(profile.data.coins) < cost
+		var image_box := Control.new()
+		_place(image_box, Rect2(9,5,34,34))
+		image_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(image_box)
+		field.icon(id, image_box)
+		_label(row, CLASS_NAMES[i], Rect2(46,4,133,36), 14, INK if is_selected else (SUB if is_locked else TEXT))
+		var mark := "%d mảnh" % cost if is_locked else ("Đã chọn" if is_selected else "+")
+		_label(row, mark, Rect2(177,4,77,36), 14, INK if is_selected else (GOLD if is_locked else MINT), HORIZONTAL_ALIGNMENT_RIGHT)
+	var apply := _button(box, "Lưu đội hình", Rect2(20,352,264,48), _save_roster, true)
+	apply.disabled = draft_roster.size() != 3
+
+func _toggle_class(id: String) -> void:
+	if not _may_open() or modal_kind != "roster":
+		return
+	if not profile.is_class_unlocked(id):
+		if profile.buy_class(id, _wall()):
+			_refresh_profile()
+			_notice("Đã mở %s" % CLASS_NAMES[ProfileModel.CLASSES.find(id)])
+		elif not profile.io_error.is_empty():
+			_stop(profile.io_error)
+			return
+	elif id in draft_roster:
+		draft_roster.erase(id)
+	elif draft_roster.size() < 3:
+		draft_roster.append(id)
+	else:
+		_notice("Bỏ chọn 1 tế bào trước.")
+		return
+	_render_roster()
+
+func _save_roster() -> void:
+	if not _may_open() or draft_roster.size() != 3:
+		return
+	if profile.select_roster(draft_roster, _wall()):
+		_close_modal()
+		_notice("Đã lưu đội hình cho lượt sau")
+	elif not profile.io_error.is_empty():
+		_stop(profile.io_error)
+
+func _show_upgrade() -> void:
+	if not _may_open():
+		return
+	var box := _open_modal("upgrade", Rect2(28,181,304,252))
+	_label(box, "NÂNG CẤP", Rect2(20,13,190,32), 19, TEXT)
+	_button(box, "×", Rect2(244,7,44,44), _close_modal)
+	var rank := int(profile.data.rank)
+	_label(box, "ATK  %d/5   ·   +%d%%" % [rank, rank * 4], Rect2(20,61,264,39), 25, MINT)
+	_label(box, "Mỗi bậc +4% ATK · Hiệu lực lượt sau", Rect2(20,108,264,24), 13, SUB)
+	_label(box, "%d mảnh hiện có" % int(profile.data.coins), Rect2(20,139,264,25), 14, GOLD)
+	var maxed := rank >= ProfileModel.COSTS.size()
+	var cost := 0 if maxed else int(ProfileModel.COSTS[rank])
+	var btn := _button(box, "Đã tối đa" if maxed else "Nâng cấp   ·   %d mảnh" % cost, Rect2(20,181,264,48), _buy_upgrade, true)
+	btn.disabled = maxed or int(profile.data.coins) < cost
+
+func _buy_upgrade() -> void:
+	if not _may_open():
+		return
+	if profile.buy_rank(_wall()):
+		_refresh_profile()
+		_show_upgrade()
+		_notice("ATK mới áp dụng từ lượt sau")
+	elif not profile.io_error.is_empty():
+		_stop(profile.io_error)
+
+func _show_tiers() -> void:
+	if not _may_open():
+		return
+	var box := _open_modal("tier", Rect2(28,143,304,324))
+	_label(box, "CHỌN ẢI", Rect2(20,13,190,32), 19, TEXT)
+	_button(box, "×", Rect2(244,7,44,44), _close_modal)
+	_label(box, "Tự chơi lại ải đã chọn.", Rect2(20,56,264,25), 13, SUB)
+	for i in 2:
+		var tier := i + 1
+		var selected := tier == int(profile.data.chosen_tier)
+		var unlocked := tier <= int(profile.data.tier)
+		var caption := "Ải " + _tier(tier)
+		if selected:
+			caption += "   ·   Đã chọn"
+		elif not unlocked:
+			caption += "   ·   Qua 10 đợt Ải I"
+		var btn := _button(box, caption, Rect2(20,95 + i * 60,264,48), func() -> void: _select_tier(tier), selected)
+		btn.disabled = not unlocked
+	_button(box, _preset_caption(), Rect2(20,215,264,44), func() -> void: _cycle_preset("tier"))
+	_label(box, "Đổi ải không làm mất trận hiện tại.", Rect2(20,275,264,25), 13, SUB)
+
+func _select_tier(tier: int) -> void:
+	if not _may_open():
+		return
+	if profile.choose_tier(tier, _wall()):
+		_close_modal()
+		_notice("Ải %s được chọn cho lượt sau" % _tier(tier))
+		_refresh_profile()
+	elif not profile.io_error.is_empty():
+		_stop(profile.io_error)
+
+func _may_open() -> bool:
+	return visible_game and not stopped and rendered_phase != "perk" and modal_kind != "home"
+
+func _stop(message: String) -> void:
+	stopped = true
+	var box := _open_modal("fault", Rect2(28,218,304,200))
+	_label(box, "GAME ĐÃ TẠM DỪNG", Rect2(20,14,264,34), 18, ROSE)
+	var detail := _label(box, message if not message.is_empty() else "Không mở được phiên chơi.", Rect2(20,61,264,57), 15, TEXT)
+	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	detail.size = Vector2(264,57)
+	_label(box, "Kiểm tra lưu trữ rồi mở lại game.", Rect2(20,147,264,25), 13, SUB)
+
+func _open_modal(id: String, rect: Rect2) -> Control:
+	_close_modal()
+	modal_kind = id
+	modal = Control.new()
+	modal.name = id.capitalize() + "Overlay"
+	_place(modal, Rect2(0,0,360,640))
+	modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(modal)
+	_color(modal, Rect2(0,0,360,640), Color("#070b16bd"))
+	_color(modal, Rect2(rect.position + Vector2(5,6), rect.size), Color("#060b14"))
+	var box := Panel.new()
+	_place(box, rect)
+	box.add_theme_stylebox_override("panel", _style(PANEL, EDGE))
+	modal.add_child(box)
+	_color(box, Rect2(0,0,rect.size.x,3), MINT if id != "fault" else ROSE)
+	return box
+
+func _close_modal() -> void:
+	if is_instance_valid(modal):
+		remove_child(modal)
+		modal.queue_free()
+	modal = null
+	modal_kind = ""
+	perk_timer = null
+	perk_meter = null
+
+func _place(control: Control, rect: Rect2) -> void:
+	control.position = rect.position
+	control.size = rect.size
+
+func _color(parent: Control, rect: Rect2, tint: Color) -> ColorRect:
+	var view := ColorRect.new()
+	_place(view, rect)
+	view.color = tint
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(view)
+	return view
+
+func _label(parent: Control, value: String, rect: Rect2, font_size: int, tint: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	var view := Label.new()
+	view.text = value
+	view.add_theme_font_size_override("font_size", font_size)
+	view.add_theme_color_override("font_color", tint)
+	view.horizontal_alignment = align
+	view.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(view,rect)
+	parent.add_child(view)
+	return view
+
+func _style(fill: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.border_color = border
+	style.set_border_width_all(2)
+	style.border_width_bottom = 3
+	style.anti_aliasing = false
+	return style
+
+func _button(parent: Control, value: String, rect: Rect2, action: Callable, accent := false) -> Button:
+	var btn := Button.new()
+	btn.text = value
+	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	btn.add_theme_font_size_override("font_size", 15)
+	for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		btn.add_theme_color_override(key, INK if accent else TEXT)
+	btn.add_theme_color_override("font_disabled_color", SUB.darkened(.24))
+	btn.add_theme_stylebox_override("normal", _style(MINT if accent else PANEL, Color("#b4f6d7") if accent else EDGE))
+	btn.add_theme_stylebox_override("hover", _style(MINT.lightened(.13) if accent else Color("#243953"), MINT))
+	btn.add_theme_stylebox_override("pressed", _style(MINT.darkened(.16) if accent else Color("#1a2d46"), MINT))
+	btn.add_theme_stylebox_override("disabled", _style(Color("#111b2d"), Color("#2a3c54")))
+	var focus := _style(Color.TRANSPARENT, GOLD)
+	focus.draw_center = false
+	btn.add_theme_stylebox_override("focus", focus)
+	btn.pressed.connect(action)
+	_place(btn, rect)
+	parent.add_child(btn)
+	return btn

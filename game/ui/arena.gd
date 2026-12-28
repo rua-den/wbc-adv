@@ -1,0 +1,146 @@
+extends Control
+## Pixel arena presenter. The combat snapshot is read-only.
+const FIELD := Vector2(360, 440)
+const KIND_COLORS := {
+	"neutrophil": Color("#93edcf"), "monocyte": Color("#75a6ff"),
+	"lymphocyte": Color("#e3b8ff"), "eosinophil": Color("#f7a65e"),
+	"basophil": Color("#dad1ff"), "spike": Color("#ff7d86"),
+	"rod": Color("#faa765"), "prism": Color("#df7af9"), "boss": Color("#ff6464"),
+}
+var snap: Dictionary = {}
+var sprites: Dictionary = {}
+var arena: Texture2D
+var animation_time := 0.0
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	clip_contents = true
+	arena = _texture("res://assets/arena.png")
+	for kind in KIND_COLORS:
+		sprites[kind] = _texture("res://assets/sprites/%s.png" % kind)
+
+func present(state: Dictionary, delta: float) -> void:
+	snap = state
+	animation_time += delta
+	queue_redraw()
+
+func icon(id: String, box: Control) -> void:
+	var tex: Texture2D = sprites.get(id)
+	if tex == null:
+		return
+	var atlas := AtlasTexture.new()
+	atlas.atlas = tex
+	atlas.region = Rect2(Vector2.ZERO, tex.get_size() / Vector2(4, 2))
+	var portrait := TextureRect.new()
+	portrait.texture = atlas
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	box.add_child(portrait)
+
+func _texture(path: String) -> Texture2D:
+	if ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	return null
+
+func _draw() -> void:
+	var area := Rect2(Vector2.ZERO, FIELD)
+	if arena != null:
+		draw_texture_rect(arena, area, false)
+	else:
+		draw_rect(area, Color("#182438"))
+		for i in range(0, 361, 20):
+			draw_line(Vector2(i, 0), Vector2(i, 440), Color("#222f48"))
+		for i in range(0, 441, 20):
+			draw_line(Vector2(0, i), Vector2(360, i), Color("#222f48"))
+	for hazard: Dictionary in snap.get("hazards", []):
+		var center: Vector2 = hazard.get("pos", Vector2.ZERO)
+		var radius := float(hazard.get("radius", 20.0))
+		var time := clampf(float(hazard.get("remaining", 0)) / maxf(1.0, float(hazard.get("duration", 1))), 0.0, 1.0)
+		var warning := Color("#ff9a78")
+		draw_circle(center, radius, Color(warning, 0.18), true, -1.0, true)
+		draw_arc(center, radius, 0, TAU, 32, warning, 2.0, true)
+		draw_arc(center, maxf(3.0, radius * time), 0, TAU, 24, Color(warning, 0.6), 1.0, true)
+	if float(snap.get("rally_remaining", 0.0)) > 0.0:
+		var rally: Vector2 = snap.get("rally_point", Vector2.ZERO)
+		draw_arc(rally, 20.0, -PI * .38, PI * .38, 12, Color("#9ff1d7"), 2.0)
+		draw_arc(rally, 20.0, PI * .62, PI * 1.38, 12, Color("#9ff1d7"), 2.0)
+		draw_line(rally + Vector2(-4, 0), rally + Vector2(4, 0), Color("#9ff1d7"), 2)
+		draw_line(rally + Vector2(0, -4), rally + Vector2(0, 4), Color("#9ff1d7"), 2)
+	var core_at := Vector2(180, 400)
+	if snap.get("core_pos") is Vector2:
+		core_at = snap.core_pos
+	if not snap.is_empty():
+		var state_tint := Color("#59c9ba") if float(snap.get("core_hp", 0)) * 3.0 > float(snap.get("core_max", 1)) else Color("#ff827c")
+		draw_arc(core_at, 26, 0, TAU, 16, Color(state_tint, .65), 1)
+		if arena == null:
+			draw_arc(core_at, 19, 0, TAU, 16, Color("#37657a"), 1)
+			draw_colored_polygon(PackedVector2Array([core_at + Vector2(0,-17), core_at + Vector2(13,-4), core_at + Vector2(10,8), core_at + Vector2(0,16), core_at + Vector2(-10,8), core_at + Vector2(-13,-4)]), Color("#70e0ce"))
+			draw_rect(Rect2(core_at + Vector2(-3,-7), Vector2(6,14)), Color("#192b41"))
+			draw_rect(Rect2(core_at + Vector2(-7,-3), Vector2(14,6)), Color("#192b41"))
+	var actors: Array = snap.get("actors", []).duplicate()
+	actors.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var a_pos: Vector2 = a.get("pos", Vector2.ZERO)
+		var b_pos: Vector2 = b.get("pos", Vector2.ZERO)
+		return a_pos.y < b_pos.y
+	)
+	for actor in actors:
+		_draw_actor(actor)
+	for shot: Dictionary in snap.get("projectiles", []):
+		var point: Vector2 = shot.get("pos", Vector2.ZERO)
+		var side := String(shot.get("side", "ally"))
+		var tint := Color("#c8fff1") if side == "ally" else Color("#ffbd80")
+		draw_rect(Rect2(point.round() - Vector2(2,2), Vector2(4,4)), tint)
+		draw_arc(point, 4, 0, TAU, 8, Color(tint, 0.3), 1)
+
+func _draw_actor(actor: Dictionary) -> void:
+	var p: Vector2 = actor.get("pos", Vector2.ZERO)
+	p = p.round()
+	var kind := String(actor.get("kind", "rod"))
+	var side := String(actor.get("side", "enemy"))
+	var tint: Color = KIND_COLORS.get(kind, Color("#ebc6f3"))
+	var tex: Texture2D = sprites.get(kind)
+	var cell := Vector2(32,32) if tex == null else tex.get_size() / Vector2(4,2)
+	var anim := String(actor.get("anim", "idle"))
+	var phase := int(animation_time * (11.0 if anim == "action" else 7.0)) + absi(str(actor.get("id", "0")).hash() % 4)
+	var row := 1 if anim == "action" else 0
+	var body := Rect2(p - Vector2(cell.x * 0.5, cell.y * 0.5), cell)
+	# Art contact pivot is the bottom-center pixel offset [w/2,h-2].
+	# Keep the body on the simulation's center while grounding the visible shadow at that contact.
+	var foot := p + Vector2(0.0, 6.0 if tex == null else cell.y * .5 - 2.0)
+	var half_shadow := maxf(8.0, floorf(cell.x * .26))
+	draw_colored_polygon(PackedVector2Array([foot + Vector2(-half_shadow,0), foot + Vector2(0,4), foot + Vector2(half_shadow,0), foot + Vector2(0,-3)]), Color("#0d111b94"))
+	if tex != null:
+		if float(actor.get("facing", 1)) < 0:
+			draw_set_transform(p, 0, Vector2(-1,1))
+			body.position -= p
+		var source := Rect2(Vector2((phase % 4) * cell.x, row * cell.y), cell)
+		draw_texture_rect_region(tex, body, source)
+		draw_set_transform(Vector2.ZERO)
+	else:
+		var rx := 15 if kind == "boss" else 9
+		draw_circle(p, rx + 2, Color("#111a2d"))
+		draw_circle(p, rx, tint)
+		draw_circle(p + Vector2(1,-1), rx * .45, tint.darkened(.57))
+		if side == "enemy":
+			draw_line(p + Vector2(-4,-4), p + Vector2(4,4), tint.lightened(.49), 2)
+		else:
+			draw_rect(Rect2(p + Vector2(-4,-1), Vector2(8,2)), tint.lightened(.58))
+			draw_rect(Rect2(p + Vector2(-1,-4), Vector2(2,8)), tint.lightened(.58))
+	if int(actor.get("shield", 0)) > 0:
+		draw_arc(p, maxf(10.0, cell.x * .31), -PI * .83, PI * .35, 12, Color("#a3dfff"), 1.0)
+	if float(actor.get("windup_remaining", 0.0)) > 0.0:
+		var echo := Color("#fbd78a")
+		draw_arc(p, maxf(11.0, cell.x * .36), 0, TAU, 12, Color(echo, .7), 1.0)
+		draw_rect(Rect2(p + Vector2(-1,-cell.y * .5 - 8), Vector2(2,4)), echo)
+		draw_rect(Rect2(p + Vector2(-1,-cell.y * .5 - 2), Vector2(2,2)), echo)
+	if kind == "boss" and int(actor.get("boss_stage", 1)) >= 2:
+		draw_arc(p, maxf(19.0, cell.x * .39), 0, TAU, 16, Color("#ed8378aa"), 1.0)
+	var width := 23 if kind == "boss" else 16
+	var hp := clampf(float(actor.get("hp", 1.0)) / maxf(1.0, float(actor.get("max_hp", 1.0))), 0.0, 1.0)
+	var hp_pos := p + Vector2(-width * 0.5, -maxf(11.0, cell.y * .39))
+	draw_rect(Rect2(hp_pos - Vector2(1,1), Vector2(width + 2,4)), Color("#101629"))
+	draw_rect(Rect2(hp_pos, Vector2(width,2)), Color("#513947") if side == "enemy" else Color("#235362"))
+	draw_rect(Rect2(hp_pos, Vector2(roundf(width * hp),2)), Color("#ff7a87") if side == "enemy" else Color("#9af0b2"))
