@@ -79,7 +79,7 @@ footer{padding-top:30px;padding-bottom:36px;color:var(--muted);font-size:.83rem}
 <div>
 <h1>Sổ tay tân binh</h1>
 <p class="lead">Tập hợp đội bạch cầu, bảo vệ Lõi, vượt 10 đợt địch và tự động chiến đấu tiếp. Đổi đội hình, chọn perk khi muốn; để game tự chọn khi bận.</p>
-<div class="tagline"><span class="tag ok">Portrait 360 × 640</span><span class="tag">3 / 5 anh hùng</span><span class="tag">1 sân · 2 cấp</span><span class="tag warn">S2 native + Web GO</span></div>
+<div class="tagline"><span class="tag ok">Portrait 360 × 640</span><span class="tag">3 / 5 anh hùng</span><span class="tag">Ải 01 · 2 độ khó</span><span class="tag warn">V0.2A</span></div>
 <p class="mini">WBC ADV là game fantasy hư cấu lấy cảm hứng từ tên các nhóm bạch cầu, không phải mô phỏng hệ miễn dịch thật hay tài liệu y khoa.</p>
 </div>
 <figure class="arena"><img src="../../assets/arena.png" alt="Sân chiến đấu pixel art trong project" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="fallback" hidden>Chờ ảnh sân từ build tích hợp.</div><figcaption>Asset sân trong repo; không phải ảnh gameplay được xác nhận.</figcaption></figure>
@@ -90,10 +90,10 @@ footer{padding-top:30px;padding-bottom:36px;color:var(--muted);font-size:.83rem}
 <section id="bat-dau">
 <div class="eyebrow">01 / Vòng lặp</div><h2>Vào chơi trong vài giây</h2>
 <div class="steps">
-<article class="panel"><span class="num">01</span><h3>Đội hình</h3><p>Bấm Bắt đầu. Đội mặc định: Neutrophil, Monocyte và Lymphocyte. Luôn chọn đúng 3 lớp khác nhau đã mở khóa.</p></article>
-<article class="panel"><span class="num">02</span><h3>Tự phòng thủ</h3><p>Đồng đội tự di chuyển, tự chọn mục tiêu và đánh. Lõi có 320 HP, hết HP là thua. Chạm sân để Rally là thao tác hỗ trợ, không bắt buộc.</p></article>
+<article class="panel"><span class="num">01</span><h3>Đội hình</h3><p>Bấm Bắt đầu một lần. Đội mặc định: Neutrophil, Monocyte và Lymphocyte. Chọn đúng 3 lớp đã mở khóa; nút i trong Đội hình xem kỹ năng và chỉ số cả lớp đang khóa.</p></article>
+<article class="panel"><span class="num">02</span><h3>Tự phòng thủ</h3><p>Đồng đội tự di chuyển, tự chọn mục tiêu và đánh. Lõi có 320 HP, hết HP là thua. Chạm sân để tập hợp là thao tác hỗ trợ, không bắt buộc. Nút góc phải đổi tốc độ ×1 / ×2 / ×4.</p></article>
 <article class="panel"><span class="num">03</span><h3>Chọn perk</h3><p>Sau wave 3 và 6, chọn một trong 3 hiệu ứng cho lần chơi hiện tại. Không chọn trong 10 giây thì game chọn giúp.</p></article>
-<article class="panel"><span class="num">04</span><h3>Chơi tiếp</h3><p>Qua 10 wave để thắng. Sau kết quả 3 giây, game tự chạy trận mới; khi thua ở cấp cao thì lùi một cấp để farm.</p></article>
+<article class="panel"><span class="num">04</span><h3>Chơi tiếp</h3><p>Qua 10 wave để thắng. Sau kết quả 3 giây, game tự chạy trận mới; khi thua độ khó II thì lùi về I để farm; chỉ người chơi mới chọn độ khó tiếp theo.</p></article>
 </div>
 <div class="notice">Chỉ khi game đang mở và hiển thị mới diễn ra trận đấu. Tắt hoặc ẩn tab thì không có thắng/thua, wave hay perk chạy ngầm; lúc trở lại chỉ nhận tài nguyên offline.</div>
 </section>
@@ -101,7 +101,7 @@ footer{padding-top:30px;padding-bottom:36px;color:var(--muted);font-size:.83rem}
 <div class="eyebrow">02 / Đội phòng thủ</div><h2>5 anh hùng, 3 vị trí</h2>
 <p>Mỗi lớp có một nhiệm vụ dễ nhận ra từ vị trí và cách đánh. Đội mặc định gồm cận chiến nhanh + chống đòn + tầm xa.</p>
 <div class="grid" id="allies"></div>
-<p class="mini">HP, DMG và tầm đánh bên trên là số gốc đọc từ nguồn tích hợp 14a2d12, chưa cộng rank/tier/perk. Tầm là pixel logic, không phải khoảng cách trong cơ thể.</p>
+<p class="mini">HP, DMG và tầm đánh bên trên là số gốc từ dữ liệu Stage01 (giữ nguyên từ 14a2d12), chưa cộng rank/tier/perk. Tầm là pixel logic, không phải khoảng cách trong cơ thể.</p>
 </section>
 <section id="dich">
 <div class="eyebrow">03 / Địch</div><h2>Nhận ra mối đe dọa trong một nhịp</h2>
@@ -109,10 +109,10 @@ footer{padding-top:30px;padding-bottom:36px;color:var(--muted);font-size:.83rem}
 <div class="grid" id="enemies"></div>
 </section>
 <section id="wave">
-<div class="eyebrow">04 / Arena</div><h2>10 wave · 2 độ khó</h2>
+<div class="eyebrow">04 / Arena</div><h2>Ải 01 — Phòng tuyến mạch máu · 10 wave · 2 độ khó</h2>
 <div class="two">
-<article class="panel"><span class="tag ok">Tier I</span><h3 style="margin-top:10px">Tuyến đầu</h3><p>Mức mặc định cho đội mới. Thiết kế để tự vượt khi không thao tác, dùng để farm ổn định.</p></article>
-<article class="panel"><span class="tag warn">Tier II</span><h3 style="margin-top:10px">Thử thách</h3><p>Mở khi thắng đủ 10 wave ở Tier I. Người chơi tự chọn lên cấp; hãy farm Tier I, nâng rank và cân nhắc preset phòng thủ trước. Khi thất bại tự lùi xuống. Vẫn chung sân và bộ wave; HP địch ×1,27 và DMG ×1,17 so với Tier I trong build tích hợp hiện tại.</p></article>
+<article class="panel"><span class="tag ok">Độ khó I</span><h3 style="margin-top:10px">Tuyến đầu</h3><p>Mức mặc định cho đội mới. Tự vượt và farm ổn định: 25 mảnh khi thắng đủ 10 đợt.</p></article>
+<article class="panel"><span class="tag warn">Độ khó II</span><h3 style="margin-top:10px">Thử thách</h3><p>Mở khi thắng đủ 10 wave ở độ khó I. Chọn ở nút Ải, áp dụng từ lượt sau; farm I, nâng rank và cân nhắc preset phòng thủ. Thắng đủ 10 đợt được 35 mảnh, thêm 10 mảnh một lần khi thắng Boss II lần đầu từ bản V0.2. Khi thất bại tự lùi xuống. Vẫn chung sân và bộ wave; HP địch ×1,27 và DMG ×1,17 so với Độ khó I trong build tích hợp hiện tại.</p></article>
 </div>
 <div class="notice">Giữa các wave: đội trở về vị trí ban đầu, đồng đội sống hồi 66% HP tối đa, đồng đội gục dậy với 57% HP, Lõi hồi 11% HP tối đa. Game vẫn có thể thua nếu Lõi về 0 trước khi hoàn tất wave.</div><h3 style="margin:20px 0 9px">Đợt tấn công (dữ liệu thiết kế hiện tại)</h3>
 <div class="scroll"><table><thead><tr><th>Wave</th><th>Spike</th><th>Rod</th><th>Prism</th><th>Boss</th><th>Tổng</th><th>Mốc</th></tr></thead><tbody id="waves"></tbody></table></div>
@@ -127,10 +127,11 @@ footer{padding-top:30px;padding-bottom:36px;color:var(--muted);font-size:.83rem}
 <section id="token">
 <div class="eyebrow">06 / Tiến trình</div><h2>1 ví mảnh (token) chung cho phần thưởng và nâng đội</h2>
 <div class="economy">
-<article class="panel"><span class="big-stat">+2</span><h3>Mỗi wave thắng</h3><p>Nhận một lần trên mỗi wave được ghi nhận thành công trong trận. Trận mới có thể farm lại.</p></article>
-<article class="panel"><span class="big-stat">+5</span><h3>Thưởng boss</h3><p>Thêm 5 token khi hoàn tất wave 10. Kế hoạch tổng 25 token cho đủ 10 wave.</p></article>
+<article class="panel"><span class="big-stat">+2 / +3</span><h3>Mỗi wave thắng</h3><p>Độ khó I +2 mảnh, II +3 mảnh. Nhận một lần trên mỗi wave thực tế đã hoàn tất; trận mới có thể farm lại.</p></article>
+<article class="panel"><span class="big-stat">+5</span><h3>Thưởng boss</h3><p>Thêm 5 mảnh khi hoàn tất wave 10. Thắng cả 10 đợt: I 25 mảnh, II 35 mảnh. Nếu thua, chỉ nhận các đợt đã vượt.</p></article>
 <article class="panel"><span class="big-stat">+1 / 10′</span><h3>Thưởng offline</h3><p>Sau lần đầu thắng wave, nhận 1 token mỗi 10 phút vắng mặt, tối đa 4 giờ (24 token) cho một lần vắng.</p></article>
 </div>
+<div class="notice" style="margin-top:14px">V0.2A: +10 mảnh một lần khi thực sự thắng đủ 10 đợt độ khó II sau cập nhật (tổng 45 mảnh lượt đầu đủ điều kiện, sau đó 35). Save cũ giữ nguyên tài nguyên và được hưởng cơ hội thưởng như nhau. Không tự phát thưởng khi cập nhật.</div>
 <div class="two" style="margin-top:14px">
 <article class="panel"><h3>Mở lớp</h3><p>Eosinophil 15 token, Basophil 30 token. Không tự chi tiêu.</p></article>
 <article class="panel"><h3>Nâng đội</h3><p>5 rank, +4% ATK mỗi rank, tối đa +20%. Mỗi rank có giá 20 / 30 / 45 / 65 / 90 token. Áp dụng từ lượt sau; hoàn tất tiến trình tốn 295 token, phần dư để dành.</p></article>
@@ -152,13 +153,15 @@ footer{padding-top:30px;padding-bottom:36px;color:var(--muted);font-size:.83rem}
 <figure class="evidence"><img loading="lazy" src="../evidence/s2/telegraph.jpg" alt="Vòng cảnh báo rộng của boss trong wave 10 thật"><figcaption><b>Cảnh báo diện rộng.</b> Frame gameplay W10 thật; vòng peach bao quanh boss và đồng đội.</figcaption></figure>
 </div>
 </section>
+<section id="v02a-evidence"><div class="eyebrow">07B / V0.2A · Giao diện &amp; tiến trình</div><h2>Mở game, xem đội hình, chơi tiếp</h2><p>Hai ảnh thật từ runtime <code>88b7514</code>. Hướng dẫn mới chỉ yêu cầu một lần nhấn Bắt đầu; đội hình có nút i xem kỹ năng. Trận độ khó II đầu tiên đủ điều kiện dùng rank 5 và preset Phòng thủ, thắng tăng 45 mảnh cả lượt.</p><div class="two"><figure class="evidence"><img loading="lazy" src="../evidence/v02/a/home-320.png" alt="Màn hướng dẫn thật ở viewport 320"><figcaption><b>Màn bắt đầu · 320 CSS px.</b> Chữ và thao tác vẫn rõ; không yêu cầu tutorial nhiều bước.</figcaption></figure><figure class="evidence"><img loading="lazy" src="../evidence/v02/a/tier2-first-win.png" alt="Trận độ khó II thật, ví 182 và thưởng 18 mảnh cuối"><figcaption><b>Độ khó II · W10.</b> Ví từ 137 lên 182 mảnh; 18 mảnh cuối gồm 10 thưởng lần đầu sau cập nhật.</figcaption></figure></div></section>
 <section id="status">
 <div class="eyebrow">08 / Trạng thái tài liệu</div><h2>Phân biệt thiết kế &amp; bản đã kiểm chứng</h2>
-<div class="notice">S2 GO phạm vi Linux native và browser ở SHA 14a2d12e. Native OC 139/139, QA độc lập 28/28 (3 vòng auto và lùi ải khi thua) + 25/25 profile. Web 15/15, fixture chạm lớp thay thế 4/4, bridge hiển thị giả lập 3/3. Trận Web thật từ wave 1 đến 10 ở ×4: hoàn tất sau 156,26 giây, nhận đúng 25 mảnh, mở Ải II; tự chạy lại Ải I sau 159,10 giây, lỗi 0. Tích hợp 9/9 atlas nhân vật (72 pose) và 12/12 VFX. Visual scoped GO cho boss/đổi pha, dấu hiệu bắn và vòng cảnh báo diện rộng trên nền đã được xác nhận qua gameplay thật. Điện thoại thật, native graphical và hành vi background thật chưa được nghiệm thu (NOT_RUN/BLOCKED).</div>
-<details><summary>Đọc dữ liệu nguồn</summary><ul><li>Khóa gameplay: <code>docs/PLAN.md</code>, contract <code>docs/INTERFACES.md</code>.</li><li>Base stats, waves và perk: <code>game/data/battle_data.gd</code>.</li><li>Art: <code>assets/sprites/{id}.png</code>, atlas 4 × 2; <code>assets/arena.png</code>.</li></ul></details>
+<div class="notice">Mốc lịch sử MVP S2 GO phạm vi Linux native và browser ở SHA 14a2d12e. Native OC 139/139, QA độc lập 28/28 (3 vòng auto và lùi ải khi thua) + 25/25 profile. Web 15/15, fixture chạm lớp thay thế 4/4, bridge hiển thị giả lập 3/3. Trận Web thật từ wave 1 đến 10 ở ×4: hoàn tất sau 156,26 giây, nhận đúng 25 mảnh, mở Ải II; tự chạy lại Ải I sau 159,10 giây, lỗi 0. Tích hợp 9/9 atlas nhân vật (72 pose) và 12/12 VFX. Visual scoped GO cho boss/đổi pha, dấu hiệu bắn và vòng cảnh báo diện rộng trên nền đã được xác nhận qua gameplay thật. Điện thoại thật, native graphical và hành vi background thật chưa được nghiệm thu (NOT_RUN/BLOCKED).</div>
+<div class="notice" style="margin-top:14px">V0.2A runtime <code>88b7514</code>: native 283/283, 10/10 hash trace Stage01 giữ nguyên; Chrome thực tế I thắng +25, II đã chuẩn bị thắng lần đầu +45, lượt tiếp +35 và reload giữ đúng 217 mảnh; đều tự chơi lại cùng độ khó. UI 4 viewport 12/12, giữ nguyên save khi cập nhật; Web 27/27; đo đối chứng cùng SwiftShader không giảm đáng kể nhịp render V4 (desktop 59,90→59,90, mobile 48,72→49,72 cơ hội khung hình/giây; không phải FPS máy thật). Di chuyển, art và tốc độ mô phỏng như V4; chỉ thêm hướng dẫn, chi tiết lớp và trả thưởng độ khó II. Không chứng nhận FPS Windows/điện thoại.</div>
+<details><summary>Đọc dữ liệu nguồn</summary><ul><li>Khóa gameplay: <code>docs/PLAN.md</code>, mở rộng <code>docs/V02_PLAN.md</code>, contract <code>docs/INTERFACES.md</code>.</li><li>Base stats, waves và perk: <code>game/data/battle_data.gd</code>.</li><li>Art: <code>assets/sprites/{id}.png</code>, atlas 4 × 2; <code>assets/arena.png</code>.</li></ul></details>
 </section>
 </main>
-<footer>WBC ADV · Wiki v0.1 / Tự chứa, không tải thư viện ngoài. Hình chỉ lấy từ asset và ảnh runtime thực có trong project.</footer>
+<footer>WBC ADV · Wiki v0.2A / Tự chứa, không tải thư viện ngoài. Hình chỉ lấy từ asset và ảnh runtime thực có trong project.</footer>
 <script>
 const allies=[
  ["neutrophil","Neutrophil","Cận chiến · Mở sẵn",157,25,23,"Nhanh, lao vào địch và đánh liên tục."],

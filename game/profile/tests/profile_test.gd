@@ -18,6 +18,7 @@ func _run() -> void:
 	var p := Model.new()
 	_ok(p.open(1000,prefix), "first boot")
 	_ok(p.roster() == ["neutrophil","monocyte","lymphocyte"], "three starter classes")
+	_ok(p.data.tier2_bonus_claimed == false and p.first_clear_bonus_available(2), "fresh profile has unclaimed Tier II preview before unlock")
 	_ok(not p.is_class_unlocked("eosinophil") and not p.is_class_unlocked("basophil"), "two paid classes start locked")
 	_ok(p.collect_offline(2000) == 0 and int(p.data.carry) == 0, "no idle economy until first cleared wave")
 	_ok(p.begin_run(2,2000) == 0, "cannot start Tier II before unlock")
@@ -46,10 +47,10 @@ func _run() -> void:
 	_ok(re.choose_tier(2,20650), "manual choice of unlocked tier")
 	var second := re.begin_run(2,20650)
 	_ok(second == first + 1 and re.credit_wave(first,1,20650) == 0, "stale run callback rejected")
-	_ok(re.credit_wave(second,1,20650) == 2, "same wave new run paid once")
+	_ok(re.credit_wave(second,1,20650) == 3, "same wave new Tier II run uses boosted reward")
 	_ok(re.set_preset("defense",20650) and not re.set_preset("invalid",20650), "only three supported autoplay presets can be saved")
 	var walk := Model.new()
-	_ok(walk.open(20650,prefix) and walk.roster() == picks and int(walk.data.chosen_tier) == 2 and int(walk.data.coins) == 7, "cold boot restores roster, tier, wallet")
+	_ok(walk.open(20650,prefix) and walk.roster() == picks and int(walk.data.chosen_tier) == 2 and int(walk.data.coins) == 8, "cold boot restores roster, tier, wallet")
 	_ok(String(walk.data.perk_preset) == "defense", "cold boot restores autoplay preset")
 	_ok(walk.is_class_unlocked("eosinophil") and walk.is_class_unlocked("basophil"), "cold boot restores both purchases")
 	_ok(not walk.buy_rank(20650), "unaffordable rank cannot mutate wallet")
@@ -66,5 +67,122 @@ func _run() -> void:
 		var file := ProjectSettings.globalize_path("%s.%d.json" % [prefix,i])
 		if FileAccess.file_exists(file):
 			DirAccess.remove_absolute(file)
+	_test_tier2_and_migration(prefix + "-v02a")
 	print("WBC profile: %d/%d PASS" % [checks - failures,checks])
 	quit(0 if failures == 0 else 1)
+
+
+func _test_tier2_and_migration(prefix: String) -> void:
+	# This is raw V0.1 data, NOT a newly serialized V0.2 profile with a flag.
+	# It had already reached the old Tier II W10, but had no bonus provenance.
+	var legacy := {
+		"schema": 1, "rev": 41, "coins": 73, "rank": 3, "cleared": 40,
+		"tier": 2, "chosen_tier": 1, "run": 7, "run_tier": 2,
+		"paid_through": 10, "class_mask": 3, "perk_preset": "attack",
+		"wall": 8000, "carry": 217,
+		"roster": ["basophil", "monocyte", "eosinophil"],
+	}
+	var old_raw := JSON.stringify(legacy)
+	_ok(_write_fixture(prefix + ".1.json", old_raw), "raw legacy journal exists before migration")
+	var p := Model.new()
+	_ok(p.open(8000, prefix), "legacy schema-1 slot opens")
+	var expected := legacy.duplicate(true)
+	expected.tier2_bonus_claimed = false
+	_ok(p.data == expected, "all legacy progress, revision, wallet and settings preserved exactly")
+	_ok(FileAccess.get_file_as_string(prefix + ".1.json") == old_raw, "opening old journal does not rewrite it or grant a bonus")
+	_ok(p.tier_clear_reward(1) == 25 and p.tier_clear_reward(2) == 35 and p.tier_clear_reward(0) == 0 and p.tier_clear_reward(3) == 0, "payout previews return only supported tier base totals")
+	_ok(not p.first_clear_bonus_available(1) and p.first_clear_bonus_available(2) and not p.first_clear_bonus_available(3), "legacy Tier II bonus preview available, other tiers never eligible")
+	_ok(p.credit_wave(7, 10, 8000) == 0 and p.data == expected, "old completed Tier II receipt cannot retroactively grant a new reward")
+	_ok(p.collect_offline(8000) == 0 and p.collect_offline(7000) == 0 and p.data == expected, "migration does not alter offline remainder or clock-backward policy")
+
+	# Lose after nine waves of a new Tier II run and fall back as UI does.
+	_ok(p.choose_tier(2, 8000) and p.first_clear_bonus_available(2), "manual advance does not itself consume the bonus")
+	var failed := p.begin_run(2, 8000)
+	_ok(failed == 8 and p.credit_wave(failed, 10, 8000) == 0, "skipped terminal wave is never credited")
+	for wave in range(1, 10):
+		_ok(p.credit_wave(failed, wave, 8000) == 3, "Tier II wave %d credits +3" % wave)
+	_ok(int(p.data.coins) == 100 and p.first_clear_bonus_available(2), "partial Tier II grants only its 27 real-wave tokens")
+	_ok(p.choose_tier(1, 8000), "fallback selects unlocked Tier I")
+	var lower := p.begin_run(1, 8000)
+	_ok(lower == 9 and p.credit_wave(failed, 10, 8000) == 0, "stale losing Tier II run cannot complete after fallback")
+	for wave in range(1, 11):
+		_ok(p.credit_wave(lower, wave, 8000) == (7 if wave == 10 else 2), "Tier I remains unchanged after Tier II unlock: wave %d" % wave)
+	_ok(int(p.data.coins) == 125 and p.first_clear_bonus_available(2) and int(p.data.chosen_tier) == 1 and int(p.data.tier) == 2, "Tier I fallback grants exactly 25; no auto-advance or Tier II bonus")
+
+	# A manually selected new Tier II run owns its reward, even if the UI
+	# changes the future selected tier while this run is in progress.
+	_ok(p.choose_tier(2, 8000), "manual Tier II recovery")
+	var successful := p.begin_run(2, 8000)
+	for wave in range(1, 10):
+		_ok(p.credit_wave(successful, wave, 8000) == 3, "first eligible Tier II receipt wave %d" % wave)
+	_ok(p.choose_tier(1, 8000), "future Tier I selection during an active Tier II run")
+	_ok(int(p.data.coins) == 152 and int(p.data.run_tier) == 2 and int(p.data.paid_through) == 9 and p.first_clear_bonus_available(2), "reward authority remains anchored to started Tier II receipt")
+
+	# Real filesystem failure at the next journal write: obstruct only this
+	# test profile's temp target. The committed slot must remain intact.
+	var before := p.data.duplicate(true)
+	var blocked_temp := ProjectSettings.globalize_path("%s.%d.json.tmp" % [prefix, (int(before.rev) + 1) % 2])
+	_ok(DirAccess.make_dir_absolute(blocked_temp) == OK, "prepare fixture-only journal write obstruction")
+	_ok(p.credit_wave(successful, 10, 8000) == -1 and not p.io_error.is_empty(), "atomic award reports actual write failure")
+	_ok(p.data == before and p.first_clear_bonus_available(2), "failed write changes neither wallet, receipt, nor bonus flag in memory")
+	var after_failure := Model.new()
+	_ok(after_failure.open(8000, prefix) and after_failure.data == before, "fresh read of journal after failed award retains entire previous receipt")
+	_ok(DirAccess.remove_absolute(blocked_temp) == OK, "clear fixture-only journal obstruction")
+	_ok(after_failure.credit_wave(successful, 10, 8000) == 18, "retry commits +8 W10 base and +10 one-time bonus together")
+	_ok(int(after_failure.data.coins) == 170 and int(after_failure.data.paid_through) == 10 and bool(after_failure.data.tier2_bonus_claimed) and not after_failure.first_clear_bonus_available(2), "wallet and claimed receipt commit together")
+	_ok(int(after_failure.data.chosen_tier) == 1, "actual Tier II clear leaves explicit next-run selection untouched")
+	var reopened := Model.new()
+	_ok(reopened.open(8000, prefix) and reopened.data == after_failure.data and not reopened.first_clear_bonus_available(2), "cold boot preserves bonus receipt and wallet")
+	_ok(reopened.credit_wave(successful, 10, 8000) == 0 and int(reopened.data.coins) == 170, "duplicate after restart cannot re-award Tier II boss or bonus")
+
+	_ok(reopened.choose_tier(2, 8000), "choose Tier II again")
+	var repeated := reopened.begin_run(2, 8000)
+	for wave in range(1, 11):
+		_ok(reopened.credit_wave(repeated, wave, 8000) == (8 if wave == 10 else 3), "ordinary subsequent Tier II receipt wave %d" % wave)
+	_ok(int(reopened.data.coins) == 205 and reopened.data.tier2_bonus_claimed, "subsequent Tier II yields only 35 regular tokens")
+	_ok(reopened.credit_wave(successful, 10, 8000) == 0 and int(reopened.data.coins) == 205, "prior run's completion remains stale")
+
+	# A malicious/corrupt type is not equivalent to a legitimate legacy field
+	# absence. Ignore the invalid newer slot rather than interpreting it.
+	var corrupt := reopened.data.duplicate(true)
+	corrupt.rev = int(corrupt.rev) + 1
+	corrupt.tier2_bonus_claimed = "false"
+	_ok(_write_fixture("%s.%d.json" % [prefix, int(corrupt.rev) % 2], JSON.stringify(corrupt)), "prepare corrupt newer fixture slot")
+	var recovered := Model.new()
+	_ok(recovered.open(8000, prefix) and recovered.data == reopened.data, "non-boolean bonus flag rejected; latest valid journal survives")
+	_cleanup_fixture(prefix)
+
+	# Also migrate an earlier Tier I save that predates the optional preset.
+	var early_prefix := prefix + "-early"
+	var early := {
+		"schema": 1, "rev": 4, "coins": 8, "rank": 0, "cleared": 2,
+		"tier": 1, "chosen_tier": 1, "run": 1, "run_tier": 1,
+		"paid_through": 2, "class_mask": 0, "wall": 8500, "carry": 11,
+		"roster": ["neutrophil", "monocyte", "lymphocyte"],
+	}
+	_ok(_write_fixture(early_prefix + ".0.json", JSON.stringify(early)), "raw early Tier I journal exists")
+	var first := Model.new()
+	_ok(first.open(8500, early_prefix) and first.data.perk_preset == "balanced" and first.first_clear_bonus_available(2), "early schema-1 migration retains old optional preset default")
+	_ok(first.data.coins == 8 and first.data.paid_through == 2 and first.data.carry == 11 and not first.choose_tier(2, 8500), "early migration retains wallet, receipt, carry and tier gate")
+	for wave in range(3, 11):
+		_ok(first.credit_wave(1, wave, 8500) == (7 if wave == 10 else 2), "resumed legacy Tier I wave %d uses unchanged reward" % wave)
+	_ok(first.data.coins == 29 and first.data.tier == 2 and first.data.chosen_tier == 1 and not first.data.tier2_bonus_claimed, "legacy Tier I actual W10 unlocks Tier II without granting or consuming its bonus")
+	_cleanup_fixture(early_prefix)
+
+
+func _write_fixture(path: String, contents: String) -> bool:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return false
+	file.store_string(contents)
+	file.flush()
+	var ok := file.get_error() == OK
+	file.close()
+	return ok
+
+
+func _cleanup_fixture(prefix: String) -> void:
+	for i in 2:
+		var path := ProjectSettings.globalize_path("%s.%d.json" % [prefix, i])
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)

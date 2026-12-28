@@ -2,6 +2,15 @@ extends Control
 const ProfileModel = preload("res://game/profile/profile.gd")
 const ArenaView = preload("res://game/ui/arena.gd")
 const BattleModel = preload("res://game/combat/battle.gd")
+const BattleData = preload("res://game/data/battle_data.gd")
+const ROLE_NAMES := {"melee":"Cận chiến", "blocker":"Chống chịu", "ranged":"Tầm xa", "area":"Diện rộng", "support":"Hỗ trợ"}
+const ROLE_SKILLS := {
+	"melee": "Đòn áp sát vào một mục tiêu.",
+	"blocker": "Địch trong 48 px ưu tiên đánh.",
+	"ranged": "Bắn đạn từ xa vào mục tiêu.",
+	"area": "Lan sang địch khác trong 43 px,\nvới 63% sát thương.",
+	"support": "Mỗi 5s cấp 24 khiên cho đồng đội\nít HP trong 112 px; tối đa 36.",
+}
 const INK := Color("#101829")
 const PANEL := Color("#17243a")
 const EDGE := Color("#37516e")
@@ -180,9 +189,12 @@ func _start_run() -> void:
 	battle.set_perk_preset(String(profile.data.perk_preset))
 	battle.set_speed(speed)
 	_present(0.0)
+	if run_id == 1:
+		_notice("Tự đánh · Chạm để tập hợp · ×4 tăng tốc", 6.0)
 
 func _on_clear(wave: int) -> void:
 	var before_tier := int(profile.data.tier)
+	var before_bonus := profile.first_clear_bonus_available(run_tier)
 	var reward := profile.credit_wave(run_id, wave, _wall())
 	if reward < 0:
 		_stop(profile.io_error)
@@ -190,7 +202,9 @@ func _on_clear(wave: int) -> void:
 	if reward <= 0:
 		return
 	if int(profile.data.tier) > before_tier:
-		_notice("Mở Ải II • chọn ở nút Ải", 4.0)
+		_notice("+%d mảnh · Mở độ khó II" % reward, 5.0)
+	elif before_bonus and not profile.first_clear_bonus_available(run_tier):
+		_notice("+%d mảnh · gồm %d thưởng lần đầu" % [reward, ProfileModel.TIER2_FIRST_CLEAR_BONUS], 5.0)
 	else:
 		_notice("+%d mảnh %s" % [reward, "• thưởng Boss" if wave == 10 else "• hạ đợt %02d" % wave])
 	_refresh_profile()
@@ -202,7 +216,7 @@ func _on_result(won: bool) -> void:
 		if not profile.choose_tier(run_tier - 1, _wall()):
 			_stop(profile.io_error)
 			return
-		_notice("Về Ải I sau khi thất thủ", 4.0)
+		_notice("Về độ khó I sau khi thất thủ", 4.0)
 	replay_left = 3.0
 
 func _on_battle_event(event: Dictionary) -> void:
@@ -242,7 +256,7 @@ func _present(delta: float) -> void:
 	elif phase == "result":
 		var won := String(snap.get("result", "")) == "win"
 		var next := int(profile.data.chosen_tier)
-		status_label.text = "%s · Ải %s sau %d s" % ["Đã giữ được lõi" if won else "Lõi thất thủ", _tier(next), maxi(1, ceili(replay_left))]
+		status_label.text = "%s · Độ khó %s sau %d s" % ["Thắng" if won else "Thất thủ", _tier(next), maxi(1, ceili(replay_left))]
 	elif phase == "intermission":
 		status_label.text = "Đợt tiếp theo đang tới"
 	else:
@@ -268,7 +282,7 @@ func _update_hint(cooldown: float = 0.0) -> void:
 	elif rendered_phase == "perk":
 		hint_label.text = "Không chọn thì tự nhận sau 10 s"
 	elif rendered_phase == "result":
-		hint_label.text = "Tự chơi lại · không tự lên ải"
+		hint_label.text = "Tự chơi lại · đổi độ khó ở nút Ải"
 	elif cooldown > 0.0:
 		hint_label.text = "Tập hợp hồi sau %d s" % ceili(cooldown)
 	else:
@@ -305,7 +319,8 @@ func _setup_ui() -> void:
 	_color(self, Rect2(0,0,360,640), INK)
 	_color(self, Rect2(0,0,360,70), PANEL)
 	_color(self, Rect2(0,68,360,2), EDGE)
-	_label(self, "WBC  /  ADV", Rect2(14,8,105,37), 15, TEXT)
+	_label(self, "WBC ADV", Rect2(14,5,99,23), 15, TEXT)
+	_label(self, "ẢI 01", Rect2(14,29,99,14), 11, SUB)
 	wave_label = _label(self, "I  ·  —/03", Rect2(112,8,94,37), 16, MINT, HORIZONTAL_ALIGNMENT_CENTER)
 	_color(self, Rect2(213,13,82,29), Color("#101a2b"))
 	var gem := _color(self, Rect2(225,23,8,8), GOLD)
@@ -329,14 +344,26 @@ func _setup_ui() -> void:
 	footer.append(_button(self, "Ải", Rect2(244,578,104,46), _show_tiers))
 
 func _show_home() -> void:
-	var box := _open_modal("home", Rect2(28,148,304,334))
-	_label(box, "WBC ADV   /   01", Rect2(20,18,264,22), 13, MINT)
-	_label(box, "PHÒNG TUYẾN\nMẠCH MÁU", Rect2(20,46,264,77), 26, TEXT)
-	var desc := _label(box, "Tế bào tự đánh để giữ lõi.\nChạm sân để tập hợp.", Rect2(20,137,264,58), 15, SUB)
-	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	desc.size = Vector2(264,58)
-	_button(box, _preset_caption(), Rect2(20,211,264,44), func() -> void: _cycle_preset("home"))
-	_button(box, "Bắt đầu", Rect2(20,269,264,48), _start_run, true)
+	var box := _open_modal("home", Rect2(28,96,304,386))
+	var first := int(profile.data.run) == 0
+	_label(box, "ẢI 01  /  " + ("BẮT ĐẦU" if first else "TRỞ LẠI"), Rect2(20,14,180,22), 13, MINT)
+	_label(box, "ĐỘ KHÓ " + _tier(int(profile.data.chosen_tier)), Rect2(208,14,76,22), 11, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
+	_label(box, "PHÒNG TUYẾN\nMẠCH MÁU", Rect2(20,40,264,64), 24, TEXT)
+	_color(box, Rect2(20,112,264,30), INK)
+	_label(box, "Giữ lõi qua %d đợt%s" % [wave_limit, " · Boss cuối" if wave_limit == 10 else ""], Rect2(30,114,244,26), 14, GOLD)
+	# Keep a single Start tap, regardless of first or returning profile.
+	# The three rows are informative; no tutorial overlay blocks actual play.
+	_home_tip(box, "3/3", "Tự đánh · Chạm sân tập hợp", 155)
+	_home_tip(box, "×4", "Tăng tốc ×1 / ×2 / ×4", 186)
+	_home_tip(box, "10s", "Tự chọn trợ lực khi hết giờ", 217)
+	_label(box, "Tự chơi lại · Đổi độ khó ở nút Ải", Rect2(20,242,264,23), 13, SUB)
+	_button(box, _preset_caption(), Rect2(20,263,264,44), func() -> void: _cycle_preset("home"))
+	_button(box, "Bắt đầu", Rect2(20,321,264,48), _start_run, true)
+
+func _home_tip(box: Control, marker: String, content: String, y: int) -> void:
+	_color(box, Rect2(20,y,34,25), Color("#243953"))
+	_label(box, marker, Rect2(22,y,30,25), 11, MINT, HORIZONTAL_ALIGNMENT_CENTER)
+	_label(box, content, Rect2(62,y,222,25), 12, TEXT)
 
 func _show_perks(options: Array) -> void:
 	var box := _open_modal("perk", Rect2(28,143,304,350))
@@ -392,27 +419,64 @@ func _show_roster() -> void:
 	_render_roster()
 
 func _render_roster() -> void:
-	var box := _open_modal("roster", Rect2(28,99,304,422))
-	_label(box, "ĐỘI HÌNH", Rect2(20,12,190,30), 19, TEXT)
-	_button(box, "×", Rect2(244,7,44,44), _close_modal)
-	_label(box, "%d/3 đã chọn · Áp dụng lượt sau" % draft_roster.size(), Rect2(20,48,265,24), 13, SUB)
+	var box := _open_modal("roster", Rect2(20,65,320,510))
+	_label(box, "ĐỘI HÌNH", Rect2(16,12,192,30), 19, TEXT)
+	_button(box, "×", Rect2(260,7,44,44), _close_modal)
+	_label(box, "%d/3 đã chọn · Áp dụng lượt sau" % draft_roster.size(), Rect2(16,49,288,23), 13, SUB)
+	_label(box, "Chạm thẻ để chọn / mở · i xem kỹ năng", Rect2(16,73,288,22), 12, SUB)
 	for i in CLASS_NAMES.size():
 		var id: String = ProfileModel.CLASSES[i]
+		var info: Dictionary = BattleData.ALLIES[id]
 		var is_locked := not profile.is_class_unlocked(id)
 		var cost := int(ProfileModel.CLASS_COSTS[i])
 		var is_selected := id in draft_roster
-		var row := _button(box, "", Rect2(20,81 + i * 50,264,44), func() -> void: _toggle_class(id), is_selected)
+		var row := _button(box, "", Rect2(16,102 + i * 66,236,58), func() -> void: _toggle_class(id), is_selected)
+		row.name = "Select_" + id
 		row.disabled = is_locked and int(profile.data.coins) < cost
 		var image_box := Control.new()
-		_place(image_box, Rect2(9,5,34,34))
+		_place(image_box, Rect2(7,10,38,38))
 		image_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(image_box)
 		field.icon(id, image_box)
-		_label(row, CLASS_NAMES[i], Rect2(46,4,133,36), 14, INK if is_selected else (SUB if is_locked else TEXT))
-		var mark := "%d mảnh" % cost if is_locked else ("Đã chọn" if is_selected else "+")
-		_label(row, mark, Rect2(177,4,77,36), 14, INK if is_selected else (GOLD if is_locked else MINT), HORIZONTAL_ALIGNMENT_RIGHT)
-	var apply := _button(box, "Lưu đội hình", Rect2(20,352,264,48), _save_roster, true)
+		_label(row, CLASS_NAMES[i], Rect2(49,2,121,28), 15, INK if is_selected else TEXT)
+		var role := String(ROLE_NAMES[info.role])
+		_label(row, role, Rect2(49,28,116,24), 12, INK if is_selected else SUB)
+		var mark := "%d mảnh" % cost if is_locked else ("Đã chọn" if is_selected else "+ Chọn")
+		_label(row, mark, Rect2(164,11,64,35), 12, INK if is_selected else (GOLD if is_locked else MINT), HORIZONTAL_ALIGNMENT_RIGHT)
+		var detail_btn := _button(box, "i", Rect2(260,107 + i * 66,44,48), func() -> void: _show_role(id))
+		detail_btn.name = "Details_" + id
+		detail_btn.tooltip_text = "Kỹ năng và chỉ số " + CLASS_NAMES[i]
+	var apply := _button(box, "Lưu đội hình", Rect2(16,445,288,48), _save_roster, true)
 	apply.disabled = draft_roster.size() != 3
+
+func _show_role(id: String) -> void:
+	if not _may_open() or modal_kind != "roster":
+		return
+	var info: Dictionary = BattleData.ALLIES[id]
+	var role := String(info.role)
+	var index := ProfileModel.CLASSES.find(id)
+	var box := _open_modal("role", Rect2(28,134,304,372))
+	_label(box, "TẾ BÀO  /  CHI TIẾT", Rect2(16,11,204,26), 13, MINT)
+	_button(box, "×", Rect2(244,7,44,44), _render_roster)
+	var portrait_box := Control.new()
+	_place(portrait_box, Rect2(16,50,72,72))
+	portrait_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(portrait_box)
+	field.icon(id, portrait_box)
+	_label(box, CLASS_NAMES[index], Rect2(100,55,188,30), 20, TEXT)
+	_label(box, String(ROLE_NAMES[role]), Rect2(100,87,188,26), 14, GOLD)
+	_label(box, "KỸ NĂNG", Rect2(16,132,272,22), 12, MINT)
+	_label(box, String(ROLE_SKILLS[role]), Rect2(16,155,272,48), 13, TEXT)
+	_stat_card(box, "HP cơ bản", str(info.hp), Vector2(16,214))
+	_stat_card(box, "ATK cơ bản", str(info.damage), Vector2(156,214))
+	_stat_card(box, "Hồi đòn", "%.2f s" % (float(info.interval) / float(BattleModel.TICKS_PER_SECOND)), Vector2(16,266))
+	_stat_card(box, "Tầm đánh", "%d px" % int(info.range), Vector2(156,266))
+	_button(box, "Quay lại đội hình", Rect2(16,315,272,44), _render_roster, true)
+
+func _stat_card(box: Control, title: String, value: String, at: Vector2) -> void:
+	_color(box, Rect2(at,Vector2(132,45)), INK)
+	_label(box, title, Rect2(at + Vector2(8,2),Vector2(116,18)), 11, SUB)
+	_label(box, value, Rect2(at + Vector2(8,19),Vector2(116,24)), 16, MINT)
 
 func _toggle_class(id: String) -> void:
 	if not _may_open() or modal_kind != "roster":
@@ -470,30 +534,46 @@ func _buy_upgrade() -> void:
 func _show_tiers() -> void:
 	if not _may_open():
 		return
-	var box := _open_modal("tier", Rect2(28,143,304,324))
-	_label(box, "CHỌN ẢI", Rect2(20,13,190,32), 19, TEXT)
-	_button(box, "×", Rect2(244,7,44,44), _close_modal)
-	_label(box, "Tự chơi lại ải đã chọn.", Rect2(20,56,264,25), 13, SUB)
+	var box := _open_modal("tier", Rect2(20,84,320,472))
+	_label(box, "ẢI 01  /  MẠCH MÁU", Rect2(16,13,238,31), 19, TEXT)
+	_button(box, "×", Rect2(260,7,44,44), _close_modal)
+	_label(box, "Chọn độ khó cho lượt sau", Rect2(16,53,288,22), 14, SUB)
+	var current := "Chưa vào trận" if battle == null else "Đang chơi: " + _tier(run_tier)
+	_label(box, "%s · Lượt sau: %s" % [current, _tier(int(profile.data.chosen_tier))], Rect2(16,76,288,22), 13, MINT)
 	for i in 2:
 		var tier := i + 1
 		var selected := tier == int(profile.data.chosen_tier)
 		var unlocked := tier <= int(profile.data.tier)
-		var caption := "Ải " + _tier(tier)
-		if selected:
-			caption += "   ·   Đã chọn"
-		elif not unlocked:
-			caption += "   ·   Qua 10 đợt Ải I"
-		var btn := _button(box, caption, Rect2(20,95 + i * 60,264,48), func() -> void: _select_tier(tier), selected)
-		btn.disabled = not unlocked
-	_button(box, _preset_caption(), Rect2(20,215,264,44), func() -> void: _cycle_preset("tier"))
-	_label(box, "Đổi ải không làm mất trận hiện tại.", Rect2(20,275,264,25), 13, SUB)
+		var row := _button(box, "", Rect2(16,110 + i * 112,288,106), func() -> void: _select_tier(tier), selected)
+		row.name = "Tier%d" % tier
+		row.disabled = not unlocked
+		var fg := INK if selected else TEXT
+		var secondary := INK if selected else SUB
+		var reward_color := INK if selected else GOLD
+		var name_text := "ĐỘ KHÓ " + _tier(tier)
+		var mark := "Lượt sau" if selected else ("Đã mở" if unlocked else "Chưa mở")
+		_label(row, name_text, Rect2(12,7,150,25), 16, fg)
+		_label(row, mark, Rect2(174,7,102,25), 12, fg, HORIZONTAL_ALIGNMENT_RIGHT)
+		var clear_reward: int = profile.tier_clear_reward(tier)
+		var wave_reward := ProfileModel.TIER1_WAVE_REWARD if tier == 1 else ProfileModel.TIER2_WAVE_REWARD
+		_label(row, "%d mảnh / đợt · Boss cuối +%d" % [wave_reward, ProfileModel.BOSS_REWARD], Rect2(12,35,264,24), 13, secondary)
+		_label(row, "Thắng đủ 10 đợt: %d mảnh" % clear_reward, Rect2(12,59,264,23), 15, reward_color)
+		if tier == 2 and profile.first_clear_bonus_available(tier):
+			_label(row, "+%d mảnh lần đầu từ V0.2" % ProfileModel.TIER2_FIRST_CLEAR_BONUS, Rect2(12,81,264,19), 12, reward_color)
+		else:
+			var note := ("Đã mở độ khó II" if int(profile.data.tier) == 2 else "Mở độ khó II khi thắng") if tier == 1 else "Đã nhận thưởng lần đầu"
+			_label(row, note, Rect2(12,81,264,19), 12, secondary)
+	_button(box, _preset_caption(), Rect2(16,343,288,44), func() -> void: _cycle_preset("tier"))
+	_label(box, "Đổi độ khó không hủy trận.", Rect2(16,393,288,23), 13, SUB)
+	_label(box, "Thua ở II sẽ về I · Không tự lên độ khó.", Rect2(16,420,288,23), 13, SUB)
+	_label(box, "Nghỉ sau W1: 1 mảnh/10p · tối đa 4h", Rect2(16,445,288,19), 11, SUB)
 
 func _select_tier(tier: int) -> void:
 	if not _may_open():
 		return
 	if profile.choose_tier(tier, _wall()):
 		_close_modal()
-		_notice("Ải %s được chọn cho lượt sau" % _tier(tier))
+		_notice("Độ khó %s được chọn cho lượt sau" % _tier(tier))
 		_refresh_profile()
 	elif not profile.io_error.is_empty():
 		_stop(profile.io_error)

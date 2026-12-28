@@ -29,6 +29,17 @@ func _label_named(node: Node, value: String) -> Label:
 			return candidate
 	return null
 
+func _labels_fit(node: Node) -> bool:
+	for child in node.get_children():
+		if child is Label and child.is_visible_in_tree() and child.get_parent() is Control:
+			var bounds: Rect2 = child.get_parent().get_global_rect().grow(0.5)
+			if not bounds.encloses(child.get_global_rect()):
+				printerr("Layout overflow: ", child.text)
+				return false
+		if not _labels_fit(child):
+			return false
+	return true
+
 func _ready_for(main: Node, expected: Array) -> Dictionary:
 	for i in 5000:
 		main._process(0.05)
@@ -37,15 +48,44 @@ func _ready_for(main: Node, expected: Array) -> Dictionary:
 			return snap
 	return main.battle.snapshot()
 
+func _write_v1_returning_fixture() -> bool:
+	# Only run in a fresh XDG_DATA_HOME; never overwrite a real profile.
+	var path := "user://wbc-profile-v1.1.json"
+	if FileAccess.file_exists(path) or FileAccess.file_exists("user://wbc-profile-v1.0.json"):
+		return false
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return false
+	file.store_string(JSON.stringify({
+		"schema":1, "rev":1, "coins":13, "rank":2, "cleared":10, "tier":2,
+		"chosen_tier":2, "run":3, "run_tier":1, "paid_through":10, "class_mask":1,
+		"perk_preset":"defense", "wall":floori(Time.get_unix_time_from_system()),
+		"carry":0, "roster":["monocyte","lymphocyte","eosinophil"],
+	}))
+	file.close()
+	return true
+
 func _run() -> void:
 	var full := "--full" in OS.get_cmdline_user_args()
+	var returning := "--returning" in OS.get_cmdline_user_args()
+	if returning and not _write_v1_returning_fixture():
+		printerr("RETURNING TEST requires isolated empty XDG_DATA_HOME")
+		quit(1)
+		return
 	ProjectSettings.set_setting("wbc/production/wave_limit",10 if full else 3)
 	var scene_path: String = ProjectSettings.get_setting("application/run/main_scene")
 	var packed: PackedScene = load(scene_path)
 	var main := packed.instantiate()
 	root.add_child(main)
 	main.set_process(false)
-	if full:
+	_ok(_labels_fit(main.modal), "home labels contained within portrait panel")
+	_ok(_label_named(main,"ẢI 01  /  " + ("TRỞ LẠI" if returning else "BẮT ĐẦU")) != null, "onboarding marks stage and first/returning state correctly")
+	_ok(_label_named(main,"ĐỘ KHÓ " + ("II" if returning else "I")) != null, "home displays the actual saved difficulty")
+	_ok(_label_named(main,"Giữ lõi qua %d đợt%s" % [10 if full else 3, " · Boss cuối" if full else ""]) != null, "home goal matches actual configured waves")
+	if returning:
+		_ok(int(main.profile.data.coins) == 13 and int(main.profile.data.rank) == 2 and String(main.profile.data.perk_preset) == "defense", "V1 saved wallet, rank and preset restored")
+		_ok(main.profile.roster() == ["monocyte","lymphocyte","eosinophil"], "V1 saved roster restored")
+	elif full:
 		var preset := _button_named(main,"Tự chọn: Cân bằng")
 		_ok(preset != null, "preset available before Start")
 		if preset != null:
@@ -54,12 +94,54 @@ func _run() -> void:
 			_ok(String(main.profile.data.perk_preset) == "defense", "preset chosen and committed through actual UI")
 	var launch := _button_named(main,"Bắt đầu")
 	_ok(launch != null and launch.size.y >= 44, "main scene has touch-sized Start")
+	_ok(launch != null and absf(launch.get_global_rect().get_center().y - 441.0) < 0.1, "one-tap Start preserves validated portrait target")
 	if launch == null:
 		quit(1)
 		return
 	launch.pressed.emit()
 	_ok(main.battle != null and int(main.run_id) > 0, "Start begins actual battle and journaled run")
 	_ok(main.battle.snapshot().actors.size() == 3, "three allied actors in new battle")
+	_ok(main.modal_kind == "", "no additional tutorial modal after Start")
+	if returning:
+		_ok(int(main.battle.snapshot().tier) == 2 and int(main.profile.data.chosen_tier) == 2, "returning profile launches already-selected difficulty II without extra taps")
+		var kinds: Array = []
+		for actor in main.battle.snapshot().actors:
+			kinds.append(String(actor.kind))
+		_ok(kinds == ["monocyte","lymphocyte","eosinophil"], "returning saved roster used by actual battle")
+		print("WBC native returning-V1 UI: %d/%d PASS" % [checks-failures,checks])
+		root.remove_child(main)
+		main.queue_free()
+		quit(0 if failures == 0 else 1)
+		return
+
+	_button_named(main,"Đội hình").pressed.emit()
+	_ok(_labels_fit(main.modal), "roster labels remain within their cards")
+	var selected := main.find_child("Select_neutrophil",true,false) as Button
+	_ok(selected != null and selected.size.y >= 44, "icon-first roster with touch-size selection")
+	if selected != null:
+		selected.pressed.emit()
+	var detail := main.find_child("Details_basophil",true,false) as Button
+	_ok(detail != null and detail.size.x >= 44 and detail.size.y >= 44 and not detail.disabled, "locked class details remain readable without purchase")
+	if detail != null:
+		detail.pressed.emit()
+	_ok(main.modal_kind == "role" and _label_named(main,"151") != null and _label_named(main,"18") != null and _label_named(main,"1.10 s") != null and _label_named(main,"96 px") != null, "role popup shows canonical Basophil base stats")
+	_ok(_labels_fit(main.modal), "role skill/stats labels remain within portrait panel")
+	var back := _button_named(main,"Quay lại đội hình")
+	if back != null:
+		back.pressed.emit()
+	_ok(main.modal_kind == "roster" and main.draft_roster.size() == 2 and not ("neutrophil" in main.draft_roster), "detail back preserves draft without purchase or reset")
+	selected = main.find_child("Select_neutrophil",true,false) as Button
+	if selected != null:
+		selected.pressed.emit()
+	_button_named(main,"Lưu đội hình").pressed.emit()
+	_ok(main.modal_kind == "" and main.profile.roster() == ["monocyte","lymphocyte","neutrophil"], "actual three-slot roster selection saved without changing current run")
+
+	_button_named(main,"Ải").pressed.emit()
+	_ok(_labels_fit(main.modal), "tier and reward labels remain within their panels")
+	var tier2 := main.find_child("Tier2",true,false) as Button
+	_ok(tier2 != null and tier2.disabled and _label_named(main,"Thắng đủ 10 đợt: 35 mảnh") != null and _label_named(main,"+10 mảnh lần đầu từ V0.2") != null, "Tier II locked with honest base and one-time rewards")
+	_ok(_label_named(main,"Thắng đủ 10 đợt: 25 mảnh") != null, "Tier I base clear reward explicit")
+	_button_named(main,"×").pressed.emit()
 	var speed := _button_named(main,"×1")
 	speed.pressed.emit()
 	speed.pressed.emit()
@@ -73,6 +155,11 @@ func _run() -> void:
 	main.native_paused = false
 	main._process(10.0)
 	_ok(int(main.battle.snapshot().battle_tick) == tick, "resume skips accumulated frame delta")
+	for i in 5000:
+		main._process(0.05)
+		if int(main.profile.data.paid_through) >= 1:
+			break
+	_ok(int(main.profile.data.paid_through) == 1 and int(main.profile.data.coins) == 2 and main.modal_kind == "", "W1 clears and pays via actual gameplay with no forced tutorial")
 	if full:
 		var offered := _ready_for(main,["perk","result"])
 		_ok(offered.phase == "perk" and offered.perk_choices.size() == 3, "entrypoint renders three real perk choices")
@@ -114,6 +201,13 @@ func _run() -> void:
 	main._process(0.05)
 	_ok(int(main.run_id) == first_run + 1 and int(main.battle.snapshot().tier) == 1, "fresh same-tier replay after three seconds")
 	_ok(int(main.profile.data.coins) == (25 if full else 6), "replay does not duplicate old run rewards")
+	if full:
+		_button_named(main,"Ải").pressed.emit()
+		tier2 = main.find_child("Tier2",true,false) as Button
+		_ok(tier2 != null and not tier2.disabled, "clear unlocks difficulty II in the actual difficulty panel")
+		if tier2 != null:
+			tier2.pressed.emit()
+		_ok(int(main.battle.snapshot().tier) == 1 and int(main.profile.data.chosen_tier) == 2, "manual difficulty choice applies only next run")
 	print("WBC native entrypoint %s: %d/%d PASS" % ["S2" if full else "S1",checks-failures,checks])
 	root.remove_child(main)
 	main.queue_free()

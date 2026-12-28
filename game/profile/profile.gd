@@ -4,6 +4,10 @@ const VERSION := 1
 const COSTS := [20, 30, 45, 65, 90]
 const CLASS_COSTS := [0, 0, 0, 15, 30]
 const CLASSES := ["neutrophil", "monocyte", "lymphocyte", "eosinophil", "basophil"]
+const TIER1_WAVE_REWARD := 2
+const TIER2_WAVE_REWARD := 3
+const BOSS_REWARD := 5
+const TIER2_FIRST_CLEAR_BONUS := 10
 const OFFLINE_INTERVAL := 600
 const OFFLINE_CAP := 14400
 const PRESETS := ["balanced", "attack", "defense"]
@@ -46,6 +50,7 @@ func open(now: int, custom_path: String = DEFAULT_PATH) -> bool:
 		"schema": VERSION, "rev": 0, "coins": 0, "rank": 0, "cleared": 0,
 		"tier": 1, "chosen_tier": 1, "run": 0, "run_tier": 1, "paid_through": 0,
 		"class_mask": 0, "perk_preset": "balanced", "wall": maxi(0, now), "carry": 0, "roster": CLASSES.slice(0, 3),
+		"tier2_bonus_claimed": false,
 	}
 	return _commit(fresh)
 
@@ -59,11 +64,31 @@ func begin_run(tier: int, now: int) -> int:
 	_stamp(next, now)
 	return int(next.run) if _commit(next) else 0
 
+## Regular payout, excluding the one-time Tier II completion bonus.
+func tier_clear_reward(tier: int) -> int:
+	match tier:
+		1:
+			return TIER1_WAVE_REWARD * 10 + BOSS_REWARD
+		2:
+			return TIER2_WAVE_REWARD * 10 + BOSS_REWARD
+		_:
+			return 0
+
+## This is a preview of the one-time bonus, not permission to start Tier II.
+func first_clear_bonus_available(tier: int) -> bool:
+	return tier == 2 and not bool(data.get("tier2_bonus_claimed", false))
+
 func credit_wave(run: int, wave: int, now: int) -> int:
 	if run <= 0 or run != int(data.run) or wave != int(data.paid_through) + 1 or wave > 10:
 		return 0
 	var next := data.duplicate(true)
-	var reward := 7 if wave == 10 else 2
+	# The receipt's run tier, never the next chosen tier, determines payout.
+	var reward := TIER2_WAVE_REWARD if int(next.run_tier) == 2 else TIER1_WAVE_REWARD
+	if wave == 10:
+		reward += BOSS_REWARD
+		if int(next.run_tier) == 2 and not bool(next.tier2_bonus_claimed):
+			reward += TIER2_FIRST_CLEAR_BONUS
+			next.tier2_bonus_claimed = true
 	next.paid_through = wave
 	next.coins = int(next.coins) + reward
 	next.cleared = int(next.cleared) + 1
@@ -194,6 +219,12 @@ func _parse(raw: String) -> Dictionary:
 	state.perk_preset = state.get("perk_preset", "balanced")
 	if state.perk_preset not in PRESETS:
 		return {}
+	# Legacy schema-1 records have no receipt for the new bonus. Preserve all
+	# progress; initialize only the new flag, without inferring a retroactive win.
+	var bonus_claimed: Variant = state.get("tier2_bonus_claimed", false)
+	if not bonus_claimed is bool:
+		return {}
+	state.tier2_bonus_claimed = bonus_claimed
 	for key in ["schema", "rev", "coins", "rank", "cleared", "tier", "chosen_tier", "run", "run_tier", "paid_through", "class_mask", "wall", "carry"]:
 		var v: Variant = state.get(key)
 		if not (v is int or v is float) or not is_finite(float(v)) or float(v) < 0 or float(v) >= 9007199254740992.0 or floorf(float(v)) != float(v):
