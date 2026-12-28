@@ -1,0 +1,66 @@
+{
+  "source_runtime_sha": "a9214183d4df08011a263acb4c3e995c96a2c04f",
+  "remote_repo_snapshot": "5dada3f90fba3eb042344e87c1ea12f2f59ce2b0",
+  "transform_source_sha": "96ae7b4dac604199b677c635f885936a59c87b95",
+  "test_only": false,
+  "delivery_only": "versioned same-origin lossless original WASM/PCK and SHA-guarded sparse GL bridge",
+  "source_bridge_sha256": "c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16",
+  "patched_bridge_sha256": "b9a43d4bb41c8e5a69abd17e3a8e86dc8b99f9b66cfa7a6f9ff5fb8e7a33fafe",
+  "decoded_wasm_sha256": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+  "pck_sha256": "abd107e57428aaa2c5f28bbb114410e0ccf339bf8d39d5a5ae08e02601856791",
+  "slug": "a921418-gl-b9a43d4",
+  "files": {
+    "SHA256SUMS.txt": {
+      "bytes": 568,
+      "sha256": "f04c56f92f1b9ef80fd4de25de9f14f9cbaddc69dc141b86de7c33ba9086746a"
+    },
+    "SOURCE_SHA.txt": {
+      "bytes": 41,
+      "sha256": "d5d7ece40a1142c9515277f0b4b0af29986ad6914f958dc36926b393350a2640"
+    },
+    "TRANSFORM_SOURCE_SHA.txt": {
+      "bytes": 41,
+      "sha256": "1513476d69af8f827376f0b2ed6506f17357ae476ee8cf75f6542cfd276e0eb4"
+    },
+    "WEB_MEMORY_PATCH.json": {
+      "bytes": 1778,
+      "sha256": "8819d763072a82d952daed3e5583e0a448272cacc503f034d62f1286f4480cb5"
+    },
+    "index-a921418-gl-b9a43d4.audio.position.worklet.js": {
+      "bytes": 2968,
+      "sha256": "9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9"
+    },
+    "index-a921418-gl-b9a43d4.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "index-a921418-gl-b9a43d4.js": {
+      "bytes": 286355,
+      "sha256": "b9a43d4bb41c8e5a69abd17e3a8e86dc8b99f9b66cfa7a6f9ff5fb8e7a33fafe"
+    },
+    "index-a921418-gl-b9a43d4.wasm.gz": {
+      "bytes": 9519862,
+      "sha256": "d42f57521b09fb4eec28a1775c11d2814e7d1d909312d5e5a3e0a1c4a53c3c56"
+    },
+    "index.html": {
+      "bytes": 10714,
+      "sha256": "644964bf7b5cf29022154e34a13a9625e12f86623c502362719c49889a744828"
+    },
+    "index.pck": {
+      "bytes": 327252,
+      "sha256": "abd107e57428aaa2c5f28bbb114410e0ccf339bf8d39d5a5ae08e02601856791"
+    },
+    "index.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "wbc-wasm-sw-a921418-gl-b9a43d4-r2.js": {
+      "bytes": 2448,
+      "sha256": "26b27d5abf646f2fd1c34fb40e9023d876f06f1c14eab653996ccda29e353a69"
+    },
+    "wiki.html": {
+      "bytes": 2217048,
+      "sha256": "8fbccb7d395833f4048ded223c026177b45c42f97cf965faa1b054deedffc462"
+    }
+  }
+}

@@ -1,0 +1,544 @@
+{
+  "transform_source_sha": "96ae7b4dac604199b677c635f885936a59c87b95",
+  "runtime_source_sha": "a9214183d4df08011a263acb4c3e995c96a2c04f",
+  "artifact_sha256": {
+    "WEB_MEMORY_PATCH.json": "8819d763072a82d952daed3e5583e0a448272cacc503f034d62f1286f4480cb5",
+    "index.audio.position.worklet.js": "9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9",
+    "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+    "index.png": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+    "index.pck": "abd107e57428aaa2c5f28bbb114410e0ccf339bf8d39d5a5ae08e02601856791",
+    "index.wasm": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+    "index.js": "b9a43d4bb41c8e5a69abd17e3a8e86dc8b99f9b66cfa7a6f9ff5fb8e7a33fafe",
+    "index.html": "b984887c6419e3ef465c33a2109b62f6401bb84a5680a43924c41c0e0da70f7b"
+  },
+  "scope": "actual Chrome for Testing 159 headless SwiftShader WebGL2, 390\u00d7844 DPR3 touch-shaped Stage02I rank1 balanced; one actual Start, no subsequent controls/writes; one uninterrupted visible literal-hour process; periodic read-only CDP receipts, matched W1 forced GC/heap and final arbitrary-phase heap",
+  "process_exit_code": 0,
+  "target_seconds": 3600,
+  "actual_seconds": 3600.406,
+  "complete": true,
+  "full_wins": 6,
+  "paid_waves": 64,
+  "end_receipt": {
+    "carry": 4,
+    "chosen_stage": "stage02",
+    "chosen_tier": 1,
+    "class_mask": 0,
+    "cleared": 74,
+    "coins": 237,
+    "paid_through": 4,
+    "perk_preset": "balanced",
+    "rank": 1,
+    "rev": 464,
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "run": 8,
+    "run_stage": "stage02",
+    "run_tier": 1,
+    "schema": 1,
+    "stage2_bonus_mask": 1,
+    "stage2_tier": 2,
+    "tier": 2,
+    "tier2_bonus_claimed": false,
+    "wall": 1798464935
+  },
+  "win_receipts": [
+    {
+      "elapsed_s": 567.787,
+      "run": 2,
+      "wave": 10,
+      "coins": 50,
+      "cleared": 20,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 1133.886,
+      "run": 3,
+      "wave": 10,
+      "coins": 85,
+      "cleared": 30,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 1697.275,
+      "run": 4,
+      "wave": 10,
+      "coins": 120,
+      "cleared": 40,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 2260.563,
+      "run": 5,
+      "wave": 10,
+      "coins": 155,
+      "cleared": 50,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 2825.117,
+      "run": 6,
+      "wave": 10,
+      "coins": 190,
+      "cleared": 60,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    },
+    {
+      "elapsed_s": 3389.691,
+      "run": 7,
+      "wave": 10,
+      "coins": 225,
+      "cleared": 70,
+      "stage2_bonus_mask": 1,
+      "stage2_tier": 2,
+      "chosen_stage": "stage02",
+      "chosen_tier": 1,
+      "run_stage": "stage02",
+      "run_tier": 1
+    }
+  ],
+  "last_receipt_event": {
+    "elapsed_s": 3593.274,
+    "run": 8,
+    "wave": 4,
+    "coins": 237,
+    "cleared": 74,
+    "stage2_bonus_mask": 1,
+    "stage2_tier": 2,
+    "chosen_stage": "stage02",
+    "chosen_tier": 1,
+    "run_stage": "stage02",
+    "run_tier": 1
+  },
+  "errors": [],
+  "violations": [],
+  "unsupported": [],
+  "minute_samples": 60,
+  "hidden_minute_samples": 0,
+  "profile_bytes_min_max": [
+    345,
+    348
+  ],
+  "raw_JS_min_max_last_bytes": [
+    8980616,
+    12763672,
+    9240992
+  ],
+  "matched_and_final_checkpoint": [
+    {
+      "label": "ready_home",
+      "elapsed_s": null,
+      "coins": 5,
+      "paid_through": 10,
+      "post_gc_JS_bytes": 8008956,
+      "wasm_capacity_bytes": 58064896,
+      "dom": {
+        "documents": 1,
+        "nodes": 40,
+        "jsEventListeners": 52
+      },
+      "renderer_pss_KiB": 204962,
+      "software_gpu_process_pss_KiB": 131467,
+      "gl_counter": null,
+      "gl_hot_live_ranges_extra": null
+    },
+    {
+      "label": "run_2_start",
+      "elapsed_s": 0.287,
+      "coins": 5,
+      "paid_through": 0,
+      "post_gc_JS_bytes": 8751724,
+      "wasm_capacity_bytes": 58064896,
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "renderer_pss_KiB": 232211,
+      "software_gpu_process_pss_KiB": 149658,
+      "gl_counter": 2117,
+      "gl_hot_live_ranges_extra": {
+        "buffers": [
+          51,
+          1,
+          0
+        ],
+        "vaos": [
+          20,
+          1,
+          0
+        ],
+        "syncs": [
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "label": "run_3_start",
+      "elapsed_s": 571.297,
+      "coins": 50,
+      "paid_through": 0,
+      "post_gc_JS_bytes": 8750128,
+      "wasm_capacity_bytes": 58064896,
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "renderer_pss_KiB": 196408,
+      "software_gpu_process_pss_KiB": 155701,
+      "gl_counter": 126729,
+      "gl_hot_live_ranges_extra": {
+        "buffers": [
+          53,
+          1,
+          0
+        ],
+        "vaos": [
+          21,
+          1,
+          0
+        ],
+        "syncs": [
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "label": "run_4_start",
+      "elapsed_s": 1136.397,
+      "coins": 85,
+      "paid_through": 0,
+      "post_gc_JS_bytes": 8770660,
+      "wasm_capacity_bytes": 69730304,
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "renderer_pss_KiB": 243099,
+      "software_gpu_process_pss_KiB": 166856,
+      "gl_counter": 371612,
+      "gl_hot_live_ranges_extra": {
+        "buffers": [
+          53,
+          1,
+          0
+        ],
+        "vaos": [
+          21,
+          1,
+          0
+        ],
+        "syncs": [
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "label": "run_5_start",
+      "elapsed_s": 1700.223,
+      "coins": 120,
+      "paid_through": 0,
+      "post_gc_JS_bytes": 8785480,
+      "wasm_capacity_bytes": 69730304,
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "renderer_pss_KiB": 229246,
+      "software_gpu_process_pss_KiB": 158006,
+      "gl_counter": 685892,
+      "gl_hot_live_ranges_extra": {
+        "buffers": [
+          53,
+          1,
+          0
+        ],
+        "vaos": [
+          21,
+          1,
+          0
+        ],
+        "syncs": [
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "label": "run_6_start",
+      "elapsed_s": 2263.837,
+      "coins": 155,
+      "paid_through": 0,
+      "post_gc_JS_bytes": 8785772,
+      "wasm_capacity_bytes": 83689472,
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "renderer_pss_KiB": 218108,
+      "software_gpu_process_pss_KiB": 158452,
+      "gl_counter": 1017600,
+      "gl_hot_live_ranges_extra": {
+        "buffers": [
+          53,
+          1,
+          0
+        ],
+        "vaos": [
+          21,
+          1,
+          0
+        ],
+        "syncs": [
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "label": "run_7_start",
+      "elapsed_s": 2828.405,
+      "coins": 190,
+      "paid_through": 0,
+      "post_gc_JS_bytes": 8781168,
+      "wasm_capacity_bytes": 83689472,
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "renderer_pss_KiB": 237487,
+      "software_gpu_process_pss_KiB": 158622,
+      "gl_counter": 1351834,
+      "gl_hot_live_ranges_extra": {
+        "buffers": [
+          53,
+          1,
+          0
+        ],
+        "vaos": [
+          21,
+          1,
+          0
+        ],
+        "syncs": [
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "label": "run_8_start",
+      "elapsed_s": 3392.938,
+      "coins": 225,
+      "paid_through": 0,
+      "post_gc_JS_bytes": 8786972,
+      "wasm_capacity_bytes": 100466688,
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "renderer_pss_KiB": 233727,
+      "software_gpu_process_pss_KiB": 157902,
+      "gl_counter": 1643224,
+      "gl_hot_live_ranges_extra": {
+        "buffers": [
+          53,
+          1,
+          0
+        ],
+        "vaos": [
+          21,
+          1,
+          0
+        ],
+        "syncs": [
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "label": "soak_end",
+      "elapsed_s": 3600.406,
+      "coins": 237,
+      "paid_through": 4,
+      "post_gc_JS_bytes": 8776008,
+      "wasm_capacity_bytes": 100466688,
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 65
+      },
+      "renderer_pss_KiB": 244779,
+      "software_gpu_process_pss_KiB": 157824,
+      "gl_counter": 1738077,
+      "gl_hot_live_ranges_extra": {
+        "buffers": [
+          49,
+          1,
+          0
+        ],
+        "vaos": [
+          19,
+          1,
+          0
+        ],
+        "syncs": [
+          4,
+          1,
+          0
+        ]
+      }
+    }
+  ],
+  "heap_snapshots": [
+    {
+      "file": "heap-run_2_start.heapsnapshot",
+      "sha256": "75216735a461e15f490137ea0bcbaf988eefbe137e550459753fa355a3ac5fd2",
+      "same_GL_owner_id": 333681,
+      "GL_counter": 1472,
+      "all12_entries_map_backing_bytes": 19504,
+      "hot_map_backing_bytes": {
+        "buffers": 1812,
+        "vaos": 468,
+        "syncs": 132
+      },
+      "active_range_counts": {
+        "buffers": 1,
+        "programs": 1,
+        "framebuffers": 1,
+        "renderbuffers": 0,
+        "textures": 1,
+        "shaders": 1,
+        "vaos": 1,
+        "contexts": 1,
+        "queries": 1,
+        "samplers": 0,
+        "transformFeedbacks": 0,
+        "syncs": 1
+      }
+    },
+    {
+      "file": "heap-run_5_start.heapsnapshot",
+      "sha256": "9823870c7b384ce87a26b588155579a452a4a6e18ac0af751ecd9967847d19ca",
+      "same_GL_owner_id": 333681,
+      "GL_counter": 685316,
+      "all12_entries_map_backing_bytes": 19504,
+      "hot_map_backing_bytes": {
+        "buffers": 1812,
+        "vaos": 468,
+        "syncs": 132
+      },
+      "active_range_counts": {
+        "buffers": 1,
+        "programs": 1,
+        "framebuffers": 1,
+        "renderbuffers": 0,
+        "textures": 1,
+        "shaders": 1,
+        "vaos": 1,
+        "contexts": 1,
+        "queries": 1,
+        "samplers": 0,
+        "transformFeedbacks": 0,
+        "syncs": 1
+      }
+    },
+    {
+      "file": "heap-run_8_start.heapsnapshot",
+      "sha256": "05e828164ae885d1ef37aac726cc90288d7685a2688de453065a7054b167ee18",
+      "same_GL_owner_id": 333681,
+      "GL_counter": 1642574,
+      "all12_entries_map_backing_bytes": 19952,
+      "hot_map_backing_bytes": {
+        "buffers": 1812,
+        "vaos": 916,
+        "syncs": 132
+      },
+      "active_range_counts": {
+        "buffers": 1,
+        "programs": 1,
+        "framebuffers": 1,
+        "renderbuffers": 0,
+        "textures": 1,
+        "shaders": 1,
+        "vaos": 1,
+        "contexts": 1,
+        "queries": 1,
+        "samplers": 0,
+        "transformFeedbacks": 0,
+        "syncs": 1
+      }
+    },
+    {
+      "file": "heap-soak_end.heapsnapshot",
+      "sha256": "0f5ce3d21a4314f793831c9e5bb0e588d3a6a37ea71e49f3b08056e5ab6663c4",
+      "same_GL_owner_id": 333681,
+      "GL_counter": 1737805,
+      "all12_entries_map_backing_bytes": 19504,
+      "hot_map_backing_bytes": {
+        "buffers": 1812,
+        "vaos": 468,
+        "syncs": 132
+      },
+      "active_range_counts": {
+        "buffers": 1,
+        "programs": 1,
+        "framebuffers": 1,
+        "renderbuffers": 0,
+        "textures": 1,
+        "shaders": 1,
+        "vaos": 1,
+        "contexts": 1,
+        "queries": 1,
+        "samplers": 0,
+        "transformFeedbacks": 0,
+        "syncs": 1
+      }
+    }
+  ],
+  "conclusion": "Targeted Emscripten dense GL table retention scoped PASS through a literal hour; observed bounded Map backing and stable post-GC JS. Separate WASM linear-memory capacity growth remains un-attributed, not proven live heap leak; no general leak-free certification, physical hardware/browser lifecycle NOT_RUN."
+}

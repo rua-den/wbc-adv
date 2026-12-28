@@ -1,0 +1,4386 @@
+[
+  {
+    "file": "heap-run_2_start.heapsnapshot",
+    "sha256": "75216735a461e15f490137ea0bcbaf988eefbe137e550459753fa355a3ac5fd2",
+    "heap_node_count": 187920,
+    "heap_edge_count": 753052,
+    "gl": {
+      "owner": {
+        "type": "object",
+        "name": "Object",
+        "id": 333681,
+        "self_bytes": 140,
+        "edge_count": 36
+      },
+      "counter": 1472,
+      "tables": {
+        "buffers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335013,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1471,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335063,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 297003,
+                "self_bytes": 1812,
+                "edge_count": 54,
+                "outgoing_by_kind": {
+                  "native:WebGLBuffer": 53,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335067,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335069,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335065,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 226965,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 226967,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285465,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "programs": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335015,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 948,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335075,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 271913,
+                "self_bytes": 468,
+                "edge_count": 22,
+                "outgoing_by_kind": {
+                  "native:WebGLProgram": 21,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335079,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335081,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335077,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 226969,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 226971,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285463,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "framebuffers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335017,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1015,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335083,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335089,
+                "self_bytes": 132,
+                "edge_count": 5,
+                "outgoing_by_kind": {
+                  "native:WebGLFramebuffer": 4,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335087,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335091,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335085,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 295867,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 295869,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 296549,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "renderbuffers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335019,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 0,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335093,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335099,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335097,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335101,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335095,
+            "self_bytes": 16,
+            "edge_count": 2,
+            "backings": [],
+            "element_edges": 0,
+            "range_pairs": []
+          }
+        },
+        "textures": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335021,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1017,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335103,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 321141,
+                "self_bytes": 916,
+                "edge_count": 39,
+                "outgoing_by_kind": {
+                  "native:WebGLTexture": 38,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335107,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335109,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335105,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224533,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224535,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285461,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "shaders": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335023,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 950,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335115,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 271923,
+                "self_bytes": 916,
+                "edge_count": 43,
+                "outgoing_by_kind": {
+                  "native:WebGLShader": 42,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335119,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335121,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335117,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224537,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224539,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285459,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "vaos": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335025,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1470,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335127,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335133,
+                "self_bytes": 468,
+                "edge_count": 22,
+                "outgoing_by_kind": {
+                  "native:WebGLVertexArrayObject": 21,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335131,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335135,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335129,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224343,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224345,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285457,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "contexts": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335027,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 2,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335137,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335143,
+                "self_bytes": 76,
+                "edge_count": 2,
+                "outgoing_by_kind": {
+                  "object:Object": 1,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335141,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335145,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335139,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 216583,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 216585,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285455,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "queries": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335029,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 770,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335147,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 332073,
+                "self_bytes": 14356,
+                "edge_count": 769,
+                "outgoing_by_kind": {
+                  "native:WebGLQuery": 768,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335151,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335153,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335149,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 216033,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 216035,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285453,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "samplers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335031,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 0,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335155,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335161,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335159,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335163,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335157,
+            "self_bytes": 16,
+            "edge_count": 2,
+            "backings": [],
+            "element_edges": 0,
+            "range_pairs": []
+          }
+        },
+        "transformFeedbacks": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335033,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 0,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335165,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335171,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335169,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335173,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335167,
+            "self_bytes": 16,
+            "edge_count": 2,
+            "backings": [],
+            "element_edges": 0,
+            "range_pairs": []
+          }
+        },
+        "syncs": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335035,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1472,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335175,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 215977,
+                "self_bytes": 132,
+                "edge_count": 5,
+                "outgoing_by_kind": {
+                  "native:WebGLSync": 4,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335179,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335181,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335177,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224263,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224265,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285451,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "native_WebGL_classes": {
+        "WebGLSync": 4,
+        "WebGLQuery": 768,
+        "WebGLTexture": 39,
+        "WebGLVertexArrayObject": 23,
+        "WebGLShader": 44,
+        "WebGL2RenderingContext": 1,
+        "WebGLFramebuffer": 5,
+        "WebGLRenderbuffer": 1,
+        "WebGLBuffer": 54,
+        "WebGLProgram": 22,
+        "WebGLMultiDraw": 1,
+        "WebGLPolygonMode": 1,
+        "WebGLUniformLocation": 90,
+        "WebGLClipCullDistance": 1,
+        "WebGLCompressedTextureASTC": 1,
+        "WebGLCompressedTextureETC": 1,
+        "WebGLCompressedTextureETC1": 1,
+        "WebGLCompressedTextureS3TC": 1,
+        "WebGLCompressedTextureS3TCsRGB": 1,
+        "WebGLAttachment": 1,
+        "WebGLTextureAttachment": 6,
+        "WebGLTransformFeedback": 1
+      },
+      "self_bytes_by_type": {
+        "synthetic": 0,
+        "native": 106064807,
+        "string": 915988,
+        "object shape": 318348,
+        "code": 836976,
+        "array": 3661648,
+        "number": 2472,
+        "symbol": 144,
+        "concatenated string": 15320,
+        "object": 134808,
+        "closure": 152296
+      }
+    }
+  },
+  {
+    "file": "heap-run_5_start.heapsnapshot",
+    "sha256": "9823870c7b384ce87a26b588155579a452a4a6e18ac0af751ecd9967847d19ca",
+    "heap_node_count": 186864,
+    "heap_edge_count": 748478,
+    "gl": {
+      "owner": {
+        "type": "object",
+        "name": "Object",
+        "id": 333681,
+        "self_bytes": 140,
+        "edge_count": 36
+      },
+      "counter": 685316,
+      "tables": {
+        "buffers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335013,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 685314,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335063,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 371139,
+                "self_bytes": 1812,
+                "edge_count": 54,
+                "outgoing_by_kind": {
+                  "native:WebGLBuffer": 53,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335067,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335069,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335065,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 226965,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 226967,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285465,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "programs": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335015,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 948,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335075,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 271913,
+                "self_bytes": 468,
+                "edge_count": 22,
+                "outgoing_by_kind": {
+                  "native:WebGLProgram": 21,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335079,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335081,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335077,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 226969,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 226971,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285463,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "framebuffers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335017,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1015,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335083,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335089,
+                "self_bytes": 132,
+                "edge_count": 5,
+                "outgoing_by_kind": {
+                  "native:WebGLFramebuffer": 4,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335087,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335091,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335085,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 295867,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 295869,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 296549,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "renderbuffers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335019,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 0,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335093,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335099,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335097,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335101,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335095,
+            "self_bytes": 16,
+            "edge_count": 2,
+            "backings": [],
+            "element_edges": 0,
+            "range_pairs": []
+          }
+        },
+        "textures": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335021,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1017,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335103,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 321141,
+                "self_bytes": 916,
+                "edge_count": 39,
+                "outgoing_by_kind": {
+                  "native:WebGLTexture": 38,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335107,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335109,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335105,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224533,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224535,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285461,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "shaders": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335023,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 950,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335115,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 271923,
+                "self_bytes": 916,
+                "edge_count": 43,
+                "outgoing_by_kind": {
+                  "native:WebGLShader": 42,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335119,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335121,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335117,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224537,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224539,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285459,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "vaos": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335025,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 685313,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335127,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 382509,
+                "self_bytes": 468,
+                "edge_count": 22,
+                "outgoing_by_kind": {
+                  "native:WebGLVertexArrayObject": 21,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335131,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335135,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335129,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224343,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224345,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285457,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "contexts": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335027,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 2,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335137,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335143,
+                "self_bytes": 76,
+                "edge_count": 2,
+                "outgoing_by_kind": {
+                  "object:Object": 1,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335141,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335145,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335139,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 216583,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 216585,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285455,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "queries": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335029,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 770,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335147,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 332073,
+                "self_bytes": 14356,
+                "edge_count": 769,
+                "outgoing_by_kind": {
+                  "native:WebGLQuery": 768,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335151,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335153,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335149,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 216033,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 216035,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285453,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "samplers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335031,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 0,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335155,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335161,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335159,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335163,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335157,
+            "self_bytes": 16,
+            "edge_count": 2,
+            "backings": [],
+            "element_edges": 0,
+            "range_pairs": []
+          }
+        },
+        "transformFeedbacks": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335033,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 0,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335165,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335171,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335169,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335173,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335167,
+            "self_bytes": 16,
+            "edge_count": 2,
+            "backings": [],
+            "element_edges": 0,
+            "range_pairs": []
+          }
+        },
+        "syncs": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335035,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 685316,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335175,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 382515,
+                "self_bytes": 132,
+                "edge_count": 5,
+                "outgoing_by_kind": {
+                  "native:WebGLSync": 4,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335179,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335181,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335177,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224263,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224265,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285451,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "native_WebGL_classes": {
+        "WebGLTexture": 39,
+        "WebGLBuffer": 54,
+        "WebGLFramebuffer": 5,
+        "WebGLProgram": 22,
+        "WebGLShader": 44,
+        "WebGLUniformLocation": 90,
+        "WebGL2RenderingContext": 1,
+        "WebGLQuery": 768,
+        "WebGLVertexArrayObject": 23,
+        "WebGLRenderbuffer": 1,
+        "WebGLMultiDraw": 1,
+        "WebGLPolygonMode": 1,
+        "WebGLSync": 4,
+        "WebGLClipCullDistance": 1,
+        "WebGLCompressedTextureASTC": 1,
+        "WebGLCompressedTextureETC": 1,
+        "WebGLCompressedTextureETC1": 1,
+        "WebGLCompressedTextureS3TC": 1,
+        "WebGLCompressedTextureS3TCsRGB": 1,
+        "WebGLAttachment": 1,
+        "WebGLTextureAttachment": 6,
+        "WebGLTransformFeedback": 1
+      },
+      "self_bytes_by_type": {
+        "synthetic": 0,
+        "native": 118234792,
+        "string": 908580,
+        "object shape": 318648,
+        "code": 846428,
+        "array": 3662604,
+        "number": 2424,
+        "symbol": 144,
+        "concatenated string": 14400,
+        "object": 134788,
+        "closure": 152296
+      }
+    }
+  },
+  {
+    "file": "heap-run_8_start.heapsnapshot",
+    "sha256": "05e828164ae885d1ef37aac726cc90288d7685a2688de453065a7054b167ee18",
+    "heap_node_count": 186914,
+    "heap_edge_count": 748636,
+    "gl": {
+      "owner": {
+        "type": "object",
+        "name": "Object",
+        "id": 333681,
+        "self_bytes": 140,
+        "edge_count": 36
+      },
+      "counter": 1642574,
+      "tables": {
+        "buffers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335013,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1642571,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335063,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 421997,
+                "self_bytes": 1812,
+                "edge_count": 54,
+                "outgoing_by_kind": {
+                  "native:WebGLBuffer": 53,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335067,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335069,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335065,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 226965,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 226967,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285465,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "programs": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335015,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 948,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335075,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 271913,
+                "self_bytes": 468,
+                "edge_count": 22,
+                "outgoing_by_kind": {
+                  "native:WebGLProgram": 21,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335079,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335081,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335077,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 226969,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 226971,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285463,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "framebuffers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335017,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1015,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335083,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335089,
+                "self_bytes": 132,
+                "edge_count": 5,
+                "outgoing_by_kind": {
+                  "native:WebGLFramebuffer": 4,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335087,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335091,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335085,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 295867,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 295869,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 296549,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "renderbuffers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335019,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 0,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335093,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335099,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335097,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335101,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335095,
+            "self_bytes": 16,
+            "edge_count": 2,
+            "backings": [],
+            "element_edges": 0,
+            "range_pairs": []
+          }
+        },
+        "textures": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335021,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1017,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335103,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 321141,
+                "self_bytes": 916,
+                "edge_count": 39,
+                "outgoing_by_kind": {
+                  "native:WebGLTexture": 38,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335107,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335109,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335105,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224533,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224535,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285461,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "shaders": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335023,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 950,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335115,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 271923,
+                "self_bytes": 916,
+                "edge_count": 43,
+                "outgoing_by_kind": {
+                  "native:WebGLShader": 42,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335119,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335121,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335117,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224537,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224539,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285459,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "vaos": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335025,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1642570,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335127,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 408091,
+                "self_bytes": 916,
+                "edge_count": 22,
+                "outgoing_by_kind": {
+                  "native:WebGLVertexArrayObject": 21,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335131,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335135,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335129,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224343,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224345,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285457,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "contexts": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335027,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 2,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335137,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335143,
+                "self_bytes": 76,
+                "edge_count": 2,
+                "outgoing_by_kind": {
+                  "object:Object": 1,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335141,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335145,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335139,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 216583,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 216585,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285455,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "queries": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335029,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 770,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335147,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 332073,
+                "self_bytes": 14356,
+                "edge_count": 769,
+                "outgoing_by_kind": {
+                  "native:WebGLQuery": 768,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335151,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335153,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335149,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 216033,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 216035,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285453,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "samplers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335031,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 0,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335155,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335161,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335159,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335163,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335157,
+            "self_bytes": 16,
+            "edge_count": 2,
+            "backings": [],
+            "element_edges": 0,
+            "range_pairs": []
+          }
+        },
+        "transformFeedbacks": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335033,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 0,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335165,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335171,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335169,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335173,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335167,
+            "self_bytes": 16,
+            "edge_count": 2,
+            "backings": [],
+            "element_edges": 0,
+            "range_pairs": []
+          }
+        },
+        "syncs": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335035,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1642574,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335175,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 408113,
+                "self_bytes": 132,
+                "edge_count": 5,
+                "outgoing_by_kind": {
+                  "native:WebGLSync": 4,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335179,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335181,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335177,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224263,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224265,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285451,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "native_WebGL_classes": {
+        "WebGLBuffer": 54,
+        "WebGLTexture": 39,
+        "WebGLFramebuffer": 5,
+        "WebGLProgram": 22,
+        "WebGLShader": 44,
+        "WebGLUniformLocation": 90,
+        "WebGLQuery": 768,
+        "WebGLVertexArrayObject": 23,
+        "WebGLRenderbuffer": 1,
+        "WebGLMultiDraw": 1,
+        "WebGLPolygonMode": 1,
+        "WebGLSync": 4,
+        "WebGL2RenderingContext": 1,
+        "WebGLClipCullDistance": 1,
+        "WebGLCompressedTextureASTC": 1,
+        "WebGLCompressedTextureETC": 1,
+        "WebGLCompressedTextureETC1": 1,
+        "WebGLCompressedTextureS3TC": 1,
+        "WebGLCompressedTextureS3TCsRGB": 1,
+        "WebGLAttachment": 1,
+        "WebGLTextureAttachment": 6,
+        "WebGLTransformFeedback": 1
+      },
+      "self_bytes_by_type": {
+        "synthetic": 0,
+        "native": 149004931,
+        "string": 908580,
+        "object shape": 318648,
+        "code": 850056,
+        "array": 3664036,
+        "number": 2448,
+        "symbol": 144,
+        "concatenated string": 14400,
+        "object": 134788,
+        "closure": 152296
+      }
+    }
+  },
+  {
+    "file": "heap-soak_end.heapsnapshot",
+    "sha256": "0f5ce3d21a4314f793831c9e5bb0e588d3a6a37ea71e49f3b08056e5ab6663c4",
+    "heap_node_count": 186850,
+    "heap_edge_count": 748398,
+    "gl": {
+      "owner": {
+        "type": "object",
+        "name": "Object",
+        "id": 333681,
+        "self_bytes": 140,
+        "edge_count": 36
+      },
+      "counter": 1737805,
+      "tables": {
+        "buffers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335013,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1737803,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335063,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 448061,
+                "self_bytes": 1812,
+                "edge_count": 50,
+                "outgoing_by_kind": {
+                  "native:WebGLBuffer": 49,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335067,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335069,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335065,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 226965,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 226967,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285465,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "programs": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335015,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 948,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335075,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 271913,
+                "self_bytes": 468,
+                "edge_count": 22,
+                "outgoing_by_kind": {
+                  "native:WebGLProgram": 21,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335079,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335081,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335077,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 226969,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 226971,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285463,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "framebuffers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335017,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1015,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335083,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335089,
+                "self_bytes": 132,
+                "edge_count": 5,
+                "outgoing_by_kind": {
+                  "native:WebGLFramebuffer": 4,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335087,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335091,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335085,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 295867,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 295869,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 296549,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "renderbuffers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335019,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 0,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335093,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335099,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335097,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335101,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335095,
+            "self_bytes": 16,
+            "edge_count": 2,
+            "backings": [],
+            "element_edges": 0,
+            "range_pairs": []
+          }
+        },
+        "textures": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335021,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1017,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335103,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 321141,
+                "self_bytes": 916,
+                "edge_count": 39,
+                "outgoing_by_kind": {
+                  "native:WebGLTexture": 38,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335107,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335109,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335105,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224533,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224535,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285461,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "shaders": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335023,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 950,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335115,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 271923,
+                "self_bytes": 916,
+                "edge_count": 43,
+                "outgoing_by_kind": {
+                  "native:WebGLShader": 42,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335119,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335121,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335117,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224537,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224539,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285459,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "vaos": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335025,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1737802,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335127,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 450077,
+                "self_bytes": 468,
+                "edge_count": 20,
+                "outgoing_by_kind": {
+                  "native:WebGLVertexArrayObject": 19,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335131,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335135,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335129,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224343,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224345,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285457,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "contexts": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335027,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 2,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335137,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335143,
+                "self_bytes": 76,
+                "edge_count": 2,
+                "outgoing_by_kind": {
+                  "object:Object": 1,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335141,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335145,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335139,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 216583,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 216585,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285455,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "queries": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335029,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 770,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335147,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 332073,
+                "self_bytes": 14356,
+                "edge_count": 769,
+                "outgoing_by_kind": {
+                  "native:WebGLQuery": 768,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335151,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335153,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335149,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 216033,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 216035,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285453,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "samplers": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335031,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 0,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335155,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335161,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335159,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335163,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335157,
+            "self_bytes": 16,
+            "edge_count": 2,
+            "backings": [],
+            "element_edges": 0,
+            "range_pairs": []
+          }
+        },
+        "transformFeedbacks": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335033,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 0,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335165,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335171,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335169,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335173,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335167,
+            "self_bytes": 16,
+            "edge_count": 2,
+            "backings": [],
+            "element_edges": 0,
+            "range_pairs": []
+          }
+        },
+        "syncs": {
+          "table": {
+            "type": "object",
+            "name": "WbcSparseGLTable",
+            "id": 335035,
+            "self_bytes": 28,
+            "edge_count": 6
+          },
+          "logical_length": 1737805,
+          "entries": {
+            "type": "object",
+            "name": "Map",
+            "id": 335175,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 435541,
+                "self_bytes": 132,
+                "edge_count": 5,
+                "outgoing_by_kind": {
+                  "native:WebGLSync": 4,
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "extra": {
+            "type": "object",
+            "name": "Map",
+            "id": 335179,
+            "self_bytes": 16,
+            "edge_count": 3,
+            "backings": [
+              {
+                "edge": "table",
+                "type": "array",
+                "name": "",
+                "id": 335181,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "native:system / Map": 1
+                }
+              }
+            ],
+            "element_edges": 0
+          },
+          "ranges": {
+            "type": "object",
+            "name": "Array",
+            "id": 335177,
+            "self_bytes": 16,
+            "edge_count": 4,
+            "backings": [
+              {
+                "edge": "elements",
+                "type": "array",
+                "name": "(object elements)",
+                "id": 224263,
+                "self_bytes": 76,
+                "edge_count": 1,
+                "outgoing_by_kind": {
+                  "object:Array": 1
+                }
+              }
+            ],
+            "element_edges": 1,
+            "range_pairs": [
+              {
+                "type": "object",
+                "name": "Array",
+                "id": 224265,
+                "self_bytes": 16,
+                "edge_count": 3,
+                "values": [],
+                "backings": [
+                  {
+                    "edge": "elements",
+                    "type": "array",
+                    "name": "(object elements)",
+                    "id": 285451,
+                    "self_bytes": 16,
+                    "edge_count": 0,
+                    "outgoing_by_kind": {}
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "native_WebGL_classes": {
+        "WebGLTexture": 39,
+        "WebGLUniformLocation": 90,
+        "WebGLProgram": 22,
+        "WebGLShader": 44,
+        "WebGLQuery": 768,
+        "WebGLBuffer": 50,
+        "WebGLVertexArrayObject": 21,
+        "WebGLFramebuffer": 5,
+        "WebGLRenderbuffer": 1,
+        "WebGLMultiDraw": 1,
+        "WebGLPolygonMode": 1,
+        "WebGLSync": 4,
+        "WebGL2RenderingContext": 1,
+        "WebGLClipCullDistance": 1,
+        "WebGLCompressedTextureASTC": 1,
+        "WebGLCompressedTextureETC": 1,
+        "WebGLCompressedTextureETC1": 1,
+        "WebGLCompressedTextureS3TC": 1,
+        "WebGLCompressedTextureS3TCsRGB": 1,
+        "WebGLAttachment": 1,
+        "WebGLTextureAttachment": 6,
+        "WebGLTransformFeedback": 1
+      },
+      "self_bytes_by_type": {
+        "synthetic": 0,
+        "native": 149006967,
+        "string": 908580,
+        "object shape": 318648,
+        "code": 846648,
+        "array": 3663124,
+        "number": 2412,
+        "symbol": 144,
+        "concatenated string": 14400,
+        "object": 134788,
+        "closure": 152296
+      }
+    }
+  }
+]

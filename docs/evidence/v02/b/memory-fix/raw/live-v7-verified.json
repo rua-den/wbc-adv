@@ -1,0 +1,72 @@
+{
+  "DELIVERY_INTEGRITY.json": {
+    "sha256": "5c203889f898bb6c158388477a7d5ce683e785e9289107c4b650984b2e57446d",
+    "bytes": 2628,
+    "exact": true
+  },
+  "SHA256SUMS.txt": {
+    "sha256": "f04c56f92f1b9ef80fd4de25de9f14f9cbaddc69dc141b86de7c33ba9086746a",
+    "bytes": 568,
+    "exact": true
+  },
+  "TRANSFORM_SOURCE_SHA.txt": {
+    "sha256": "1513476d69af8f827376f0b2ed6506f17357ae476ee8cf75f6542cfd276e0eb4",
+    "bytes": 41,
+    "exact": true
+  },
+  "SOURCE_SHA.txt": {
+    "sha256": "d5d7ece40a1142c9515277f0b4b0af29986ad6914f958dc36926b393350a2640",
+    "bytes": 41,
+    "exact": true
+  },
+  "index.html": {
+    "sha256": "8a648a642b0778601b98faa4c85547cc7abde0caff8aa2392cfff7e4de037274",
+    "bytes": 11828,
+    "exact": false
+  },
+  "wbc-wasm-sw-a921418-gl-b9a43d4-r2.js": {
+    "sha256": "26b27d5abf646f2fd1c34fb40e9023d876f06f1c14eab653996ccda29e353a69",
+    "bytes": 2448,
+    "exact": true
+  },
+  "WEB_MEMORY_PATCH.json": {
+    "sha256": "8819d763072a82d952daed3e5583e0a448272cacc503f034d62f1286f4480cb5",
+    "bytes": 1778,
+    "exact": true
+  },
+  "wiki.html": {
+    "sha256": "75004967bc7c80b6c7d0920b757e58fed3450be8e82d559f214a4acc2fda080c",
+    "bytes": 2218162,
+    "exact": false
+  },
+  "index-a921418-gl-b9a43d4.wasm.gz": {
+    "sha256": "d42f57521b09fb4eec28a1775c11d2814e7d1d909312d5e5a3e0a1c4a53c3c56",
+    "bytes": 9519862,
+    "exact": true
+  },
+  "index-a921418-gl-b9a43d4.audio.position.worklet.js": {
+    "sha256": "9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9",
+    "bytes": 2968,
+    "exact": true
+  },
+  "index-a921418-gl-b9a43d4.audio.worklet.js": {
+    "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+    "bytes": 7298,
+    "exact": true
+  },
+  "index-a921418-gl-b9a43d4.js": {
+    "sha256": "b9a43d4bb41c8e5a69abd17e3a8e86dc8b99f9b66cfa7a6f9ff5fb8e7a33fafe",
+    "bytes": 286355,
+    "exact": true
+  },
+  "index.png": {
+    "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+    "bytes": 21443,
+    "exact": true
+  },
+  "index.pck": {
+    "sha256": "abd107e57428aaa2c5f28bbb114410e0ccf339bf8d39d5a5ae08e02601856791",
+    "bytes": 327252,
+    "exact": true
+  }
+}
