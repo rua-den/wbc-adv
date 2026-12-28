@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "method": "OpenAI built-in ImageGen, generated for WBC ADV; no external image references. Master PNG bytes copied unchanged from returned data.",
+  "prompts": "assets/source/PROMPTS.json",
+  "runtime_includes_source": false,
+  "originals": {
+    "pilot": {
+      "path": "assets/source/pilot_mono_spike.png",
+      "sha256": "eed1dd83ef1af2bdadf8d4de4a0a310151d42389774ce1a39103de843d1a7309",
+      "bytes": 1508564,
+      "size": [
+        1254,
+        1254
+      ],
+      "png_mode": "RGBA",
+      "prompt_key": "pilot",
+      "produces": [
+        "monocyte",
+        "spike"
+      ]
+    },
+    "arena": {
+      "path": "assets/source/arena_master.png",
+      "sha256": "d6cb651d5e228d5a737fc5d5c3a005560bbe84932ecfdc0e6ddf01ae3cf5cb31",
+      "bytes": 1773089,
+      "size": [
+        1135,
+        1386
+      ],
+      "png_mode": "RGB",
+      "prompt_key": "arena",
+      "produces": [
+        "arena"
+      ]
+    },
+    "neutrophil": {
+      "path": "assets/source/neutrophil.png",
+      "sha256": "b4d982a04776137c538a0dacf005721c68c5ed37e991137473cda8d4b3f0cd8e",
+      "bytes": 940703,
+      "size": [
+        1774,
+        887
+      ],
+      "png_mode": "RGBA",
+      "prompt_key": "neutrophil",
+      "produces": [
+        "neutrophil"
+      ]
+    },
+    "lymphocyte": {
+      "path": "assets/source/lymphocyte.png",
+      "sha256": "7360b8c12e637fdbd958c50aacebf4d0dae7200cb95a72a0594f8169161a08a8",
+      "bytes": 965637,
+      "size": [
+        1774,
+        887
+      ],
+      "png_mode": "RGBA",
+      "prompt_key": "lymphocyte",
+      "produces": [
+        "lymphocyte"
+      ]
+    },
+    "rod": {
+      "path": "assets/source/rod.png",
+      "sha256": "20f2ce19a8bcbe2904a4ac083edcb22fd0091cf6ee34143d4051928def5a094b",
+      "bytes": 790765,
+      "size": [
+        1774,
+        887
+      ],
+      "png_mode": "RGBA",
+      "prompt_key": "rod",
+      "produces": [
+        "rod"
+      ]
+    },
+    "eosinophil": {
+      "path": "assets/source/eosinophil.png",
+      "sha256": "09d90e913c0a21829ec3ae946a6ac4d2bba3dcc78ec6b7c4ed2bed2fde9108a8",
+      "bytes": 1099504,
+      "size": [
+        1774,
+        887
+      ],
+      "png_mode": "RGBA",
+      "prompt_key": "eosinophil",
+      "produces": [
+        "eosinophil"
+      ]
+    },
+    "basophil": {
+      "path": "assets/source/basophil.png",
+      "sha256": "bf605aaaaff3f2327171d320073570d105002b140ab00d207d58a7ae50d435e4",
+      "bytes": 1083193,
+      "size": [
+        1774,
+        887
+      ],
+      "png_mode": "RGBA",
+      "prompt_key": "basophil",
+      "produces": [
+        "basophil"
+      ]
+    },
+    "prism": {
+      "path": "assets/source/prism.png",
+      "sha256": "e7161aa97aca685926c4d24313a56e72ba3becaaa35b77246c3f1985c905d5ce",
+      "bytes": 831096,
+      "size": [
+        1774,
+        887
+      ],
+      "png_mode": "RGBA",
+      "prompt_key": "prism",
+      "produces": [
+        "prism"
+      ]
+    },
+    "boss": {
+      "path": "assets/source/boss.png",
+      "sha256": "2b61ad43c6d633523024bbfa1102b1650bcb29dcf5939a7969568106f821a8e7",
+      "bytes": 1589603,
+      "size": [
+        1774,
+        887
+      ],
+      "png_mode": "RGBA",
+      "prompt_key": "boss",
+      "produces": [
+        "boss"
+      ]
+    },
+    "vfx": {
+      "path": "assets/source/vfx.png",
+      "sha256": "f7ff5c763f044ec581124dc0ed13b8219351d1332f225fcac9b1ee1ac149604e",
+      "bytes": 751114,
+      "size": [
+        1448,
+        1086
+      ],
+      "png_mode": "RGBA",
+      "prompt_key": "vfx",
+      "produces": [
+        "shared_vfx"
+      ]
+    }
+  },
+  "runtime": {
+    "monocyte": {
+      "path": "assets/sprites/monocyte.png",
+      "sha256": "3ae2f4c91d3149086478c2aed890198f6f718ef5ff6ef6059b2b76ddd49fbeaf",
+      "bytes": 4018,
+      "size": [
+        192,
+        96
+      ],
+      "png_mode": "P"
+    },
+    "spike": {
+      "path": "assets/sprites/spike.png",
+      "sha256": "73265033a29a644ecf57cd6ccd99a4a8e12d884b08740f0e9073164f1b519775",
+      "bytes": 2063,
+      "size": [
+        128,
+        64
+      ],
+      "png_mode": "P"
+    },
+    "neutrophil": {
+      "path": "assets/sprites/neutrophil.png",
+      "sha256": "84cbe7a09a307c5e74a12d31d2c24e22e3e7bfb2b2a6185720d496699423b03d",
+      "bytes": 1373,
+      "size": [
+        128,
+        64
+      ],
+      "png_mode": "P"
+    },
+    "lymphocyte": {
+      "path": "assets/sprites/lymphocyte.png",
+      "sha256": "fd71d3d361f1472c4791ccae0953eaa53e5fd2c51aec4ca8cb2187c1d377b6b2",
+      "bytes": 2070,
+      "size": [
+        128,
+        64
+      ],
+      "png_mode": "P"
+    },
+    "rod": {
+      "path": "assets/sprites/rod.png",
+      "sha256": "00d09ae6bda15e18bf3c1ae336978594d2f6db3079885327e6d8bbdf31a8b471",
+      "bytes": 2312,
+      "size": [
+        192,
+        96
+      ],
+      "png_mode": "P"
+    },
+    "eosinophil": {
+      "path": "assets/sprites/eosinophil.png",
+      "sha256": "552517ac10d149e11c280a3c64372cd3369fd8e53789e3e9eb9a0167e832e9e0",
+      "bytes": 1978,
+      "size": [
+        128,
+        64
+      ],
+      "png_mode": "P"
+    },
+    "basophil": {
+      "path": "assets/sprites/basophil.png",
+      "sha256": "145d074606d28c6cb692eb11f96924c31947f95f840ff666c5e6584daa6612c5",
+      "bytes": 1581,
+      "size": [
+        128,
+        64
+      ],
+      "png_mode": "P"
+    },
+    "prism": {
+      "path": "assets/sprites/prism.png",
+      "sha256": "36432b7ba99f7fc8017bf6ac104cd9cbce65ca760e4158c055bfbac238892fea",
+      "bytes": 1350,
+      "size": [
+        128,
+        64
+      ],
+      "png_mode": "P"
+    },
+    "boss": {
+      "path": "assets/sprites/boss.png",
+      "sha256": "94535135304005ebebea6e3f801db1a77f97ae75721151971fc5941c758fe7fc",
+      "bytes": 7400,
+      "size": [
+        256,
+        128
+      ],
+      "png_mode": "P"
+    },
+    "arena": {
+      "path": "assets/arena.png",
+      "sha256": "267c9040db77b779c0e112a52725b7e7879376a63093b4aeaed678a5293cc9a5",
+      "bytes": 48941,
+      "size": [
+        360,
+        440
+      ],
+      "png_mode": "P"
+    },
+    "shared_vfx": {
+      "path": "assets/vfx/shared.png",
+      "sha256": "65aef51e90166f1bf46d581e3f7b95e129a115b4193e152798877a4ed3ef9574",
+      "bytes": 1339,
+      "size": [
+        96,
+        72
+      ],
+      "png_mode": "P"
+    }
+  }
+}

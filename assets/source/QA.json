@@ -1,0 +1,919 @@
+{
+  "scope": "Asset file/packing QA only. Not runtime, performance or owner acceptance.",
+  "actors": {
+    "neutrophil": {
+      "cell": 32,
+      "tracks": 2,
+      "pivot": [
+        16,
+        30
+      ],
+      "unique_frames": 8,
+      "opaque_px": [
+        192,
+        174,
+        186,
+        175,
+        164,
+        180,
+        189,
+        167
+      ],
+      "bounding_boxes_xywh": [
+        [
+          7,
+          12,
+          17,
+          18
+        ],
+        [
+          8,
+          9,
+          17,
+          20
+        ],
+        [
+          7,
+          12,
+          18,
+          18
+        ],
+        [
+          8,
+          10,
+          17,
+          19
+        ],
+        [
+          7,
+          15,
+          18,
+          15
+        ],
+        [
+          8,
+          13,
+          17,
+          17
+        ],
+        [
+          6,
+          14,
+          24,
+          16
+        ],
+        [
+          7,
+          13,
+          18,
+          17
+        ]
+      ],
+      "adjacent_changed_pixel_counts": [
+        234,
+        228,
+        221,
+        201,
+        233,
+        193
+      ],
+      "rgba_sha256": [
+        "2f0417bc21f298e164ad3fb0d46064dbecf7369e5898d638e4a8b4bae5e05f92",
+        "856d5ed28648edb7c1c1cc9db1c63cef17d12b1bec9549faac9a71f262c913ab",
+        "c53338faab95db478a6d187a9565abe5a289b9d6f5c8614fc72310444ee3deca",
+        "e874b6834478166476160b0439a84326563aeda1bc5e968ab0720a3e84c2d732",
+        "4d32af129e382d361a4a47ea7b6216fd9567818b5d59b05f3db7e78fe67d676a",
+        "3ef60f5c79148e08412c8e7de8417b77f1f0306b63707d2969c3ce6018193126",
+        "fa30db02b6e9d99ba50ed17ac65b14870a65386616c31513aa23b3813691fdba",
+        "fb0daece41119bb6932921a117ad577ef83c3ce243f3d72d939121cf0adb49ba"
+      ]
+    },
+    "monocyte": {
+      "cell": 48,
+      "tracks": 2,
+      "pivot": [
+        24,
+        46
+      ],
+      "unique_frames": 8,
+      "opaque_px": [
+        810,
+        821,
+        811,
+        799,
+        837,
+        878,
+        832,
+        807
+      ],
+      "bounding_boxes_xywh": [
+        [
+          8,
+          14,
+          34,
+          32
+        ],
+        [
+          8,
+          11,
+          35,
+          34
+        ],
+        [
+          7,
+          15,
+          34,
+          31
+        ],
+        [
+          8,
+          13,
+          34,
+          32
+        ],
+        [
+          7,
+          15,
+          37,
+          31
+        ],
+        [
+          7,
+          12,
+          38,
+          34
+        ],
+        [
+          8,
+          15,
+          38,
+          31
+        ],
+        [
+          8,
+          14,
+          35,
+          32
+        ]
+      ],
+      "adjacent_changed_pixel_counts": [
+        856,
+        931,
+        794,
+        964,
+        949,
+        780
+      ],
+      "rgba_sha256": [
+        "364b91a38ccf1cf10729b4b7a24ccc19dc35ae5471da76972ce73b211fb9c91e",
+        "44ab3e6334f44db0a6e1d4f540d7685f588393fbc3c477b16f4b545e6646a1cb",
+        "ad16acb39340a171bdd2fd7b92b7cf2b5be96f7138ed30487c822af4b8b0e08c",
+        "a907e0d1ddfb0dc6de44817d598ad70d8f8d356c3bc3e29e4dc76606a47f8866",
+        "a59e62a353ee31bfbeabc89521f5758a0f83039d76c5e728d993d59b70283b47",
+        "d8597db7904078723db9ee950094cb69e708cb24f7cd9c515e8133c84b39c453",
+        "954bbc3f11b2afa96ee992dc69d4708029f5f461de91e8768d11d1a4f5f1875f",
+        "694bbd9c7e71ebeb68c8ae3422d9176ad849aae0944e226896460a2c521c4a6d"
+      ]
+    },
+    "lymphocyte": {
+      "cell": 32,
+      "tracks": 2,
+      "pivot": [
+        16,
+        30
+      ],
+      "unique_frames": 8,
+      "opaque_px": [
+        366,
+        339,
+        349,
+        341,
+        350,
+        349,
+        382,
+        344
+      ],
+      "bounding_boxes_xywh": [
+        [
+          4,
+          5,
+          24,
+          25
+        ],
+        [
+          4,
+          4,
+          23,
+          25
+        ],
+        [
+          4,
+          5,
+          23,
+          25
+        ],
+        [
+          4,
+          4,
+          23,
+          25
+        ],
+        [
+          5,
+          4,
+          22,
+          26
+        ],
+        [
+          5,
+          5,
+          24,
+          25
+        ],
+        [
+          3,
+          5,
+          27,
+          25
+        ],
+        [
+          5,
+          5,
+          22,
+          25
+        ]
+      ],
+      "adjacent_changed_pixel_counts": [
+        348,
+        314,
+        269,
+        279,
+        335,
+        285
+      ],
+      "rgba_sha256": [
+        "68842b042cbc2006c49e3e3f9dd6cf5241545e7604b77f0feb29f176aec401ae",
+        "d2b9aea15333ac14729b2e4078c29fbcd3a6f986878bd7155b3ee9326255a590",
+        "ed6199d232cdbfcfb33d2c5867fef8345128db08b20ff5d608e7063a55e290a9",
+        "28394aaf45fad571c066d972ecffbd3b2ff63679895b45076b7855483b1bd43f",
+        "d1c474d1d0bddb51f60fea5ef198c6717231166332865dece93618672c01085f",
+        "efee7b8e2392ea0e4aa8b127d3ea03d201db342f691509b61780b9a1a1eca718",
+        "297f809ebbc905bbb1155c60eb7567f121182fc6e1001eaa726cf1054f3115bb",
+        "3879cb63dc7bc1abb106bd5afad0c910828b3429b358a27a8948a5ca3683bb89"
+      ]
+    },
+    "eosinophil": {
+      "cell": 32,
+      "tracks": 2,
+      "pivot": [
+        16,
+        30
+      ],
+      "unique_frames": 8,
+      "opaque_px": [
+        343,
+        329,
+        326,
+        328,
+        312,
+        359,
+        430,
+        334
+      ],
+      "bounding_boxes_xywh": [
+        [
+          4,
+          10,
+          23,
+          20
+        ],
+        [
+          5,
+          8,
+          21,
+          21
+        ],
+        [
+          5,
+          10,
+          21,
+          20
+        ],
+        [
+          6,
+          9,
+          21,
+          20
+        ],
+        [
+          5,
+          12,
+          21,
+          18
+        ],
+        [
+          3,
+          9,
+          26,
+          21
+        ],
+        [
+          2,
+          8,
+          27,
+          22
+        ],
+        [
+          4,
+          10,
+          22,
+          20
+        ]
+      ],
+      "adjacent_changed_pixel_counts": [
+        338,
+        357,
+        352,
+        376,
+        386,
+        418
+      ],
+      "rgba_sha256": [
+        "16cda9dd5a3b64159893ba0266822e577fbd84c85ab52fa8b8f99d9da7854308",
+        "c8858ac999cbe80f923e6d084c614a7b8f4e66638163031af0d7fcf93c34fd38",
+        "8deed2715719e4cf739d2b195240474b9a201139b97d71a633062eb5bf206dcd",
+        "1ddfc11ac9010b6a95c6129b7345e4aa09dc06f1b9b1ddd3e2e5655c304e37a0",
+        "fe8602e48f34b35b7dac2c77c6cd71d7c9f55483afe22899879069dd08bb0e19",
+        "458a7ba1dd82e2dc738013012841001635cca2960a05bd3ad35207dee6ae8691",
+        "cdb64714e5e00f08bd861804348345449c8958cb6e863c3cccde215d5c9db722",
+        "5e20015d12ac8e6d8cea792c0569261d820b7b1dc4718cb8dd483003457fbc7d"
+      ]
+    },
+    "basophil": {
+      "cell": 32,
+      "tracks": 2,
+      "pivot": [
+        16,
+        30
+      ],
+      "unique_frames": 8,
+      "opaque_px": [
+        205,
+        210,
+        217,
+        213,
+        200,
+        209,
+        301,
+        219
+      ],
+      "bounding_boxes_xywh": [
+        [
+          6,
+          10,
+          20,
+          20
+        ],
+        [
+          5,
+          11,
+          22,
+          18
+        ],
+        [
+          5,
+          11,
+          22,
+          19
+        ],
+        [
+          6,
+          9,
+          20,
+          20
+        ],
+        [
+          8,
+          10,
+          17,
+          20
+        ],
+        [
+          6,
+          11,
+          21,
+          19
+        ],
+        [
+          4,
+          8,
+          26,
+          22
+        ],
+        [
+          6,
+          10,
+          21,
+          20
+        ]
+      ],
+      "adjacent_changed_pixel_counts": [
+        225,
+        173,
+        251,
+        223,
+        305,
+        310
+      ],
+      "rgba_sha256": [
+        "b24aeb53042b12d3f2f05cfbc9f1723e61e6894b20b4bdbea6824cdd37a6bdfe",
+        "03ab44c5e0168260dcf78a643b7387af8154982e2f6abea0a7fc47edc9c3acad",
+        "c16a3bdeca552137b5044ae459b1d74f10a04c1454d3f83a537e1bd99f0bfb55",
+        "65dd86f744d11e5b56c5bc103636b62ae9c9cfdd713165e2ef9e8a0b62cdf1b6",
+        "6c394c2eb20fef1f044de842a368ad980e5673d1a1ddaf02b8728a16c9ade737",
+        "36933fe42ea32992676aef955b94d746854e64c76926fa5a2342f05d7db86f99",
+        "823fcd99d16b2e61b50ecc4d6371540a0fcc4f1e3e67b6638a10d2b673229bfb",
+        "a2d84355105847e72e743f5833ba1edb80eb4265cc61a010f635117f2e8df725"
+      ]
+    },
+    "spike": {
+      "cell": 32,
+      "tracks": 2,
+      "pivot": [
+        16,
+        30
+      ],
+      "unique_frames": 8,
+      "opaque_px": [
+        330,
+        315,
+        327,
+        330,
+        305,
+        330,
+        334,
+        322
+      ],
+      "bounding_boxes_xywh": [
+        [
+          5,
+          8,
+          23,
+          22
+        ],
+        [
+          5,
+          7,
+          23,
+          22
+        ],
+        [
+          4,
+          8,
+          24,
+          22
+        ],
+        [
+          5,
+          7,
+          23,
+          22
+        ],
+        [
+          4,
+          10,
+          24,
+          20
+        ],
+        [
+          5,
+          7,
+          23,
+          23
+        ],
+        [
+          5,
+          9,
+          25,
+          21
+        ],
+        [
+          5,
+          8,
+          23,
+          22
+        ]
+      ],
+      "adjacent_changed_pixel_counts": [
+        327,
+        347,
+        318,
+        356,
+        320,
+        317
+      ],
+      "rgba_sha256": [
+        "843172c7859b6254aa5a8827f8292801736c53d4b0bbc1b5930e3bf7b3fb2fc3",
+        "b37aef6ff4cb54c524a207fba29f0a015335d12618fff5dad6d436bedc689dba",
+        "ead2d2ebfd63e6ab69e327b80fe2553a6456f6257076703b092e2a1feb23689b",
+        "92526dff6c5422e4c3ab3502fdc27acadc2cec60dd6bf2787fb2b520700279a1",
+        "74b2a38417305a98388b21291ecf567fc57972d8d2044b6f01ed8d5f603e8e7d",
+        "ca4b49be34b54be3b08a1bfb1598ee2d339a5af32fdc4801f9bd35228a16ea35",
+        "5bf9265723a33c760719477ac58dc57305a6892579acc8c5ce6a8d03bdbdb00c",
+        "42591c52823d734e60cc79dcf814c95d8a7294e6eaeb109e31d994d177c3e988"
+      ]
+    },
+    "rod": {
+      "cell": 48,
+      "tracks": 2,
+      "pivot": [
+        24,
+        46
+      ],
+      "unique_frames": 8,
+      "opaque_px": [
+        526,
+        529,
+        518,
+        520,
+        480,
+        500,
+        523,
+        522
+      ],
+      "bounding_boxes_xywh": [
+        [
+          7,
+          27,
+          35,
+          19
+        ],
+        [
+          7,
+          25,
+          34,
+          20
+        ],
+        [
+          8,
+          26,
+          34,
+          20
+        ],
+        [
+          8,
+          25,
+          34,
+          20
+        ],
+        [
+          7,
+          29,
+          34,
+          17
+        ],
+        [
+          8,
+          27,
+          34,
+          19
+        ],
+        [
+          7,
+          27,
+          39,
+          19
+        ],
+        [
+          7,
+          27,
+          35,
+          19
+        ]
+      ],
+      "adjacent_changed_pixel_counts": [
+        488,
+        484,
+        464,
+        508,
+        459,
+        471
+      ],
+      "rgba_sha256": [
+        "cce9140de14b1ce4fbdd9f0babea648a6cffff45c64b43e756c21ba05044c6d5",
+        "da030efc9379f723b2896b58d79e27e822f293a30cb5c6d6994f8d45c8c92176",
+        "97648a3e040dbdad490b96377831e365561ad3a97ae20907b2a73d5130744402",
+        "8c81d31481213b765efbfb5860d4ca05af69c511870d900181de27eed4d0564e",
+        "bf56308a5ce2404a1993fefa99a136abfc4da43e71a73e3d233f93a4da2cf0aa",
+        "a016dc0c53902ffe422ed2af1dcdbd7bf9d5600c751ab673f5a95156f4c8c075",
+        "659d115a22a00fc38142416d2619a95bfcaf696f17d8553abde273c381e89535",
+        "f864b5683a1af76c10d08d290593349ed873f571bae96d3d8ea893828b06e970"
+      ]
+    },
+    "prism": {
+      "cell": 32,
+      "tracks": 2,
+      "pivot": [
+        16,
+        30
+      ],
+      "unique_frames": 8,
+      "opaque_px": [
+        163,
+        156,
+        145,
+        167,
+        145,
+        170,
+        200,
+        160
+      ],
+      "bounding_boxes_xywh": [
+        [
+          8,
+          9,
+          18,
+          21
+        ],
+        [
+          9,
+          8,
+          17,
+          21
+        ],
+        [
+          9,
+          10,
+          16,
+          20
+        ],
+        [
+          8,
+          8,
+          18,
+          21
+        ],
+        [
+          9,
+          8,
+          14,
+          22
+        ],
+        [
+          8,
+          8,
+          18,
+          22
+        ],
+        [
+          7,
+          10,
+          23,
+          20
+        ],
+        [
+          8,
+          9,
+          18,
+          21
+        ]
+      ],
+      "adjacent_changed_pixel_counts": [
+        174,
+        172,
+        173,
+        160,
+        179,
+        204
+      ],
+      "rgba_sha256": [
+        "8f3e0c1faacce71f97237411c60ac5ff64cf9e7897c34f4d9f1dd5803959cac4",
+        "4444595270b5d58f6083411b8e1d605d890268443755586f54a169269242dc72",
+        "a6f06d933c33103eaebc036b12ece5ebcbcac29a7fb94c0ad5473859e30ebd93",
+        "3812326bb11c7d3e0e18ebf1046aebbea764f37a6ac7423ba1578ca5c88eacb5",
+        "8e081f599e7fa5342fb97cca27a48bb41016469369fadf97b87125f88b48f1e7",
+        "9f8c7c2757fc6adab2b6a7421e82eadb8e108c53df78112549c1b541e8a69bcd",
+        "e3988a9a7e7e19f255abd4fae4247f45bb60cc65e5f1a7e14d4df3e70cf65d57",
+        "793df968046b41d66721e9e2aa1cda1b22790a6ff3545d42588b462b6d0d074d"
+      ]
+    },
+    "boss": {
+      "cell": 64,
+      "tracks": 2,
+      "pivot": [
+        32,
+        62
+      ],
+      "unique_frames": 8,
+      "opaque_px": [
+        1421,
+        1365,
+        1276,
+        1359,
+        1260,
+        1410,
+        1501,
+        1362
+      ],
+      "bounding_boxes_xywh": [
+        [
+          8,
+          13,
+          51,
+          49
+        ],
+        [
+          8,
+          12,
+          51,
+          49
+        ],
+        [
+          11,
+          13,
+          49,
+          49
+        ],
+        [
+          7,
+          14,
+          51,
+          47
+        ],
+        [
+          7,
+          18,
+          51,
+          44
+        ],
+        [
+          10,
+          15,
+          49,
+          47
+        ],
+        [
+          5,
+          13,
+          57,
+          49
+        ],
+        [
+          8,
+          15,
+          50,
+          47
+        ]
+      ],
+      "adjacent_changed_pixel_counts": [
+        1155,
+        1444,
+        1456,
+        1531,
+        1504,
+        1618
+      ],
+      "rgba_sha256": [
+        "58e2e3194c298c29656ab3464b9c4eb40da43ae5228a2b300ea71c9a2d27aa9c",
+        "212bdcf1058724cb28e5aeac71da06da75a09ec699dcf788ccb9eade62dc7f29",
+        "b67f817ba8d9cc26b75489d43b87c03c7680b36511c177099964003ad4ba3022",
+        "f16425f2b95d9259bdabf76dc0875cc1eac2f07aa7f406a0765cd8d225f6013a",
+        "cb6f7422cc4472cad8bfba4130fba4f809e272abd4c42aad9106087e1e69cf74",
+        "8422f66946f494a094e7809025ee25874720a19cd176c878fb74395ed14084ea",
+        "00c4ced06961b6fcf6bae143d5b911b7579a454d18e62cfebbe4e9564ab62443",
+        "a85d2e74a2362aed5d71a04519d3ebd82c9450836285538ad5828b721604a95d"
+      ]
+    }
+  },
+  "vfx": {
+    "cell": 24,
+    "tracks": 3,
+    "pivot": [
+      12,
+      12
+    ],
+    "unique_frames": 12,
+    "opaque_px": [
+      124,
+      85,
+      66,
+      87,
+      99,
+      73,
+      61,
+      87,
+      65,
+      131,
+      235,
+      70
+    ],
+    "bounding_boxes_xywh": [
+      [
+        2,
+        7,
+        20,
+        10
+      ],
+      [
+        4,
+        8,
+        16,
+        8
+      ],
+      [
+        6,
+        8,
+        12,
+        8
+      ],
+      [
+        4,
+        8,
+        16,
+        9
+      ],
+      [
+        2,
+        7,
+        20,
+        10
+      ],
+      [
+        4,
+        7,
+        16,
+        10
+      ],
+      [
+        5,
+        7,
+        14,
+        10
+      ],
+      [
+        2,
+        7,
+        19,
+        10
+      ],
+      [
+        6,
+        4,
+        11,
+        16
+      ],
+      [
+        5,
+        4,
+        14,
+        16
+      ],
+      [
+        2,
+        1,
+        20,
+        22
+      ],
+      [
+        4,
+        3,
+        16,
+        18
+      ]
+    ],
+    "adjacent_changed_pixel_counts": [
+      123,
+      89,
+      93,
+      114,
+      73,
+      102,
+      129,
+      238,
+      238
+    ],
+    "rgba_sha256": [
+      "0d92d113e78ddc08a02fabf978011a531820802289168be191b78212137c4cbd",
+      "63ddc9a144474f19c85d32b4aa82b1d99ccbe89bc83aaee6e2a3b14ddeab7233",
+      "27e3057e1b272b5971e128c471a5429863c935752dcba29fc4193a288cf104c1",
+      "17cbf77016f808b0f831bc664e37d63d14d8dd909f5a7c73fb98a3a6e571ad9e",
+      "22d4bafe465a4bf7ffb5ac85cb08cb56ac505e5f3d96b2ec33e77ff94e89a474",
+      "e8a47f46aae83d13da3e75c3c60c009920ac638eaf3cf15247549cb67a613685",
+      "64773445a926ecc05bc683e3dec84f811c0bfcf425b8437c8b6243e21271641f",
+      "3e3b4e9f55a2956caa7b2a84e67879e844bca1e745bdc608a8788af5246c5b73",
+      "989fba75c5fe9c1b92484d43e8c897156a95d568650099142a363be6000682d9",
+      "d6b45bad708095f32fd7ef9e7e56c8d205d6aebf55c13393004d5810afe325a2",
+      "df5ff348847edd614b38743eca65b7a7e647062a3ee93952c425842273679dad",
+      "2064cc24e1cb64fc896c9c950df0c85db9181a1812de798029c79c7ff902721c"
+    ]
+  },
+  "original_masters": 10,
+  "runtime_png_bytes": 74425,
+  "actor_frames": 72,
+  "effect_frames": 12,
+  "arena": [
+    360,
+    440
+  ],
+  "verdict": "PASS"
+}

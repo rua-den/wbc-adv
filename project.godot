@@ -19,4 +19,4 @@ textures/default_filters/use_nearest_mipmap_filter=false
 textures/canvas_textures/default_texture_filter=0
 
 [wbc]
-production/wave_limit=3
+production/wave_limit=10

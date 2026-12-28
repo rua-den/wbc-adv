@@ -41,16 +41,16 @@ section>p{color:var(--muted);max-width:78ch;margin:0 0 18px}
 .panel p,.card p{font-size:.9rem;color:var(--muted);margin-top:7px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .num{font:900 1.4rem/1 monospace;color:var(--green);display:block;margin-bottom:9px}
-.sprite{--size:72px;position:relative;width:var(--size);height:var(--size);display:grid;place-items:center;margin:0 auto 14px;overflow:hidden;background:repeating-linear-gradient(45deg,#102933 0 6px,#132f38 6px 12px);border:1px solid #365360}
+.sprite{--size:64px;position:relative;width:var(--size);height:var(--size);display:grid;place-items:center;margin:0 auto 14px;overflow:hidden;background:repeating-linear-gradient(45deg,#102933 0 6px,#132f38 6px 12px);border:1px solid #365360}
 .sprite img{position:absolute;width:400%;height:200%;max-width:none;top:0;left:0;image-rendering:pixelated;display:block}
 .sprite .fallback{color:var(--muted);font-size:.68rem;text-align:center;padding:4px}
-.sprite.large{--size:84px}.sprite.boss{--size:108px}
+.sprite.large{--size:96px}.sprite.boss{--size:128px}
 .ally .sprite{border-bottom:3px solid var(--green)} .foe .sprite{border-bottom:3px solid var(--red)}
 .card .label{display:block;color:var(--yellow);font:700 .74rem/1.4 monospace;margin-bottom:5px}
 .card.ally{border-top:3px solid var(--green)} .card.foe{border-top:3px solid var(--red)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .meta span{font-size:.76rem;font-weight:650;border:1px solid var(--line);padding:3px 6px;color:var(--ink);white-space:nowrap}
-.mini{font-size:.77rem;color:var(--muted);margin-top:10px}
+.evidence{margin:0;padding:12px;background:#112b35;border:1px solid var(--line);text-align:center}.evidence img{display:block;width:min(100%,360px);height:auto;margin:0 auto;image-rendering:pixelated}.evidence figcaption{font-size:.83rem;text-align:left;margin-top:10px;color:var(--muted)}.mini{font-size:.77rem;color:var(--muted);margin-top:10px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .scroll{overflow:auto;border:1px solid var(--line);background:var(--paper)}
 table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:left}
@@ -79,12 +79,12 @@ footer{padding-top:30px;padding-bottom:36px;color:var(--muted);font-size:.83rem}
 <div>
 <h1>Sổ tay tân binh</h1>
 <p class="lead">Tập hợp đội bạch cầu, bảo vệ Lõi, vượt 10 đợt địch và tự động chiến đấu tiếp. Đổi đội hình, chọn perk khi muốn; để game tự chọn khi bận.</p>
-<div class="tagline"><span class="tag ok">Portrait 360 × 640</span><span class="tag">3 / 5 anh hùng</span><span class="tag">1 sân · 2 cấp</span><span class="tag warn">Thông số đang nghiệm thu</span></div>
+<div class="tagline"><span class="tag ok">Portrait 360 × 640</span><span class="tag">3 / 5 anh hùng</span><span class="tag">1 sân · 2 cấp</span><span class="tag warn">S2 native + Web GO</span></div>
 <p class="mini">WBC ADV là game fantasy hư cấu lấy cảm hứng từ tên các nhóm bạch cầu, không phải mô phỏng hệ miễn dịch thật hay tài liệu y khoa.</p>
 </div>
 <figure class="arena"><img src="../../assets/arena.png" alt="Sân chiến đấu pixel art trong project" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="fallback" hidden>Chờ ảnh sân từ build tích hợp.</div><figcaption>Asset sân trong repo; không phải ảnh gameplay được xác nhận.</figcaption></figure>
 </div>
-<nav aria-label="Mục lục"><a href="#bat-dau">Bắt đầu</a><a href="#wbc">Bạch cầu</a><a href="#dich">Quái &amp; boss</a><a href="#wave">Wave &amp; độ khó</a><a href="#perk">Perk</a><a href="#token">Token &amp; offline</a><a href="#status">Trạng thái</a></nav>
+<nav aria-label="Mục lục"><a href="#bat-dau">Bắt đầu</a><a href="#wbc">Bạch cầu</a><a href="#dich">Quái &amp; boss</a><a href="#wave">Wave &amp; độ khó</a><a href="#perk">Perk</a><a href="#token">Token &amp; offline</a><a href="#evidence">Ảnh thật</a><a href="#status">Trạng thái</a></nav>
 </header>
 <main>
 <section id="bat-dau">
@@ -101,11 +101,11 @@ footer{padding-top:30px;padding-bottom:36px;color:var(--muted);font-size:.83rem}
 <div class="eyebrow">02 / Đội phòng thủ</div><h2>5 anh hùng, 3 vị trí</h2>
 <p>Mỗi lớp có một nhiệm vụ dễ nhận ra từ vị trí và cách đánh. Đội mặc định gồm cận chiến nhanh + chống đòn + tầm xa.</p>
 <div class="grid" id="allies"></div>
-<p class="mini">HP, DMG và tầm đánh bên trên là số gốc đọc từ nguồn tích hợp 069f37f, chưa cộng rank/tier/perk. Tầm là pixel logic, không phải khoảng cách trong cơ thể.</p>
+<p class="mini">HP, DMG và tầm đánh bên trên là số gốc đọc từ nguồn tích hợp 14a2d12, chưa cộng rank/tier/perk. Tầm là pixel logic, không phải khoảng cách trong cơ thể.</p>
 </section>
 <section id="dich">
 <div class="eyebrow">03 / Địch</div><h2>Nhận ra mối đe dọa trong một nhịp</h2>
-<p>Ba loại quái thường và một boss. Tên &amp; hình dáng đều hư cấu. Ảnh cắt từ frame đầu của atlas thật khi asset có trong repo; không dùng hình thay thế làm bằng chứng gameplay.</p>
+<p>Ba loại quái thường và một boss. Tên &amp; hình dáng đều hư cấu. Ảnh hiện lấy từ frame đầu của đủ 9 atlas thật trong repo, không dùng hình thay thế làm bằng chứng gameplay.</p>
 <div class="grid" id="enemies"></div>
 </section>
 <section id="wave">
@@ -116,11 +116,11 @@ footer{padding-top:30px;padding-bottom:36px;color:var(--muted);font-size:.83rem}
 </div>
 <div class="notice">Giữa các wave: đội trở về vị trí ban đầu, đồng đội sống hồi 66% HP tối đa, đồng đội gục dậy với 57% HP, Lõi hồi 11% HP tối đa. Game vẫn có thể thua nếu Lõi về 0 trước khi hoàn tất wave.</div><h3 style="margin:20px 0 9px">Đợt tấn công (dữ liệu thiết kế hiện tại)</h3>
 <div class="scroll"><table><thead><tr><th>Wave</th><th>Spike</th><th>Rod</th><th>Prism</th><th>Boss</th><th>Tổng</th><th>Mốc</th></tr></thead><tbody id="waves"></tbody></table></div>
-<p class="mini">Số lượng là tổng spawn được khai báo trong một wave, không phải số địch đứng trên sân cùng lúc. Quái thường tăng 4% HP và 2% DMG mỗi wave kể từ wave 1; boss có mức gốc riêng. Giới hạn cùng lúc: 24 địch và 40 projectile. Mục tiêu tùy chọn 1×/2×/4×; timeout perk vẫn 10 giây thực, không bị nhân tốc độ. Mục tiêu 8–12 phút/lượt 1×; thời lượng thực tế chờ QA.</p>
+<p class="mini">Số lượng là tổng spawn được khai báo trong một wave, không phải số địch đứng trên sân cùng lúc. Quái thường tăng 4% HP và 2% DMG mỗi wave kể từ wave 1; boss có mức gốc riêng. Giới hạn cùng lúc: 24 địch và 40 projectile. Nút tốc độ 1×/2×/4×; timeout perk vẫn 10 giây thực, không bị nhân tốc độ. Mục tiêu 8–12 phút/lượt 1×; bản Web thực tế ở ×4 hoàn tất đủ 10 wave sau 156,26 giây, tự chạy lại sau 159,10 giây.</p>
 </section>
 <section id="perk">
 <div class="eyebrow">05 / Tăng sức mạnh trong trận</div><h2>Chọn kiểu Archero, không chặn treo game</h2>
-<p>Ở mỗi mốc dưới đây sẽ xuất hiện 3 lựa chọn cùng lúc. Đếm lùi 10 giây, tô nổi lựa chọn tự động. Khi cửa sổ đang mở thì combat tạm dừng; hiệu ứng chỉ tồn tại trong trận này.</p>
+<p>Ở mỗi mốc dưới đây sẽ xuất hiện 3 lựa chọn cùng lúc. Đếm lùi 10 giây, tô nổi lựa chọn tự động theo preset Tấn công / Phòng thủ / Cân bằng. Đổi preset ở màn hình bắt đầu hoặc menu Ải. Khi cửa sổ đang mở thì combat tạm dừng; hiệu ứng chỉ tồn tại trong trận này.</p>
 <h3 style="margin:14px 0 9px">Sau wave 3</h3><div class="perk-cards" id="p3"></div>
 <h3 style="margin:14px 0 9px">Sau wave 6</h3><div class="perk-cards" id="p6"></div>
 </section>
@@ -137,13 +137,27 @@ footer{padding-top:30px;padding-bottom:36px;color:var(--muted);font-size:.83rem}
 </div>
 <details><summary>Ví dụ nhận tài nguyên khi offline</summary><ul><li>Vắng 1 giờ: +6 token.</li><li>Vắng 6 giờ: +24 token (giới hạn 4 giờ).</li><li>Vắng 9 phút, rồi một lần vắng 1 phút nữa: +1 token nhờ giữ phần giây lẻ.</li><li>Reload ngay sau khi nhận: không cộng lại khoản đã nhận. Đồng hồ lùi: không tính thêm.</li></ul><p>Không tăng wave, không tự đánh boss, không nhận thưởng chiến đấu khi vắng mặt. Đây là cơ chế save cục bộ, không phải hệ thống chống gian lận trực tuyến.</p></details>
 </section>
+<section id="evidence">
+<div class="eyebrow">07 / Gameplay thật · S1 &amp; S2</div><h2>Ảnh chụp trong browser</h2>
+<p>Hai ảnh dưới được chụp từ bản Godot WebGL S1, 360 × 640, SHA <code>cfd75ca</code>. Đây là mốc 3 wave với 3 anh hùng và 2 loại địch đã qua kiểm tra browser, không phải ảnh của S2 10 wave. Tốc độ trong ảnh là ×4.</p>
+<div class="two">
+<figure class="evidence"><img loading="lazy" src="../evidence/s1/spike.png" alt="Ảnh gameplay Web S1: đội mặc định tiếp cận hai Spike"><figcaption><b>Spike · Wave 1.</b> Ba vai mặc định xuất hiện rõ dạng: Neutrophil trắng, Monocyte khiên bạc xanh, Lymphocyte xanh tím.</figcaption></figure>
+<figure class="evidence"><img loading="lazy" src="../evidence/s1/rod.png" alt="Ảnh gameplay Web S1: ba anh hùng chuẩn bị giao chiến với Rod"><figcaption><b>Rod · Wave 1.</b> Kẻ địch vàng hổ phách có thân lớn, khác silhouette Spike.</figcaption></figure>
+</div>
+<h3 style="margin:24px 0 10px">Gameplay thật · S2</h3>
+<p>Hai ảnh dưới từ build full 10 wave <code>14a2d12</code>; boss, dấu hiệu đổi pha và chuẩn bị bắn của Prism có mặt trong runtime. Chưa có ảnh xác nhận riêng cảnh vòng cảnh báo diện rộng trên mặt đất của boss.</p>
+<div class="two">
+<figure class="evidence"><img loading="lazy" src="../evidence/s2/boss.png" alt="Boss thật ở wave 10 trong build S2"><figcaption><b>Boss · Wave 10.</b> Ảnh browser bản full; không phải ảnh concept.</figcaption></figure>
+<figure class="evidence"><img loading="lazy" src="../evidence/s2/phase-cue.png" alt="Dấu hiệu boss đổi pha và Prism chuẩn bị bắn trong build S2"><figcaption><b>Đổi pha / chuẩn bị bắn.</b> Có dấu hiệu live và projectile; không đánh đồng với cảnh báo rộng trên nền.</figcaption></figure>
+</div>
+</section>
 <section id="status">
-<div class="eyebrow">07 / Trạng thái tài liệu</div><h2>Phân biệt thiết kế &amp; bản đã kiểm chứng</h2>
-<div class="notice">Các thông số đã đối chiếu mã nguồn bước tích hợp S1 (069f37f); bản thiết kế full 10 wave đang được nghiệm thu. Một số tính năng chỉ có khi build S2 mở đủ 10 wave. Chưa tuyên bố build playable, visual PASS, browser PASS hay chạy ổn trên điện thoại thật. Sẽ đối chiếu khi OC tích hợp và QA kết thúc.</div>
+<div class="eyebrow">08 / Trạng thái tài liệu</div><h2>Phân biệt thiết kế &amp; bản đã kiểm chứng</h2>
+<div class="notice">S2 GO phạm vi Linux native và browser ở SHA 14a2d12e. Native OC 139/139, QA độc lập 28/28 (3 vòng auto và lùi ải khi thua) + 25/25 profile. Web 15/15, fixture chạm lớp thay thế 4/4, bridge hiển thị giả lập 3/3. Trận Web thật từ wave 1 đến 10 ở ×4: hoàn tất sau 156,26 giây, nhận đúng 25 mảnh, mở Ải II; tự chạy lại Ải I sau 159,10 giây, lỗi 0. Tích hợp 9/9 atlas nhân vật (72 pose) và 12/12 VFX. Visual scoped GO cho cảnh boss/đổi pha và dấu hiệu bắn; chưa xác nhận hình cảnh báo diện rộng trên nền. Điện thoại thật, native graphical và hành vi background thật chưa được nghiệm thu (NOT_RUN/BLOCKED).</div>
 <details><summary>Đọc dữ liệu nguồn</summary><ul><li>Khóa gameplay: <code>docs/PLAN.md</code>, contract <code>docs/INTERFACES.md</code>.</li><li>Base stats, waves và perk: <code>game/data/battle_data.gd</code>.</li><li>Art: <code>assets/sprites/{id}.png</code>, atlas 4 × 2; <code>assets/arena.png</code>.</li></ul></details>
 </section>
 </main>
-<footer>WBC ADV · Wiki v0.1 / Tự chứa, không tải thư viện ngoài. Hình chỉ lấy từ asset thực có trong project.</footer>
+<footer>WBC ADV · Wiki v0.1 / Tự chứa, không tải thư viện ngoài. Hình chỉ lấy từ asset và ảnh runtime thực có trong project.</footer>
 <script>
 const allies=[
  ["neutrophil","Neutrophil","Cận chiến · Mở sẵn",157,25,23,"Nhanh, lao vào địch và đánh liên tục."],

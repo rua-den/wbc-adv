@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "texture": "res://assets/vfx/shared.png",
+  "frame_width": 24,
+  "frame_height": 24,
+  "cols": 4,
+  "rows": 3,
+  "pivot": [
+    12,
+    12
+  ],
+  "tracks": [
+    "ally_projectile",
+    "enemy_projectile",
+    "ward_impact"
+  ],
+  "playback": "Row 0 and 1 cyclic flight facing +X. Row 2 one-shot gather-flash-expansion-fade.",
+  "filter": "nearest",
+  "source": "assets/source/vfx.png",
+  "frames": [
+    {
+      "row": 0,
+      "frame": 0,
+      "source_rect": [
+        50,
+        129,
+        287,
+        130
+      ],
+      "packed_bounds": [
+        2,
+        7,
+        21,
+        16
+      ]
+    },
+    {
+      "row": 0,
+      "frame": 1,
+      "source_rect": [
+        444,
+        142,
+        232,
+        114
+      ],
+      "packed_bounds": [
+        4,
+        8,
+        19,
+        15
+      ]
+    },
+    {
+      "row": 0,
+      "frame": 2,
+      "source_rect": [
+        829,
+        142,
+        173,
+        114
+      ],
+      "packed_bounds": [
+        6,
+        8,
+        17,
+        15
+      ]
+    },
+    {
+      "row": 0,
+      "frame": 3,
+      "source_rect": [
+        1130,
+        141,
+        233,
+        115
+      ],
+      "packed_bounds": [
+        4,
+        8,
+        19,
+        16
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 0,
+      "source_rect": [
+        26,
+        470,
+        333,
+        142
+      ],
+      "packed_bounds": [
+        2,
+        7,
+        21,
+        16
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 1,
+      "source_rect": [
+        433,
+        472,
+        259,
+        136
+      ],
+      "packed_bounds": [
+        4,
+        7,
+        19,
+        16
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 2,
+      "source_rect": [
+        810,
+        472,
+        218,
+        136
+      ],
+      "packed_bounds": [
+        5,
+        7,
+        18,
+        16
+      ]
+    },
+    {
+      "row": 1,
+      "frame": 3,
+      "source_rect": [
+        1118,
+        472,
+        298,
+        136
+      ],
+      "packed_bounds": [
+        2,
+        7,
+        20,
+        16
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 0,
+      "source_rect": [
+        87,
+        814,
+        136,
+        182
+      ],
+      "packed_bounds": [
+        6,
+        4,
+        16,
+        19
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 1,
+      "source_rect": [
+        433,
+        806,
+        177,
+        205
+      ],
+      "packed_bounds": [
+        5,
+        4,
+        18,
+        19
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 2,
+      "source_rect": [
+        764,
+        772,
+        249,
+        265
+      ],
+      "packed_bounds": [
+        2,
+        1,
+        21,
+        22
+      ]
+    },
+    {
+      "row": 2,
+      "frame": 3,
+      "source_rect": [
+        1152,
+        790,
+        209,
+        227
+      ],
+      "packed_bounds": [
+        4,
+        3,
+        19,
+        20
+      ]
+    }
+  ]
+}

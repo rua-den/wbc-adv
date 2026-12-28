@@ -3,11 +3,11 @@
 Fictional miniature auto-defense/idle game in portrait pixel art. Three immune heroes protect a core; waves replay automatically. The game is for entertainment, not biological or medical guidance.
 
 ## Open
-Godot **4.8**, Compatibility renderer, import `project.godot`, press F5. The first milestone uses three waves; full MVP uses ten. See [MVP plan](docs/PLAN.md) and [integration contract](docs/INTERFACES.md).
+Godot **4.8**, Compatibility renderer, import `project.godot`, press F5. The production MVP runs ten waves per cycle; the archived three-wave milestone is retained in the repository history. See [MVP plan](docs/PLAN.md) and [integration contract](docs/INTERFACES.md).
 
 Web export: install the official compatible Godot 4.8 non-threaded Web templates, choose the Web preset, export `build/web/index.html`. Host with HTTPS or a supported localhost context (Web Locks required for the one-active-tab profile). Do not open the .html directly from the filesystem. Web deployment is separate from local validation; no public deployment is automatic.
 
-This repository is under development. Gate results and exact revision evidence will be recorded as milestones complete. No phone performance certification or visual acceptance is implied by a successful import.
+MVP native and actual Web verification passed on runtime checkpoint 14a2d12e1ab00681d5447913da52d02a1835a889. See [actual gameplay QA](docs/evidence/s2/QA.md). Physical phone/native graphical device certification and public hosting are separate; no claim implied by import.
 
 ## Native verification (isolated profiles)
 After import, run from the project root:

@@ -5,3 +5,6 @@ build/
 exports/
 __pycache__/
 .DS_Store
+
+# Godot-generated import metadata for documentation evidence
+docs/**/*.import

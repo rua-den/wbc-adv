@@ -10,16 +10,35 @@ const KIND_COLORS := {
 var snap: Dictionary = {}
 var sprites: Dictionary = {}
 var arena: Texture2D
+var shared_vfx: Texture2D
+var projectile_positions: Dictionary = {}
+var projectile_angles: Dictionary = {}
 var animation_time := 0.0
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	clip_contents = true
 	arena = _texture("res://assets/arena.png")
+	shared_vfx = _texture("res://assets/vfx/shared.png")
 	for kind in KIND_COLORS:
 		sprites[kind] = _texture("res://assets/sprites/%s.png" % kind)
 
 func present(state: Dictionary, delta: float) -> void:
+	# Orient only from observed projectile displacement; never infer targets or modify simulation.
+	var positions := {}
+	var angles := {}
+	for shot: Dictionary in state.get("projectiles", []):
+		var id: int = shot.get("id", -1)
+		var point: Vector2 = shot.get("pos", Vector2.ZERO)
+		var angle := float(projectile_angles.get(id, 0.0))
+		if projectile_positions.has(id):
+			var displacement: Vector2 = point - projectile_positions[id]
+			if displacement.length_squared() > 0.001:
+				angle = displacement.angle()
+		positions[id] = point
+		angles[id] = angle
+	projectile_positions = positions
+	projectile_angles = angles
 	snap = state
 	animation_time += delta
 	queue_redraw()
@@ -92,8 +111,22 @@ func _draw() -> void:
 		var point: Vector2 = shot.get("pos", Vector2.ZERO)
 		var side := String(shot.get("side", "ally"))
 		var tint := Color("#c8fff1") if side == "ally" else Color("#ffbd80")
-		draw_rect(Rect2(point.round() - Vector2(2,2), Vector2(4,4)), tint)
-		draw_arc(point, 4, 0, TAU, 8, Color(tint, 0.3), 1)
+		var id: int = shot.get("id", 0)
+		if shared_vfx != null:
+			var frame := posmod(floori(animation_time * 12.0) + id, 4)
+			var row := 0 if side == "ally" else 1
+			draw_set_transform(point.round(), float(projectile_angles.get(id, 0.0)))
+			_draw_vfx(Vector2.ZERO, row, frame, 18.0, Color.WHITE)
+			draw_set_transform(Vector2.ZERO)
+		else:
+			# Development placeholder only when the optional authored texture is missing.
+			draw_rect(Rect2(point.round() - Vector2(2,2), Vector2(4,4)), tint)
+			draw_arc(point, 4, 0, TAU, 8, Color(tint, 0.3), 1)
+
+func _draw_vfx(center: Vector2, row: int, frame: int, extent: float, tint: Color) -> void:
+	var size := Vector2(extent, extent)
+	var source := Rect2(Vector2(frame, row) * 24.0, Vector2(24,24))
+	draw_texture_rect_region(shared_vfx, Rect2(center - size * 0.5, size), source, tint)
 
 func _draw_actor(actor: Dictionary) -> void:
 	var p: Vector2 = actor.get("pos", Vector2.ZERO)
@@ -130,6 +163,9 @@ func _draw_actor(actor: Dictionary) -> void:
 			draw_rect(Rect2(p + Vector2(-4,-1), Vector2(8,2)), tint.lightened(.58))
 			draw_rect(Rect2(p + Vector2(-1,-4), Vector2(2,8)), tint.lightened(.58))
 	if int(actor.get("shield", 0)) > 0:
+		if shared_vfx != null:
+			var ward_frame := posmod(floori(animation_time * 7.0) + int(actor.get("id", 0)), 4)
+			_draw_vfx(p + Vector2(0,4), 2, ward_frame, 24.0, Color(1,1,1,.55))
 		draw_arc(p, maxf(10.0, cell.x * .31), -PI * .83, PI * .35, 12, Color("#a3dfff"), 1.0)
 	if float(actor.get("windup_remaining", 0.0)) > 0.0:
 		var echo := Color("#fbd78a")
