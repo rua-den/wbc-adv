@@ -167,6 +167,7 @@ func _start_run() -> void:
 		return
 	replay_left = -1.0
 	rendered_phase = ""
+	field.reset_presentation()
 	battle = BattleModel.new()
 	battle.wave_limit = wave_limit
 	battle.wave_cleared.connect(_on_clear)
@@ -255,10 +256,13 @@ func _notice(message: String, seconds: float = 3.0) -> void:
 
 func _update_hint(cooldown: float = 0.0) -> void:
 	if toast_left > 0.0:
-		hint_label.text = toast
-		hint_label.add_theme_color_override("font_color", MINT)
+		if hint_label.text != toast:
+			hint_label.text = toast
+		if hint_label.get_theme_color("font_color") != MINT:
+			hint_label.add_theme_color_override("font_color", MINT)
 		return
-	hint_label.add_theme_color_override("font_color", SUB)
+	if hint_label.get_theme_color("font_color") != SUB:
+		hint_label.add_theme_color_override("font_color", SUB)
 	if battle == null:
 		hint_label.text = "Tế bào tự chiến đấu"
 	elif rendered_phase == "perk":

@@ -1,6 +1,7 @@
 extends Control
 ## Pixel arena presenter. The combat snapshot is read-only.
 const FIELD := Vector2(360, 440)
+const VISUAL_TICK_SECONDS := 0.05
 const KIND_COLORS := {
 	"neutrophil": Color("#93edcf"), "monocyte": Color("#75a6ff"),
 	"lymphocyte": Color("#e3b8ff"), "eosinophil": Color("#f7a65e"),
@@ -14,34 +15,113 @@ var shared_vfx: Texture2D
 var projectile_positions: Dictionary = {}
 var projectile_angles: Dictionary = {}
 var animation_time := 0.0
+# Presentation-only tracks: observed authoritative endpoints, never predicted targets.
+var actor_motion: Dictionary = {}
+var shot_motion: Dictionary = {}
+var last_tick := -1
+var last_wave := -1
+var last_phase := ""
+var last_pose_key := Vector3i(-1,-1,-1)
+
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	clip_contents = true
 	arena = _texture("res://assets/arena.png")
+	if arena != null:
+		# Retain the static arena draw command; only the small live overlay is rebuilt.
+		var backdrop := TextureRect.new()
+		backdrop.texture = arena
+		backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		backdrop.stretch_mode = TextureRect.STRETCH_SCALE
+		backdrop.size = FIELD
+		backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		backdrop.show_behind_parent = true
+		add_child(backdrop)
+
 	shared_vfx = _texture("res://assets/vfx/shared.png")
 	for kind in KIND_COLORS:
 		sprites[kind] = _texture("res://assets/sprites/%s.png" % kind)
 
+func reset_presentation() -> void:
+	actor_motion.clear()
+	shot_motion.clear()
+	projectile_positions.clear()
+	projectile_angles.clear()
+	last_tick = -1
+	last_wave = -1
+	last_phase = ""
+	last_pose_key = Vector3i(-1,-1,-1)
+
+func _retarget_tracks(items: Array, tracks: Dictionary, snap_now: bool, duration: float) -> Dictionary:
+	var next := {}
+	for item: Dictionary in items:
+		var id: int = item.get("id", -1)
+		var target: Vector2 = item.get("pos", Vector2.ZERO)
+		var prior: Dictionary = tracks.get(id, {})
+		var origin: Vector2 = target if snap_now else prior.get("shown", target)
+		next[id] = {"from":origin, "to":target, "shown":origin, "elapsed":0.0, "duration":duration}
+	return next
+
+func _advance_tracks(tracks: Dictionary, delta: float) -> bool:
+	var moving := false
+	for id in tracks:
+		var track: Dictionary = tracks[id]
+		var shown: Vector2 = track.shown
+		var duration: float = track.duration
+		track.elapsed = minf(duration, float(track.elapsed) + delta)
+		var weight := 1.0 if duration <= 0.0 else float(track.elapsed) / duration
+		var from_pos: Vector2 = track.from
+		var to_pos: Vector2 = track.to
+		track.shown = from_pos.lerp(to_pos, weight)
+		if shown.distance_squared_to(track.shown) > 0.000001:
+			moving = true
+	return moving
+
+func _visual_position(item: Dictionary, tracks: Dictionary) -> Vector2:
+	return tracks.get(int(item.get("id", -1)), {}).get("shown", item.get("pos", Vector2.ZERO))
+
 func present(state: Dictionary, delta: float) -> void:
-	# Orient only from observed projectile displacement; never infer targets or modify simulation.
-	var positions := {}
-	var angles := {}
-	for shot: Dictionary in state.get("projectiles", []):
-		var id: int = shot.get("id", -1)
-		var point: Vector2 = shot.get("pos", Vector2.ZERO)
-		var angle := float(projectile_angles.get(id, 0.0))
-		if projectile_positions.has(id):
-			var displacement: Vector2 = point - projectile_positions[id]
-			if displacement.length_squared() > 0.001:
-				angle = displacement.angle()
-		positions[id] = point
-		angles[id] = angle
-	projectile_positions = positions
-	projectile_angles = angles
+	var tick := int(state.get("battle_tick", -1))
+	var wave := int(state.get("wave", -1))
+	var phase := String(state.get("phase", ""))
+	var boundary := last_tick < 0 or tick < last_tick or wave != last_wave or phase != last_phase
+	var tick_changed := tick != last_tick
+	var should_snap := boundary or phase != "battle"
+	if boundary or tick_changed:
+		# Interpolate between observed snapshots over at most one fixed tick. High speed
+		# or a missed frame reaches the latest endpoint immediately; no extrapolation.
+		var duration := 0.0 if should_snap or tick - last_tick > 1 else VISUAL_TICK_SECONDS
+		actor_motion = _retarget_tracks(state.get("actors", []), actor_motion, should_snap, duration)
+		shot_motion = _retarget_tracks(state.get("projectiles", []), shot_motion, should_snap, duration)
+		var positions := {}
+		var angles := {}
+		for shot: Dictionary in state.get("projectiles", []):
+			var id: int = shot.get("id", -1)
+			var point: Vector2 = shot.get("pos", Vector2.ZERO)
+			var angle := float(projectile_angles.get(id, 0.0)) if not boundary else 0.0
+			if not boundary and projectile_positions.has(id):
+				var displacement: Vector2 = point - projectile_positions[id]
+				if displacement.length_squared() > 0.001:
+					angle = displacement.angle()
+			positions[id] = point
+			angles[id] = angle
+		projectile_positions = positions
+		projectile_angles = angles
+	var motion_changed := _advance_tracks(actor_motion, delta)
+	motion_changed = _advance_tracks(shot_motion, delta) or motion_changed
+	if phase == "battle" or phase == "intermission":
+		animation_time += delta
+	var pose_key := Vector3i(floori(animation_time * 7.0), floori(animation_time * 11.0), floori(animation_time * 12.0))
+	# Keep the latest snapshot even when a retained draw list is sufficient.
 	snap = state
-	animation_time += delta
-	queue_redraw()
+	if boundary or tick_changed or motion_changed or pose_key != last_pose_key:
+		queue_redraw()
+	last_tick = tick
+	last_wave = wave
+	last_phase = phase
+	last_pose_key = pose_key
 
 func icon(id: String, box: Control) -> void:
 	var tex: Texture2D = sprites.get(id)
@@ -66,9 +146,7 @@ func _texture(path: String) -> Texture2D:
 
 func _draw() -> void:
 	var area := Rect2(Vector2.ZERO, FIELD)
-	if arena != null:
-		draw_texture_rect(arena, area, false)
-	else:
+	if arena == null:
 		draw_rect(area, Color("#182438"))
 		for i in range(0, 361, 20):
 			draw_line(Vector2(i, 0), Vector2(i, 440), Color("#222f48"))
@@ -101,21 +179,21 @@ func _draw() -> void:
 			draw_rect(Rect2(core_at + Vector2(-7,-3), Vector2(14,6)), Color("#192b41"))
 	var actors: Array = snap.get("actors", []).duplicate()
 	actors.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		var a_pos: Vector2 = a.get("pos", Vector2.ZERO)
-		var b_pos: Vector2 = b.get("pos", Vector2.ZERO)
+		var a_pos := _visual_position(a, actor_motion)
+		var b_pos := _visual_position(b, actor_motion)
 		return a_pos.y < b_pos.y
 	)
 	for actor in actors:
 		_draw_actor(actor)
 	for shot: Dictionary in snap.get("projectiles", []):
-		var point: Vector2 = shot.get("pos", Vector2.ZERO)
+		var point := _visual_position(shot, shot_motion)
 		var side := String(shot.get("side", "ally"))
 		var tint := Color("#c8fff1") if side == "ally" else Color("#ffbd80")
 		var id: int = shot.get("id", 0)
 		if shared_vfx != null:
 			var frame := posmod(floori(animation_time * 12.0) + id, 4)
 			var row := 0 if side == "ally" else 1
-			draw_set_transform(point.round(), float(projectile_angles.get(id, 0.0)))
+			draw_set_transform(point, float(projectile_angles.get(id, 0.0)))
 			_draw_vfx(Vector2.ZERO, row, frame, 18.0, Color.WHITE)
 			draw_set_transform(Vector2.ZERO)
 		else:
@@ -129,8 +207,7 @@ func _draw_vfx(center: Vector2, row: int, frame: int, extent: float, tint: Color
 	draw_texture_rect_region(shared_vfx, Rect2(center - size * 0.5, size), source, tint)
 
 func _draw_actor(actor: Dictionary) -> void:
-	var p: Vector2 = actor.get("pos", Vector2.ZERO)
-	p = p.round()
+	var p := _visual_position(actor, actor_motion)
 	var kind := String(actor.get("kind", "rod"))
 	var side := String(actor.get("side", "enemy"))
 	var tint: Color = KIND_COLORS.get(kind, Color("#ebc6f3"))

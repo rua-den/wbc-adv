@@ -43,13 +43,25 @@ Trình duyệt này không hỗ trợ canvas.
   // Cap at 2x DPR / 2.5M pixels to protect mobile/iGPU fill-rate.
   const MAX_DPR = 2;
   const MAX_PIXELS = 2500000;
+  // Keep the original V3 clarity on fast devices. Only reduce density after
+  // sustained visible frame misses; the logical UI and nearest art do not change.
+  // No oscillating per-frame resize and no stored/remote telemetry.
+  let densityCap = MAX_DPR;
+  let qualityAdjusted = false;
+  let pacingSamples = [], pacingStart = 0, lastFrame = 0, badWindows = 0, settleUntil = 0;
   function syncCanvasResolution() {
     const rect = canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
-    const density = Math.min(Math.max(window.devicePixelRatio || 1, 1), MAX_DPR,
+    const hardwareDensity = Math.min(Math.max(window.devicePixelRatio || 1, 1), MAX_DPR,
       Math.sqrt(MAX_PIXELS / (rect.width * rect.height)));
+    // After a large-window fallback, a later small-window resize must never
+    // retain a sub-logical drawing buffer when the device can render 1x.
+    const readableFloor = Math.min(hardwareDensity, Math.max(360 / rect.width, 640 / rect.height));
+    const density = Math.min(hardwareDensity, Math.max(densityCap, readableFloor));
     const units = Math.max(1, Math.round(Math.min(rect.width / 9, rect.height / 16) * density));
     const w = units * 9, h = units * 16;
+    document.documentElement.dataset.wbcRenderBacking = w + "x" + h;
+    document.documentElement.dataset.wbcDensityCap = String(densityCap);
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -60,6 +72,53 @@ Trình duyệt này không hỗ trợ canvas.
   window.addEventListener("resize", syncCanvasResolution, {passive: true});
   if (window.visualViewport) window.visualViewport.addEventListener("resize", syncCanvasResolution, {passive: true});
   syncCanvasResolution();
+  function resetPacing(now = 0) {
+    pacingSamples = []; pacingStart = now; lastFrame = 0; badWindows = 0;
+  }
+  function monitorPacing(now) {
+    if (!owns || document.hidden || !status.hidden) {
+      resetPacing();
+      requestAnimationFrame(monitorPacing);
+      return;
+    }
+    if (!pacingStart) pacingStart = now;
+    if (lastFrame) {
+      const dt = now - lastFrame;
+      if (dt > 250) resetPacing(now);
+      else if (now >= settleUntil) pacingSamples.push(dt);
+    }
+    lastFrame = now;
+    if (now >= settleUntil && now - pacingStart >= 2200 && pacingSamples.length >= 25) {
+      const sorted = pacingSamples.slice().sort((a,b)=>a-b);
+      const p95 = sorted[Math.floor((sorted.length - 1) * .95)];
+      const lateShare = sorted.filter(dt => dt > 25).length / sorted.length;
+      const cadence = sorted.length * 1000 / sorted.reduce((sum,dt)=>sum+dt,0);
+      const rect = canvas.getBoundingClientRect();
+      const actualDpr = canvas.width / Math.max(1, rect.width);
+      // Look for repeated missed 60Hz opportunities, not a single hitch or
+      // rounding noise around a 33.3ms interval. At most one adjustment per session.
+      badWindows = cadence < 52 && p95 >= 32 && lateShare >= .15 ? badWindows + 1 : 0;
+      if (badWindows >= 2 && !qualityAdjusted) {
+        // High-DPI stays >=1.5x. A large desktop can afford a smaller 0.8x
+        // drawing buffer while keeping more pixels than the original 360x640
+        // and MSDF text. Small screens at CSS1x are never reduced.
+        let target = actualDpr > 1.6 ? 1.5 : actualDpr > 1.1 ? 1.0 :
+          rect.width >= 510 && actualDpr > .95 ? .8 : actualDpr;
+        target = Math.max(target, 360 / rect.width, 640 / rect.height);
+        if (target < actualDpr - .06) {
+          densityCap = target;
+          qualityAdjusted = true;
+          syncCanvasResolution();
+          settleUntil = now + 3000;
+          console.info("WBC render: sustained misses, using " + densityCap + "x density.");
+        }
+        badWindows = 0;
+      }
+      pacingSamples = []; pacingStart = now;
+    }
+    requestAnimationFrame(monitorPacing);
+  }
+  requestAnimationFrame(monitorPacing);
 
   function show(message, canRetry = false) {
     status.hidden = false;
