@@ -145,15 +145,16 @@ footer{padding-top:30px;padding-bottom:36px;color:var(--muted);font-size:.83rem}
 <figure class="evidence"><img loading="lazy" src="../evidence/s1/rod.png" alt="Ảnh gameplay Web S1: ba anh hùng chuẩn bị giao chiến với Rod"><figcaption><b>Rod · Wave 1.</b> Kẻ địch vàng hổ phách có thân lớn, khác silhouette Spike.</figcaption></figure>
 </div>
 <h3 style="margin:24px 0 10px">Gameplay thật · S2</h3>
-<p>Hai ảnh dưới từ build full 10 wave <code>14a2d12</code>; boss, dấu hiệu đổi pha và chuẩn bị bắn của Prism có mặt trong runtime. Chưa có ảnh xác nhận riêng cảnh vòng cảnh báo diện rộng trên mặt đất của boss.</p>
+<p>Ba ảnh dưới từ build full 10 wave <code>14a2d12</code>; boss, dấu hiệu đổi pha và chuẩn bị bắn của Prism có mặt trong runtime. Ảnh thứ ba xác nhận riêng vòng cảnh báo diện rộng trên mặt đất của boss trong wave 10.</p>
 <div class="two">
 <figure class="evidence"><img loading="lazy" src="../evidence/s2/boss.png" alt="Boss thật ở wave 10 trong build S2"><figcaption><b>Boss · Wave 10.</b> Ảnh browser bản full; không phải ảnh concept.</figcaption></figure>
 <figure class="evidence"><img loading="lazy" src="../evidence/s2/phase-cue.png" alt="Dấu hiệu boss đổi pha và Prism chuẩn bị bắn trong build S2"><figcaption><b>Đổi pha / chuẩn bị bắn.</b> Có dấu hiệu live và projectile; không đánh đồng với cảnh báo rộng trên nền.</figcaption></figure>
+<figure class="evidence"><img loading="lazy" src="../evidence/s2/telegraph.jpg" alt="Vòng cảnh báo rộng của boss trong wave 10 thật"><figcaption><b>Cảnh báo diện rộng.</b> Frame gameplay W10 thật; vòng peach bao quanh boss và đồng đội.</figcaption></figure>
 </div>
 </section>
 <section id="status">
 <div class="eyebrow">08 / Trạng thái tài liệu</div><h2>Phân biệt thiết kế &amp; bản đã kiểm chứng</h2>
-<div class="notice">S2 GO phạm vi Linux native và browser ở SHA 14a2d12e. Native OC 139/139, QA độc lập 28/28 (3 vòng auto và lùi ải khi thua) + 25/25 profile. Web 15/15, fixture chạm lớp thay thế 4/4, bridge hiển thị giả lập 3/3. Trận Web thật từ wave 1 đến 10 ở ×4: hoàn tất sau 156,26 giây, nhận đúng 25 mảnh, mở Ải II; tự chạy lại Ải I sau 159,10 giây, lỗi 0. Tích hợp 9/9 atlas nhân vật (72 pose) và 12/12 VFX. Visual scoped GO cho cảnh boss/đổi pha và dấu hiệu bắn; chưa xác nhận hình cảnh báo diện rộng trên nền. Điện thoại thật, native graphical và hành vi background thật chưa được nghiệm thu (NOT_RUN/BLOCKED).</div>
+<div class="notice">S2 GO phạm vi Linux native và browser ở SHA 14a2d12e. Native OC 139/139, QA độc lập 28/28 (3 vòng auto và lùi ải khi thua) + 25/25 profile. Web 15/15, fixture chạm lớp thay thế 4/4, bridge hiển thị giả lập 3/3. Trận Web thật từ wave 1 đến 10 ở ×4: hoàn tất sau 156,26 giây, nhận đúng 25 mảnh, mở Ải II; tự chạy lại Ải I sau 159,10 giây, lỗi 0. Tích hợp 9/9 atlas nhân vật (72 pose) và 12/12 VFX. Visual scoped GO cho boss/đổi pha, dấu hiệu bắn và vòng cảnh báo diện rộng trên nền đã được xác nhận qua gameplay thật. Điện thoại thật, native graphical và hành vi background thật chưa được nghiệm thu (NOT_RUN/BLOCKED).</div>
 <details><summary>Đọc dữ liệu nguồn</summary><ul><li>Khóa gameplay: <code>docs/PLAN.md</code>, contract <code>docs/INTERFACES.md</code>.</li><li>Base stats, waves và perk: <code>game/data/battle_data.gd</code>.</li><li>Art: <code>assets/sprites/{id}.png</code>, atlas 4 × 2; <code>assets/arena.png</code>.</li></ul></details>
 </section>
 </main>

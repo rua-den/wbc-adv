@@ -5,7 +5,9 @@ All images in this folder are actual 360×640 Godot Web gameplay captured from t
 - [Phase cue](phase-cue.png): boss live phase cue, prism pre-shot marker and rendered ally projectile.
 - [Perk](perk.png): real wave-3 three-choice overlay and highlighted default.
 - [Alternate roster](alternate-roster.png): real battle with purchased Eosinophil/Basophil using disclosed 45-token QA fixture; ward visible.
-- [Result](result.png): actual ten-wave clear. Wide boss ground telegraph is separately proven in native gameplay mechanics tests; the live phase/ranged cue screenshot does not constitute a wide ground-warning visual verdict.
+- [Result](result.png): actual ten-wave clear. The phase/ranged cue screenshot above is distinct from the wide ground warning.
+
+- [Wide boss ground warning](telegraph.jpg): authentic later compositor frame 00090 from exact runtime SHA, ~72px peach ring enclosing live ally/boss; visual gate independently confirmed. Dedicated 7.967s actual W10 clip decoded 237 compositor frames. The thin coral projectile row was imported/implemented but not independently isolated in a still.
 
 ## Technical
 - Native OC: 139/139 across five included suites; independent actual main-scene test 28/28 (initial Start only, three auto cycles, 25→50→75 tokens, same-tier fourth run; manual II, defeat W9, fallback I), isolated independent profile 25/25. Counts overlap, not distinct coverage totals.
