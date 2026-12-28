@@ -68,6 +68,7 @@ func _run() -> void:
 		if FileAccess.file_exists(file):
 			DirAccess.remove_absolute(file)
 	_test_tier2_and_migration(prefix + "-v02a")
+	_test_stage2_and_migration(prefix + "-v02b")
 	print("WBC profile: %d/%d PASS" % [checks - failures,checks])
 	quit(0 if failures == 0 else 1)
 
@@ -88,6 +89,10 @@ func _test_tier2_and_migration(prefix: String) -> void:
 	_ok(p.open(8000, prefix), "legacy schema-1 slot opens")
 	var expected := legacy.duplicate(true)
 	expected.tier2_bonus_claimed = false
+	expected.chosen_stage = "stage01"
+	expected.run_stage = "stage01"
+	expected.stage2_tier = 1
+	expected.stage2_bonus_mask = 0
 	_ok(p.data == expected, "all legacy progress, revision, wallet and settings preserved exactly")
 	_ok(FileAccess.get_file_as_string(prefix + ".1.json") == old_raw, "opening old journal does not rewrite it or grant a bonus")
 	_ok(p.tier_clear_reward(1) == 25 and p.tier_clear_reward(2) == 35 and p.tier_clear_reward(0) == 0 and p.tier_clear_reward(3) == 0, "payout previews return only supported tier base totals")
@@ -169,6 +174,111 @@ func _test_tier2_and_migration(prefix: String) -> void:
 	_ok(first.data.coins == 29 and first.data.tier == 2 and first.data.chosen_tier == 1 and not first.data.tier2_bonus_claimed, "legacy Tier I actual W10 unlocks Tier II without granting or consuming its bonus")
 	_cleanup_fixture(early_prefix)
 
+
+func _test_stage2_and_migration(prefix: String) -> void:
+	var fresh_prefix := prefix + "-fresh"
+	var fresh := Model.new()
+	_ok(fresh.open(4000, fresh_prefix), "fresh B opens")
+	_ok(fresh.max_tier("stage01") == 1 and fresh.max_tier("stage02") == 0 and fresh.max_tier("bad") == 0, "fresh Stage01 I only")
+	_ok(not fresh.choose_stage("stage02",1,4000) and fresh.begin_run(1,4000,"stage02") == 0, "cannot choose or start locked Stage02")
+	var run := fresh.begin_run(1,4000,"stage01")
+	for wave in range(1,10):
+		_ok(fresh.credit_wave(run,wave,4000) == 2, "Stage01 I unchanged wave %d" % wave)
+	_ok(fresh.max_tier("stage02") == 0, "Stage02 cannot unlock before actual W10")
+	_ok(fresh.credit_wave(run,10,4000) == 7 and int(fresh.data.coins) == 25, "Stage01 I W10 total exactly 25")
+	_ok(fresh.max_tier("stage01") == 2 and fresh.max_tier("stage02") == 1 and fresh.data.chosen_stage == "stage01" and int(fresh.data.chosen_tier) == 1, "actual 01I clear opens both 01II and 02I without auto selection")
+	_cleanup_fixture(fresh_prefix)
+
+	# Raw A save shipped on the old origin, already claimed its 01II bonus.
+	var legacy := {
+		"schema":1, "rev":31, "coins":71, "rank":3, "cleared":40,
+		"tier":2, "chosen_tier":2, "run":9, "run_tier":2, "paid_through":10,
+		"class_mask":3, "perk_preset":"defense", "wall":9000, "carry":57,
+		"roster":["basophil","monocyte","eosinophil"], "tier2_bonus_claimed":true,
+	}
+	var raw := JSON.stringify(legacy)
+	_ok(_write_fixture(prefix + ".1.json",raw), "raw A journal fixture")
+	var p := Model.new()
+	_ok(p.open(9000,prefix), "raw A migrates")
+	var expected := legacy.duplicate(true)
+	expected.chosen_stage = "stage01"
+	expected.run_stage = "stage01"
+	expected.stage2_tier = 1
+	expected.stage2_bonus_mask = 0
+	_ok(p.data == expected and FileAccess.get_file_as_string(prefix + ".1.json") == raw, "A migration preserves every old field, slot, wallet, and old 01II claimed bonus")
+	_ok(p.tier_clear_reward(1) == 25 and p.tier_clear_reward(2) == 35 and p.tier_clear_reward(1,"stage02") == 35 and p.tier_clear_reward(2,"stage02") == 45, "all four regular reward previews")
+	_ok(p.first_clear_bonus_available(1,"stage02") and p.first_clear_bonus_available(2,"stage02") and not p.first_clear_bonus_available(2) and not p.first_clear_bonus_available(1,"bad"), "stage2 bonuses separate from old receipt and invalid stage")
+	_ok(p.credit_wave(9,10,9000) == 0 and p.data == expected, "legacy completed receipt cannot grant new bonus")
+	_ok(not p.choose_stage("stage02",2,9000) and not p.choose_stage("bad",1,9000), "stage-scoped gates reject invalid or locked tier")
+
+	_ok(p.choose_stage("stage02",1,9000), "choose Stage02 I explicitly")
+	var first := p.begin_run(1,9000,"stage02")
+	_ok(first == 10 and p.data.run_stage == "stage02", "new stage uses globally monotonic receipt")
+	for wave in range(1,10):
+		_ok(p.credit_wave(first,wave,9000) == 3, "Stage02 I wave %d pays only 3" % wave)
+	_ok(p.max_tier("stage02") == 1 and p.first_clear_bonus_available(1,"stage02"), "W9 does not consume bonus or open II")
+	_ok(p.choose_stage("stage01",2,9000), "manual other-stage future selection")
+	var before := p.data.duplicate(true)
+	var blocked := ProjectSettings.globalize_path("%s.%d.json.tmp" % [prefix,(int(before.rev)+1)%2])
+	_ok(DirAccess.make_dir_absolute(blocked) == OK, "obstruct Stage02 W10 journal temp")
+	_ok(p.credit_wave(first,10,9000) == -1 and p.data == before, "failed stage2 bonus commit changes neither receipt, wallet, unlock nor future selection")
+	var re := Model.new()
+	_ok(re.open(9000,prefix) and re.data == before, "cold recovery retains old committed stage scoped receipt")
+	_ok(DirAccess.remove_absolute(blocked) == OK, "clear obstruction")
+	_ok(re.credit_wave(first,10,9000) == 18 and int(re.data.coins) == 116, "Stage02 I first actual W10 total 45")
+	_ok(re.max_tier("stage02") == 2 and int(re.data.stage2_bonus_mask) == 1 and re.data.chosen_stage == "stage01" and int(re.data.chosen_tier) == 2, "W10 commits bonus and unlock while preserving explicit other-stage choice")
+	var again := Model.new()
+	_ok(again.open(9000,prefix) and again.data == re.data and again.credit_wave(first,10,9000) == 0, "cold replay cannot duplicate Stage02 I W10")
+	var base_run := again.begin_run(1,9000,"stage02")
+	for wave in range(1,11):
+		_ok(again.credit_wave(base_run,wave,9000) == (8 if wave == 10 else 3), "subsequent Stage02 I wave %d" % wave)
+	_ok(int(again.data.coins) == 151 and int(again.data.stage2_bonus_mask) == 1, "repeat Stage02 I gives 35 only")
+
+	_ok(again.choose_stage("stage02",2,9000), "choose unlocked Stage02 II")
+	var fail_run := again.begin_run(2,9000,"stage02")
+	_ok(again.credit_wave(fail_run,1,9000) == 4, "partial II rewards actual clear only")
+	_ok(again.backoff_defeat(fail_run,9000) and again.data.chosen_stage == "stage02" and int(again.data.chosen_tier) == 1, "loss backoff stays in failed Stage02")
+	_ok(again.first_clear_bonus_available(2,"stage02"), "loss cannot consume completion bonus")
+	var retry := again.begin_run(1,9000,"stage02")
+	_ok(retry > fail_run and again.credit_wave(fail_run,2,9000) == 0 and not again.backoff_defeat(fail_run,9000), "stale stage receipt or defeat rejected")
+	_ok(again.choose_stage("stage02",2,9000), "explicit retry II")
+	var other_loss := again.begin_run(2,9000,"stage02")
+	_ok(again.choose_stage("stage01",2,9000) and again.backoff_defeat(other_loss,9000) and again.data.chosen_stage == "stage01" and int(again.data.chosen_tier) == 2, "defeat cannot replace manual next selection in another stage")
+	_ok(again.choose_stage("stage02",2,9000), "choose Stage02 II for completion")
+	var success := again.begin_run(2,9000,"stage02")
+	for wave in range(1,10):
+		_ok(again.credit_wave(success,wave,9000) == 4, "Stage02 II first wave %d" % wave)
+	_ok(again.credit_wave(success,10,9000) == 19 and int(again.data.coins) == 210, "Stage02 II first actual run pays 55 plus earlier partial wave credit")
+	_ok(int(again.data.stage2_bonus_mask) == 3 and not again.first_clear_bonus_available(1,"stage02") and not again.first_clear_bonus_available(2,"stage02"), "separate Stage02 tier bonus flags")
+	var last := again.begin_run(2,9000,"stage02")
+	for wave in range(1,11):
+		_ok(again.credit_wave(last,wave,9000) == (9 if wave == 10 else 4), "subsequent Stage02 II wave %d" % wave)
+	_ok(int(again.data.coins) == 255 and bool(again.data.tier2_bonus_claimed), "repeat Stage02 II yields 45, preserves old 01II flag")
+	var final := Model.new()
+	_ok(final.open(9000,prefix) and final.data == again.data and final.credit_wave(last,10,9000) == 0, "cold reload preserves full state and no duplicate")
+	_ok(final.collect_offline(9543) == 1 and int(final.data.coins) == 256 and final.data.run_stage == "stage02" and int(final.data.paid_through) == 10, "one shared offline wallet and stage unchanged")
+
+	var invalid := final.data.duplicate(true)
+	invalid.rev = int(invalid.rev) + 1
+	invalid.erase("stage2_bonus_mask")
+	_ok(_write_fixture("%s.%d.json" % [prefix,int(invalid.rev)%2],JSON.stringify(invalid)), "fixture partial stage migration")
+	var recovered := Model.new()
+	_ok(recovered.open(9543,prefix) and recovered.data == final.data, "partial stage record rejected, valid alternate slot retained")
+	_ok(recovered.choose_stage("stage01",2,9543), "queue arbitration start 01II")
+	var old_stage := recovered.begin_run(2,9543,"stage01")
+	_ok(recovered.choose_stage("stage02",1,9543), "queue 02I while active 01II")
+	for wave in range(1,11):
+		_ok(recovered.credit_wave(old_stage,wave,9543) == (8 if wave == 10 else 3), "active 01II receipt ignores queued 02I: wave%d" % wave)
+	_ok(int(recovered.data.coins) == 291 and recovered.data.chosen_stage == "stage02" and int(recovered.data.chosen_tier) == 1, "01II win pays its own 35 before explicit 02I")
+	var queued := recovered.begin_run(1,9543,"stage02")
+	_ok(queued > old_stage and recovered.data.run_stage == "stage02", "next run honors 02I")
+	_ok(recovered.choose_stage("stage01",2,9543), "choose 01II for defeat arbitration")
+	var lost_01 := recovered.begin_run(2,9543,"stage01")
+	_ok(recovered.choose_stage("stage02",1,9543) and recovered.backoff_defeat(lost_01,9543) and recovered.data.chosen_stage == "stage02" and int(recovered.data.chosen_tier) == 1, "01II defeat does not override queued 02I")
+	_ok(recovered.choose_stage("stage02",2,9543), "choose 02II for reverse defeat")
+	var lost_02 := recovered.begin_run(2,9543,"stage02")
+	_ok(recovered.choose_stage("stage01",1,9543) and recovered.backoff_defeat(lost_02,9543) and recovered.data.chosen_stage == "stage01" and int(recovered.data.chosen_tier) == 1, "02II defeat does not override queued 01I")
+	_cleanup_fixture(prefix)
 
 func _write_fixture(path: String, contents: String) -> bool:
 	var file := FileAccess.open(path, FileAccess.WRITE)

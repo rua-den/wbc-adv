@@ -1,0 +1,158 @@
+{
+  "scope": "File/packing QA only, not actual gameplay, owner or hardware approval.",
+  "verdict": "PASS",
+  "stage_id": "stage02",
+  "unique_actor_frames": 8,
+  "alpha_levels": [
+    0,
+    255
+  ],
+  "raw_master_alpha_range": [
+    0,
+    254
+  ],
+  "raw_master_alpha_threshold": 192,
+  "cell": 64,
+  "contact_pivot": [
+    32,
+    62
+  ],
+  "atlas": [
+    256,
+    128
+  ],
+  "arena": [
+    360,
+    440
+  ],
+  "source_masters": 2,
+  "runtime_total_png_bytes": 78729,
+  "source_rects_xywh": [
+    [
+      48,
+      15,
+      337,
+      403
+    ],
+    [
+      490,
+      10,
+      348,
+      401
+    ],
+    [
+      938,
+      38,
+      333,
+      380
+    ],
+    [
+      1387,
+      17,
+      345,
+      401
+    ],
+    [
+      41,
+      525,
+      332,
+      323
+    ],
+    [
+      463,
+      449,
+      376,
+      396
+    ],
+    [
+      899,
+      459,
+      424,
+      384
+    ],
+    [
+      1378,
+      459,
+      346,
+      393
+    ]
+  ],
+  "packed_bounds_xywh": [
+    [
+      12,
+      11,
+      42,
+      51
+    ],
+    [
+      11,
+      11,
+      44,
+      50
+    ],
+    [
+      11,
+      14,
+      42,
+      48
+    ],
+    [
+      12,
+      11,
+      43,
+      50
+    ],
+    [
+      11,
+      21,
+      42,
+      41
+    ],
+    [
+      9,
+      12,
+      47,
+      50
+    ],
+    [
+      9,
+      14,
+      53,
+      48
+    ],
+    [
+      11,
+      13,
+      43,
+      49
+    ]
+  ],
+  "opaque_px": [
+    1488,
+    1396,
+    1414,
+    1358,
+    1265,
+    1708,
+    1626,
+    1499
+  ],
+  "adjacent_changed_pixel_counts": [
+    1340,
+    1535,
+    1583,
+    1730,
+    1528,
+    1576
+  ],
+  "rgba_sha256": [
+    "4b847b8b0934ef3de86bd00cc39d389752c6d80cebb515835bbc692dc8efccda",
+    "43afbae5b3803625bd8e047e77378fad33515dce2d4922fcdc8f48f93cb7ba9e",
+    "b5a883ce3036c52145f489bd75761d646518e277b551aadf41ac417da94d57d4",
+    "08914b6b428ca863d9555d6a99f48391bedece663176dded3c6ed70b01be8da3",
+    "b2ea4219933356a8349bb38c102c6b0dad8e761c8e06a62769b736687a715363",
+    "2f022c749ece90aaef4fb040b1313ffef77413dd2381e7075a6335ff862350a6",
+    "0b33b451c4d9b85e3a5467c6d838b8c2ed4497d819bafb3ffb9611f751834d1c",
+    "8509634ca8035bbd583dce676b17d9d85d9ca89111cb41b661602e8ab5f1ba6e"
+  ]
+}

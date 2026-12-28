@@ -42,3 +42,39 @@ const PERKS := {
 		{"id": "flow", "label": "Đồng nhịp", "description": "Giảm hồi đòn 20%; hồi 35% HP đồng đội", "preset": "balanced"},
 	],
 }
+
+# Authored three-ingress packs. The normal enemy definitions and tier/wave
+# scaling above are deliberately shared with Stage01.
+const STAGE02_WAVES := [
+	{"gap": 160, "packs": [["spike", "spike"], ["rod"], ["spike"], ["rod", "spike"], ["spike", "spike"]], "bands": [0, 2, 1, 0, 2]},
+	{"gap": 185, "packs": [["rod"], ["spike", "spike"], ["rod", "spike"], ["spike", "spike"], ["rod", "spike"], ["rod"]], "bands": [1, 0, 2, 1, 2, 0]},
+	{"gap": 180, "packs": [["spike", "rod"], ["spike", "spike"], ["rod"], ["rod", "spike"], ["spike", "spike", "spike"], ["rod", "rod"]], "bands": [2, 0, 1, 2, 0, 1]},
+	{"gap": 190, "packs": [["prism", "spike"], ["rod", "spike"], ["prism"], ["spike", "spike"], ["rod", "prism"], ["spike", "rod"]], "bands": [0, 2, 1, 0, 2, 1]},
+	{"gap": 200, "packs": [["rod", "prism"], ["spike", "spike"], ["rod", "spike"], ["prism", "spike"], ["rod", "rod"], ["spike", "prism"]], "bands": [2, 0, 1, 2, 1, 0]},
+	{"gap": 180, "packs": [["prism", "spike"], ["rod", "spike"], ["rod", "prism"], ["spike", "spike", "spike"], ["rod", "rod"], ["prism", "rod"], ["rod", "spike"]], "bands": [0, 1, 2, 0, 2, 1, 0]},
+	{"gap": 200, "packs": [["rod", "spike", "prism"], ["rod", "spike"], ["prism", "spike"], ["rod", "rod"], ["spike", "prism"], ["rod", "spike"]], "bands": [2, 1, 0, 2, 0, 1]},
+	{"gap": 180, "packs": [["prism", "rod"], ["spike", "spike", "spike"], ["rod", "prism"], ["spike", "rod"], ["prism", "prism"], ["rod", "spike"], ["rod", "rod"]], "bands": [1, 2, 0, 1, 0, 2, 1]},
+	{"gap": 175, "packs": [["rod", "spike"], ["prism", "rod"], ["spike", "prism", "spike"], ["rod", "spike"], ["rod", "prism"], ["rod", "rod"], ["spike", "prism"]], "bands": [0, 2, 1, 0, 1, 2, 0]},
+	{"gap": 185, "packs": [["prism", "spike"], ["rod", "rod"], ["spike", "rod"], ["boss"], ["prism", "spike"], ["rod", "prism"], ["spike", "rod"], ["spike", "spike"]], "bands": [2, 0, 1, 1, 0, 2, 1, 2]},
+]
+
+const STAGES := {
+	"stage01": {
+		"id": "stage01", "name": "Phòng tuyến mạch máu",
+		"arena_path": "res://assets/arena.png", "boss_sprite": "res://assets/sprites/boss.png",
+		"boss_name": "Boss", "waves": WAVES,
+	},
+	"stage02": {
+		"id": "stage02", "name": "Ngã ba mạch",
+		"arena_path": "res://assets/stages/stage02/arena.png", "boss_sprite": "res://assets/stages/stage02/boss.png",
+		"boss_name": "Nang Chúa", "waves": STAGE02_WAVES, "ingress": [85, 180, 275],
+		"boss_stats": {"hp": 1170, "damage": 16, "interval": 27, "range": 36, "move": 2, "role": "boss"},
+		"boss_hazard": {"initial_cd": 44, "phase1": {"duration": 24, "radius": 35, "power": 72, "cd": 65},
+			"phase2": {"duration": 20, "radius": 40, "power": 76, "cd": 30, "offset": 26, "entry_cd": 12}},
+	},
+}
+
+## A run owns its definition. Callers cannot mutate canonical arrays/dicts.
+static func resolve_stage(stage_id: String) -> Dictionary:
+	var definition: Dictionary = STAGES.get(stage_id, {})
+	return definition.duplicate(true)

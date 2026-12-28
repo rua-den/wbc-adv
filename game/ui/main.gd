@@ -6,7 +6,7 @@ const BattleData = preload("res://game/data/battle_data.gd")
 const ROLE_NAMES := {"melee":"Cận chiến", "blocker":"Chống chịu", "ranged":"Tầm xa", "area":"Diện rộng", "support":"Hỗ trợ"}
 const ROLE_SKILLS := {
 	"melee": "Đòn áp sát vào một mục tiêu.",
-	"blocker": "Địch trong 48 px ưu tiên đánh.",
+	"blocker": "Địch trong 48 px ưu tiên đánh.\nNhận ít hơn 26% sát thương.",
 	"ranged": "Bắn đạn từ xa vào mục tiêu.",
 	"area": "Lan sang địch khác trong 43 px,\nvới 63% sát thương.",
 	"support": "Mỗi 5s cấp 24 khiên cho đồng đội\nít HP trong 112 px; tối đa 36.",
@@ -25,6 +25,7 @@ var profile := ProfileModel.new()
 var battle: Battle
 var field: ArenaView
 var wave_label: Label
+var stage_label: Label
 var coin_label: Label
 var hp_label: Label
 var hp_bar: ColorRect
@@ -47,6 +48,9 @@ var stopped := false
 var run_id := 0
 var speed := 1
 var run_tier := 1
+var run_stage := "stage01"
+var preview_stage := "stage01"
+var stage_picker_from_home := false
 var replay_left := -1.0
 var rendered_phase := ""
 var next_checkpoint := 0
@@ -69,6 +73,9 @@ func _ready() -> void:
 			visibility_bridge.set_visibility_listener(visibility_callback)
 	if not profile.open(_wall()):
 		_stop(profile.io_error)
+		return
+	if not field.set_stage(String(profile.data.chosen_stage)):
+		_stop("Thiếu hình ảnh của ải đã chọn.")
 		return
 	initialized = true
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -169,8 +176,13 @@ func _start_run() -> void:
 		return
 	if modal_kind == "home":
 		_close_modal()
+	run_stage = String(profile.data.chosen_stage)
+	stage_label.text = "ẢI " + _stage_number(run_stage)
 	run_tier = int(profile.data.chosen_tier)
-	run_id = profile.begin_run(run_tier, _wall())
+	if not field.set_stage(run_stage):
+		_stop("Không tải được hình ảnh của ải đã chọn.")
+		return
+	run_id = profile.begin_run(run_tier, _wall(), run_stage)
 	if run_id == 0:
 		_stop(profile.io_error)
 		return
@@ -183,40 +195,57 @@ func _start_run() -> void:
 	battle.run_finished.connect(_on_result)
 	battle.battle_event.connect(_on_battle_event)
 	perk_labels.clear()
-	if not battle.start_run(run_tier, profile.roster(), int(profile.data.rank), randi()):
+	if not battle.start_run(run_tier, profile.roster(), int(profile.data.rank), randi(), run_stage):
 		_stop("Không thể bắt đầu trận với đội hình đã lưu.")
 		return
 	battle.set_perk_preset(String(profile.data.perk_preset))
 	battle.set_speed(speed)
 	_present(0.0)
+	if modal_kind == "tier":
+		_render_tiers() # Keep the same preview while refreshing actual active/next identity.
 	if run_id == 1:
 		_notice("Tự đánh · Chạm để tập hợp · ×4 tăng tốc", 6.0)
 
 func _on_clear(wave: int) -> void:
-	var before_tier := int(profile.data.tier)
-	var before_bonus := profile.first_clear_bonus_available(run_tier)
+	var before_max := profile.max_tier(run_stage)
+	var before_stage2 := profile.max_tier("stage02")
+	var before_bonus := profile.first_clear_bonus_available(run_tier, run_stage)
 	var reward := profile.credit_wave(run_id, wave, _wall())
 	if reward < 0:
 		_stop(profile.io_error)
 		return
 	if reward <= 0:
 		return
-	if int(profile.data.tier) > before_tier:
-		_notice("+%d mảnh · Mở độ khó II" % reward, 5.0)
-	elif before_bonus and not profile.first_clear_bonus_available(run_tier):
+	var opened_tier := profile.max_tier(run_stage) > before_max
+	var opened_stage := before_stage2 == 0 and profile.max_tier("stage02") == 1
+	var claimed_bonus := before_bonus and not profile.first_clear_bonus_available(run_tier, run_stage)
+	if opened_stage:
+		_notice("+%d mảnh · Mở II và Ải 02" % reward, 5.0)
+	elif claimed_bonus and opened_tier:
+		_notice("+%d · +10 lần đầu · Mở độ khó II" % reward, 5.0)
+	elif claimed_bonus:
 		_notice("+%d mảnh · gồm %d thưởng lần đầu" % [reward, ProfileModel.TIER2_FIRST_CLEAR_BONUS], 5.0)
+	elif opened_tier:
+		_notice("+%d mảnh · Mở độ khó II" % reward, 5.0)
 	else:
 		_notice("+%d mảnh %s" % [reward, "• thưởng Boss" if wave == 10 else "• hạ đợt %02d" % wave])
 	_refresh_profile()
+	if modal_kind == "tier" and (opened_stage or opened_tier or claimed_bonus):
+		_render_tiers() # Only receipt-driven entitlement changes refresh the open panel.
 
 func _on_result(won: bool) -> void:
 	if stopped:
 		return
-	if not won and run_tier > 1:
-		if not profile.choose_tier(run_tier - 1, _wall()):
+	if not won:
+		var selected_stage := String(profile.data.chosen_stage)
+		var selected_tier := int(profile.data.chosen_tier)
+		if not profile.backoff_defeat(run_id, _wall()):
 			_stop(profile.io_error)
 			return
-		_notice("Về độ khó I sau khi thất thủ", 4.0)
+		if selected_stage == run_stage and selected_tier == 2 and int(profile.data.chosen_tier) == 1:
+			_notice("Thua: về I tại Ải " + _stage_number(run_stage), 4.0)
+			if modal_kind == "tier":
+				_render_tiers()
 	replay_left = 3.0
 
 func _on_battle_event(event: Dictionary) -> void:
@@ -256,7 +285,7 @@ func _present(delta: float) -> void:
 	elif phase == "result":
 		var won := String(snap.get("result", "")) == "win"
 		var next := int(profile.data.chosen_tier)
-		status_label.text = "%s · Độ khó %s sau %d s" % ["Thắng" if won else "Thất thủ", _tier(next), maxi(1, ceili(replay_left))]
+		status_label.text = "%s · %s/%s sau %d s" % ["Thắng" if won else "Thất thủ", _stage_number(String(profile.data.chosen_stage)), _tier(next), maxi(1, ceili(replay_left))]
 	elif phase == "intermission":
 		status_label.text = "Đợt tiếp theo đang tới"
 	else:
@@ -282,7 +311,7 @@ func _update_hint(cooldown: float = 0.0) -> void:
 	elif rendered_phase == "perk":
 		hint_label.text = "Không chọn thì tự nhận sau 10 s"
 	elif rendered_phase == "result":
-		hint_label.text = "Tự chơi lại · đổi độ khó ở nút Ải"
+		hint_label.text = "Ải/độ khó đã chọn sẽ chạy tiếp"
 	elif cooldown > 0.0:
 		hint_label.text = "Tập hợp hồi sau %d s" % ceili(cooldown)
 	else:
@@ -307,11 +336,15 @@ func _field_input(event: InputEvent) -> void:
 func _tier(id: int) -> String:
 	return "I" if id == 1 else "II"
 
+func _stage_number(stage_id: String) -> String:
+	return "02" if stage_id == "stage02" else "01"
+
 func _refresh_profile() -> void:
 	if profile.data.is_empty():
 		return
 	coin_label.text = "%d" % int(profile.data.coins)
 	if battle == null:
+		stage_label.text = "ẢI " + _stage_number(String(profile.data.chosen_stage))
 		wave_label.text = "%s  ·  —/%02d" % [_tier(int(profile.data.chosen_tier)), wave_limit]
 	_update_hint()
 
@@ -320,7 +353,7 @@ func _setup_ui() -> void:
 	_color(self, Rect2(0,0,360,70), PANEL)
 	_color(self, Rect2(0,68,360,2), EDGE)
 	_label(self, "WBC ADV", Rect2(14,5,99,23), 15, TEXT)
-	_label(self, "ẢI 01", Rect2(14,29,99,14), 11, SUB)
+	stage_label = _label(self, "ẢI 01", Rect2(14,29,99,14), 11, SUB)
 	wave_label = _label(self, "I  ·  —/03", Rect2(112,8,94,37), 16, MINT, HORIZONTAL_ALIGNMENT_CENTER)
 	_color(self, Rect2(213,13,82,29), Color("#101a2b"))
 	var gem := _color(self, Rect2(225,23,8,8), GOLD)
@@ -344,11 +377,16 @@ func _setup_ui() -> void:
 	footer.append(_button(self, "Ải", Rect2(244,578,104,46), _show_tiers))
 
 func _show_home() -> void:
+	stage_picker_from_home = false
 	var box := _open_modal("home", Rect2(28,96,304,386))
 	var first := int(profile.data.run) == 0
-	_label(box, "ẢI 01  /  " + ("BẮT ĐẦU" if first else "TRỞ LẠI"), Rect2(20,14,180,22), 13, MINT)
-	_label(box, "ĐỘ KHÓ " + _tier(int(profile.data.chosen_tier)), Rect2(208,14,76,22), 11, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
-	_label(box, "PHÒNG TUYẾN\nMẠCH MÁU", Rect2(20,40,264,64), 24, TEXT)
+	var chosen_stage := String(profile.data.chosen_stage)
+	_label(box, "ẢI " + _stage_number(chosen_stage) + "  /  " + ("BẮT ĐẦU" if first else "TRỞ LẠI"), Rect2(20,14,180,22), 13, MINT)
+	var picker := _button(box, "", Rect2(196,6,88,44), _show_home_tiers)
+	picker.name = "HomeStagePicker"
+	_label(picker, "ĐỘ KHÓ " + _tier(int(profile.data.chosen_tier)), Rect2(3,2,82,19), 10, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+	_label(picker, "Chọn ải", Rect2(3,21,82,19), 11, TEXT, HORIZONTAL_ALIGNMENT_CENTER)
+	_label(box, "NGÃ BA\nMẠCH" if chosen_stage == "stage02" else "PHÒNG TUYẾN\nMẠCH MÁU", Rect2(20,40,264,64), 24, TEXT)
 	_color(box, Rect2(20,112,264,30), INK)
 	_label(box, "Giữ lõi qua %d đợt%s" % [wave_limit, " · Boss cuối" if wave_limit == 10 else ""], Rect2(30,114,244,26), 14, GOLD)
 	# Keep a single Start tap, regardless of first or returning profile.
@@ -356,7 +394,7 @@ func _show_home() -> void:
 	_home_tip(box, "3/3", "Tự đánh · Chạm sân tập hợp", 155)
 	_home_tip(box, "×4", "Tăng tốc ×1 / ×2 / ×4", 186)
 	_home_tip(box, "10s", "Tự chọn trợ lực khi hết giờ", 217)
-	_label(box, "Tự chơi lại · Đổi độ khó ở nút Ải", Rect2(20,242,264,23), 13, SUB)
+	_label(box, "Tự chơi lại · Đổi ải / độ khó ở nút Ải", Rect2(20,242,264,23), 13, SUB)
 	_button(box, _preset_caption(), Rect2(20,263,264,44), func() -> void: _cycle_preset("home"))
 	_button(box, "Bắt đầu", Rect2(20,321,264,48), _start_run, true)
 
@@ -531,50 +569,117 @@ func _buy_upgrade() -> void:
 	elif not profile.io_error.is_empty():
 		_stop(profile.io_error)
 
+func _show_home_tiers() -> void:
+	if not visible_game or stopped or modal_kind != "home":
+		return
+	stage_picker_from_home = true
+	preview_stage = String(profile.data.chosen_stage)
+	_render_tiers()
+
+func _close_stage_picker() -> void:
+	if stage_picker_from_home:
+		_show_home()
+	else:
+		_close_modal()
+
 func _show_tiers() -> void:
 	if not _may_open():
 		return
-	var box := _open_modal("tier", Rect2(20,84,320,472))
-	_label(box, "ẢI 01  /  MẠCH MÁU", Rect2(16,13,238,31), 19, TEXT)
-	_button(box, "×", Rect2(260,7,44,44), _close_modal)
-	_label(box, "Chọn độ khó cho lượt sau", Rect2(16,53,288,22), 14, SUB)
-	var current := "Chưa vào trận" if battle == null else "Đang chơi: " + _tier(run_tier)
-	_label(box, "%s · Lượt sau: %s" % [current, _tier(int(profile.data.chosen_tier))], Rect2(16,76,288,22), 13, MINT)
+	if modal_kind != "tier":
+		stage_picker_from_home = false
+		preview_stage = String(profile.data.chosen_stage)
+	_render_tiers()
+
+func _preview_stage(stage_id: String) -> void:
+	if not _may_open() or modal_kind != "tier":
+		return
+	preview_stage = stage_id
+	_render_tiers()
+
+func _render_tiers() -> void:
+	var box := _open_modal("tier", Rect2(20,39,320,562))
+	_label(box, "ẢI  /  CHỌN LƯỢT SAU", Rect2(16,13,236,31), 18, TEXT)
+	_button(box, "×", Rect2(260,7,44,44), _close_stage_picker)
+	for i in 2:
+		var stage_id: String = ProfileModel.STAGES[i]
+		var stage_def: Dictionary = BattleData.resolve_stage(stage_id)
+		var viewing := preview_stage == stage_id
+		var card := _button(box, "", Rect2(16+i*148,56,140,68), func() -> void: _preview_stage(stage_id), viewing)
+		card.name = "Stage%d" % (i+1)
+		var preview := TextureRect.new()
+		if ResourceLoader.exists(String(stage_def.arena_path)):
+			preview.texture = load(String(stage_def.arena_path))
+		preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		preview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_place(preview,Rect2(7,7,38,54))
+		card.add_child(preview)
+		var fg := INK if viewing else TEXT
+		var sub := INK if viewing else SUB
+		_label(card, "Ải " + _stage_number(stage_id), Rect2(51,4,81,28), 15, fg)
+		var available := profile.max_tier(stage_id) > 0
+		var name_short := "Mạch máu" if i == 0 else "Ngã ba"
+		_label(card, name_short if available else "Đang khóa", Rect2(51,31,83,29), 12, sub)
+		var chosen := String(profile.data.chosen_stage) == stage_id
+		if chosen:
+			_color(card, Rect2(51,59,50,3), MINT.darkened(.25) if viewing else MINT)
+	var definition: Dictionary = BattleData.resolve_stage(preview_stage)
+	_label(box, "Ải %s · %s" % [_stage_number(preview_stage), String(definition.name)], Rect2(16,128,288,23), 14, GOLD)
+	var current := "—" if battle == null else _stage_number(run_stage) + "/" + _tier(run_tier)
+	var future := _stage_number(String(profile.data.chosen_stage)) + "/" + _tier(int(profile.data.chosen_tier))
+	_label(box, "Đang chơi: %s  ·  Lượt sau: %s" % [current,future], Rect2(16,154,288,22), 13, MINT)
 	for i in 2:
 		var tier := i + 1
-		var selected := tier == int(profile.data.chosen_tier)
-		var unlocked := tier <= int(profile.data.tier)
-		var row := _button(box, "", Rect2(16,110 + i * 112,288,106), func() -> void: _select_tier(tier), selected)
+		var stage_id := preview_stage
+		var selected := stage_id == String(profile.data.chosen_stage) and tier == int(profile.data.chosen_tier)
+		var unlocked := tier <= profile.max_tier(stage_id)
+		var row := _button(box, "", Rect2(16,180 + i*112,288,106), func() -> void: _select_stage_tier(stage_id,tier), selected)
 		row.name = "Tier%d" % tier
 		row.disabled = not unlocked
 		var fg := INK if selected else TEXT
 		var secondary := INK if selected else SUB
 		var reward_color := INK if selected else GOLD
-		var name_text := "ĐỘ KHÓ " + _tier(tier)
+		_label(row, "ĐỘ KHÓ " + _tier(tier), Rect2(12,7,150,25), 16, fg)
 		var mark := "Lượt sau" if selected else ("Đã mở" if unlocked else "Chưa mở")
-		_label(row, name_text, Rect2(12,7,150,25), 16, fg)
 		_label(row, mark, Rect2(174,7,102,25), 12, fg, HORIZONTAL_ALIGNMENT_RIGHT)
-		var clear_reward: int = profile.tier_clear_reward(tier)
-		var wave_reward := ProfileModel.TIER1_WAVE_REWARD if tier == 1 else ProfileModel.TIER2_WAVE_REWARD
+		var clear_reward := profile.tier_clear_reward(tier, stage_id)
+		var wave_reward := profile.wave_reward(tier, stage_id)
 		_label(row, "%d mảnh / đợt · Boss cuối +%d" % [wave_reward, ProfileModel.BOSS_REWARD], Rect2(12,35,264,24), 13, secondary)
 		_label(row, "Thắng đủ 10 đợt: %d mảnh" % clear_reward, Rect2(12,59,264,23), 15, reward_color)
-		if tier == 2 and profile.first_clear_bonus_available(tier):
+		if profile.first_clear_bonus_available(tier, stage_id):
 			_label(row, "+%d mảnh lần đầu từ V0.2" % ProfileModel.TIER2_FIRST_CLEAR_BONUS, Rect2(12,81,264,19), 12, reward_color)
 		else:
-			var note := ("Đã mở độ khó II" if int(profile.data.tier) == 2 else "Mở độ khó II khi thắng") if tier == 1 else "Đã nhận thưởng lần đầu"
+			var note := "Đã nhận thưởng lần đầu"
+			if stage_id == "stage01" and tier == 1:
+				note = "Mở II và Ải 02 khi thắng" if profile.max_tier("stage02") == 0 else "Đã mở II và Ải 02"
 			_label(row, note, Rect2(12,81,264,19), 12, secondary)
-	_button(box, _preset_caption(), Rect2(16,343,288,44), func() -> void: _cycle_preset("tier"))
-	_label(box, "Đổi độ khó không hủy trận.", Rect2(16,393,288,23), 13, SUB)
-	_label(box, "Thua ở II sẽ về I · Không tự lên độ khó.", Rect2(16,420,288,23), 13, SUB)
-	_label(box, "Nghỉ sau W1: 1 mảnh/10p · tối đa 4h", Rect2(16,445,288,19), 11, SUB)
+	var gate := "Mở bằng chiến thắng Ải 01/I" if profile.max_tier(preview_stage) == 0 else "Độ khó II mở khi thắng độ khó I"
+	_label(box, gate, Rect2(16,404,288,22), 12, SUB)
+	_button(box, _preset_caption(), Rect2(16,430,288,44), func() -> void: _cycle_preset("tier"))
+	_label(box, "Đổi ải không hủy trận đang chơi.", Rect2(16,482,288,22), 13, SUB)
+	_label(box, "Thua II về I nếu vẫn chọn đúng ải đó.", Rect2(16,506,288,22), 12, SUB)
+	_label(box, "Nghỉ sau W1: 1 mảnh/10p · tối đa 4h", Rect2(16,532,288,19), 11, SUB)
 
+# Legacy UI helper remains an explicit choice of the currently previewed stage.
 func _select_tier(tier: int) -> void:
-	if not _may_open():
+	_select_stage_tier(preview_stage, tier)
+
+func _select_stage_tier(stage_id: String, tier: int) -> void:
+	if not _may_open() or tier < 1 or tier > profile.max_tier(stage_id):
 		return
-	if profile.choose_tier(tier, _wall()):
-		_close_modal()
-		_notice("Độ khó %s được chọn cho lượt sau" % _tier(tier))
-		_refresh_profile()
+	var from_home := stage_picker_from_home
+	if from_home and not field.set_stage(stage_id):
+		_stop("Không tải được hình ảnh của ải đã chọn.")
+		return
+	if profile.choose_stage(stage_id, tier, _wall()):
+		if from_home:
+			_refresh_profile()
+			_show_home()
+		else:
+			_close_modal()
+			_notice("Lượt sau: Ải %s / %s" % [_stage_number(stage_id), _tier(tier)])
+			_refresh_profile()
 	elif not profile.io_error.is_empty():
 		_stop(profile.io_error)
 

@@ -67,7 +67,8 @@ func _write_v1_returning_fixture() -> bool:
 
 func _run() -> void:
 	var full := "--full" in OS.get_cmdline_user_args()
-	var returning := "--returning" in OS.get_cmdline_user_args()
+	var returning_stage2 := "--returning-stage2" in OS.get_cmdline_user_args()
+	var returning := "--returning" in OS.get_cmdline_user_args() or returning_stage2
 	if returning and not _write_v1_returning_fixture():
 		printerr("RETURNING TEST requires isolated empty XDG_DATA_HOME")
 		quit(1)
@@ -85,6 +86,22 @@ func _run() -> void:
 	if returning:
 		_ok(int(main.profile.data.coins) == 13 and int(main.profile.data.rank) == 2 and String(main.profile.data.perk_preset) == "defense", "V1 saved wallet, rank and preset restored")
 		_ok(main.profile.roster() == ["monocyte","lymphocyte","eosinophil"], "V1 saved roster restored")
+		if returning_stage2:
+			var original_run := int(main.profile.data.run)
+			var picker := main.find_child("HomeStagePicker",true,false) as Button
+			_ok(picker != null and picker.size.y >= 44, "optional pre-Start stage picker touch size")
+			picker.pressed.emit()
+			(main.find_child("Stage2",true,false) as Button).pressed.emit()
+			_button_named(main,"×").pressed.emit()
+			_ok(main.modal_kind == "home" and main.profile.data.chosen_stage == "stage01" and main.field.current_stage == "stage01" and int(main.profile.data.run) == original_run, "close optional picker returns Home with no choice or run")
+			picker = main.find_child("HomeStagePicker",true,false) as Button
+			picker.pressed.emit()
+			(main.find_child("Stage2",true,false) as Button).pressed.emit()
+			var tier_i := main.find_child("Tier1",true,false) as Button
+			_ok(tier_i != null and not tier_i.disabled, "migrated old profile has Stage02 I available before Start")
+			tier_i.pressed.emit()
+			_ok(main.modal_kind == "home" and main.profile.data.chosen_stage == "stage02" and int(main.profile.data.chosen_tier) == 1 and main.field.current_stage == "stage02" and int(main.profile.data.run) == original_run and main.battle == null, "optional stage choice returns Home, switches actual preview, does not journal battle")
+			_ok(_label_named(main,"ẢI 02  /  TRỞ LẠI") != null and _label_named(main,"ĐỘ KHÓ I") != null and _labels_fit(main.modal), "Home reflects chosen stage and remains within portrait")
 	elif full:
 		var preset := _button_named(main,"Tự chọn: Cân bằng")
 		_ok(preset != null, "preset available before Start")
@@ -103,7 +120,9 @@ func _run() -> void:
 	_ok(main.battle.snapshot().actors.size() == 3, "three allied actors in new battle")
 	_ok(main.modal_kind == "", "no additional tutorial modal after Start")
 	if returning:
-		_ok(int(main.battle.snapshot().tier) == 2 and int(main.profile.data.chosen_tier) == 2, "returning profile launches already-selected difficulty II without extra taps")
+		var expected_tier := 1 if returning_stage2 else 2
+		var expected_stage := "stage02" if returning_stage2 else "stage01"
+		_ok(int(main.battle.snapshot().tier) == expected_tier and int(main.profile.data.chosen_tier) == expected_tier and main.battle.snapshot().stage_id == expected_stage, "returning profile launches selected difficulty and stage in one Start tap")
 		var kinds: Array = []
 		for actor in main.battle.snapshot().actors:
 			kinds.append(String(actor.kind))
@@ -141,6 +160,15 @@ func _run() -> void:
 	var tier2 := main.find_child("Tier2",true,false) as Button
 	_ok(tier2 != null and tier2.disabled and _label_named(main,"Thắng đủ 10 đợt: 35 mảnh") != null and _label_named(main,"+10 mảnh lần đầu từ V0.2") != null, "Tier II locked with honest base and one-time rewards")
 	_ok(_label_named(main,"Thắng đủ 10 đợt: 25 mảnh") != null, "Tier I base clear reward explicit")
+	var stage2 := main.find_child("Stage2",true,false) as Button
+	_ok(stage2 != null and stage2.size.y >= 44 and not stage2.disabled, "locked Stage02 has inspectable touch preview")
+	if stage2 != null:
+		stage2.pressed.emit()
+	_ok(_labels_fit(main.modal), "Stage02 locked preview fits portrait panel")
+	var locked_i := main.find_child("Tier1",true,false) as Button
+	var locked_ii := main.find_child("Tier2",true,false) as Button
+	_ok(locked_i != null and locked_i.disabled and locked_ii != null and locked_ii.disabled and _label_named(main,"Thắng đủ 10 đợt: 45 mảnh") != null, "locked Stage02 shows honest future tier rewards without selectable runs")
+	_ok(main.profile.data.chosen_stage == "stage01" and int(main.profile.data.chosen_tier) == 1, "locked stage preview never commits or changes active battle")
 	_button_named(main,"×").pressed.emit()
 	var speed := _button_named(main,"×1")
 	speed.pressed.emit()
@@ -189,10 +217,18 @@ func _run() -> void:
 			if button_label != null:
 				button_label.get_parent().pressed.emit()
 			_ok(main.battle.snapshot().picked_perks == ["bulwark","precision"], "manual selection overrides autoplay default")
+	if full:
+		_button_named(main,"Ải").pressed.emit()
+		stage2 = main.find_child("Stage2",true,false) as Button
+		stage2.pressed.emit()
+		_ok(main.modal_kind == "tier" and main.preview_stage == "stage02" and (main.find_child("Tier1",true,false) as Button).disabled, "locked Stage02 preview remains open before W10")
 	var result := _ready_for(main,["result"])
 	_ok(result.result == "win", "native entrypoint reaches tier win")
 	_ok(int(main.profile.data.coins) == (25 if full else 6), "actual wave rewards plus boss only in full 10-wave run")
 	_ok(int(main.profile.data.tier) == (2 if full else 1), "tier II unlocked only by full clear")
+	if full:
+		var newly_open := main.find_child("Tier1",true,false) as Button
+		_ok(main.modal_kind == "tier" and main.preview_stage == "stage02" and newly_open != null and not newly_open.disabled, "W10 refresh opens Stage02 I in place, preserves preview")
 	var first_run := int(main.run_id)
 	OS.delay_msec(2600)
 	main._process(0.05)
@@ -202,7 +238,12 @@ func _run() -> void:
 	_ok(int(main.run_id) == first_run + 1 and int(main.battle.snapshot().tier) == 1, "fresh same-tier replay after three seconds")
 	_ok(int(main.profile.data.coins) == (25 if full else 6), "replay does not duplicate old run rewards")
 	if full:
-		_button_named(main,"Ải").pressed.emit()
+		_ok(main.modal_kind == "tier" and main.preview_stage == "stage02" and _label_named(main,"Đang chơi: 01/I  ·  Lượt sau: 01/I") != null, "open panel survives automatic replay and refreshes actual identity")
+		var open_i := main.find_child("Tier1",true,false) as Button
+		var closed_ii := main.find_child("Tier2",true,false) as Button
+		_ok(open_i != null and not open_i.disabled and closed_ii != null and closed_ii.disabled, "actual Stage01 W10 unlocks only Stage02 I")
+		var stage1 := main.find_child("Stage1",true,false) as Button
+		stage1.pressed.emit()
 		tier2 = main.find_child("Tier2",true,false) as Button
 		_ok(tier2 != null and not tier2.disabled, "clear unlocks difficulty II in the actual difficulty panel")
 		if tier2 != null:

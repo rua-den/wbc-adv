@@ -1,5 +1,6 @@
 extends Control
 ## Pixel arena presenter. The combat snapshot is read-only.
+const BattleData = preload("res://game/data/battle_data.gd")
 const FIELD := Vector2(360, 440)
 const VISUAL_TICK_SECONDS := 0.05
 const KIND_COLORS := {
@@ -11,6 +12,8 @@ const KIND_COLORS := {
 var snap: Dictionary = {}
 var sprites: Dictionary = {}
 var arena: Texture2D
+var backdrop: TextureRect
+var current_stage := ""
 var shared_vfx: Texture2D
 var projectile_positions: Dictionary = {}
 var projectile_angles: Dictionary = {}
@@ -27,22 +30,38 @@ var last_pose_key := Vector3i(-1,-1,-1)
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	clip_contents = true
-	arena = _texture("res://assets/arena.png")
-	if arena != null:
-		# Retain the static arena draw command; only the small live overlay is rebuilt.
-		var backdrop := TextureRect.new()
-		backdrop.texture = arena
-		backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		backdrop.stretch_mode = TextureRect.STRETCH_SCALE
-		backdrop.size = FIELD
-		backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		backdrop.show_behind_parent = true
-		add_child(backdrop)
-
+	# Retained static backdrop changes texture only on a stage boundary.
+	backdrop = TextureRect.new()
+	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	backdrop.stretch_mode = TextureRect.STRETCH_SCALE
+	backdrop.size = FIELD
+	backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backdrop.show_behind_parent = true
+	add_child(backdrop)
 	shared_vfx = _texture("res://assets/vfx/shared.png")
 	for kind in KIND_COLORS:
-		sprites[kind] = _texture("res://assets/sprites/%s.png" % kind)
+		if kind != "boss":
+			sprites[kind] = _texture("res://assets/sprites/%s.png" % kind)
+	set_stage("stage01")
+
+## Stage definitions own both canonical art paths; no substitute boss/arena.
+func set_stage(stage_id: String) -> bool:
+	if stage_id == current_stage and arena != null and sprites.get("boss") != null:
+		return true
+	var definition: Dictionary = BattleData.resolve_stage(stage_id)
+	if definition.is_empty():
+		return false
+	var next_arena := _texture(String(definition.arena_path))
+	var next_boss := _texture(String(definition.boss_sprite))
+	if next_arena == null or next_boss == null:
+		return false
+	current_stage = stage_id
+	arena = next_arena
+	sprites["boss"] = next_boss
+	backdrop.texture = arena
+	queue_redraw()
+	return true
 
 func reset_presentation() -> void:
 	actor_motion.clear()

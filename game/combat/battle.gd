@@ -33,6 +33,8 @@ var _perk_preset: String = "balanced"
 var _phase: String = "idle"
 var _result: String = ""
 var _tier: int = 1
+var _stage_id: String = "stage01"
+var _definition: Dictionary = {}
 var _wave: int = 0
 var _run_serial: int = 0
 var _end_wave: int = 10
@@ -55,8 +57,11 @@ var _rally_cooldown: int = 0
 var _rally_point: Vector2 = Vector2.ZERO
 
 
-func start_run(tier: int, roster: Array[String], team_rank: int, seed: int) -> bool:
+func start_run(tier: int, roster: Array[String], team_rank: int, seed: int, stage_id: String = "stage01") -> bool:
 	if tier < 1 or tier > 2 or roster.size() != 3:
+		return false
+	var definition := Data.resolve_stage(stage_id)
+	if definition.is_empty():
 		return false
 	var seen: Dictionary = {}
 	for kind: String in roster:
@@ -66,8 +71,10 @@ func start_run(tier: int, roster: Array[String], team_rank: int, seed: int) -> b
 	_run_serial += 1
 	_rng.seed = seed
 	_tier = tier
+	_stage_id = stage_id
+	_definition = definition
 	_rank = clampi(team_rank, 0, 5)
-	_end_wave = clampi(wave_limit, 1, Data.WAVES.size())
+	_end_wave = clampi(wave_limit, 1, _definition["waves"].size())
 	_core_max = 320
 	_core_hp = _core_max
 	_wave = 0
@@ -205,7 +212,7 @@ func snapshot() -> Dictionary:
 		"actors": actors, "projectiles": shots, "hazards": _hazards.duplicate(true),
 		"perk_choices": _perk_choices.duplicate(true),
 		"perk_remaining": maxf(0.0, float(_perk_ticks) * TICK_SECONDS - _leftover),
-		"picked_perks": _picked_perks.duplicate(),
+		"picked_perks": _picked_perks.duplicate(), "stage_id": _stage_id,
 	}
 
 
@@ -244,21 +251,27 @@ func _step_game() -> void:
 	if _core_hp <= 0:
 		_finish(false)
 		return
-	var wave_data: Dictionary = Data.WAVES[_wave - 1]
+	var wave_data: Dictionary = _definition["waves"][_wave - 1]
 	var packs: Array = wave_data["packs"]
 	if _pack_index == packs.size() and _enemy_count() == 0:
 		_complete_wave()
 
 
 func _spawn_ready_packs() -> void:
-	var wave_data: Dictionary = Data.WAVES[_wave - 1]
+	var wave_data: Dictionary = _definition["waves"][_wave - 1]
 	var packs: Array = wave_data["packs"]
 	if _pack_index >= packs.size() or _wave_tick < 12 + _pack_index * int(wave_data["gap"]):
 		return
 	var pack: Array = packs[_pack_index]
 	if _enemy_count() + pack.size() > MAX_ENEMIES:
 		return
-	var pack_x := _rng.randi_range(78, 282)
+	var pack_x: int
+	if wave_data.has("bands"):
+		# No lane RNG for the original stage; its branch retains its exact
+		# legacy random draw and every subsequent per-enemy jitter draw.
+		pack_x = int(_definition["ingress"][int(wave_data["bands"][_pack_index])])
+	else:
+		pack_x = _rng.randi_range(78, 282)
 	for i: int in range(pack.size()):
 		var kind := str(pack[i])
 		var offset := (i * 2 - pack.size() + 1) * 19
@@ -273,6 +286,8 @@ func _spawn_ready_packs() -> void:
 
 func _make_actor(kind: String, side: String, pos: Vector2) -> Dictionary:
 	var data: Dictionary = Data.ALLIES[kind] if side == "ally" else Data.ENEMIES[kind]
+	if side == "enemy" and kind == "boss" and _definition.has("boss_stats"):
+		data = _definition["boss_stats"]
 	var hp := int(data["hp"])
 	var damage := int(data["damage"])
 	if side == "ally":
@@ -285,7 +300,7 @@ func _make_actor(kind: String, side: String, pos: Vector2) -> Dictionary:
 			hp = _scaled(hp, 127)
 			damage = _scaled(damage, 117)
 	var id := _allocate_id()
-	return {
+	var actor := {
 		"id": id, "kind": kind, "side": side, "pos": pos, "home": pos,
 		"hp": hp, "max_hp": hp, "damage": damage, "range": int(data["range"]),
 		"speed": int(data["move"]), "interval": int(data["interval"]), "role": str(data["role"]),
@@ -293,6 +308,10 @@ func _make_actor(kind: String, side: String, pos: Vector2) -> Dictionary:
 		"windup_ticks": 0, "locked_target": NO_TARGET,
 		"anim": "idle", "facing": 1, "target": NO_TARGET, "boss_stage": 0, "boss_cd": 105,
 	}
+	if kind == "boss" and _definition.has("boss_hazard"):
+		actor["boss_cd"] = int(_definition["boss_hazard"]["initial_cd"])
+		actor["next_hazard_side"] = -1
+	return actor
 
 
 
@@ -449,6 +468,8 @@ func _step_boss(actor: Dictionary, target_pos: Vector2) -> void:
 	var stage := 1 if int(actor["hp"]) * 2 > int(actor["max_hp"]) else 2
 	if int(actor["boss_stage"]) != stage:
 		actor["boss_stage"] = stage
+		if stage == 2 and _definition.has("boss_hazard"):
+			actor["boss_cd"] = mini(int(actor["boss_cd"]), int(_definition["boss_hazard"]["phase2"]["entry_cd"]))
 		_event("boss_stage", {"id": actor["id"], "stage": stage, "pos": actor["pos"]})
 	actor["boss_cd"] = maxi(0, int(actor["boss_cd"]) - 1)
 	if int(actor["boss_cd"]) != 0:
@@ -458,14 +479,35 @@ func _step_boss(actor: Dictionary, target_pos: Vector2) -> void:
 		return
 	var duration := 23 if stage == 1 else 18
 	var radius := 36 if stage == 1 else 53
-	var amount := _scaled(int(actor["damage"]), 72 if stage == 1 else 92)
-	actor["boss_cd"] = 112 if stage == 1 else 79
+	var power := 72 if stage == 1 else 92
+	var cooldown := 112 if stage == 1 else 79
+	var center := target_pos
+	var pattern_side := 0
+	if _definition.has("boss_hazard"):
+		# This is still the same damage/hazard list. No second scheduler or
+		# hit path, and a warning cannot be overwritten by a later cast.
+		if not _hazards.is_empty():
+			return
+		var parameters: Dictionary = _definition["boss_hazard"]["phase1" if stage == 1 else "phase2"]
+		duration = int(parameters["duration"])
+		radius = int(parameters["radius"])
+		power = int(parameters["power"])
+		cooldown = int(parameters["cd"])
+		if stage == 2:
+			pattern_side = int(actor["next_hazard_side"])
+			actor["next_hazard_side"] = -pattern_side
+			center.x = clampf(target_pos.x + float(pattern_side * int(parameters["offset"])), float(radius), 360.0 - float(radius))
+	actor["boss_cd"] = cooldown
 	var telegraph := {
-		"id": _allocate_id(), "kind": "burst", "pos": target_pos, "radius": radius,
-		"duration": duration, "remaining": duration, "damage": amount, "source": actor["id"],
+		"id": _allocate_id(), "kind": "burst", "pos": center, "radius": radius,
+		"duration": duration, "remaining": duration, "damage": _scaled(int(actor["damage"]), power), "source": actor["id"],
 	}
 	_hazards.append(telegraph)
-	_event("telegraph", {"id": telegraph["id"], "pos": target_pos, "radius": radius, "ticks": duration})
+	var warning := {"id": telegraph["id"], "pos": center, "radius": radius, "ticks": duration}
+	if _definition.has("boss_hazard"):
+		warning["pattern_side"] = pattern_side
+		warning["anchor"] = target_pos
+	_event("telegraph", warning)
 
 
 func _step_shots() -> void:

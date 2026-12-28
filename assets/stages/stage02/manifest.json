@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "stage_id": "stage02",
+  "name": "Ngã ba mạch",
+  "arena": {
+    "path": "res://assets/stages/stage02/arena.png",
+    "width": 360,
+    "height": 440,
+    "visual_ingress": [
+      [
+        85,
+        30
+      ],
+      [
+        180,
+        30
+      ],
+      [
+        275,
+        30
+      ]
+    ],
+    "core_visual": [
+      180,
+      400
+    ],
+    "geometry": "Visual only; no collision or simulation authority.",
+    "source": "assets/source/stage02/arena_master.png"
+  },
+  "boss": {
+    "id": "boss",
+    "name": "Nang Chúa",
+    "role": "boss",
+    "path": "res://assets/stages/stage02/boss.png",
+    "frame_width": 64,
+    "frame_height": 64,
+    "cols": 4,
+    "rows": 2,
+    "pivot": [
+      32,
+      62
+    ],
+    "track_move": 0,
+    "track_action": 1,
+    "facing": "+X",
+    "filter": "nearest",
+    "transparent_gutter": true,
+    "source": "assets/source/stage02/boss_master.png",
+    "source_size": [
+      1774,
+      887
+    ],
+    "frames": [
+      {
+        "index": 0,
+        "track": "move",
+        "source_rect": [
+          48,
+          15,
+          337,
+          403
+        ],
+        "source_contact": [
+          210,
+          417
+        ],
+        "packed_bounds": [
+          12,
+          11,
+          53,
+          61
+        ]
+      },
+      {
+        "index": 1,
+        "track": "move",
+        "source_rect": [
+          490,
+          10,
+          348,
+          401
+        ],
+        "source_contact": [
+          655,
+          410
+        ],
+        "packed_bounds": [
+          11,
+          11,
+          54,
+          60
+        ]
+      },
+      {
+        "index": 2,
+        "track": "move",
+        "source_rect": [
+          938,
+          38,
+          333,
+          380
+        ],
+        "source_contact": [
+          1102,
+          417
+        ],
+        "packed_bounds": [
+          11,
+          14,
+          52,
+          61
+        ]
+      },
+      {
+        "index": 3,
+        "track": "move",
+        "source_rect": [
+          1387,
+          17,
+          345,
+          401
+        ],
+        "source_contact": [
+          1547,
+          417
+        ],
+        "packed_bounds": [
+          12,
+          11,
+          54,
+          60
+        ]
+      },
+      {
+        "index": 4,
+        "track": "action",
+        "source_rect": [
+          41,
+          525,
+          332,
+          323
+        ],
+        "source_contact": [
+          204,
+          847
+        ],
+        "packed_bounds": [
+          11,
+          21,
+          52,
+          61
+        ]
+      },
+      {
+        "index": 5,
+        "track": "action",
+        "source_rect": [
+          463,
+          449,
+          376,
+          396
+        ],
+        "source_contact": [
+          645,
+          844
+        ],
+        "packed_bounds": [
+          9,
+          12,
+          55,
+          61
+        ]
+      },
+      {
+        "index": 6,
+        "track": "action",
+        "source_rect": [
+          899,
+          459,
+          424,
+          384
+        ],
+        "source_contact": [
+          1082,
+          842
+        ],
+        "packed_bounds": [
+          9,
+          14,
+          61,
+          61
+        ]
+      },
+      {
+        "index": 7,
+        "track": "action",
+        "source_rect": [
+          1378,
+          459,
+          346,
+          393
+        ],
+        "source_contact": [
+          1547,
+          851
+        ],
+        "packed_bounds": [
+          11,
+          13,
+          53,
+          61
+        ]
+      }
+    ]
+  },
+  "effects": "Existing assets/vfx/shared.png is reused; phase warnings remain renderer-driven."
+}

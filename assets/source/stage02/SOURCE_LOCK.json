@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "stage_id": "stage02",
+  "method": "OpenAI built-in ImageGen, original WBC artwork; unmodified raw PNG bytes archived. No external image references.",
+  "prompts": "assets/source/stage02/PROMPTS.json",
+  "originals": {
+    "arena_master.png": {
+      "path": "assets/source/stage02/arena_master.png",
+      "sha256": "9e34c37683b70dc652bd81ceebc8e84eb88439a773711b4f78e12e8afce08439",
+      "bytes": 1960028,
+      "size": [
+        1135,
+        1386
+      ],
+      "png_mode": "RGB"
+    },
+    "boss_master.png": {
+      "path": "assets/source/stage02/boss_master.png",
+      "sha256": "12454b994599716dbc68c160bedfc09b138dd7c35219c2681233eba6522264a7",
+      "bytes": 2642865,
+      "size": [
+        1774,
+        887
+      ],
+      "png_mode": "RGBA"
+    }
+  },
+  "runtime": {
+    "arena.png": {
+      "path": "assets/stages/stage02/arena.png",
+      "sha256": "931e9a81c504301043c89c9951df12e127031c40ce20b3b63baf8fcc73c71ebb",
+      "bytes": 70741,
+      "size": [
+        360,
+        440
+      ],
+      "png_mode": "P"
+    },
+    "boss.png": {
+      "path": "assets/stages/stage02/boss.png",
+      "sha256": "79ea8170e61c82583015f075fd0f21dc488cd45609cdd62032e0b8684728bf01",
+      "bytes": 7988,
+      "size": [
+        256,
+        128
+      ],
+      "png_mode": "P"
+    }
+  }
+}
