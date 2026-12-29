@@ -1,0 +1,4614 @@
+{
+  "source": "765f77ed81b7260d850b807eed9abb7c3c9c21b6",
+  "lane": "visible x1 stage02 I, one Start no more input; no forced collection or gameplay instrumentation",
+  "start_epoch": 1798542353.3731055,
+  "end_epoch": 1798545962.6814742,
+  "checks": [
+    {
+      "id": "real pinned loader/PCK",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:35811/wbc-wasm-sw-765f77e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:35811",
+        "dpr": 3,
+        "backing": [
+          783,
+          1392
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:35811/index-765f77e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "real sustained x1, replay and XP cap",
+      "ok": true,
+      "detail": {
+        "wins": 6,
+        "waves": 64,
+        "actual_s": 3600.661,
+        "violations": []
+      }
+    }
+  ],
+  "errors": [],
+  "events": [],
+  "checkpoints": [
+    {
+      "s": 60.176,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10147428,
+        "JSHeapTotalSize": 12423168
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 11,
+        "coins": 8,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 40,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542419
+      }
+    },
+    {
+      "s": 120.283,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 9979640,
+        "JSHeapTotalSize": 13209600
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 12,
+        "coins": 11,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "paid_through": 2,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 47,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542479
+      }
+    },
+    {
+      "s": 180.531,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 9698248,
+        "JSHeapTotalSize": 12947456
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 13,
+        "coins": 14,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          3,
+          3,
+          3,
+          0,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 54,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542539
+      }
+    },
+    {
+      "s": 240.471,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 9858360,
+        "JSHeapTotalSize": 12947456
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 14,
+        "coins": 17,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          4,
+          4,
+          4,
+          0,
+          0
+        ],
+        "paid_through": 4,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 61,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542599
+      }
+    },
+    {
+      "s": 300.275,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10500364,
+        "JSHeapTotalSize": 13471744
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 15,
+        "coins": 20,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          5,
+          5,
+          5,
+          0,
+          0
+        ],
+        "paid_through": 5,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 68,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542659
+      }
+    },
+    {
+      "s": 360.117,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10340220,
+        "JSHeapTotalSize": 13209600
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 16,
+        "coins": 23,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          6,
+          6,
+          6,
+          0,
+          0
+        ],
+        "paid_through": 6,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 75,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542719
+      }
+    },
+    {
+      "s": 420.27,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10781380,
+        "JSHeapTotalSize": 13733888
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 17,
+        "coins": 26,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          7,
+          7,
+          7,
+          0,
+          0
+        ],
+        "paid_through": 7,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 82,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542779
+      }
+    },
+    {
+      "s": 480.26,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11393188,
+        "JSHeapTotalSize": 13209600
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 18,
+        "coins": 29,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          8,
+          8,
+          8,
+          0,
+          0
+        ],
+        "paid_through": 8,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 89,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542839
+      }
+    },
+    {
+      "s": 540.077,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 9560548,
+        "JSHeapTotalSize": 12947456
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 19,
+        "coins": 32,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          9,
+          9,
+          9,
+          0,
+          0
+        ],
+        "paid_through": 9,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 96,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542899
+      }
+    },
+    {
+      "s": 600.152,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10082836,
+        "JSHeapTotalSize": 12685312
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 20,
+        "coins": 50,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          10,
+          10,
+          10,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 104,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542959
+      }
+    },
+    {
+      "s": 660.106,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10983884,
+        "JSHeapTotalSize": 12423168
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 22,
+        "coins": 56,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          12,
+          12,
+          12,
+          0,
+          0
+        ],
+        "paid_through": 2,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 112,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543019
+      }
+    },
+    {
+      "s": 720.25,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10825016,
+        "JSHeapTotalSize": 14258176
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 23,
+        "coins": 59,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          13,
+          13,
+          13,
+          0,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 119,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543079
+      }
+    },
+    {
+      "s": 780.323,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11296020,
+        "JSHeapTotalSize": 13471744
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 24,
+        "coins": 62,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          14,
+          14,
+          14,
+          0,
+          0
+        ],
+        "paid_through": 4,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 126,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543139
+      }
+    },
+    {
+      "s": 840.256,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11454676,
+        "JSHeapTotalSize": 15306752
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 25,
+        "coins": 65,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          15,
+          15,
+          15,
+          0,
+          0
+        ],
+        "paid_through": 5,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 133,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543199
+      }
+    },
+    {
+      "s": 900.23,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11245640,
+        "JSHeapTotalSize": 14258176
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 26,
+        "coins": 68,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          16,
+          16,
+          16,
+          0,
+          0
+        ],
+        "paid_through": 6,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 140,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543259
+      }
+    },
+    {
+      "s": 960.265,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11376756,
+        "JSHeapTotalSize": 12947456
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 27,
+        "coins": 71,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          17,
+          17,
+          17,
+          0,
+          0
+        ],
+        "paid_through": 7,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 147,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543319
+      }
+    },
+    {
+      "s": 1020.28,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11511460,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 28,
+        "coins": 74,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          18,
+          18,
+          18,
+          0,
+          0
+        ],
+        "paid_through": 8,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 154,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543379
+      }
+    },
+    {
+      "s": 1080.195,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 12189372,
+        "JSHeapTotalSize": 14258176
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 29,
+        "coins": 77,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          19,
+          19,
+          19,
+          0,
+          0
+        ],
+        "paid_through": 9,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 161,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543439
+      }
+    },
+    {
+      "s": 1140.105,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11710856,
+        "JSHeapTotalSize": 12947456
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 30,
+        "coins": 85,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 169,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543499
+      }
+    },
+    {
+      "s": 1200.439,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 12047848,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 31,
+        "coins": 88,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 176,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543559
+      }
+    },
+    {
+      "s": 1260.411,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 12365512,
+        "JSHeapTotalSize": 13733888
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 32,
+        "coins": 91,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 2,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 183,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543619
+      }
+    },
+    {
+      "s": 1320.074,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 12351160,
+        "JSHeapTotalSize": 13733888
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 33,
+        "coins": 94,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 190,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543679
+      }
+    },
+    {
+      "s": 1380.299,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 12492636,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 34,
+        "coins": 97,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 4,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 197,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543739
+      }
+    },
+    {
+      "s": 1440.467,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 12969576,
+        "JSHeapTotalSize": 14258176
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 36,
+        "coins": 103,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 6,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 205,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543801
+      }
+    },
+    {
+      "s": 1500.14,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 12920300,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 36,
+        "coins": 103,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 6,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 211,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543859
+      }
+    },
+    {
+      "s": 1560.431,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 8865332,
+        "JSHeapTotalSize": 14258176
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 37,
+        "coins": 106,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 7,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 218,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543919
+      }
+    },
+    {
+      "s": 1620.245,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 9252064,
+        "JSHeapTotalSize": 13209600
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 38,
+        "coins": 109,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 8,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 225,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543979
+      }
+    },
+    {
+      "s": 1680.069,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 9833444,
+        "JSHeapTotalSize": 13471744
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 39,
+        "coins": 112,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 9,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 232,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544039
+      }
+    },
+    {
+      "s": 1740.265,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10614380,
+        "JSHeapTotalSize": 15568896
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 41,
+        "coins": 123,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 241,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544099
+      }
+    },
+    {
+      "s": 1800.073,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10594376,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 42,
+        "coins": 126,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 2,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 248,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544159
+      }
+    },
+    {
+      "s": 1860.12,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10341536,
+        "JSHeapTotalSize": 13733888
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 43,
+        "coins": 129,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 255,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544219
+      }
+    },
+    {
+      "s": 1920.185,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10174116,
+        "JSHeapTotalSize": 13471744
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 44,
+        "coins": 132,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 4,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 262,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544279
+      }
+    },
+    {
+      "s": 1980.399,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10440480,
+        "JSHeapTotalSize": 13471744
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 45,
+        "coins": 135,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 5,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 269,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544339
+      }
+    },
+    {
+      "s": 2040.04,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10472260,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 46,
+        "coins": 138,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 6,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 276,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544399
+      }
+    },
+    {
+      "s": 2100.445,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10537280,
+        "JSHeapTotalSize": 13733888
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 47,
+        "coins": 141,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 7,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 283,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544459
+      }
+    },
+    {
+      "s": 2160.223,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11341840,
+        "JSHeapTotalSize": 15568896
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 48,
+        "coins": 144,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 8,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 290,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544519
+      }
+    },
+    {
+      "s": 2220.298,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11234732,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 49,
+        "coins": 147,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 9,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 297,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544579
+      }
+    },
+    {
+      "s": 2280.464,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11734176,
+        "JSHeapTotalSize": 14258176
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 50,
+        "coins": 155,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 305,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544639
+      }
+    },
+    {
+      "s": 2340.254,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11590808,
+        "JSHeapTotalSize": 14258176
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 51,
+        "coins": 158,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 312,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544699
+      }
+    },
+    {
+      "s": 2400.185,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11659244,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 53,
+        "coins": 164,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 320,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544759
+      }
+    },
+    {
+      "s": 2460.06,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 12065144,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 54,
+        "coins": 167,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 4,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 327,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544819
+      }
+    },
+    {
+      "s": 2520.435,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 12276972,
+        "JSHeapTotalSize": 14258176
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 55,
+        "coins": 170,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 5,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 334,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544879
+      }
+    },
+    {
+      "s": 2580.358,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11650728,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 56,
+        "coins": 173,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 6,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 341,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544939
+      }
+    },
+    {
+      "s": 2640.337,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 12092208,
+        "JSHeapTotalSize": 14782464
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 57,
+        "coins": 176,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 7,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 348,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798544999
+      }
+    },
+    {
+      "s": 2700.128,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 12148308,
+        "JSHeapTotalSize": 14520320
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 58,
+        "coins": 179,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 8,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 355,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545059
+      }
+    },
+    {
+      "s": 2760.189,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 12738472,
+        "JSHeapTotalSize": 14258176
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 59,
+        "coins": 182,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 9,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 362,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545119
+      }
+    },
+    {
+      "s": 2820.122,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 9424916,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 60,
+        "coins": 190,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 370,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545180
+      }
+    },
+    {
+      "s": 2880.467,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 9462536,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 61,
+        "coins": 193,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 377,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545239
+      }
+    },
+    {
+      "s": 2940.302,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 9629828,
+        "JSHeapTotalSize": 14520320
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 62,
+        "coins": 196,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 2,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 384,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545299
+      }
+    },
+    {
+      "s": 3000.322,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 9461428,
+        "JSHeapTotalSize": 14520320
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 63,
+        "coins": 199,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 391,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545359
+      }
+    },
+    {
+      "s": 3060.064,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 9805160,
+        "JSHeapTotalSize": 13209600
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 64,
+        "coins": 202,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 4,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 398,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545419
+      }
+    },
+    {
+      "s": 3120.075,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10259556,
+        "JSHeapTotalSize": 14258176
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 65,
+        "coins": 205,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 5,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 405,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545479
+      }
+    },
+    {
+      "s": 3180.015,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10230556,
+        "JSHeapTotalSize": 13733888
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 66,
+        "coins": 208,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 6,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 412,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545539
+      }
+    },
+    {
+      "s": 3240.314,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10308760,
+        "JSHeapTotalSize": 14520320
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 67,
+        "coins": 211,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 7,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 419,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545599
+      }
+    },
+    {
+      "s": 3300.131,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10601756,
+        "JSHeapTotalSize": 13996032
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 68,
+        "coins": 214,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 8,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 426,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545659
+      }
+    },
+    {
+      "s": 3360.048,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11406840,
+        "JSHeapTotalSize": 13733888
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 69,
+        "coins": 217,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 9,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 433,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545719
+      }
+    },
+    {
+      "s": 3420.376,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11050712,
+        "JSHeapTotalSize": 14258176
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 71,
+        "coins": 228,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 442,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 8,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545779
+      }
+    },
+    {
+      "s": 3480.179,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11202972,
+        "JSHeapTotalSize": 13733888
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 72,
+        "coins": 231,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 2,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 449,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 8,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545839
+      }
+    },
+    {
+      "s": 3540.378,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 10978044,
+        "JSHeapTotalSize": 13471744
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 73,
+        "coins": 234,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 456,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 8,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545899
+      }
+    },
+    {
+      "s": 3600.328,
+      "stats": {
+        "Documents": 1,
+        "JSEventListeners": 67,
+        "Nodes": 45,
+        "JSHeapUsedSize": 11535804,
+        "JSHeapTotalSize": 15044608
+      },
+      "obs": {
+        "visible": true,
+        "leader": true,
+        "backing": [
+          585,
+          1040
+        ]
+      },
+      "receipt": {
+        "carry": 5,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 74,
+        "coins": 237,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 4,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 463,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 8,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798545959
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "s": 35.971,
+      "run": 2,
+      "wave": 1,
+      "coins": 8,
+      "xp": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "schema_bytes": 470
+    },
+    {
+      "s": 86.471,
+      "run": 2,
+      "wave": 2,
+      "coins": 11,
+      "xp": [
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      "schema_bytes": 471
+    },
+    {
+      "s": 137.091,
+      "run": 2,
+      "wave": 3,
+      "coins": 14,
+      "xp": [
+        3,
+        3,
+        3,
+        0,
+        0
+      ],
+      "schema_bytes": 471
+    },
+    {
+      "s": 199.822,
+      "run": 2,
+      "wave": 4,
+      "coins": 17,
+      "xp": [
+        4,
+        4,
+        4,
+        0,
+        0
+      ],
+      "schema_bytes": 471
+    },
+    {
+      "s": 254.675,
+      "run": 2,
+      "wave": 5,
+      "coins": 20,
+      "xp": [
+        5,
+        5,
+        5,
+        0,
+        0
+      ],
+      "schema_bytes": 471
+    },
+    {
+      "s": 313.376,
+      "run": 2,
+      "wave": 6,
+      "coins": 23,
+      "xp": [
+        6,
+        6,
+        6,
+        0,
+        0
+      ],
+      "schema_bytes": 471
+    },
+    {
+      "s": 378.272,
+      "run": 2,
+      "wave": 7,
+      "coins": 26,
+      "xp": [
+        7,
+        7,
+        7,
+        0,
+        0
+      ],
+      "schema_bytes": 471
+    },
+    {
+      "s": 436.966,
+      "run": 2,
+      "wave": 8,
+      "coins": 29,
+      "xp": [
+        8,
+        8,
+        8,
+        0,
+        0
+      ],
+      "schema_bytes": 471
+    },
+    {
+      "s": 493.867,
+      "run": 2,
+      "wave": 9,
+      "coins": 32,
+      "xp": [
+        9,
+        9,
+        9,
+        0,
+        0
+      ],
+      "schema_bytes": 471
+    },
+    {
+      "s": 562.774,
+      "run": 2,
+      "wave": 10,
+      "coins": 50,
+      "xp": [
+        10,
+        10,
+        10,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 565.824,
+      "run": 3,
+      "wave": 0,
+      "coins": 50,
+      "xp": [
+        10,
+        10,
+        10,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 600.773,
+      "run": 3,
+      "wave": 1,
+      "coins": 53,
+      "xp": [
+        11,
+        11,
+        11,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 650.982,
+      "run": 3,
+      "wave": 2,
+      "coins": 56,
+      "xp": [
+        12,
+        12,
+        12,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 701.597,
+      "run": 3,
+      "wave": 3,
+      "coins": 59,
+      "xp": [
+        13,
+        13,
+        13,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 763.577,
+      "run": 3,
+      "wave": 4,
+      "coins": 62,
+      "xp": [
+        14,
+        14,
+        14,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 817.881,
+      "run": 3,
+      "wave": 5,
+      "coins": 65,
+      "xp": [
+        15,
+        15,
+        15,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 876.861,
+      "run": 3,
+      "wave": 6,
+      "coins": 68,
+      "xp": [
+        16,
+        16,
+        16,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 941.387,
+      "run": 3,
+      "wave": 7,
+      "coins": 71,
+      "xp": [
+        17,
+        17,
+        17,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 1000.042,
+      "run": 3,
+      "wave": 8,
+      "coins": 74,
+      "xp": [
+        18,
+        18,
+        18,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 1057.427,
+      "run": 3,
+      "wave": 9,
+      "coins": 77,
+      "xp": [
+        19,
+        19,
+        19,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 1126.178,
+      "run": 3,
+      "wave": 10,
+      "coins": 85,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 1129.192,
+      "run": 4,
+      "wave": 0,
+      "coins": 85,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 1164.349,
+      "run": 4,
+      "wave": 1,
+      "coins": 88,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 1214.783,
+      "run": 4,
+      "wave": 2,
+      "coins": 91,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 1264.886,
+      "run": 4,
+      "wave": 3,
+      "coins": 94,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 1327.009,
+      "run": 4,
+      "wave": 4,
+      "coins": 97,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 475
+    },
+    {
+      "s": 1381.275,
+      "run": 4,
+      "wave": 5,
+      "coins": 100,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 1440.467,
+      "run": 4,
+      "wave": 6,
+      "coins": 103,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 1505.136,
+      "run": 4,
+      "wave": 7,
+      "coins": 106,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 1563.886,
+      "run": 4,
+      "wave": 8,
+      "coins": 109,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 1620.761,
+      "run": 4,
+      "wave": 9,
+      "coins": 112,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 1690.007,
+      "run": 4,
+      "wave": 10,
+      "coins": 120,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 477
+    },
+    {
+      "s": 1692.995,
+      "run": 5,
+      "wave": 0,
+      "coins": 120,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 1727.447,
+      "run": 5,
+      "wave": 1,
+      "coins": 123,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 1777.96,
+      "run": 5,
+      "wave": 2,
+      "coins": 126,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 1828.711,
+      "run": 5,
+      "wave": 3,
+      "coins": 129,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 1890.421,
+      "run": 5,
+      "wave": 4,
+      "coins": 132,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 1944.9,
+      "run": 5,
+      "wave": 5,
+      "coins": 135,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2003.624,
+      "run": 5,
+      "wave": 6,
+      "coins": 138,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2068.376,
+      "run": 5,
+      "wave": 7,
+      "coins": 141,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2127.145,
+      "run": 5,
+      "wave": 8,
+      "coins": 144,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2184.064,
+      "run": 5,
+      "wave": 9,
+      "coins": 147,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2252.913,
+      "run": 5,
+      "wave": 10,
+      "coins": 155,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 477
+    },
+    {
+      "s": 2256.351,
+      "run": 6,
+      "wave": 0,
+      "coins": 155,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2290.891,
+      "run": 6,
+      "wave": 1,
+      "coins": 158,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2341.292,
+      "run": 6,
+      "wave": 2,
+      "coins": 161,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2391.687,
+      "run": 6,
+      "wave": 3,
+      "coins": 164,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2454.083,
+      "run": 6,
+      "wave": 4,
+      "coins": 167,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2508.514,
+      "run": 6,
+      "wave": 5,
+      "coins": 170,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2567.637,
+      "run": 6,
+      "wave": 6,
+      "coins": 173,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2631.894,
+      "run": 6,
+      "wave": 7,
+      "coins": 176,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2690.768,
+      "run": 6,
+      "wave": 8,
+      "coins": 179,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2747.871,
+      "run": 6,
+      "wave": 9,
+      "coins": 182,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2816.646,
+      "run": 6,
+      "wave": 10,
+      "coins": 190,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 477
+    },
+    {
+      "s": 2819.613,
+      "run": 7,
+      "wave": 0,
+      "coins": 190,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2854.29,
+      "run": 7,
+      "wave": 1,
+      "coins": 193,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2904.732,
+      "run": 7,
+      "wave": 2,
+      "coins": 196,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 2955.105,
+      "run": 7,
+      "wave": 3,
+      "coins": 199,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 3017.284,
+      "run": 7,
+      "wave": 4,
+      "coins": 202,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 3071.962,
+      "run": 7,
+      "wave": 5,
+      "coins": 205,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 3131.017,
+      "run": 7,
+      "wave": 6,
+      "coins": 208,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 3195.39,
+      "run": 7,
+      "wave": 7,
+      "coins": 211,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 3254.102,
+      "run": 7,
+      "wave": 8,
+      "coins": 214,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 3311.038,
+      "run": 7,
+      "wave": 9,
+      "coins": 217,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 3379.828,
+      "run": 7,
+      "wave": 10,
+      "coins": 225,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 477
+    },
+    {
+      "s": 3382.846,
+      "run": 8,
+      "wave": 0,
+      "coins": 225,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 3417.924,
+      "run": 8,
+      "wave": 1,
+      "coins": 228,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 3468.348,
+      "run": 8,
+      "wave": 2,
+      "coins": 231,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 3519.016,
+      "run": 8,
+      "wave": 3,
+      "coins": 234,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    },
+    {
+      "s": 3580.926,
+      "run": 8,
+      "wave": 4,
+      "coins": 237,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ],
+      "schema_bytes": 476
+    }
+  ],
+  "violations": [],
+  "complete": true,
+  "wasm_capacity_start": [
+    58064896
+  ],
+  "wasm_capacity_end": [
+    100466688
+  ],
+  "actual_s": 3600.661,
+  "wins": 6,
+  "waves": 64,
+  "last": {
+    "carry": 5,
+    "chosen_stage": "stage02",
+    "chosen_tier": 1,
+    "class_mask": 0,
+    "cleared": 74,
+    "coins": 237,
+    "focus_next": "",
+    "mastery_mask": 0,
+    "mastery_xp": [
+      20,
+      20,
+      20,
+      0,
+      0
+    ],
+    "paid_through": 4,
+    "perk_preset": "balanced",
+    "rank": 1,
+    "rev": 463,
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "run": 8,
+    "run_focus": "",
+    "run_roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "run_stage": "stage02",
+    "run_tier": 1,
+    "schema": 1,
+    "stage2_bonus_mask": 1,
+    "stage2_tier": 2,
+    "tier": 2,
+    "tier2_bonus_claimed": false,
+    "wall": 1798545959
+  }
+}

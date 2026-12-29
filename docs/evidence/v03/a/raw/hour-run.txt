@@ -1,0 +1,2 @@
+real pinned loader/PCK True {'worker': 'http://127.0.0.1:35811/wbc-wasm-sw-765f77e-gl-b9a43d4-r2.js', 'sha': 'ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee
+real sustained x1, replay and XP cap True {'wins': 6, 'waves': 64, 'actual_s': 3600.661, 'violations': []}

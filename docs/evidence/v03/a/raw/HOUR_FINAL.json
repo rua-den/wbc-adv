@@ -1,0 +1,183 @@
+{
+  "scope": "Actual local test-only staged versioned Chromium 159 SwiftShader WebGL2. One Start at x1, visible Stage02I; disclosed QA initial state wallet5/rank1/three starters/zero mastery. No subsequent controls, reload, offline grant or state injection. One native WASM memory capacity read at start/end; raw JS counters each minute, no heap snapshots. Other functional browsers overlapped first ~11 minutes; not FPS testing.",
+  "runtime_source_sha": "765f77ed81b7260d850b807eed9abb7c3c9c21b6",
+  "runtime_tree": "fd6f6dc69ffeb00474d07bdc8b764537c6102e9d",
+  "raw_export_lock": "eab5dc1833e6721341e52e0e5bd8a987132e583643b1e0566003f649bf105351",
+  "pck_sha256": "7416b7284ddb66329b479e2c0b46beb501739a155910175b340a63792096e673",
+  "served_pck": "index-765f77e-gl-b9a43d4.pck",
+  "sparse_js_sha256": "b9a43d4bb41c8e5a69abd17e3a8e86dc8b99f9b66cfa7a6f9ff5fb8e7a33fafe",
+  "original_wasm_sha256": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+  "process_exit_code": 0,
+  "status": "PASS (scoped literal-hour autoplay)",
+  "actual_clock_seconds": 3600.661,
+  "visible_owned_minute_samples": 60,
+  "minute_samples": 60,
+  "first_and_last_minute_seconds": [
+    60.176,
+    3600.328
+  ],
+  "full_wins": 6,
+  "paid_waves": 64,
+  "ordered_transitions": 70,
+  "win_sequence": [
+    {
+      "t": 562.774,
+      "run": 2,
+      "wallet": 50,
+      "xp": [
+        10,
+        10,
+        10,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 1126.178,
+      "run": 3,
+      "wallet": 85,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 1690.007,
+      "run": 4,
+      "wallet": 120,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 2252.913,
+      "run": 5,
+      "wallet": 155,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 2816.646,
+      "run": 6,
+      "wallet": 190,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 3379.828,
+      "run": 7,
+      "wallet": 225,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ]
+    }
+  ],
+  "start_wallet": 5,
+  "final_profile": {
+    "carry": 5,
+    "chosen_stage": "stage02",
+    "chosen_tier": 1,
+    "class_mask": 0,
+    "cleared": 74,
+    "coins": 237,
+    "focus_next": "",
+    "mastery_mask": 0,
+    "mastery_xp": [
+      20,
+      20,
+      20,
+      0,
+      0
+    ],
+    "paid_through": 4,
+    "perk_preset": "balanced",
+    "rank": 1,
+    "rev": 463,
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "run": 8,
+    "run_focus": "",
+    "run_roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "run_stage": "stage02",
+    "run_tier": 1,
+    "schema": 1,
+    "stage2_bonus_mask": 1,
+    "stage2_tier": 2,
+    "tier": 2,
+    "tier2_bonus_claimed": false,
+    "wall": 1798545959
+  },
+  "last_transition": {
+    "s": 3580.926,
+    "run": 8,
+    "wave": 4,
+    "coins": 237,
+    "xp": [
+      20,
+      20,
+      20,
+      0,
+      0
+    ],
+    "schema_bytes": 476
+  },
+  "errors": [],
+  "violations": [],
+  "raw_minute_js_heap_mib_min_max_last": [
+    8.4546,
+    12.3688,
+    11.0014
+  ],
+  "document_node_listener_observed": {
+    "Documents": [
+      1
+    ],
+    "Nodes": [
+      45
+    ],
+    "JSEventListeners": [
+      67
+    ]
+  },
+  "wasm_capacity_mib_start_end": [
+    [
+      55.375
+    ],
+    [
+      95.8125
+    ]
+  ],
+  "state_bytes_min_max": [
+    470,
+    477
+  ],
+  "limitations": "WASM capacity is high-water, not currently live allocator bytes; unexplained growth not resolved by this test. No general leak-free claim, physical iGPU/Windows/mobile/device-OS transitions/human acceptance NOT_RUN. No public Site update."
+}
