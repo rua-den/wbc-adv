@@ -1,0 +1,341 @@
+{
+  "sha256": "7416b7284ddb66329b479e2c0b46beb501739a155910175b340a63792096e673",
+  "bytes": 383000,
+  "entries": [
+    {
+      "path": ".godot/exported/133200997/export-c664d20e715e45b528372f74d2515511-main.scn",
+      "size": 866,
+      "md5": "e3a2f83f1bad96d8d1c5cfd5fc4f4d20"
+    },
+    {
+      "path": ".godot/global_script_class_cache.cfg",
+      "size": 169,
+      "md5": "3252e5139a4dafec46d464f85d16c24b"
+    },
+    {
+      "path": ".godot/imported/arena.png-49309fa67fc73d79c5c2bafc8b6bd553.ctex",
+      "size": 44100,
+      "md5": "ed3ea3bf546d31f6133c8f91ac21fd8a"
+    },
+    {
+      "path": ".godot/imported/arena.png-6f4810924bd02f00d516644343cd3bc6.ctex",
+      "size": 66862,
+      "md5": "bc1a73a8117d0dc1e6da9fc2c08c3fa8"
+    },
+    {
+      "path": ".godot/imported/basophil.png-ab5c0f38dc85cbc0a47cc99cb7e67f5d.ctex",
+      "size": 2498,
+      "md5": "89269bcfe4b5fbeb5167c7d9c12f59ce"
+    },
+    {
+      "path": ".godot/imported/boss.png-7a842b30bc919a8b5c328400fee6d2bc.ctex",
+      "size": 9094,
+      "md5": "f7349468d9bff3607298335c21aec6b4"
+    },
+    {
+      "path": ".godot/imported/boss.png-d2a644dde9e28be3dcd6886161dea264.ctex",
+      "size": 8894,
+      "md5": "55147c4318d20c730e7540cc4da534bc"
+    },
+    {
+      "path": ".godot/imported/eosinophil.png-a2b206ecf3cd5b629e1f2b8e1c9fc5f5.ctex",
+      "size": 2562,
+      "md5": "8163d90b75602827d641c1db5ef4b0b2"
+    },
+    {
+      "path": ".godot/imported/lymphocyte.png-2168aeea26abc009aa0ace0036e60917.ctex",
+      "size": 2796,
+      "md5": "bf67640577ad3df7c7a154b31bff5666"
+    },
+    {
+      "path": ".godot/imported/monocyte.png-1f77841f4cf87f8f00a660474dd8d3c3.ctex",
+      "size": 4844,
+      "md5": "2dc10e17f91a355a7b032b986e38ed26"
+    },
+    {
+      "path": ".godot/imported/neutrophil.png-3ec6c13def772eabcf239f2cbbeb4723.ctex",
+      "size": 2138,
+      "md5": "461fee9b03686dccf01d5720c5cbfbfb"
+    },
+    {
+      "path": ".godot/imported/prism.png-443923b668e165f66014f90812ad3815.ctex",
+      "size": 2120,
+      "md5": "05376fc66ce6d2856fa13e784e5a3481"
+    },
+    {
+      "path": ".godot/imported/reused_contact.png-5522a34a2290f3bbfe445dffa426f848.ctex",
+      "size": 806,
+      "md5": "0b2780a46f721b6e4b338322b516f2cc"
+    },
+    {
+      "path": ".godot/imported/rod.png-55f0200e5e099c1a2c3014b209dc7808.ctex",
+      "size": 2782,
+      "md5": "ef3fb8914b3adec6e9c71685c03d5490"
+    },
+    {
+      "path": ".godot/imported/shared.png-ba6b9200e5f64fb50d6c803a0cf29e7b.ctex",
+      "size": 2156,
+      "md5": "bd6aae0d9ec7b4243adef48f36a7dfaa"
+    },
+    {
+      "path": ".godot/imported/spike.png-a5538a9d89bc7e266f771b54f0b09206.ctex",
+      "size": 2814,
+      "md5": "4ea9fbea86ea838ee744fe2c640b2030"
+    },
+    {
+      "path": ".godot/uid_cache.bin",
+      "size": 1355,
+      "md5": "61838cdd14f5d6b8f8345b4fe26c209f"
+    },
+    {
+      "path": "assets/arena.png.import",
+      "size": 194,
+      "md5": "8fba7ff21aecf1ae5ed4ea6b0b7312a7"
+    },
+    {
+      "path": "assets/sprites/basophil.png.import",
+      "size": 196,
+      "md5": "552bed9d896bb534e083c4d7af56b657"
+    },
+    {
+      "path": "assets/sprites/boss.png.import",
+      "size": 193,
+      "md5": "a8de363fd2087dddbab74eba465937c8"
+    },
+    {
+      "path": "assets/sprites/eosinophil.png.import",
+      "size": 199,
+      "md5": "6f0d6c0f2a227ac74343063a2336fdce"
+    },
+    {
+      "path": "assets/sprites/lymphocyte.png.import",
+      "size": 199,
+      "md5": "dc80e87c996f26543a6d9eea0a2ec909"
+    },
+    {
+      "path": "assets/sprites/manifest.json",
+      "size": 30114,
+      "md5": "5d3e9a202df90f88e909ff73a15395dd"
+    },
+    {
+      "path": "assets/sprites/monocyte.png.import",
+      "size": 197,
+      "md5": "3146061ebd43139c0c1cc4db7fdc479a"
+    },
+    {
+      "path": "assets/sprites/neutrophil.png.import",
+      "size": 199,
+      "md5": "4bc58fdac41c86f8b8483de0376676bd"
+    },
+    {
+      "path": "assets/sprites/prism.png.import",
+      "size": 194,
+      "md5": "47aa50b846f5964953e75e0cba3e9f99"
+    },
+    {
+      "path": "assets/sprites/rod.png.import",
+      "size": 191,
+      "md5": "18fa2841bf4122d7908a54a6715fabe3"
+    },
+    {
+      "path": "assets/sprites/spike.png.import",
+      "size": 194,
+      "md5": "60655169694e3ccf72f3aba54d329e53"
+    },
+    {
+      "path": "assets/stages/stage02/arena.png.import",
+      "size": 194,
+      "md5": "133fd59f00d006388163c3e4f27439ad"
+    },
+    {
+      "path": "assets/stages/stage02/boss.png.import",
+      "size": 192,
+      "md5": "3223d89066dd94f72b0d88116cb51aeb"
+    },
+    {
+      "path": "assets/stages/stage02/manifest.json",
+      "size": 3650,
+      "md5": "f5cbefe59d33ad94f86a38504c0c181f"
+    },
+    {
+      "path": "assets/vfx/manifest.json",
+      "size": 2928,
+      "md5": "1d47d60c35c50517025e6c0532027c56"
+    },
+    {
+      "path": "assets/vfx/reused_contact.json",
+      "size": 6817,
+      "md5": "f7350090cb7323e43241c10ddc74d8ba"
+    },
+    {
+      "path": "assets/vfx/reused_contact.png.import",
+      "size": 203,
+      "md5": "6940f3045a81e3a8084dfdc841ae8d57"
+    },
+    {
+      "path": "assets/vfx/shared.png.import",
+      "size": 195,
+      "md5": "4118dd3d7083223c327412875a8da129"
+    },
+    {
+      "path": "game/combat/battle.gd.remap",
+      "size": 45,
+      "md5": "0b2c7c2d946e6ac84480d5d9fcafceaf"
+    },
+    {
+      "path": "game/combat/battle.gdc",
+      "size": 20064,
+      "md5": "44190c1c0159371ef76acd61b7c1a23b"
+    },
+    {
+      "path": "game/combat/tests/battle_slice_suite.gd.remap",
+      "size": 63,
+      "md5": "a12cba24fed2d5acc372afbda4a6962d"
+    },
+    {
+      "path": "game/combat/tests/battle_slice_suite.gdc",
+      "size": 3807,
+      "md5": "13e7d458f71aef402505b3a819e8de56"
+    },
+    {
+      "path": "game/combat/tests/battle_suite.gd.remap",
+      "size": 57,
+      "md5": "96f3c8aa4f35f56b56d32c63ac05da6b"
+    },
+    {
+      "path": "game/combat/tests/battle_suite.gdc",
+      "size": 8734,
+      "md5": "963778672ca6d37500bc97f066159f89"
+    },
+    {
+      "path": "game/combat/tests/mastery_suite.gd.remap",
+      "size": 58,
+      "md5": "2344b3defa5fe8e08bbb3895f6a80182"
+    },
+    {
+      "path": "game/combat/tests/mastery_suite.gdc",
+      "size": 10313,
+      "md5": "22e7b8b6d4bc5fb38fda1b4ac5ad337c"
+    },
+    {
+      "path": "game/combat/tests/stage_suite.gd.remap",
+      "size": 56,
+      "md5": "4ac71527c2974b02832bdf764c45b0c2"
+    },
+    {
+      "path": "game/combat/tests/stage_suite.gdc",
+      "size": 7855,
+      "md5": "089bbc8d4854214357068967ccc93e2c"
+    },
+    {
+      "path": "game/data/battle_data.gd.remap",
+      "size": 48,
+      "md5": "c27fc816642481fb276949742d350586"
+    },
+    {
+      "path": "game/data/battle_data.gdc",
+      "size": 5082,
+      "md5": "8c998731cdeacb6086f93a3ca50127a3"
+    },
+    {
+      "path": "game/profile/profile.gd.remap",
+      "size": 47,
+      "md5": "8e6660cf217eb3569f5e31937fbf0c2b"
+    },
+    {
+      "path": "game/profile/profile.gdc",
+      "size": 11936,
+      "md5": "e377f03da19338615c7ceb0b53be3099"
+    },
+    {
+      "path": "game/profile/tests/entrypoint_test.gd.remap",
+      "size": 61,
+      "md5": "70ee043bdb41b1c35b13ced3075dc203"
+    },
+    {
+      "path": "game/profile/tests/entrypoint_test.gdc",
+      "size": 11516,
+      "md5": "cec1455def2d725af2a12b7a40fa8368"
+    },
+    {
+      "path": "game/profile/tests/mastery_entrypoint_test.gd.remap",
+      "size": 69,
+      "md5": "956833704c0fa99325fac4f826c5ee5e"
+    },
+    {
+      "path": "game/profile/tests/mastery_entrypoint_test.gdc",
+      "size": 7057,
+      "md5": "51cf0380673547edaf1d7155c925d3eb"
+    },
+    {
+      "path": "game/profile/tests/profile_test.gd.remap",
+      "size": 58,
+      "md5": "5295211c29ff004ae5c61684fcda5d6d"
+    },
+    {
+      "path": "game/profile/tests/profile_test.gdc",
+      "size": 19591,
+      "md5": "ffac8acc55eef40e17b701b23eebb5b0"
+    },
+    {
+      "path": "game/profile/tests/result_contact_test.gd.remap",
+      "size": 65,
+      "md5": "59dd0265d0fe4c56e830964b17bebce7"
+    },
+    {
+      "path": "game/profile/tests/result_contact_test.gdc",
+      "size": 3127,
+      "md5": "ef4ecb8a5074fc0c836048e9501acc7b"
+    },
+    {
+      "path": "game/profile/tests/stage_route_test.gd.remap",
+      "size": 62,
+      "md5": "5650ed4396a2eae50ed428e5c18d8099"
+    },
+    {
+      "path": "game/profile/tests/stage_route_test.gdc",
+      "size": 6843,
+      "md5": "11814ddbc2b789e00373493fb020e3b5"
+    },
+    {
+      "path": "game/ui/arena.gd.remap",
+      "size": 40,
+      "md5": "7ea694d2e170b9123b464d2f724a4703"
+    },
+    {
+      "path": "game/ui/arena.gdc",
+      "size": 13891,
+      "md5": "2c88fdb653619f88ecfd860fc5beaab5"
+    },
+    {
+      "path": "game/ui/main.gd.remap",
+      "size": 39,
+      "md5": "82a29da8c050eac0b4085349d3a777b3"
+    },
+    {
+      "path": "game/ui/main.gdc",
+      "size": 34668,
+      "md5": "da3e005e2164f761a06e11262535bb18"
+    },
+    {
+      "path": "game/ui/main.tscn.remap",
+      "size": 97,
+      "md5": "4396765b84a4e9f3b0c3c4ef28a04921"
+    },
+    {
+      "path": "game/ui/tests/arena_contact_suite.gd.remap",
+      "size": 60,
+      "md5": "6641de9699050eb192a5230a0df687d1"
+    },
+    {
+      "path": "game/ui/tests/arena_contact_suite.gdc",
+      "size": 7641,
+      "md5": "fa98b49d78666661b5de1912863d408a"
+    },
+    {
+      "path": "project.binary",
+      "size": 781,
+      "md5": "f75cebfc971e7d08f773ddf3036edaf5"
+    }
+  ]
+}

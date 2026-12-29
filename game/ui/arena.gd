@@ -9,12 +9,32 @@ const KIND_COLORS := {
 	"basophil": Color("#dad1ff"), "spike": Color("#ff7d86"),
 	"rod": Color("#faa765"), "prism": Color("#df7af9"), "boss": Color("#ff6464"),
 }
+const CONTACT_ATLAS := "res://assets/vfx/reused_contact.png"
+const CONTACT_CELL := Vector2(32, 32)
+const CONTACT_FRAMES_END := [0.04, 0.12, 0.20]
+const CONTACT_CAP := 16
+const CONTACT_SOURCE_CAP := 64
+const CONTACT_ENERGY := ["lymphocyte", "eosinophil", "basophil", "prism"]
+const CONTACT_CORAL := Color("#efaaa2bd")
+const CONTACT_NEUTRAL := Color("#dedbe3b3")
+const CONTACT_SHIELD := Color("#d5d2fff0")
+const CONTACT_ALLY_TINTS := {
+	"neutrophil": Color("#b8f8e2"), "monocyte": Color("#fff0d7"),
+	"lymphocyte": Color("#bceeff"), "eosinophil": Color("#ffdbab"),
+	"basophil": Color("#d9f4ea"),
+}
+
 var snap: Dictionary = {}
 var sprites: Dictionary = {}
 var arena: Texture2D
 var backdrop: TextureRect
 var current_stage := ""
 var shared_vfx: Texture2D
+var contact_vfx: Texture2D
+var _contacts: Array[Dictionary] = []
+# Insertion order doubles as recency order. Sources only come from observed
+# spawn/attack events and authoritative snapshots, never target guesses.
+var _contact_sources: Dictionary = {}
 var projectile_positions: Dictionary = {}
 var projectile_angles: Dictionary = {}
 var animation_time := 0.0
@@ -40,6 +60,9 @@ func _ready() -> void:
 	backdrop.show_behind_parent = true
 	add_child(backdrop)
 	shared_vfx = _texture("res://assets/vfx/shared.png")
+	var contact_atlas := _texture(CONTACT_ATLAS)
+	if contact_atlas != null and contact_atlas.get_size() == CONTACT_CELL * Vector2(3, 2):
+		contact_vfx = contact_atlas
 	for kind in KIND_COLORS:
 		if kind != "boss":
 			sprites[kind] = _texture("res://assets/sprites/%s.png" % kind)
@@ -68,10 +91,82 @@ func reset_presentation() -> void:
 	shot_motion.clear()
 	projectile_positions.clear()
 	projectile_angles.clear()
+	_contacts.clear()
+	_contact_sources.clear()
+	queue_redraw()
 	last_tick = -1
 	last_wave = -1
 	last_phase = ""
 	last_pose_key = Vector3i(-1,-1,-1)
+
+## An attack/spawn may identify the source but only actual HP loss or a
+## actual shield cast/refresh creates a contact (even at the cap); no numeric
+## shield gain is inferred from the event's post-cap total. No windup guesses.
+func observe_event(event: Dictionary) -> void:
+	var event_type := String(event.get("type", ""))
+	var source_id := int(event.get("id", -1))
+	if event_type == "attack" or event_type == "spawn":
+		_remember_contact_source(source_id, String(event.get("kind", "")), true)
+		return
+	if event_type != "hit" and event_type != "shield":
+		return
+	if int(event.get("amount", 0)) <= 0 or not event.get("pos") is Vector2:
+		return
+	var center: Vector2 = event["pos"]
+	if not center.is_finite():
+		return
+	var kind := String(_contact_sources.get(source_id, ""))
+	var shield := event_type == "shield"
+	# Only one visible cue per target and category. A repeated hit never
+	# extends the existing cue's life; core ID 0 is a real target as well.
+	var raw_target: Variant = event.get("target_id", -1)
+	var target_id := int(raw_target) if raw_target is int and int(raw_target) >= 0 else -1
+	if target_id >= 0:
+		for effect: Dictionary in _contacts:
+			if effect.target_id == target_id and effect.shield == shield:
+				return
+	var row := 1 if shield or kind in CONTACT_ENERGY else 0
+	var tint := CONTACT_SHIELD if shield else CONTACT_NEUTRAL
+	if not shield and not kind.is_empty():
+		tint = CONTACT_ALLY_TINTS.get(kind, CONTACT_CORAL)
+	if _contacts.size() >= CONTACT_CAP:
+		_contacts.pop_front()
+	_contacts.append({"pos": center, "row": row, "tint": tint, "age": 0.0, "frame": 0, "fresh": true,
+		"target_id": target_id, "shield": shield})
+	queue_redraw()
+
+
+func _remember_contact_source(id: int, kind: String, refresh := false) -> void:
+	if id <= 0 or not KIND_COLORS.has(kind):
+		return
+	# Repeated observations of the same actor in snapshots need no cache churn.
+	if not refresh and _contact_sources.get(id, "") == kind:
+		return
+	if not _contact_sources.erase(id) and _contact_sources.size() >= CONTACT_SOURCE_CAP:
+		_contact_sources.erase(_contact_sources.keys()[0])
+	_contact_sources[id] = kind
+
+
+func _advance_contacts(delta: float) -> bool:
+	var changed := false
+	for i in range(_contacts.size() - 1, -1, -1):
+		var effect := _contacts[i]
+		if effect.fresh:
+			# present() follows battle.advance(); that elapsed frame happened
+			# before this just-observed contact and must not pre-age it.
+			effect.fresh = false
+			continue
+		var age := float(effect.age) + delta
+		if age >= float(CONTACT_FRAMES_END[2]):
+			_contacts.remove_at(i)
+			changed = true
+			continue
+		var frame := 0 if age < float(CONTACT_FRAMES_END[0]) else (1 if age < float(CONTACT_FRAMES_END[1]) else 2)
+		changed = changed or frame != int(effect.frame)
+		effect.age = age
+		effect.frame = frame
+	return changed
+
 
 func _retarget_tracks(items: Array, tracks: Dictionary, snap_now: bool, duration: float) -> Dictionary:
 	var next := {}
@@ -112,7 +207,10 @@ func present(state: Dictionary, delta: float) -> void:
 		# Interpolate between observed snapshots over at most one fixed tick. High speed
 		# or a missed frame reaches the latest endpoint immediately; no extrapolation.
 		var duration := 0.0 if should_snap or tick - last_tick > 1 else VISUAL_TICK_SECONDS
-		actor_motion = _retarget_tracks(state.get("actors", []), actor_motion, should_snap, duration)
+		var actors: Array = state.get("actors", [])
+		actor_motion = _retarget_tracks(actors, actor_motion, should_snap, duration)
+		for actor: Dictionary in actors:
+			_remember_contact_source(int(actor.get("id", -1)), String(actor.get("kind", "")))
 		shot_motion = _retarget_tracks(state.get("projectiles", []), shot_motion, should_snap, duration)
 		var positions := {}
 		var angles := {}
@@ -128,6 +226,9 @@ func present(state: Dictionary, delta: float) -> void:
 			angles[id] = angle
 		projectile_positions = positions
 		projectile_angles = angles
+	# Actor animation/interpolation use scaled delta, but artwork has a
+	# 200 ms visible lifetime even at ×4. Main stops present() when hidden.
+	var contact_changed := _advance_contacts(delta / maxf(1.0, float(state.get("speed", 1)))) if not _contacts.is_empty() else false
 	var motion_changed := _advance_tracks(actor_motion, delta)
 	motion_changed = _advance_tracks(shot_motion, delta) or motion_changed
 	if phase == "battle" or phase == "intermission":
@@ -135,7 +236,7 @@ func present(state: Dictionary, delta: float) -> void:
 	var pose_key := Vector3i(floori(animation_time * 7.0), floori(animation_time * 11.0), floori(animation_time * 12.0))
 	# Keep the latest snapshot even when a retained draw list is sufficient.
 	snap = state
-	if boundary or tick_changed or motion_changed or pose_key != last_pose_key:
+	if boundary or tick_changed or motion_changed or contact_changed or pose_key != last_pose_key:
 		queue_redraw()
 	last_tick = tick
 	last_wave = wave
@@ -171,6 +272,7 @@ func _draw() -> void:
 			draw_line(Vector2(i, 0), Vector2(i, 440), Color("#222f48"))
 		for i in range(0, 441, 20):
 			draw_line(Vector2(0, i), Vector2(360, i), Color("#222f48"))
+	_draw_contacts()
 	for hazard: Dictionary in snap.get("hazards", []):
 		var center: Vector2 = hazard.get("pos", Vector2.ZERO)
 		var radius := float(hazard.get("radius", 20.0))
@@ -219,6 +321,18 @@ func _draw() -> void:
 			# Development placeholder only when the optional authored texture is missing.
 			draw_rect(Rect2(point.round() - Vector2(2,2), Vector2(4,4)), tint)
 			draw_arc(point, 4, 0, TAU, 8, Color(tint, 0.3), 1)
+
+func _draw_contacts() -> void:
+	if contact_vfx == null:
+		return
+	# Contacts sit below actors, HP and boss warning marks. Existing shared
+	# effects continue owning flight, persistent ward and hazard rendering.
+	for effect: Dictionary in _contacts:
+		var center: Vector2 = effect.pos
+		var source := Rect2(Vector2(effect.frame, effect.row) * CONTACT_CELL, CONTACT_CELL)
+		var extent := Vector2(40, 40)
+		draw_texture_rect_region(contact_vfx, Rect2(center.round() - extent * 0.5, extent), source, effect.tint)
+
 
 func _draw_vfx(center: Vector2, row: int, frame: int, extent: float, tint: Color) -> void:
 	var size := Vector2(extent, extent)

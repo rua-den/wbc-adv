@@ -39,6 +39,8 @@ var _wave: int = 0
 var _run_serial: int = 0
 var _end_wave: int = 10
 var _rank: int = 0
+var _focus_id: String = ""
+var _focus_value: int = 0
 var _game_tick: int = 0
 var _wave_tick: int = 0
 var _pack_index: int = 0
@@ -57,7 +59,7 @@ var _rally_cooldown: int = 0
 var _rally_point: Vector2 = Vector2.ZERO
 
 
-func start_run(tier: int, roster: Array[String], team_rank: int, seed: int, stage_id: String = "stage01") -> bool:
+func start_run(tier: int, roster: Array[String], team_rank: int, seed: int, stage_id: String = "stage01", focus_id: String = "") -> bool:
 	if tier < 1 or tier > 2 or roster.size() != 3:
 		return false
 	var definition := Data.resolve_stage(stage_id)
@@ -68,12 +70,16 @@ func start_run(tier: int, roster: Array[String], team_rank: int, seed: int, stag
 		if not Data.ALLIES.has(kind) or seen.has(kind):
 			return false
 		seen[kind] = true
+	if not focus_id.is_empty() and (not seen.has(focus_id) or not Data.MASTERY_TECHNIQUES.has(focus_id)):
+		return false
 	_run_serial += 1
 	_rng.seed = seed
 	_tier = tier
 	_stage_id = stage_id
 	_definition = definition
 	_rank = clampi(team_rank, 0, 5)
+	_focus_id = focus_id
+	_focus_value = 0 if focus_id.is_empty() else int(Data.MASTERY_TECHNIQUES[focus_id]["value"])
 	_end_wave = clampi(wave_limit, 1, _definition["waves"].size())
 	_core_max = 320
 	_core_hp = _core_max
@@ -102,6 +108,10 @@ func start_run(tier: int, roster: Array[String], team_rank: int, seed: int, stag
 		_actors.append(_make_actor(roster[i], "ally", spawn_pos))
 	_begin_wave(1)
 	return true
+
+
+func active_focus() -> String:
+	return _focus_id
 
 
 func set_speed(multiplier: int) -> bool:
@@ -299,11 +309,18 @@ func _make_actor(kind: String, side: String, pos: Vector2) -> Dictionary:
 		if _tier == 2:
 			hp = _scaled(hp, 127)
 			damage = _scaled(damage, 117)
+	var range_px := int(data["range"])
+	var interval := int(data["interval"])
+	if side == "ally" and kind == _focus_id:
+		if kind == "neutrophil":
+			interval = _focus_value
+		elif kind == "lymphocyte":
+			range_px = _focus_value
 	var id := _allocate_id()
 	var actor := {
 		"id": id, "kind": kind, "side": side, "pos": pos, "home": pos,
-		"hp": hp, "max_hp": hp, "damage": damage, "range": int(data["range"]),
-		"speed": int(data["move"]), "interval": int(data["interval"]), "role": str(data["role"]),
+		"hp": hp, "max_hp": hp, "damage": damage, "range": range_px,
+		"speed": int(data["move"]), "interval": interval, "role": str(data["role"]),
 		"cooldown": 0, "action_ticks": 0, "death_ticks": 10, "shield": 0, "shield_cd": 70,
 		"windup_ticks": 0, "locked_target": NO_TARGET,
 		"anim": "idle", "facing": 1, "target": NO_TARGET, "boss_stage": 0, "boss_cd": 105,
@@ -435,11 +452,12 @@ func _release_attack(actor: Dictionary, target_id: int, there: Vector2, damage: 
 	_damage(target_id, damage, int(actor["id"]))
 	if role == "area":
 		var splash := maxi(1, _scaled(damage, 63))
+		var radius := _focus_value if str(actor["kind"]) == _focus_id else Data.EOSINOPHIL_SPLASH_RADIUS
 		for other: Dictionary in _actors:
 			if str(other["side"]) == side or int(other["hp"]) <= 0 or int(other["id"]) == target_id:
 				continue
 			var other_pos: Vector2 = other["pos"]
-			if there.distance_squared_to(other_pos) <= 43 * 43:
+			if there.distance_squared_to(other_pos) <= radius * radius:
 				_damage(int(other["id"]), splash, int(actor["id"]))
 
 
@@ -448,12 +466,13 @@ func _step_support(actor: Dictionary) -> void:
 	if int(actor["shield_cd"]) != 0:
 		return
 	var here: Vector2 = actor["pos"]
+	var reach := _focus_value if str(actor["kind"]) == _focus_id else Data.BASOPHIL_SHIELD_REACH
 	var best: Dictionary = {}
 	for candidate: Dictionary in _actors:
 		if str(candidate["side"]) != "ally" or int(candidate["hp"]) <= 0 or int(candidate["id"]) == int(actor["id"]):
 			continue
 		var there: Vector2 = candidate["pos"]
-		if there.distance_squared_to(here) > 112 * 112:
+		if there.distance_squared_to(here) > reach * reach:
 			continue
 		if best.is_empty() or int(candidate["hp"]) * int(best["max_hp"]) < int(best["hp"]) * int(candidate["max_hp"]):
 			best = candidate
@@ -569,7 +588,7 @@ func _damage(target_id: int, amount: int, source: int) -> void:
 	if str(target["side"]) == "ally":
 		done = _scaled(done, 100 - _bonus_guard)
 		if str(target["role"]) == "blocker":
-			done = _scaled(done, 74)
+			done = _scaled(done, _focus_value if str(target["kind"]) == _focus_id else Data.MONOCYTE_DAMAGE_PERCENT)
 		var shield := int(target["shield"])
 		var absorbed := mini(shield, done)
 		target["shield"] = shield - absorbed

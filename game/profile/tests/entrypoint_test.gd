@@ -139,6 +139,10 @@ func _run() -> void:
 	_ok(selected != null and selected.size.y >= 44, "icon-first roster with touch-size selection")
 	if selected != null:
 		selected.pressed.emit()
+	_ok(main.modal_kind == "role" and main.draft_roster.size() == 3, "in-team card opens details without emptying a roster slot")
+	var back_from_selected := _button_named(main,"Quay lại đội hình")
+	if back_from_selected != null:
+		back_from_selected.pressed.emit()
 	var detail := main.find_child("Details_basophil",true,false) as Button
 	_ok(detail != null and detail.size.x >= 44 and detail.size.y >= 44 and not detail.disabled, "locked class details remain readable without purchase")
 	if detail != null:
@@ -148,12 +152,10 @@ func _run() -> void:
 	var back := _button_named(main,"Quay lại đội hình")
 	if back != null:
 		back.pressed.emit()
-	_ok(main.modal_kind == "roster" and main.draft_roster.size() == 2 and not ("neutrophil" in main.draft_roster), "detail back preserves draft without purchase or reset")
-	selected = main.find_child("Select_neutrophil",true,false) as Button
-	if selected != null:
-		selected.pressed.emit()
-	_button_named(main,"Lưu đội hình").pressed.emit()
-	_ok(main.modal_kind == "" and main.profile.roster() == ["monocyte","lymphocyte","neutrophil"], "actual three-slot roster selection saved without changing current run")
+	_ok(main.modal_kind == "roster" and main.draft_roster == ["neutrophil","monocyte","lymphocyte"], "detail back preserves complete draft without purchase or reset")
+	var save := _button_named(main,"Lưu đội hình")
+	_ok(save.disabled and main.profile.roster() == main.draft_roster, "unchanged starter team needs no additional save tap")
+	_button_named(main,"×").pressed.emit()
 
 	_button_named(main,"Ải").pressed.emit()
 	_ok(_labels_fit(main.modal), "tier and reward labels remain within their panels")

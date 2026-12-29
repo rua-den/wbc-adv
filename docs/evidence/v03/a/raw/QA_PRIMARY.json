@@ -1,0 +1,359 @@
+{
+  "source": {
+    "exact": "765f77ed81b7260d850b807eed9abb7c3c9c21b6",
+    "tree": "fd6f6dc69ffeb00474d07bdc8b764537c6102e9d",
+    "subsystem_ids": [
+      [
+        "game/data",
+        "65066bc0118fddf1296130ddf66bf0b1646e5bbd",
+        "65066bc0118fddf1296130ddf66bf0b1646e5bbd"
+      ],
+      [
+        "game/combat",
+        "9383dc1cc1d8e46cb0152ab175ce3caade28a457",
+        "9383dc1cc1d8e46cb0152ab175ce3caade28a457"
+      ],
+      [
+        "game/profile/profile.gd",
+        "699deaa825514afe56cc7881b75de6b3eb05aaa6",
+        "699deaa825514afe56cc7881b75de6b3eb05aaa6"
+      ],
+      [
+        "game/ui/arena.gd",
+        "361e118fb3ba9befddce5554b7097550215840e9",
+        "361e118fb3ba9befddce5554b7097550215840e9"
+      ],
+      [
+        "assets",
+        "6ef574bc9b23fe898f13dec45479bc7331b421bf",
+        "6ef574bc9b23fe898f13dec45479bc7331b421bf"
+      ]
+    ],
+    "exact_native": {
+      "end_result_decay": {
+        "checks": 4,
+        "failures": [],
+        "exit": 0
+      },
+      "profile_faults": {
+        "checks": 114,
+        "failures": [],
+        "exit": 0
+      },
+      "actual_layout_v2": {
+        "checks": 34,
+        "failures": [],
+        "exit": 0
+      },
+      "per_target": {
+        "checks": 11,
+        "failures": [],
+        "exit": 0
+      }
+    },
+    "unchanged_subsystems_prev_raw_no_focus": {
+      "runs": 24,
+      "equal": true,
+      "baseline": "36237bbac5619f3fcbd5e855fb9dc3343e1150c7d28ac3595240bb2c754b09c2",
+      "candidate": "36237bbac5619f3fcbd5e855fb9dc3343e1150c7d28ac3595240bb2c754b09c2",
+      "events": 43983,
+      "sampled_advances": 138579,
+      "stages": [
+        "stage01",
+        "stage02"
+      ]
+    },
+    "unchanged_subsystems_prev_focus_sims": {
+      "runs": 72,
+      "wins": 72,
+      "losses": 0,
+      "max_enemies": 4,
+      "max_projectiles": 3,
+      "max_hazards": 1,
+      "failures": [],
+      "focused": 60,
+      "shields": 2529
+    }
+  },
+  "web": {
+    "migration": {
+      "status": "PASS",
+      "checks": 11,
+      "errors": [],
+      "actual_s": null,
+      "pacing": null,
+      "wins": null,
+      "waves": null
+    },
+    "layout": {
+      "status": "PASS",
+      "checks": 12,
+      "errors": [],
+      "actual_s": null,
+      "pacing": null,
+      "wins": null,
+      "waves": null
+    },
+    "contact": {
+      "status": "PASS",
+      "checks": 2,
+      "errors": [],
+      "actual_s": null,
+      "pacing": null,
+      "wins": null,
+      "waves": null,
+      "detected": [
+        {
+          "tag": "baseline",
+          "captured_frames": 205,
+          "received_frames": 230,
+          "wall_seconds": 25.016,
+          "matches": [
+            {},
+            {}
+          ],
+          "receipt": {
+            "carry": 4,
+            "chosen_stage": "stage02",
+            "chosen_tier": 1,
+            "class_mask": 0,
+            "cleared": 10,
+            "coins": 5,
+            "paid_through": 0,
+            "perk_preset": "balanced",
+            "rank": 1,
+            "rev": 35,
+            "roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run": 2,
+            "run_stage": "stage02",
+            "run_tier": 1,
+            "schema": 1,
+            "stage2_bonus_mask": 0,
+            "stage2_tier": 1,
+            "tier": 2,
+            "tier2_bonus_claimed": false,
+            "wall": 1798542044
+          }
+        },
+        {
+          "tag": "candidate",
+          "captured_frames": 261,
+          "received_frames": 385,
+          "wall_seconds": 25.021,
+          "matches": [
+            {
+              "score": 0.5448,
+              "pixels": 79,
+              "mask_pixels": 145,
+              "colors_matched": 3,
+              "size": 40,
+              "col": 1,
+              "tint": "b8f8e2",
+              "mode": "direct",
+              "top_left": [
+                224,
+                182
+              ],
+              "seconds": 10.485,
+              "frame_sha256": "d1f964b8ff429c9e8c1d07d25449eb1e353113ce697d292247af337dda822d0e"
+            },
+            {
+              "score": 0.7857,
+              "pixels": 143,
+              "mask_pixels": 182,
+              "colors_matched": 5,
+              "size": 40,
+              "col": 1,
+              "tint": "bceeff",
+              "mode": "linear",
+              "top_left": [
+                226,
+                176
+              ],
+              "seconds": 9.6,
+              "frame_sha256": "9f52c5fbf531c740e1aa309e4e88aff3c4662ae72cc9f2400a71147ea9dca0a4"
+            }
+          ],
+          "receipt": {
+            "carry": 4,
+            "chosen_stage": "stage02",
+            "chosen_tier": 1,
+            "class_mask": 0,
+            "cleared": 10,
+            "coins": 5,
+            "focus_next": "",
+            "mastery_mask": 0,
+            "mastery_xp": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "paid_through": 0,
+            "perk_preset": "balanced",
+            "rank": 1,
+            "rev": 35,
+            "roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run": 2,
+            "run_focus": "",
+            "run_roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run_stage": "stage02",
+            "run_tier": 1,
+            "schema": 1,
+            "stage2_bonus_mask": 0,
+            "stage2_tier": 1,
+            "tier": 2,
+            "tier2_bonus_claimed": false,
+            "wall": 1798542090
+          }
+        }
+      ]
+    },
+    "perf-ab": {
+      "status": "PASS",
+      "checks": 12,
+      "errors": [],
+      "actual_s": null,
+      "pacing": {
+        "desktop": {
+          "V7": 52.471000000000004,
+          "candidate": 52.096000000000004,
+          "ratio": 0.9928531950982448,
+          "p95_V7": 33.349999999999454,
+          "p95_A": 33.39999999999873
+        },
+        "mobile": {
+          "V7": 34.6005,
+          "candidate": 38.0325,
+          "ratio": 1.0991893180734382,
+          "p95_V7": 66.64999999999964,
+          "p95_A": 50.04999999999927
+        }
+      },
+      "wins": null,
+      "waves": null
+    },
+    "fresh": {
+      "status": "PASS",
+      "checks": 17,
+      "errors": [],
+      "actual_s": 647.401,
+      "pacing": null,
+      "wins": null,
+      "waves": null,
+      "matched_W1s": [
+        {
+          "tag": "R1-initial",
+          "heap_used": 8724388,
+          "WASM_capacity": [
+            58064896
+          ],
+          "DOM": {
+            "documents": 1,
+            "nodes": 45,
+            "jsEventListeners": 67
+          }
+        },
+        {
+          "tag": "R2-after-1st-win",
+          "heap_used": 8836452,
+          "WASM_capacity": [
+            58064896
+          ],
+          "DOM": {
+            "documents": 1,
+            "nodes": 45,
+            "jsEventListeners": 67
+          }
+        },
+        {
+          "tag": "R3-after-2nd-win",
+          "heap_used": 8795352,
+          "WASM_capacity": [
+            58064896
+          ],
+          "DOM": {
+            "documents": 1,
+            "nodes": 45,
+            "jsEventListeners": 67
+          }
+        },
+        {
+          "tag": "R4-after-3rd-win",
+          "heap_used": 8789872,
+          "WASM_capacity": [
+            58064896
+          ],
+          "DOM": {
+            "documents": 1,
+            "nodes": 45,
+            "jsEventListeners": 67
+          }
+        },
+        {
+          "tag": "R5-after-4th-win",
+          "heap_used": 8793860,
+          "WASM_capacity": [
+            69730304
+          ],
+          "DOM": {
+            "documents": 1,
+            "nodes": 45,
+            "jsEventListeners": 67
+          }
+        }
+      ]
+    },
+    "ward-boss": {
+      "status": "PASS",
+      "checks": 4,
+      "errors": [],
+      "actual_s": null,
+      "pacing": null,
+      "wins": null,
+      "waves": null
+    },
+    "soak-60min": {
+      "status": "IN_PROGRESS",
+      "checks": 1,
+      "errors": [],
+      "actual_s": null,
+      "pacing": null,
+      "wins": null,
+      "waves": null,
+      "last": {
+        "s": 650.982,
+        "run": 3,
+        "wave": 2,
+        "coins": 56,
+        "xp": [
+          12,
+          12,
+          12,
+          0,
+          0
+        ],
+        "schema_bytes": 475
+      },
+      "minute_count": 11,
+      "wasm_start": [
+        58064896
+      ],
+      "wasm_end": null
+    }
+  },
+  "limits": "Fictional game; Chromium159/SwiftShader touch emulation not physical; no broad leak-free claim. Versioned same-origin local wrapper only; no publication by QA."
+}

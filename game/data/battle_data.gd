@@ -9,6 +9,42 @@ const ALLIES := {
 	"basophil": {"hp": 151, "damage": 18, "interval": 22, "range": 96, "move": 4, "role": "support"},
 }
 
+const MONOCYTE_DAMAGE_PERCENT := 74
+const EOSINOPHIL_SPLASH_RADIUS := 43
+const BASOPHIL_SHIELD_REACH := 112
+
+# One unlocked technique may be equipped per run. These are the canonical
+# display and simulation parameters; the base values match the existing roles.
+const MASTERY_XP_REQUIRED := 20
+const MASTERY_COST := 30
+const MASTERY_TECHNIQUES := {
+	"neutrophil": {
+		"label": "Nhịp tấn công",
+		"description": "Giảm hồi đòn cơ bản từ 0,70 còn 0,65 giây.",
+		"stat": "attack_interval_ticks", "base": ALLIES["neutrophil"]["interval"], "value": 13,
+	},
+	"monocyte": {
+		"label": "Chắn đòn",
+		"description": "Chỉ chịu 70% sát thương thay vì 74%, trước khi tính khiên.",
+		"stat": "blocker_damage_percent", "base": MONOCYTE_DAMAGE_PERCENT, "value": 70,
+	},
+	"lymphocyte": {
+		"label": "Tầm bắn xa",
+		"description": "Tăng tầm bắn từ 118 lên 130 px.",
+		"stat": "attack_range_px", "base": ALLIES["lymphocyte"]["range"], "value": 130,
+	},
+	"eosinophil": {
+		"label": "Lan rộng",
+		"description": "Tăng bán kính sát thương lan từ 43 lên 47 px.",
+		"stat": "splash_radius_px", "base": EOSINOPHIL_SPLASH_RADIUS, "value": 47,
+	},
+	"basophil": {
+		"label": "Khiên vươn xa",
+		"description": "Tăng tầm cấp khiên từ 112 lên 124 px.",
+		"stat": "shield_reach_px", "base": BASOPHIL_SHIELD_REACH, "value": 124,
+	},
+}
+
 const ENEMIES := {
 	"spike": {"hp": 43, "damage": 8, "interval": 17, "range": 19, "move": 4, "role": "melee"},
 	"rod": {"hp": 91, "damage": 13, "interval": 25, "range": 25, "move": 3, "role": "bruiser"},

@@ -1,13 +1,13 @@
-# WBC Adventure — v0.2B
+# WBC Adventure — v0.3A
 
 Fictional miniature auto-defense/idle game in portrait pixel art. Three immune heroes protect a core; waves replay automatically. The game is for entertainment, not biological or medical guidance.
 
 ## Open
-Godot **4.8**, Compatibility renderer, import `project.godot`, press F5. Two stages, each ten waves per cycle at two manually selected difficulties; the archived three-wave milestone is retained in the repository history. See [MVP plan](docs/PLAN.md), [V0.2 plan](docs/V02_PLAN.md) and [integration contract](docs/INTERFACES.md).
+Godot **4.8**, Compatibility renderer, import `project.godot`, press F5. Two stages, each ten waves per cycle at two manually selected difficulties; the archived three-wave milestone is retained in the repository history. See [MVP plan](docs/PLAN.md), [V0.2 plan](docs/V02_PLAN.md), [V0.3A plan](docs/V03_PLAN.md) and [integration contract](docs/INTERFACES.md).
 
 Web export: install the official compatible Godot 4.8 non-threaded Web templates, choose the Web preset, export `build/web/index.html`. Host with HTTPS or a supported localhost context (Web Locks required for the one-active-tab profile). Do not open the .html directly from the filesystem. Web deployment is separate from local validation; no public deployment is automatic.
 
-V0.2B adds Ngã ba mạch, an authored 10-wave three-ingress Stage02 with Nang Chúa boss, optional pre-start stage picker, and stage-scoped atomic receipts. Same five classes, profile key/schema and exact Stage01 traces. See [actual V0.2B QA and long-soak status](docs/evidence/v02/b/README.md), [V0.2A QA](docs/evidence/v02/a/README.md), [V4 pacing](docs/evidence/performance/README.md) and historical [MVP gameplay QA](docs/evidence/s2/QA.md). Physical phone/native graphical device certification is separate; no claim implied by import.
+V0.3A adds optional class technique progression (20 real credited waves per class, 30-token purchase, at most one equipped technique), direct queued formation replacement, and selectively reused original VOID/OverDogs contact VFX. No extra stages, offline progression or forced interactions. [Exact primary QA and literal-hour status](docs/evidence/v03/a/README.md). V0.2B adds Ngã ba mạch, an authored 10-wave three-ingress Stage02 with Nang Chúa boss, optional pre-start stage picker, and stage-scoped atomic receipts. Same five classes, profile key/schema and exact Stage01 traces. See [actual V0.2B QA and long-soak status](docs/evidence/v02/b/README.md), [V0.2A QA](docs/evidence/v02/a/README.md), [V4 pacing](docs/evidence/performance/README.md) and historical [MVP gameplay QA](docs/evidence/s2/QA.md). Physical phone/native graphical device certification is separate; no claim implied by import.
 
 ## Native verification (isolated profiles)
 After import, run from the project root:
@@ -16,7 +16,12 @@ godot --headless --path . --editor --import --quit
 godot --headless --path . -s res://game/combat/tests/battle_slice_suite.gd
 godot --headless --path . -s res://game/combat/tests/battle_suite.gd
 godot --headless --path . -s res://game/combat/tests/stage_suite.gd
+godot --headless --path . -s res://game/combat/tests/mastery_suite.gd
+godot --headless --path . -s res://game/ui/tests/arena_contact_suite.gd
 XDG_DATA_HOME=$(mktemp -d) godot --headless --path . -s res://game/profile/tests/profile_test.gd
+XDG_DATA_HOME=$(mktemp -d) godot --headless --path . -s res://game/profile/tests/mastery_entrypoint_test.gd
+XDG_DATA_HOME=$(mktemp -d) godot --headless --path . -s res://game/profile/tests/result_contact_test.gd
+XDG_DATA_HOME=$(mktemp -d) godot --headless --path . -s res://game/profile/tests/result_contact_test.gd -- --x4
 XDG_DATA_HOME=$(mktemp -d) godot --headless --path . -s res://game/profile/tests/entrypoint_test.gd
 XDG_DATA_HOME=$(mktemp -d) godot --headless --path . -s res://game/profile/tests/entrypoint_test.gd -- --full
 XDG_DATA_HOME=$(mktemp -d) godot --headless --path . -s res://game/profile/tests/entrypoint_test.gd -- --returning

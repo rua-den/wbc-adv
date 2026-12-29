@@ -1,5 +1,6 @@
 extends RefCounted
 ## A single writer owns this journal. Every award and its receipt commit together.
+const BattleData = preload("res://game/data/battle_data.gd")
 const VERSION := 1
 const COSTS := [20, 30, 45, 65, 90]
 const CLASS_COSTS := [0, 0, 0, 15, 30]
@@ -15,6 +16,7 @@ const OFFLINE_INTERVAL := 600
 const OFFLINE_CAP := 14400
 const PRESETS := ["balanced", "attack", "defense"]
 const DEFAULT_PATH := "user://wbc-profile-v1"
+const MASTERY_FIELDS := ["mastery_xp", "mastery_mask", "focus_next", "run_roster", "run_focus"]
 var data: Dictionary = {}
 var io_error := ""
 var path := DEFAULT_PATH
@@ -56,6 +58,7 @@ func open(now: int, custom_path: String = DEFAULT_PATH) -> bool:
 		"tier2_bonus_claimed": false,
 		"chosen_stage": "stage01", "run_stage": "stage01", "stage2_tier": 0, "stage2_bonus_mask": 0,
 	}
+	_set_mastery_defaults(fresh)
 	return _commit(fresh)
 
 func max_tier(stage_id: String) -> int:
@@ -72,6 +75,8 @@ func begin_run(tier: int, now: int, stage_id: String = "stage01") -> int:
 	next.run_stage = stage_id
 	next.run_tier = tier
 	next.paid_through = 0
+	next.run_roster = roster()
+	next.run_focus = next_focus()
 	_stamp(next, now)
 	return int(next.run) if _commit(next) else 0
 
@@ -122,6 +127,11 @@ func credit_wave(run: int, wave: int, now: int) -> int:
 	next.paid_through = wave
 	next.coins = int(next.coins) + reward
 	next.cleared = int(next.cleared) + 1
+	# The same journal commit pays the wallet and freezes the mastery receipt.
+	# A migrated in-flight run has no provable roster and therefore no XP.
+	for id in next.run_roster:
+		var index := CLASSES.find(id)
+		next.mastery_xp[index] = mini(BattleData.MASTERY_XP_REQUIRED, int(next.mastery_xp[index]) + 1)
 	_stamp(next, now)
 	return reward if _commit(next) else -1
 
@@ -147,7 +157,7 @@ func touch(now: int) -> bool:
 
 func is_class_unlocked(id: String) -> bool:
 	var index := CLASSES.find(id)
-	return index >= 0 and (index < 3 or (int(data.class_mask) & (1 << (index - 3))) != 0)
+	return index >= 0 and _unlocked_index(index, int(data.class_mask))
 
 func buy_class(id: String, now: int) -> bool:
 	var index := CLASSES.find(id)
@@ -161,22 +171,56 @@ func buy_class(id: String, now: int) -> bool:
 
 func roster() -> Array[String]:
 	var selected: Array[String] = []
-	for id in data.roster:
-		selected.append(String(id))
+	selected.assign(data.roster)
 	return selected
 
 func select_roster(new_roster: Array[String], now: int) -> bool:
-	if new_roster.size() != 3:
+	if not _valid_roster(new_roster, int(data.class_mask)):
 		return false
-	var unique := {}
-	for id in new_roster:
-		if not is_class_unlocked(id) or unique.has(id):
-			return false
-		unique[id] = true
 	var next := data.duplicate(true)
 	next.roster = new_roster.duplicate()
+	if String(next.focus_next) not in new_roster:
+		next.focus_next = ""
 	_stamp(next, now)
 	return _commit(next)
+
+func mastery_xp(id: String) -> int:
+	var index := CLASSES.find(id)
+	return 0 if index < 0 else int(data.mastery_xp[index])
+
+func has_mastery(id: String) -> bool:
+	var index := CLASSES.find(id)
+	return index >= 0 and (int(data.mastery_mask) & (1 << index)) != 0
+
+func buy_mastery(id: String, now: int) -> bool:
+	if not is_class_unlocked(id) or has_mastery(id) or mastery_xp(id) < BattleData.MASTERY_XP_REQUIRED or int(data.coins) < BattleData.MASTERY_COST:
+		return false
+	var next := data.duplicate(true)
+	next.coins = int(next.coins) - BattleData.MASTERY_COST
+	next.mastery_mask = int(next.mastery_mask) | (1 << CLASSES.find(id))
+	_stamp(next, now)
+	return _commit(next)
+
+func select_focus(id: String, now: int) -> bool:
+	if not id.is_empty() and (not has_mastery(id) or id not in data.roster):
+		return false
+	if id == next_focus():
+		return true
+	var next := data.duplicate(true)
+	next.focus_next = id
+	_stamp(next, now)
+	return _commit(next)
+
+func next_focus() -> String:
+	return String(data.focus_next)
+
+func active_roster() -> Array[String]:
+	var active: Array[String] = []
+	active.assign(data.run_roster)
+	return active
+
+func active_focus() -> String:
+	return String(data.run_focus)
 
 func set_preset(preset: String, now: int) -> bool:
 	if preset not in PRESETS:
@@ -305,13 +349,67 @@ func _parse(raw: String) -> Dictionary:
 	var run_max := int(state.tier) if state.run_stage == "stage01" else int(state.stage2_tier)
 	if int(state.chosen_tier) > chosen_max or int(state.run_tier) > run_max:
 		return {}
-	var picks: Variant = state.get("roster")
-	if not picks is Array or picks.size() != 3:
+	if not _valid_roster(state.get("roster"), int(state.class_mask)):
 		return {}
+	var mastery_field_count := 0
+	for key in MASTERY_FIELDS:
+		if state.has(key):
+			mastery_field_count += 1
+	if mastery_field_count == 0:
+		_set_mastery_defaults(state)
+	elif mastery_field_count != MASTERY_FIELDS.size() or not _valid_mastery(state):
+		return {}
+	return state
+
+func _set_mastery_defaults(state: Dictionary) -> void:
+	state.mastery_xp = [0, 0, 0, 0, 0]
+	state.mastery_mask = 0
+	state.focus_next = ""
+	state.run_roster = []
+	state.run_focus = ""
+
+func _valid_roster(picks: Variant, class_mask: int) -> bool:
+	if not picks is Array or picks.size() != 3:
+		return false
 	var unique := {}
 	for id in picks:
+		if not id is String:
+			return false
 		var index := CLASSES.find(id)
-		if not id is String or index < 0 or (index >= 3 and (int(state.class_mask) & (1 << (index - 3))) == 0) or unique.has(id):
-			return {}
+		if index < 0 or not _unlocked_index(index, class_mask) or unique.has(id):
+			return false
 		unique[id] = true
-	return state
+	return true
+
+func _unlocked_index(index: int, class_mask: int) -> bool:
+	return index < 3 or (class_mask & (1 << (index - 3))) != 0
+
+func _bounded_int(value: Variant, cap: int) -> bool:
+	return (value is int or value is float) and is_finite(float(value)) and float(value) >= 0 and float(value) <= cap and floorf(float(value)) == float(value)
+
+func _valid_mastery(state: Dictionary) -> bool:
+	var xp: Variant = state.mastery_xp
+	var mask: Variant = state.mastery_mask
+	if not xp is Array or xp.size() != CLASSES.size() or not _bounded_int(mask, (1 << CLASSES.size()) - 1):
+		return false
+	state.mastery_mask = int(mask)
+	for index in CLASSES.size():
+		if not _bounded_int(xp[index], BattleData.MASTERY_XP_REQUIRED):
+			return false
+		xp[index] = int(xp[index])
+		if not _unlocked_index(index, int(state.class_mask)) and xp[index] != 0:
+			return false
+		if (int(mask) & (1 << index)) != 0 and xp[index] != BattleData.MASTERY_XP_REQUIRED:
+			return false
+	var active: Variant = state.run_roster
+	if not active is Array or (not active.is_empty() and (int(state.run) == 0 or not _valid_roster(active, int(state.class_mask)))):
+		return false
+	return _valid_focus(state.focus_next, state.roster, int(mask)) and _valid_focus(state.run_focus, active, int(mask))
+
+func _valid_focus(id: Variant, picks: Array, mask: int) -> bool:
+	if not id is String:
+		return false
+	if id.is_empty():
+		return true
+	var index := CLASSES.find(id)
+	return index >= 0 and id in picks and (mask & (1 << index)) != 0

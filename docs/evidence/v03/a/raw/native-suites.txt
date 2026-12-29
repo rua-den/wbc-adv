@@ -1,0 +1,196 @@
+
+### combat.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS unsupported tiers and invalid lineups are rejected
+PASS known three-unit lineup starts
+PASS invalid speed and perk preset rejected
+PASS view snapshot cannot mutate HP authority
+PASS reject invalid gameplay commands
+PASS rally applies once during cooldown
+PASS elapsed below fixed tick never steps combat
+PASS elapsed carry executes one tick and rallies a live ally towards the cue
+PASS rally expires while cooldown persists
+PASS rally unlocks after 12 seconds and validly clamps arena point
+PASS attack ranks clamp exactly to 0..5
+PASS team rank never scales ally HP or core HP
+PASS rank 5 is exactly +20% on the live neutrophil strike
+PASS pre-offer frame hitch cannot consume any of the displayed ten seconds
+PASS one unscaled post-offer ten-second update resolves exactly once
+PASS 1x wave 3 offers the three expected perks for ten elapsed seconds
+PASS 1x preset does not resolve at 9.999s and combat does not advance
+PASS 1x picks only the selected preset at exactly 10.000s
+PASS 1x wave 6 uses distinct choices and rejects stale wave-3 ids
+PASS 1x explicit selection wins once and cannot be repeated
+PASS 2x wave 3 offers the three expected perks for ten elapsed seconds
+PASS 2x preset does not resolve at 9.999s and combat does not advance
+PASS 2x picks only the selected preset at exactly 10.000s
+PASS 2x wave 6 uses distinct choices and rejects stale wave-3 ids
+PASS 2x explicit selection wins once and cannot be repeated
+PASS 4x wave 3 offers the three expected perks for ten elapsed seconds
+PASS 4x preset does not resolve at 9.999s and combat does not advance
+PASS 4x picks only the selected preset at exactly 10.000s
+PASS 4x wave 6 uses distinct choices and rejects stale wave-3 ids
+PASS 4x explicit selection wins once and cannot be repeated
+PASS rank-0 tier I wins all ten waves with one result and a living core
+PASS rank-0 tier I takes 8–12 min at 1x including both choice windows (559.10s)
+PASS full-run seeded event stream deterministic at 1x/2x/4x and uneven delta
+PASS only one live final boss, both health phases and a real telegraph/burst
+PASS prism fires only after its live seven-tick warning
+PASS only the scheduled two preset decisions across the ten-wave run
+PASS tier II can defeat the initial lineup at seed 104
+PASS tier II is winnable with rank-5 defense at seed 104
+PASS tier II can defeat the initial lineup at seed 271
+PASS tier II is winnable with rank-5 defense at seed 271
+PASS tier II can defeat the initial lineup at seed 313
+PASS tier II is winnable with rank-5 defense at seed 313
+PASS unlocked support grants real shields without blocking a full clear
+PASS unlocked area strike damages multiple unique enemies on the same real attack tick
+WBC combat: 44/44 checks
+
+### contact.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC arena contacts: 35/35 PASS
+
+### entry-full.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC native entrypoint S2: 52/52 PASS
+
+### entry-returning-stage2.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC native returning-V1 UI: 18/18 PASS
+
+### entry-returning.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC native returning-V1 UI: 13/13 PASS
+
+### entry-slice.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC native entrypoint S1: 34/34 PASS
+
+### golden.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STAGE01_TRACE_JSON [{"core":320,"events_sha256":"2dfc867515ef1e23705d811953402553a14e4a0dd6393465816c7ec644b5b143","preset":"balanced","rank":0,"roster":["neutrophil","monocyte","lymphocyte"],"seed":104,"snapshots_sha256":"f2808194948e24b3372050e5603087f805f991356edd5efa795268698c9dc729","ticks":10782,"tier":1,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true},{"core":0,"events_sha256":"74e29add8f18d6972adddba47a23d7df2c1b38d810aebaff3aa36a2c4a2142eb","preset":"balanced","rank":0,"roster":["neutrophil","monocyte","lymphocyte"],"seed":104,"snapshots_sha256":"8499c03d34496797e4163537b491d68f896e53f2e9d20b6018d6ae23d9990f4d","ticks":9919,"tier":2,"waves":[1,2,3,4,5,6,7,8],"win":false},{"core":320,"events_sha256":"83733608a983d0c0584105510c6edf7bc1201b58c024145e70e33df34a1d2678","preset":"defense","rank":5,"roster":["neutrophil","monocyte","lymphocyte"],"seed":104,"snapshots_sha256":"bead397781a409c4fd060dd68af13cf89cfdd3b172dc8dce5734d181ed687dad","ticks":10921,"tier":2,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true},{"core":320,"events_sha256":"0a649e0e521abbbee1db300d9b34fa3afae95bb374f1c2a860d924538e616926","preset":"balanced","rank":0,"roster":["neutrophil","monocyte","lymphocyte"],"seed":271,"snapshots_sha256":"79b59ee64da34a85d931fbd53fab37a77bd1da41436080b02df831f22d18bd18","ticks":10798,"tier":1,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true},{"core":0,"events_sha256":"2a2311008975b54797ce2230d4f584c747eab3341f9bb03b94a23ff53d721ec6","preset":"balanced","rank":0,"roster":["neutrophil","monocyte","lymphocyte"],"seed":271,"snapshots_sha256":"cc49a6ba200af8db56e6bedd921442bc9c14ba62cd7d10f05c45482c0731acbc","ticks":10860,"tier":2,"waves":[1,2,3,4,5,6,7,8,9],"win":false},{"core":320,"events_sha256":"942f502d7e1ef05eb41a85881678c838472375ff23c746a78c5335131e47320d","preset":"defense","rank":5,"roster":["neutrophil","monocyte","lymphocyte"],"seed":271,"snapshots_sha256":"06375723a3f8988c9b665c45d88ee3fbefa64fa00ff6fb3bedfbbcf1698445ef","ticks":10940,"tier":2,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true},{"core":320,"events_sha256":"bfa1e640d622bab66ba2ec4e586276b95287656fb51d3aea6954b2ca7f32ca2c","preset":"balanced","rank":0,"roster":["neutrophil","monocyte","lymphocyte"],"seed":313,"snapshots_sha256":"8794550e72bea8adcc8b7aaba2602679dd0bff5812d1def64f2d424e4d8fa0f2","ticks":10792,"tier":1,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true},{"core":0,"events_sha256":"01837f2bad11b48cdf4b4f5a564ebad3b4f70a0fe439a158dbc0e8930a3d54f9","preset":"balanced","rank":0,"roster":["neutrophil","monocyte","lymphocyte"],"seed":313,"snapshots_sha256":"3f2039aeda7c54fe65fc54ec9858ad5d424f0f12915427e1d7e5b7e5622c4eed","ticks":9681,"tier":2,"waves":[1,2,3,4,5,6,7,8],"win":false},{"core":320,"events_sha256":"c4fa3e196d03c0f505064818362ae3bc088045865b4da585fab4724e4a78272a","preset":"defense","rank":5,"roster":["neutrophil","monocyte","lymphocyte"],"seed":313,"snapshots_sha256":"6ce71d27b4bb255c6a545268408441e6dbbf2bfbc4beab52e8a89e73c9e11f37","ticks":10932,"tier":2,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true},{"core":320,"events_sha256":"14dde757430c166f29f43369578c6a672c21ba20c80bbc0e73578ad04a8de7a3","preset":"defense","rank":0,"roster":["basophil","monocyte","eosinophil"],"seed":104,"snapshots_sha256":"dd74b695d818472b99466871ca9f0ffea189e7123516aaa0e266a98a1e8b7462","ticks":10986,"tier":1,"waves":[1,2,3,4,5,6,7,8,9,10],"win":true}]
+
+### legacy-art.log
+PASS | 10 locked originals | 72 actor + 12 VFX frames | 360x440 arena | 74425 runtime PNG bytes
+
+### mastery-combat.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MASTERY_COMPAT_JSON {"stage01/1/area/104":{"core":320,"events":"1c49efbe097835925cace72c057e7aa03a9616d39273c06458019c5f842b15de","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"69dc015e28189b0d0b343c1cd66530cd6b95ec6ec2fe899178b99600d86d11cc","ticks":10807,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/1/area/271":{"core":320,"events":"dd09a76482929c0062bd333f4425ba6204aee5159af586ed08cfca58def23569","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"a7c8396b66d54e8ed0c1d1e2275b9c3a78f8a761aef17ab55186678452b9de8a","ticks":10805,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/1/area/313":{"core":320,"events":"5035ce6b18a14a7176b5048b8f1994c208a39e4a8fc4ca4474f02ab526040886","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"449dd951862e0280b136f2032ed66e899da64bb29ff3796ca521e646aa351875","ticks":10818,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/1/starter/104":{"core":320,"events":"2dfc867515ef1e23705d811953402553a14e4a0dd6393465816c7ec644b5b143","max_enemies":3,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"7b94e98447f642eb2ff271ef61c45619851880397ce934610b33c5fe607924b2","ticks":10782,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/1/starter/271":{"core":320,"events":"0a649e0e521abbbee1db300d9b34fa3afae95bb374f1c2a860d924538e616926","max_enemies":3,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"54064c6045a712e7c5da129b74d98664a231621cafd089f8d36cb06ea3783d4c","ticks":10798,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/1/starter/313":{"core":320,"events":"bfa1e640d622bab66ba2ec4e586276b95287656fb51d3aea6954b2ca7f32ca2c","max_enemies":3,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"75b9fbedfd5b37f720e323d0b7e8a58aec5bf4fbf26bf9b0345d4aa8a2bb13b7","ticks":10792,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/1/support/104":{"core":320,"events":"3a21d051f5aa4dfd19cbdf080712b1b8a06f751ede2f82c29522856d0cb207ee","max_enemies":3,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"a69e8fa462545fccebdd249b0e714e3f135005477fe79ce8aa9eafac8e6ac6bf","ticks":10906,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/1/support/271":{"core":320,"events":"0a5ba9a06bc3868ec1d16f8f4402cb6d48455a17c64d54b8bca4711f416173b2","max_enemies":3,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"49b677b16d425dcf5f472add4c20fe9d003bd4e2e01c890e979e1ba980d4b2bb","ticks":10935,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/1/support/313":{"core":320,"events":"c271c84838dbf4a78f470d6d6bf365bdff47d6b62eeac99f286f1a44730e253e","max_enemies":3,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"56a214cf4c3611796b4585625e50acc54fc8fed845507ce3cd1ce217427e6f49","ticks":10916,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/2/area/104":{"core":320,"events":"b32d4a3bd9ed10c1d811c85bcb32b661e9032e007fc5f3bea1b7f8f3b27805b8","max_enemies":4,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"fa5ab959f5e797ca29baf9712a24c61123824af2f549f46da7285ae668f1627a","ticks":10953,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/2/area/271":{"core":320,"events":"dd0dcb68855c29421f27615c4c492923741f9049b51bb09236787960a5002e1a","max_enemies":3,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"8392d7c1c1a1c6fdd18d7b34e3b52817aa351108156a17de27cd317a78bd259a","ticks":10932,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/2/area/313":{"core":320,"events":"e3dc399d2462167688b279424bc16bf57778568e215bfee436521989dd52b361","max_enemies":3,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"be90733f2af8912ac9b018e2889115a609271621093cfa14611922b7f9ca00aa","ticks":10986,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/2/starter/104":{"core":320,"events":"83733608a983d0c0584105510c6edf7bc1201b58c024145e70e33df34a1d2678","max_enemies":3,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"1733aa067402811f9f79af168fd7d5f7da59df27ea19ca23bfe6e80f1a8557c2","ticks":10921,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/2/starter/271":{"core":320,"events":"942f502d7e1ef05eb41a85881678c838472375ff23c746a78c5335131e47320d","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"ce1db46ac80360179c767e68db3f289ba27339d9e80757ccc98210ae4d3a0eca","ticks":10940,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/2/starter/313":{"core":320,"events":"c4fa3e196d03c0f505064818362ae3bc088045865b4da585fab4724e4a78272a","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"c8086b925de6ed31e7924201a9389932ca265112d3317aae5b6fe0c375b9a084","ticks":10932,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/2/support/104":{"core":320,"events":"b09effc50c1181ef2520aa2d1de9920af4728d6b98ad28536aaab95bc3213c26","max_enemies":4,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"16fb77bcf6bdbb4aa67b1c22877c45771dd188ce42cd2b5865961f8f13e52cb8","ticks":11073,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/2/support/271":{"core":320,"events":"82c962927a77d0a2c572e77476c06aed5fe830daf8f3c53c1a1bdd0d0e66c7e8","max_enemies":4,"max_hazards":1,"max_projectiles":4,"perk_waves":[3,6],"snapshots":"d9a91608a6e174f1a284ad6a77df45494647f5f94568ab1bf86352e22de7dff6","ticks":11057,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage01/2/support/313":{"core":320,"events":"c1e30ca82bfb5fbc10713f6b105516ff0943926e51f2a3f3f495b4627cd87f95","max_enemies":4,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"b02108725c64c5a1132cb1e34cdf051a4d6e3144aa0905654e7a8621420a4897","ticks":11085,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/1/area/104":{"core":320,"events":"9fc008aef95a6f8a9e1d7d4878eada7edb5aa487b05d0ee0e9170194e7466ba1","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"d6eb60778199308d98f7a1a131a7da9f30ffb0c2b12b09047116944b829a1cd3","ticks":10796,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/1/area/271":{"core":320,"events":"209e4e5f564ad366e9fd6a3a0628ac96910b39eb30110de9f2cc304c0d68b183","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"b81cd122722fcc92fff1b12e43a020b21ee9db703509c679504137789efd3557","ticks":10796,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/1/area/313":{"core":320,"events":"7c8757919c96eb7068399da00f06912aa1851d8bced232bdac2bb34da69555b6","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"304b3b10b6199b26ef27d20371c3c03ad97a02f03f3d8ce824d4667baa38ea4c","ticks":10806,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/1/starter/104":{"core":320,"events":"5d641a06d0ff298e26c9814e92d04e0a778576921ca4440a43c4e20bd07baf6a","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"40c2f2f38b25cc4358e58891bc0c454f10df0026bd837e279b67c52b53378359","ticks":10808,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/1/starter/271":{"core":320,"events":"94b0ba9fb5d906d4dfa5fde51ed1b4538f4d4607df12200588dc806fd67f35c9","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"cc7722ec7abfa47eed5743b8ab4bdcd78522881a8258e52820f6b34f0e4fed5b","ticks":10808,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/1/starter/313":{"core":320,"events":"51c1a4bb3db935d406878167110ee863af77b0b95d73a0136aa99e65e349b9f7","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"a1c996df59b4584fda756bdd6dd402d334ee2f9c7f96e724308dea4ef2aa5a0e","ticks":10807,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/1/support/104":{"core":320,"events":"8de14a6555aa6906c6615ff62b061ac66e1015dece9a7692466174d6763b2e53","max_enemies":3,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"3230e485a8b7f5799f6602a67429197c56fc36c5efc30aebf452ff76c4c6586f","ticks":10893,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/1/support/271":{"core":320,"events":"9619f503577c5c98909e20fd3ef04f6ca8620fb2c322cbeb823886fb1b975f9c","max_enemies":3,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"cfedb62b2e74fb3c37b93557fa0dd1d681987a678b04a6a39daaeeae629c0689","ticks":10893,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/1/support/313":{"core":320,"events":"25c9a5cdafc0434e2949f1048921d4168388f7a05071387318510f5600efd2f0","max_enemies":3,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"556f5b4d09994ce24283ef13ca67b6b16b345ade0ed1ac153325ce309d04d4a0","ticks":10893,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/2/area/104":{"core":320,"events":"4c75fd184298f9ab18ab853718a995574ef0225f547a36c5aec70a786afd9469","max_enemies":4,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"576d3ddade38baa15174051a81f986bc00831399f0b38aca336f1f4bb24c23c4","ticks":10928,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/2/area/271":{"core":320,"events":"602e1dbd4b23fdb7dcc4dbdf3bdb0456fcbf27b405d83152919eea173fb91d3c","max_enemies":4,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"fe670d31b01519db6e9e08b32498d9a3fa15c6a38746182f9b961e2a58f4dcf1","ticks":10929,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/2/area/313":{"core":320,"events":"d983f782fd74198cdebfe240d8bf19c3206fc82bc26d8bfa6dedcd28c92d1e81","max_enemies":4,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"0eb36f1554934247b4aac6bd264b5836e74d8bf0e951c55488ff4e8b7e50b6ea","ticks":10932,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/2/starter/104":{"core":320,"events":"7b6c4a015c1a0fee667496c23bbdc9e008ec59ce698820d1cfda518cd00a1de7","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"fc1b7fd27c13026b724768c4faf7fdebef2f2743504140d1be97ebaa1ae448b3","ticks":10908,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/2/starter/271":{"core":320,"events":"0bc6c4c0981940d4172e4fa58b7bb38b661a79b70e7f6ce510297befd9884045","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"47437de42d09d6b1442ce0744b5ef751f5f9e8fe1be615f2e979442d289e7e31","ticks":10907,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/2/starter/313":{"core":320,"events":"b4be496de16ca89dacf81e87d3e7a47ca38ce195227fd11992ef5fc502e4d057","max_enemies":3,"max_hazards":1,"max_projectiles":2,"perk_waves":[3,6],"snapshots":"c199066deb395e857bdfb2f10808a6c1b53b40ffc9de9b7777821b20931f2e61","ticks":10906,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/2/support/104":{"core":320,"events":"5e6c7658cd7a803092df0379221f8c85663a0988f2208d31fc2ce10d291fcef2","max_enemies":4,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"b1e6d91b08b9edf0fc3f26773eed3db9342bb0ab3bde4fc1c1681b41b349c578","ticks":11011,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/2/support/271":{"core":320,"events":"b99bbb796dda713283eba9622fc39b63e02cba28b1b25cd702e49ecc76b013ad","max_enemies":4,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"cc5609cb0e42f3813e9756de3be2b324042cf2b6f9854710587a5592c06a2bcd","ticks":11013,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true},"stage02/2/support/313":{"core":320,"events":"12e0846b691bf81b454a697b99d3397fe46de85cbc0c1a1808136e6d4e60e651","max_enemies":4,"max_hazards":1,"max_projectiles":3,"perk_waves":[3,6],"snapshots":"2cf3cc4e47e93f2ff8f1b67d3e624c53ff5ba706bf559f161ae5c9a7a2b929cb","ticks":11014,"valid":true,"waves":[1,2,3,4,5,6,7,8,9,10],"won":true}}
+MASTERY_FOCUS_JSON [{"base_core":320,"base_ticks":10782,"base_won":true,"core":320,"differs":true,"focus":"neutrophil","key":"stage01/1/starter/104","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10770,"won":true},{"base_core":320,"base_ticks":10798,"base_won":true,"core":320,"differs":true,"focus":"neutrophil","key":"stage01/1/starter/271","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10791,"won":true},{"base_core":320,"base_ticks":10792,"base_won":true,"core":320,"differs":true,"focus":"neutrophil","key":"stage01/1/starter/313","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10787,"won":true},{"base_core":320,"base_ticks":10921,"base_won":true,"core":320,"differs":true,"focus":"neutrophil","key":"stage01/2/starter/104","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10908,"won":true},{"base_core":320,"base_ticks":10940,"base_won":true,"core":320,"differs":true,"focus":"neutrophil","key":"stage01/2/starter/271","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10941,"won":true},{"base_core":320,"base_ticks":10932,"base_won":true,"core":320,"differs":true,"focus":"neutrophil","key":"stage01/2/starter/313","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10930,"won":true},{"base_core":320,"base_ticks":10808,"base_won":true,"core":320,"differs":true,"focus":"neutrophil","key":"stage02/1/starter/104","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10805,"won":true},{"base_core":320,"base_ticks":10808,"base_won":true,"core":320,"differs":true,"focus":"neutrophil","key":"stage02/1/starter/271","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10805,"won":true},{"base_core":320,"base_ticks":10807,"base_won":true,"core":320,"differs":true,"focus":"neutrophil","key":"stage02/1/starter/313","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10804,"won":true},{"base_core":320,"base_ticks":10908,"base_won":true,"core":320,"differs":true,"focus":"neutrophil","key":"stage02/2/starter/104","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10899,"won":true},{"base_core":320,"base_ticks":10907,"base_won":true,"core":320,"differs":true,"focus":"neutrophil","key":"stage02/2/starter/271","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10899,"won":true},{"base_core":320,"base_ticks":10906,"base_won":true,"core":320,"differs":true,"focus":"neutrophil","key":"stage02/2/starter/313","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10900,"won":true},{"base_core":320,"base_ticks":10782,"base_won":true,"core":320,"differs":true,"focus":"monocyte","key":"stage01/1/starter/104","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10782,"won":true},{"base_core":320,"base_ticks":10798,"base_won":true,"core":320,"differs":true,"focus":"monocyte","key":"stage01/1/starter/271","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10798,"won":true},{"base_core":320,"base_ticks":10792,"base_won":true,"core":320,"differs":true,"focus":"monocyte","key":"stage01/1/starter/313","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10792,"won":true},{"base_core":320,"base_ticks":10921,"base_won":true,"core":320,"differs":true,"focus":"monocyte","key":"stage01/2/starter/104","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10921,"won":true},{"base_core":320,"base_ticks":10940,"base_won":true,"core":320,"differs":true,"focus":"monocyte","key":"stage01/2/starter/271","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10940,"won":true},{"base_core":320,"base_ticks":10932,"base_won":true,"core":320,"differs":true,"focus":"monocyte","key":"stage01/2/starter/313","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10932,"won":true},{"base_core":320,"base_ticks":10808,"base_won":true,"core":320,"differs":true,"focus":"monocyte","key":"stage02/1/starter/104","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10808,"won":true},{"base_core":320,"base_ticks":10808,"base_won":true,"core":320,"differs":true,"focus":"monocyte","key":"stage02/1/starter/271","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10808,"won":true},{"base_core":320,"base_ticks":10807,"base_won":true,"core":320,"differs":true,"focus":"monocyte","key":"stage02/1/starter/313","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10807,"won":true},{"base_core":320,"base_ticks":10908,"base_won":true,"core":320,"differs":true,"focus":"monocyte","key":"stage02/2/starter/104","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10908,"won":true},{"base_core":320,"base_ticks":10907,"base_won":true,"core":320,"differs":true,"focus":"monocyte","key":"stage02/2/starter/271","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10907,"won":true},{"base_core":320,"base_ticks":10906,"base_won":true,"core":320,"differs":true,"focus":"monocyte","key":"stage02/2/starter/313","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10906,"won":true},{"base_core":320,"base_ticks":10782,"base_won":true,"core":320,"differs":true,"focus":"lymphocyte","key":"stage01/1/starter/104","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10779,"won":true},{"base_core":320,"base_ticks":10798,"base_won":true,"core":320,"differs":true,"focus":"lymphocyte","key":"stage01/1/starter/271","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10783,"won":true},{"base_core":320,"base_ticks":10792,"base_won":true,"core":320,"differs":true,"focus":"lymphocyte","key":"stage01/1/starter/313","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10786,"won":true},{"base_core":320,"base_ticks":10921,"base_won":true,"core":320,"differs":true,"focus":"lymphocyte","key":"stage01/2/starter/104","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10920,"won":true},{"base_core":320,"base_ticks":10940,"base_won":true,"core":320,"differs":true,"focus":"lymphocyte","key":"stage01/2/starter/271","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10927,"won":true},{"base_core":320,"base_ticks":10932,"base_won":true,"core":320,"differs":true,"focus":"lymphocyte","key":"stage01/2/starter/313","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10923,"won":true},{"base_core":320,"base_ticks":10808,"base_won":true,"core":320,"differs":true,"focus":"lymphocyte","key":"stage02/1/starter/104","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10811,"won":true},{"base_core":320,"base_ticks":10808,"base_won":true,"core":320,"differs":true,"focus":"lymphocyte","key":"stage02/1/starter/271","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10803,"won":true},{"base_core":320,"base_ticks":10807,"base_won":true,"core":320,"differs":true,"focus":"lymphocyte","key":"stage02/1/starter/313","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10810,"won":true},{"base_core":320,"base_ticks":10908,"base_won":true,"core":320,"differs":true,"focus":"lymphocyte","key":"stage02/2/starter/104","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10903,"won":true},{"base_core":320,"base_ticks":10907,"base_won":true,"core":320,"differs":true,"focus":"lymphocyte","key":"stage02/2/starter/271","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10904,"won":true},{"base_core":320,"base_ticks":10906,"base_won":true,"core":320,"differs":true,"focus":"lymphocyte","key":"stage02/2/starter/313","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10903,"won":true},{"base_core":320,"base_ticks":10807,"base_won":true,"core":320,"differs":true,"focus":"eosinophil","key":"stage01/1/area/104","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10807,"won":true},{"base_core":320,"base_ticks":10805,"base_won":true,"core":320,"differs":true,"focus":"eosinophil","key":"stage01/1/area/271","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10794,"won":true},{"base_core":320,"base_ticks":10818,"base_won":true,"core":320,"differs":true,"focus":"eosinophil","key":"stage01/1/area/313","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10818,"won":true},{"base_core":320,"base_ticks":10953,"base_won":true,"core":320,"differs":true,"focus":"eosinophil","key":"stage01/2/area/104","max_enemies":4,"max_hazards":1,"max_projectiles":2,"ticks":10959,"won":true},{"base_core":320,"base_ticks":10932,"base_won":true,"core":320,"differs":true,"focus":"eosinophil","key":"stage01/2/area/271","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10910,"won":true},{"base_core":320,"base_ticks":10986,"base_won":true,"core":320,"differs":true,"focus":"eosinophil","key":"stage01/2/area/313","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10975,"won":true},{"base_core":320,"base_ticks":10796,"base_won":true,"core":320,"differs":true,"focus":"eosinophil","key":"stage02/1/area/104","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10791,"won":true},{"base_core":320,"base_ticks":10796,"base_won":true,"core":320,"differs":true,"focus":"eosinophil","key":"stage02/1/area/271","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10788,"won":true},{"base_core":320,"base_ticks":10806,"base_won":true,"core":320,"differs":true,"focus":"eosinophil","key":"stage02/1/area/313","max_enemies":3,"max_hazards":1,"max_projectiles":2,"ticks":10787,"won":true},{"base_core":320,"base_ticks":10928,"base_won":true,"core":320,"differs":true,"focus":"eosinophil","key":"stage02/2/area/104","max_enemies":4,"max_hazards":1,"max_projectiles":2,"ticks":10919,"won":true},{"base_core":320,"base_ticks":10929,"base_won":true,"core":320,"differs":true,"focus":"eosinophil","key":"stage02/2/area/271","max_enemies":4,"max_hazards":1,"max_projectiles":2,"ticks":10906,"won":true},{"base_core":320,"base_ticks":10932,"base_won":true,"core":320,"differs":true,"focus":"eosinophil","key":"stage02/2/area/313","max_enemies":4,"max_hazards":1,"max_projectiles":2,"ticks":10904,"won":true},{"base_core":320,"base_ticks":10906,"base_won":true,"core":320,"differs":false,"focus":"basophil","key":"stage01/1/support/104","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10906,"won":true},{"base_core":320,"base_ticks":10935,"base_won":true,"core":320,"differs":false,"focus":"basophil","key":"stage01/1/support/271","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10935,"won":true},{"base_core":320,"base_ticks":10916,"base_won":true,"core":320,"differs":true,"focus":"basophil","key":"stage01/1/support/313","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10916,"won":true},{"base_core":320,"base_ticks":11073,"base_won":true,"core":320,"differs":false,"focus":"basophil","key":"stage01/2/support/104","max_enemies":4,"max_hazards":1,"max_projectiles":3,"ticks":11073,"won":true},{"base_core":320,"base_ticks":11057,"base_won":true,"core":320,"differs":false,"focus":"basophil","key":"stage01/2/support/271","max_enemies":4,"max_hazards":1,"max_projectiles":4,"ticks":11057,"won":true},{"base_core":320,"base_ticks":11085,"base_won":true,"core":320,"differs":true,"focus":"basophil","key":"stage01/2/support/313","max_enemies":4,"max_hazards":1,"max_projectiles":3,"ticks":11085,"won":true},{"base_core":320,"base_ticks":10893,"base_won":true,"core":320,"differs":false,"focus":"basophil","key":"stage02/1/support/104","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10893,"won":true},{"base_core":320,"base_ticks":10893,"base_won":true,"core":320,"differs":false,"focus":"basophil","key":"stage02/1/support/271","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10893,"won":true},{"base_core":320,"base_ticks":10893,"base_won":true,"core":320,"differs":false,"focus":"basophil","key":"stage02/1/support/313","max_enemies":3,"max_hazards":1,"max_projectiles":3,"ticks":10893,"won":true},{"base_core":320,"base_ticks":11011,"base_won":true,"core":320,"differs":false,"focus":"basophil","key":"stage02/2/support/104","max_enemies":4,"max_hazards":1,"max_projectiles":3,"ticks":11011,"won":true},{"base_core":320,"base_ticks":11013,"base_won":true,"core":320,"differs":false,"focus":"basophil","key":"stage02/2/support/271","max_enemies":4,"max_hazards":1,"max_projectiles":3,"ticks":11013,"won":true},{"base_core":320,"base_ticks":11014,"base_won":true,"core":320,"differs":false,"focus":"basophil","key":"stage02/2/support/313","max_enemies":4,"max_hazards":1,"max_projectiles":3,"ticks":11014,"won":true}]
+WBC mastery: 188/188 PASS
+
+### mastery-entry.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC native mastery/swap entrypoint: 30/30 PASS
+
+### presentation.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS pixel background retained behind dynamic overlay
+PASS first observation uses exact authoritative endpoints
+PASS 60Hz first render interpolates inside 20Hz actor segment
+PASS projectile visual interpolation and orientation use observed displacement
+PASS second unchanged tick has distinct intermediate visual position
+PASS third 60Hz render reaches actual 20Hz endpoint
+PASS no extrapolation or mutation of authority
+PASS despawn drops tracks immediately; spawned actor starts exact
+PASS wave relocation snaps; no invented travel
+PASS perk modal freezes visual clock and has exact position
+PASS multi-tick catchup/high-speed jumps to latest endpoint
+PASS new run reusing IDs has no previous ghost
+WBC presentation: 12/12 PASS
+
+### profile.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC profile: 277/277 PASS
+
+### result-contact-1x.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC result contact ×1: 9/9 PASS
+
+### result-contact-4x.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC result contact ×4: 9/9 PASS
+
+### reused-art.log
+PASS | 2 byte-verified original source atlases; 6 unique original contact poses; 3x2 32px cells; centered pivot; binary alpha; transparent gutters; deterministic decoded pixels
+940 bytes; atlas SHA-256 6ee7d7b7ddecc7c8c771e7a8875e14f85c9a8f265f9c177a0f878ef9524d0fd1
+
+### route-clear02i.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC stage routing clear02i: 12/12 PASS (paid 10, +45; result win)
+
+### route-clear02ii.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC stage routing clear02ii: 12/12 PASS (paid 10, +55; result win)
+
+### route-queue-loss.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC stage routing queue-loss: 17/17 PASS (paid 8, +24; result lose)
+
+### route-queue-win.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC stage routing queue-win: 17/17 PASS (paid 10, +45; result win)
+
+### route-reverse-loss.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC stage routing reverse-loss: 17/17 PASS (paid 9, +36; result lose)
+
+### route-same-loss.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC stage routing same-loss: 12/12 PASS (paid 9, +36; result lose)
+
+### slice.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS valid slice setup at 1x
+PASS only the three selected allies start at full health
+PASS valid slice setup at 4x
+PASS only the three selected allies start at full health
+PASS 1× and 4× reach identical fixed-tick state
+PASS complete seeded event streams match across speed and frame cadence
+PASS unassisted three-wave slice wins
+PASS three unique clear callbacks and one terminal result
+PASS S1 uses spike and rod only
+PASS terminal slice wave grants no inert perk
+PASS live ranged projectiles are visible in snapshots
+PASS living allies reacquire different enemy targets after kills
+PASS snapshot actors/projectiles stay bounded
+PASS snapshots have unique IDs, finite arena positions, bounded HP and valid animation flags
+WBC battle slice: 14/14 checks. Natural simulated duration (seconds): 135.05
+
+### stage.log
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MATRIX 02I rank1 balanced seed 104 ticks=10808 elapsed1x=560.400000000038 payout=35 ratio/min=3.74732334047084 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1]
+MATRIX 02II rank5 defense seed 104 ticks=10908 elapsed1x=565.400000000034 payout=45 ratio/min=4.7753802617613 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1, 1]
+MATRIX 02II rank5 support+balanced seed 104 ticks=10927 elapsed1x=566.350000000033 payout=45 ratio/min=4.76737000088257 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1]
+MATRIX 02I rank1 balanced seed 271 ticks=10808 elapsed1x=560.400000000038 payout=35 ratio/min=3.74732334047084 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1]
+MATRIX 02II rank5 defense seed 271 ticks=10907 elapsed1x=565.350000000034 payout=45 ratio/min=4.77580260015891 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1]
+MATRIX 02II rank5 support+balanced seed 271 ticks=10918 elapsed1x=565.900000000033 payout=45 ratio/min=4.77116098250546 max_alive=3 max_shots=4 max_hazards=1 phase2=[-1, 1, -1, 1, -1]
+MATRIX 02I rank1 balanced seed 313 ticks=10807 elapsed1x=560.350000000038 payout=35 ratio/min=3.74765771392854 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1]
+MATRIX 02II rank5 defense seed 313 ticks=10906 elapsed1x=565.300000000034 payout=45 ratio/min=4.77622501326701 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1, 1]
+MATRIX 02II rank5 support+balanced seed 313 ticks=10928 elapsed1x=566.400000000033 payout=45 ratio/min=4.7669491525421 max_alive=3 max_shots=4 max_hazards=1 phase2=[-1, 1, -1, 1, -1]
+WBC Stage02: 51/51 PASS
+
+### stage02-art.log
+PASS | stage02 | 2 source masters | 8 distinct authored poses | 360x440 arena | 78729 runtime PNG bytes

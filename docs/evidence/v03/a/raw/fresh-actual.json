@@ -1,0 +1,1136 @@
+{
+  "source": "765f77ed81b7260d850b807eed9abb7c3c9c21b6",
+  "lane": "fresh",
+  "start_epoch": 1798542353.4220598,
+  "end_epoch": 1798543008.48188,
+  "checks": [
+    {
+      "id": "boot-360",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:32783/wbc-wasm-sw-765f77e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:32783",
+        "dpr": 1,
+        "backing": [
+          360,
+          640
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:32783/index-765f77e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "natural fresh W1 paid once",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 1,
+        "coins": 2,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 4,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 0,
+        "tier": 1,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542369
+      }
+    },
+    {
+      "id": "natural W3/6 continue without required decisions",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 4,
+        "coins": 8,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          4,
+          4,
+          4,
+          0,
+          0
+        ],
+        "paid_through": 4,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 11,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 0,
+        "tier": 1,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542417
+      }
+    },
+    {
+      "id": "first W10 +25 no boss XP extra",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 25,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          10,
+          10,
+          10,
+          0,
+          0
+        ],
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 27,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542516
+      }
+    },
+    {
+      "id": "same difficulty fresh autoplay replay no change",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "button cannot learn at XP10",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 25,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          10,
+          10,
+          10,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 29,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542519
+      }
+    },
+    {
+      "id": "earned first unlock 15 real wallet, no automatic swap",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 10,
+        "coins": 10,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          10,
+          10,
+          10,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 30,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542523
+      }
+    },
+    {
+      "id": "second repeat naturally banks 20 XP and 35 wallet",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 20,
+        "coins": 35,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 55,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542674
+      }
+    },
+    {
+      "id": "learn -30 once does not equip or alter active",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 20,
+        "coins": 5,
+        "focus_next": "",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 58,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542680
+      }
+    },
+    {
+      "id": "equip one for NEXT only no spend",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "explicit clear free without active change",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "normal same-tier replay, earned focus active now",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 30,
+        "coins": 30,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 87,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542835
+      }
+    },
+    {
+      "id": "direct swap draft no premature commit",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 30,
+        "coins": 30,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 88,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542838
+      }
+    },
+    {
+      "id": "explicit Save replaces ONE slot and clears NEXT only",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 30,
+        "coins": 30,
+        "focus_next": "",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 89,
+        "roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542839
+      }
+    },
+    {
+      "id": "bench receives zero XP on active wave",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 31,
+        "coins": 32,
+        "focus_next": "",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 90,
+        "roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542844
+      }
+    },
+    {
+      "id": "natural replay actually pays replacement, removed member inactive",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 41,
+        "coins": 57,
+        "focus_next": "",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          1,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 117,
+        "roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543002
+      }
+    },
+    {
+      "id": "cold reload retains exact purchased state and persisted next trio",
+      "ok": true,
+      "detail": {
+        "carry": 3,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 41,
+        "coins": 57,
+        "focus_next": "",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          1,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 119,
+        "roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798543006
+      }
+    }
+  ],
+  "errors": [],
+  "events": [],
+  "x4_matched_W1_post_gc": [
+    {
+      "tag": "R1-initial",
+      "epoch": 1798542361.1206121,
+      "read_before": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 0,
+        "coins": 0,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 2,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 0,
+        "tier": 1,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542359
+      },
+      "read_after": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 0,
+        "coins": 0,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 2,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 0,
+        "tier": 1,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542359
+      },
+      "heap": {
+        "usedSize": 8724388,
+        "totalSize": 9539584,
+        "embedderHeapUsedSize": 686360,
+        "backingStorageSize": 737852
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 67
+      },
+      "wasmMemoryCapacityBytes": [
+        58064896
+      ],
+      "visible": true
+    },
+    {
+      "tag": "R2-after-1st-win",
+      "epoch": 1798542519.8743224,
+      "read_before": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 25,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          10,
+          10,
+          10,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 29,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542519
+      },
+      "read_after": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 25,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          10,
+          10,
+          10,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 29,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542519
+      },
+      "heap": {
+        "usedSize": 8836452,
+        "totalSize": 9801728,
+        "embedderHeapUsedSize": 1121992,
+        "backingStorageSize": 737852
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 67
+      },
+      "wasmMemoryCapacityBytes": [
+        58064896
+      ],
+      "visible": true
+    },
+    {
+      "tag": "R3-after-2nd-win",
+      "epoch": 1798542678.1857147,
+      "read_before": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 20,
+        "coins": 35,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 56,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542677
+      },
+      "read_after": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 20,
+        "coins": 35,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 57,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542678
+      },
+      "heap": {
+        "usedSize": 8795352,
+        "totalSize": 9801728,
+        "embedderHeapUsedSize": 1020912,
+        "backingStorageSize": 737142
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 67
+      },
+      "wasmMemoryCapacityBytes": [
+        58064896
+      ],
+      "visible": true
+    },
+    {
+      "tag": "R4-after-3rd-win",
+      "epoch": 1798542836.323018,
+      "read_before": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 30,
+        "coins": 30,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 87,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542835
+      },
+      "read_after": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 30,
+        "coins": 30,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 87,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542835
+      },
+      "heap": {
+        "usedSize": 8789872,
+        "totalSize": 9801728,
+        "embedderHeapUsedSize": 996576,
+        "backingStorageSize": 737142
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 67
+      },
+      "wasmMemoryCapacityBytes": [
+        58064896
+      ],
+      "visible": true
+    },
+    {
+      "tag": "R5-after-4th-win",
+      "epoch": 1798542994.1792383,
+      "read_before": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 40,
+        "coins": 55,
+        "focus_next": "",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 115,
+        "roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542993
+      },
+      "read_after": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 40,
+        "coins": 55,
+        "focus_next": "",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 115,
+        "roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542993
+      },
+      "heap": {
+        "usedSize": 8793860,
+        "totalSize": 10063872,
+        "embedderHeapUsedSize": 1105088,
+        "backingStorageSize": 737142
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 45,
+        "jsEventListeners": 67
+      },
+      "wasmMemoryCapacityBytes": [
+        69730304
+      ],
+      "visible": true
+    }
+  ],
+  "actual_s": 647.401
+}

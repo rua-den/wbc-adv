@@ -29,3 +29,12 @@ Omitting --repo-snapshot marks the result test-only. For deployment use a **uniq
 
 ## Acceptance (before claiming scoped mitigation GO)
 Independent extracted generated-wrapper semantic differential; actual WebGL rendering/touch and reload; phase-matched clean paired pacing and real heap snapshots of live handle counts and retained backing capacity; 6×4 actual cycles plus literal 60min visible ×1 (no duplicate receipts/errors or drift), same-origin migration, existing native/visual regressions. Report actual post-GC heap slope/remaining WASM capacity and hardware/device limits; keep functional/visual GO separate from a narrower GL bookkeeping-retention verdict. No new game features or automatic reload.
+
+## New exact game snapshots (local QA only)
+The original V7 seven-file guard above remains unchanged. A newer gameplay export may use the separate `transform_locked_candidate.py` only with an explicit 7-file raw export lock, its independently recorded SHA256, exact runtime source/tree, and the same prior engine JS/WASM/icon/worklet hashes. The reviewed sparse helper and patched engine JS must still reproduce b9a43d4b exactly. PCK and HTML are the only new game-dependent files admitted by an explicit lock. `stage-test` reuses the pinned prior V7 lossless compressed engine, verifies every prior and candidate artifact, uses unique current runtime/patch aliases for the JS, WASM, changed PCK and worker, and marks every output test_only=true. There is intentionally no deployment flag or public publication by this script.
+
+```sh
+python tools/web_memory/transform_locked_candidate.py transform <raw> <new-patched> <raw-lock.json> <expected-lock-sha256>
+python tools/web_memory/transform_locked_candidate.py stage-test <raw> <patched> <prior-v7-dist> <standalone-wiki> <new-local-site> <raw-lock.json> <expected-lock-sha256> <transform-source-sha>
+python tools/web_memory/test_transform_locked_candidate.py <raw> <patched> <prior-v7-dist> <standalone-wiki> <local-site> <raw-lock.json> <expected-lock-sha256> <transform-source-sha>
+```

@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "texture": "res://assets/vfx/reused_contact.png",
+  "frame_width": 32,
+  "frame_height": 32,
+  "cols": 3,
+  "rows": 2,
+  "pivot": [
+    16,
+    16
+  ],
+  "filter": "nearest",
+  "playback": "Two independent centered 200ms one-shots. No persistent aura or damage authority.",
+  "source_rights_scope": "Owner explicitly requested reuse of their VOID/OverDogs first-party ImageGen VFX in WBC on 2026-12-29. No third-party pixels per source provenance; no commercial rights determination or open-source license asserted.",
+  "sources": {
+    "gloves": {
+      "path": "assets/source/reused_contact/void_gloves.png",
+      "size": [
+        384,
+        128
+      ],
+      "bytes": 11962,
+      "sha256": "8b60c66b3335d94752d9eac55bcde28c3c9e7512c8407e93fa55a672bb2a619d",
+      "git_blob": "2396fec0e8a06a7b6a0d0ed14241d694048a39a5",
+      "void_ref": "6b78c323440d645c3d671799d26b3daa85440afa",
+      "void_path": "assets/vfx/w2_active/gloves.png",
+      "void_provenance": "docs/visual/art_candidates/vfx_gloves_active/r01/PROVENANCE.md",
+      "void_manifest": "docs/visual/art_candidates/vfx_gloves_active/r01/manifest.json",
+      "overdogs_ref": "c856a29681ec9b20d2482e71e0a7ec44ace81215",
+      "overdogs_path": "game/assets/vfx/void_gloves_contact.png",
+      "overdogs_provenance": "game/assets/SOURCES.md",
+      "source_frames": [
+        0,
+        1,
+        2
+      ],
+      "source_durations_ms": [
+        40,
+        80,
+        80
+      ]
+    },
+    "wand": {
+      "path": "assets/source/reused_contact/void_wand.png",
+      "size": [
+        1152,
+        128
+      ],
+      "bytes": 55213,
+      "sha256": "4b1641475ae0f0cc3739f093a22890f04f66a5a6300088c741d901584d1f2583",
+      "git_blob": "d5013dab78136035f5f0f4144358c2deaff4baf0",
+      "void_ref": "6b78c323440d645c3d671799d26b3daa85440afa",
+      "void_path": "assets/vfx/w2_active/wand.png",
+      "void_provenance": "docs/visual/art_candidates/vfx_wand_active/r01/PROVENANCE.md",
+      "void_manifest": "docs/visual/art_candidates/vfx_wand_active/r01/manifest.json",
+      "source_frames": [
+        6,
+        7,
+        8
+      ],
+      "source_durations_ms": [
+        60,
+        120,
+        140
+      ]
+    }
+  },
+  "transform": {
+    "source_pivot": [
+      64,
+      64
+    ],
+    "resize": "uniform 1:4 entire registered cell, alpha-weighted BOX",
+    "alpha_threshold": 64,
+    "alpha_levels": [
+      0,
+      255
+    ],
+    "luma_weights": [
+      299,
+      587,
+      114
+    ],
+    "luma_thresholds": [
+      55,
+      95,
+      135,
+      175,
+      215,
+      245
+    ],
+    "runtime_durations_ms": [
+      40,
+      80,
+      80
+    ],
+    "timing_note": "Gloves retain original 40/80/80ms. Wand source 60/120/140ms is compressed to 40/80/80ms for WBC readability and performance.",
+    "no_pose_synthesis": true
+  },
+  "tracks": [
+    {
+      "id": "close_hit",
+      "row": 0,
+      "source_id": "gloves",
+      "durations_ms": [
+        40,
+        80,
+        80
+      ],
+      "palette": [
+        "#20695b",
+        "#398d7e",
+        "#57b69d",
+        "#83d1b6",
+        "#b2e4ce",
+        "#d9f4e1",
+        "#f4fff2"
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "source_cell_xywh": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "packed_cell_xywh": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "packed_bounds_xywh": [
+            12,
+            11,
+            8,
+            10
+          ],
+          "opaque_px": 31,
+          "rgba_sha256": "89ba5908ca63d489b85fcde3dfdeb12d1155f626049e99919f086cad40687b2a",
+          "duration_ms": 40
+        },
+        {
+          "frame": 1,
+          "source_cell_xywh": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "packed_cell_xywh": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "packed_bounds_xywh": [
+            4,
+            10,
+            24,
+            12
+          ],
+          "opaque_px": 93,
+          "rgba_sha256": "aec21f2f2e96c01508763dfc3727467bbc6717b15ae6a293285f89e297eff95c",
+          "duration_ms": 80
+        },
+        {
+          "frame": 2,
+          "source_cell_xywh": [
+            256,
+            0,
+            128,
+            128
+          ],
+          "packed_cell_xywh": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "packed_bounds_xywh": [
+            8,
+            13,
+            16,
+            6
+          ],
+          "opaque_px": 26,
+          "rgba_sha256": "8adf3a8d88eee698d15bf71ec3a5c40b77e46319da16ed70e6f1475a09d23eca",
+          "duration_ms": 80
+        }
+      ]
+    },
+    {
+      "id": "energy_hit",
+      "row": 1,
+      "source_id": "wand",
+      "durations_ms": [
+        40,
+        80,
+        80
+      ],
+      "palette": [
+        "#51356b",
+        "#76509b",
+        "#9d6bbf",
+        "#ba8dda",
+        "#d7b4ec",
+        "#e8d5f7",
+        "#f7efff"
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "source_cell_xywh": [
+            768,
+            0,
+            128,
+            128
+          ],
+          "packed_cell_xywh": [
+            0,
+            32,
+            32,
+            32
+          ],
+          "packed_bounds_xywh": [
+            12,
+            11,
+            8,
+            10
+          ],
+          "opaque_px": 28,
+          "rgba_sha256": "ce6e7fe9afa826ef9d9638fe7ff5ea4d3523ca4cf2d48d0034c7d2ede714789f",
+          "duration_ms": 40
+        },
+        {
+          "frame": 1,
+          "source_cell_xywh": [
+            896,
+            0,
+            128,
+            128
+          ],
+          "packed_cell_xywh": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "packed_bounds_xywh": [
+            3,
+            6,
+            26,
+            20
+          ],
+          "opaque_px": 119,
+          "rgba_sha256": "75a0d1e07c27b581f2d1bab7c96f8530363fe03e03b41b351087895f8a2c8b24",
+          "duration_ms": 80
+        },
+        {
+          "frame": 2,
+          "source_cell_xywh": [
+            1024,
+            0,
+            128,
+            128
+          ],
+          "packed_cell_xywh": [
+            64,
+            32,
+            32,
+            32
+          ],
+          "packed_bounds_xywh": [
+            8,
+            7,
+            16,
+            18
+          ],
+          "opaque_px": 51,
+          "rgba_sha256": "585dd10607c64a3d6e4646348199461f6c92ce64192c9a6030290f33854cae4b",
+          "duration_ms": 80
+        }
+      ]
+    }
+  ],
+  "rgba_sha256": "eb1a12458ac347a93fa257bae6df18ca4efb35884830ca0287d71152a5d3620d",
+  "png_sha256": "6ee7d7b7ddecc7c8c771e7a8875e14f85c9a8f265f9c177a0f878ef9524d0fd1",
+  "png_bytes": 940
+}

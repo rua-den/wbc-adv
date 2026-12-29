@@ -58,6 +58,15 @@ var toast := ""
 var toast_left := 0.0
 var perk_labels := {}
 var draft_roster: Array[String] = []
+var roster_rows: Array[Button] = []
+var roster_actual: Label
+var roster_queued: Label
+var roster_focus_active: Label
+var roster_focus_next: Label
+var role_id := ""
+var role_mastery_xp: Label
+var role_mastery_status: Label
+var role_mastery_action: Button
 var wave_limit := 3
 
 func _ready() -> void:
@@ -160,7 +169,8 @@ func _process(raw_delta: float) -> void:
 		replay_left -= visible_elapsed
 		if replay_left <= 0.0:
 			_start_run()
-		_present(0.0)
+		else:
+			_present(delta)
 		return
 	if rendered_phase == "perk":
 		# A frame hitch spends real visible perk time but never fast-forwards the next wave.
@@ -195,7 +205,7 @@ func _start_run() -> void:
 	battle.run_finished.connect(_on_result)
 	battle.battle_event.connect(_on_battle_event)
 	perk_labels.clear()
-	if not battle.start_run(run_tier, profile.roster(), int(profile.data.rank), randi(), run_stage):
+	if not battle.start_run(run_tier, profile.active_roster(), int(profile.data.rank), randi(), run_stage, profile.active_focus()):
 		_stop("Không thể bắt đầu trận với đội hình đã lưu.")
 		return
 	battle.set_perk_preset(String(profile.data.perk_preset))
@@ -203,6 +213,7 @@ func _start_run() -> void:
 	_present(0.0)
 	if modal_kind == "tier":
 		_render_tiers() # Keep the same preview while refreshing actual active/next identity.
+	_refresh_mastery_panel()
 	if run_id == 1:
 		_notice("Tự đánh · Chạm để tập hợp · ×4 tăng tốc", 6.0)
 
@@ -249,6 +260,7 @@ func _on_result(won: bool) -> void:
 	replay_left = 3.0
 
 func _on_battle_event(event: Dictionary) -> void:
+	field.observe_event(event)
 	if String(event.get("type", "")) == "perk_selected":
 		var id: String = event.get("id", "")
 		if perk_labels.has(id):
@@ -346,6 +358,7 @@ func _refresh_profile() -> void:
 	if battle == null:
 		stage_label.text = "ẢI " + _stage_number(String(profile.data.chosen_stage))
 		wave_label.text = "%s  ·  —/%02d" % [_tier(int(profile.data.chosen_tier)), wave_limit]
+	_refresh_mastery_panel()
 	_update_hint()
 
 func _setup_ui() -> void:
@@ -457,11 +470,12 @@ func _show_roster() -> void:
 	_render_roster()
 
 func _render_roster() -> void:
-	var box := _open_modal("roster", Rect2(20,65,320,510))
+	var box := _open_modal("roster", Rect2(20,19,320,602))
 	_label(box, "ĐỘI HÌNH", Rect2(16,12,192,30), 19, TEXT)
 	_button(box, "×", Rect2(260,7,44,44), _close_modal)
-	_label(box, "%d/3 đã chọn · Áp dụng lượt sau" % draft_roster.size(), Rect2(16,49,288,23), 13, SUB)
-	_label(box, "Chạm thẻ để chọn / mở · i xem kỹ năng", Rect2(16,73,288,22), 12, SUB)
+	var dirty := draft_roster != profile.roster()
+	_label(box, "Đội nháp chưa lưu · Áp dụng lượt sau" if dirty else "3/3 tế bào · Đổi để xếp đội lượt sau", Rect2(16,49,288,23), 13, GOLD if dirty else SUB)
+	_label(box, "Chạm Đổi ở hàng dự bị · i: Tinh thông", Rect2(16,73,288,22), 12, SUB)
 	for i in CLASS_NAMES.size():
 		var id: String = ProfileModel.CLASSES[i]
 		var info: Dictionary = BattleData.ALLIES[id]
@@ -470,7 +484,7 @@ func _render_roster() -> void:
 		var is_selected := id in draft_roster
 		var row := _button(box, "", Rect2(16,102 + i * 66,236,58), func() -> void: _toggle_class(id), is_selected)
 		row.name = "Select_" + id
-		row.disabled = is_locked and int(profile.data.coins) < cost
+		roster_rows.append(row)
 		var image_box := Control.new()
 		_place(image_box, Rect2(7,10,38,38))
 		image_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -479,13 +493,23 @@ func _render_roster() -> void:
 		_label(row, CLASS_NAMES[i], Rect2(49,2,121,28), 15, INK if is_selected else TEXT)
 		var role := String(ROLE_NAMES[info.role])
 		_label(row, role, Rect2(49,28,116,24), 12, INK if is_selected else SUB)
-		var mark := "%d mảnh" % cost if is_locked else ("Đã chọn" if is_selected else "+ Chọn")
+		var mark := "%d mảnh" % cost if is_locked else ("Đã chọn" if is_selected else "Đổi")
 		_label(row, mark, Rect2(164,11,64,35), 12, INK if is_selected else (GOLD if is_locked else MINT), HORIZONTAL_ALIGNMENT_RIGHT)
 		var detail_btn := _button(box, "i", Rect2(260,107 + i * 66,44,48), func() -> void: _show_role(id))
 		detail_btn.name = "Details_" + id
 		detail_btn.tooltip_text = "Kỹ năng và chỉ số " + CLASS_NAMES[i]
-	var apply := _button(box, "Lưu đội hình", Rect2(16,445,288,48), _save_roster, true)
-	apply.disabled = draft_roster.size() != 3
+	_color(box, Rect2(16,432,288,96), INK)
+	roster_actual = _label(box, "", Rect2(24,436,272,20), 11, TEXT)
+	roster_actual.name = "ActiveLineup"
+	roster_queued = _label(box, "", Rect2(24,458,272,20), 11, TEXT)
+	roster_queued.name = "QueuedLineup"
+	roster_focus_active = _label(box, "", Rect2(24,481,272,20), 12, SUB)
+	roster_focus_active.name = "ActiveFocus"
+	roster_focus_next = _label(box, "", Rect2(24,502,272,20), 12, MINT)
+	roster_focus_next.name = "NextFocus"
+	_refresh_mastery_panel()
+	var apply := _button(box, "Lưu đội hình", Rect2(16,540,288,48), _save_roster, true)
+	apply.disabled = not dirty
 
 func _show_role(id: String) -> void:
 	if not _may_open() or modal_kind != "roster":
@@ -493,7 +517,8 @@ func _show_role(id: String) -> void:
 	var info: Dictionary = BattleData.ALLIES[id]
 	var role := String(info.role)
 	var index := ProfileModel.CLASSES.find(id)
-	var box := _open_modal("role", Rect2(28,134,304,372))
+	var box := _open_modal("role", Rect2(28,18,304,604))
+	role_id = id
 	_label(box, "TẾ BÀO  /  CHI TIẾT", Rect2(16,11,204,26), 13, MINT)
 	_button(box, "×", Rect2(244,7,44,44), _render_roster)
 	var portrait_box := Control.new()
@@ -509,7 +534,84 @@ func _show_role(id: String) -> void:
 	_stat_card(box, "ATK cơ bản", str(info.damage), Vector2(156,214))
 	_stat_card(box, "Hồi đòn", "%.2f s" % (float(info.interval) / float(BattleModel.TICKS_PER_SECOND)), Vector2(16,266))
 	_stat_card(box, "Tầm đánh", "%d px" % int(info.range), Vector2(156,266))
-	_button(box, "Quay lại đội hình", Rect2(16,315,272,44), _render_roster, true)
+	var technique: Dictionary = BattleData.MASTERY_TECHNIQUES[id]
+	_color(box, Rect2(16,322,272,153), INK)
+	_label(box, "Tinh thông", Rect2(26,329,116,22), 14, MINT)
+	role_mastery_xp = _label(box, "", Rect2(150,329,128,22), 12, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
+	role_mastery_xp.name = "MasteryXp"
+	_label(box, String(technique.label), Rect2(26,353,252,22), 15, TEXT)
+	var description := _label(box, "", Rect2(26,376,252,37), 13, SUB)
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	description.text = String(technique.description)
+	description.name = "MasteryEffect"
+	role_mastery_status = _label(box, "", Rect2(26,416,252,23), 11, MINT)
+	role_mastery_status.name = "MasteryStatus"
+	_label(box, "1 kỹ thuật / lượt · Chọn cho lượt sau", Rect2(26,440,252,23), 12, SUB)
+	role_mastery_action = _button(box, "", Rect2(16,482,272,46), func() -> void: _mastery_action(id), true)
+	role_mastery_action.name = "MasteryAction"
+	_button(box, "Quay lại đội hình", Rect2(16,546,272,44), _render_roster)
+	_refresh_mastery_panel()
+
+func _focus_name(id: String) -> String:
+	var index := ProfileModel.CLASSES.find(id)
+	return "Không có" if index < 0 else CLASS_NAMES[index]
+
+func _lineup_names(ids: Array[String]) -> String:
+	var labels := PackedStringArray()
+	for id in ids:
+		labels.append(_focus_name(id))
+	return "Chưa bắt đầu" if labels.is_empty() else " · ".join(labels)
+
+func _refresh_mastery_panel() -> void:
+	if modal_kind == "roster":
+		var coins := int(profile.data.coins)
+		for i in roster_rows.size():
+			roster_rows[i].disabled = not profile.is_class_unlocked(ProfileModel.CLASSES[i]) and coins < int(ProfileModel.CLASS_COSTS[i])
+		var active := profile.active_focus() if battle != null else ""
+		roster_actual.text = "Đang chơi:  " + _lineup_names(profile.active_roster() if battle != null else [])
+		roster_queued.text = "Lượt sau:  " + _lineup_names(profile.roster())
+		roster_focus_active.text = "Tinh thông đang dùng:  " + _focus_name(active)
+		roster_focus_next.text = "Tinh thông lượt sau:  " + _focus_name(profile.next_focus())
+	if modal_kind != "role":
+		return
+	var xp := profile.mastery_xp(role_id)
+	var required := BattleData.MASTERY_XP_REQUIRED
+	var cost := BattleData.MASTERY_COST
+	var learned := profile.has_mastery(role_id)
+	var pending := profile.next_focus() == role_id
+	var live := battle != null and profile.active_focus() == role_id
+	var unlocked := profile.is_class_unlocked(role_id)
+	role_mastery_xp.text = "%d/%d XP" % [xp, required]
+	if not unlocked:
+		role_mastery_status.text = "Cần mở tế bào để nhận XP"
+	elif learned:
+		role_mastery_status.text = "Đã học  ·  Đang dùng: %s  ·  Lượt sau: %s" % ["Có" if live else "Không", "Có" if pending else "Không"]
+	elif xp < required:
+		role_mastery_status.text = "+1 XP mỗi đợt thắng khi có trong đội"
+	elif int(profile.data.coins) < cost:
+		role_mastery_status.text = "Cần %d mảnh · Bạn có %d" % [cost, int(profile.data.coins)]
+	else:
+		role_mastery_status.text = "Đủ XP · Học xong mới chọn dùng"
+	if not learned:
+		role_mastery_action.text = "Học · %d mảnh" % cost
+		role_mastery_action.disabled = not unlocked or xp < required or int(profile.data.coins) < cost
+	elif role_id not in profile.roster():
+		role_mastery_action.text = "Cần lưu vào đội hình"
+		role_mastery_action.disabled = true
+	else:
+		role_mastery_action.text = "Bỏ chọn lượt sau" if pending else "Chọn cho lượt sau"
+		role_mastery_action.disabled = false
+
+func _mastery_action(id: String) -> void:
+	if not _may_open() or modal_kind != "role" or id != role_id:
+		return
+	var learned := profile.has_mastery(id)
+	var focus := "" if profile.next_focus() == id else id
+	var ok := profile.select_focus(focus, _wall()) if learned else profile.buy_mastery(id, _wall())
+	if ok:
+		_refresh_profile()
+	elif not profile.io_error.is_empty():
+		_stop(profile.io_error)
 
 func _stat_card(box: Control, title: String, value: String, at: Vector2) -> void:
 	_color(box, Rect2(at,Vector2(132,45)), INK)
@@ -519,28 +621,56 @@ func _stat_card(box: Control, title: String, value: String, at: Vector2) -> void
 func _toggle_class(id: String) -> void:
 	if not _may_open() or modal_kind != "roster":
 		return
-	if not profile.is_class_unlocked(id):
-		if profile.buy_class(id, _wall()):
-			_refresh_profile()
-			_notice("Đã mở %s" % CLASS_NAMES[ProfileModel.CLASSES.find(id)])
-		elif not profile.io_error.is_empty():
-			_stop(profile.io_error)
-			return
-	elif id in draft_roster:
-		draft_roster.erase(id)
-	elif draft_roster.size() < 3:
-		draft_roster.append(id)
-	else:
-		_notice("Bỏ chọn 1 tế bào trước.")
+	if id in draft_roster:
+		_show_role(id)
 		return
+	if not profile.is_class_unlocked(id):
+		if not profile.buy_class(id, _wall()):
+			if not profile.io_error.is_empty():
+				_stop(profile.io_error)
+			return
+		_refresh_profile()
+		_notice("Đã mở %s; đội hình vẫn chưa đổi" % _focus_name(id))
+		_render_roster()
+		return
+	_show_replacement(id)
+
+func _show_replacement(incoming: String) -> void:
+	if not _may_open() or modal_kind != "roster" or incoming in draft_roster or not profile.is_class_unlocked(incoming):
+		return
+	var box := _open_modal("replacement", Rect2(28,141,304,358))
+	_label(box, "Đổi %s với ai?" % _focus_name(incoming), Rect2(16,11,224,32), 17, TEXT)
+	_button(box, "×", Rect2(244,7,44,44), _render_roster)
+	_label(box, "Chọn một tế bào trong đội nháp.", Rect2(16,55,272,25), 13, SUB)
+	for slot in draft_roster.size():
+		var outgoing := draft_roster[slot]
+		var button := _button(box, "", Rect2(16,91 + slot * 65,272,55), func() -> void: _replace_slot(incoming, outgoing))
+		button.name = "Replace_" + outgoing
+		var portrait := Control.new()
+		_place(portrait, Rect2(8,8,36,36))
+		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.add_child(portrait)
+		field.icon(outgoing, portrait)
+		_label(button, _focus_name(outgoing), Rect2(52,2,194,48), 16, TEXT)
+	_label(box, "Lưu đội hình để áp dụng lượt sau.", Rect2(16,289,272,22), 13, MINT)
+	_label(box, "Trận hiện tại không đổi.", Rect2(16,317,272,22), 12, SUB)
+
+func _replace_slot(incoming: String, outgoing: String) -> void:
+	if not _may_open() or modal_kind != "replacement" or incoming in draft_roster or not profile.is_class_unlocked(incoming):
+		return
+	var slot := draft_roster.find(outgoing)
+	if slot < 0:
+		return
+	draft_roster[slot] = incoming
 	_render_roster()
 
 func _save_roster() -> void:
-	if not _may_open() or draft_roster.size() != 3:
+	if not _may_open() or modal_kind != "roster" or draft_roster == profile.roster():
 		return
+	var before_focus := profile.next_focus()
 	if profile.select_roster(draft_roster, _wall()):
 		_close_modal()
-		_notice("Đã lưu đội hình cho lượt sau")
+		_notice("Lượt sau bỏ Tinh thông đã chọn" if not before_focus.is_empty() and profile.next_focus().is_empty() else "Đã lưu đội hình cho lượt sau")
 	elif not profile.io_error.is_empty():
 		_stop(profile.io_error)
 
@@ -720,6 +850,15 @@ func _close_modal() -> void:
 	modal_kind = ""
 	perk_timer = null
 	perk_meter = null
+	roster_rows.clear()
+	roster_actual = null
+	roster_queued = null
+	roster_focus_active = null
+	roster_focus_next = null
+	role_id = ""
+	role_mastery_xp = null
+	role_mastery_status = null
+	role_mastery_action = null
 
 func _place(control: Control, rect: Rect2) -> void:
 	control.position = rect.position

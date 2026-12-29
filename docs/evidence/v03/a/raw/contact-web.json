@@ -1,0 +1,174 @@
+{
+  "source": "765f77ed81b7260d850b807eed9abb7c3c9c21b6",
+  "lane": "360x640 production Web, actual x1 attacks. Pixel matches defined against alpha mask of authored contact atlas, no scripted game events",
+  "start_epoch": 1798542019.742739,
+  "end_epoch": 1798542111.5579093,
+  "checks": [
+    {
+      "id": "previous renderer no geometric match of ≥16 tinted authored pixels",
+      "ok": true,
+      "detail": [
+        {},
+        {}
+      ]
+    },
+    {
+      "id": "real new hit/energy effects captured in gameplay",
+      "ok": true,
+      "detail": [
+        {
+          "score": 0.5448,
+          "pixels": 79,
+          "mask_pixels": 145,
+          "colors_matched": 3,
+          "size": 40,
+          "col": 1,
+          "tint": "b8f8e2",
+          "mode": "direct",
+          "top_left": [
+            224,
+            182
+          ],
+          "seconds": 10.485,
+          "frame_sha256": "d1f964b8ff429c9e8c1d07d25449eb1e353113ce697d292247af337dda822d0e"
+        },
+        {
+          "score": 0.7857,
+          "pixels": 143,
+          "mask_pixels": 182,
+          "colors_matched": 5,
+          "size": 40,
+          "col": 1,
+          "tint": "bceeff",
+          "mode": "linear",
+          "top_left": [
+            226,
+            176
+          ],
+          "seconds": 9.6,
+          "frame_sha256": "9f52c5fbf531c740e1aa309e4e88aff3c4662ae72cc9f2400a71147ea9dca0a4"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "events": [
+    {
+      "tag": "baseline",
+      "captured_frames": 205,
+      "received_frames": 230,
+      "wall_seconds": 25.016,
+      "matches": [
+        {},
+        {}
+      ],
+      "receipt": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 35,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542044
+      }
+    },
+    {
+      "tag": "candidate",
+      "captured_frames": 261,
+      "received_frames": 385,
+      "wall_seconds": 25.021,
+      "matches": [
+        {
+          "score": 0.5448,
+          "pixels": 79,
+          "mask_pixels": 145,
+          "colors_matched": 3,
+          "size": 40,
+          "col": 1,
+          "tint": "b8f8e2",
+          "mode": "direct",
+          "top_left": [
+            224,
+            182
+          ],
+          "seconds": 10.485,
+          "frame_sha256": "d1f964b8ff429c9e8c1d07d25449eb1e353113ce697d292247af337dda822d0e"
+        },
+        {
+          "score": 0.7857,
+          "pixels": 143,
+          "mask_pixels": 182,
+          "colors_matched": 5,
+          "size": 40,
+          "col": 1,
+          "tint": "bceeff",
+          "mode": "linear",
+          "top_left": [
+            226,
+            176
+          ],
+          "seconds": 9.6,
+          "frame_sha256": "9f52c5fbf531c740e1aa309e4e88aff3c4662ae72cc9f2400a71147ea9dca0a4"
+        }
+      ],
+      "receipt": {
+        "carry": 4,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 5,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 35,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542090
+      }
+    }
+  ]
+}

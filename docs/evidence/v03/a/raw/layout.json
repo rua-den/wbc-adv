@@ -1,0 +1,282 @@
+{
+  "source": "765f77ed81b7260d850b807eed9abb7c3c9c21b6",
+  "lane": "layout",
+  "start_epoch": 1798542019.7100163,
+  "end_epoch": 1798542120.8323565,
+  "checks": [
+    {
+      "id": "boot-320",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:38425/wbc-wasm-sw-765f77e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:38425",
+        "dpr": 2,
+        "backing": [
+          639,
+          1136
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:38425/index-765f77e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "320-discard draft keeps roster and focus",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "320-actual saved distinct trio with earned focus still selected",
+      "ok": true,
+      "detail": {
+        "carry": 8,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 3,
+        "cleared": 74,
+        "coins": 237,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          4,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 469,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "basophil"
+        ],
+        "run": 9,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542053
+      }
+    },
+    {
+      "id": "boot-360",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:38425/wbc-wasm-sw-765f77e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:38425",
+        "dpr": 1,
+        "backing": [
+          360,
+          640
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:38425/index-765f77e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "360-discard draft keeps roster and focus",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "360-actual saved distinct trio with earned focus still selected",
+      "ok": true,
+      "detail": {
+        "carry": 10,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 3,
+        "cleared": 74,
+        "coins": 237,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          4,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 468,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "basophil"
+        ],
+        "run": 9,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542076
+      }
+    },
+    {
+      "id": "boot-390",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:38425/wbc-wasm-sw-765f77e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:38425",
+        "dpr": 3,
+        "backing": [
+          783,
+          1392
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:38425/index-765f77e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "390-discard draft keeps roster and focus",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "390-actual saved distinct trio with earned focus still selected",
+      "ok": true,
+      "detail": {
+        "carry": 8,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 3,
+        "cleared": 74,
+        "coins": 237,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          4,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 469,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "basophil"
+        ],
+        "run": 9,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542102
+      }
+    },
+    {
+      "id": "boot-664",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:38425/wbc-wasm-sw-765f77e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:38425",
+        "dpr": 1,
+        "backing": [
+          585,
+          1040
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:38425/index-765f77e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "664-discard draft keeps roster and focus",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "664-actual saved distinct trio with earned focus still selected",
+      "ok": true,
+      "detail": {
+        "carry": 6,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 3,
+        "cleared": 74,
+        "coins": 237,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          4,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 1,
+        "rev": 468,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "basophil"
+        ],
+        "run": 9,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798542118
+      }
+    }
+  ],
+  "errors": [],
+  "events": []
+}

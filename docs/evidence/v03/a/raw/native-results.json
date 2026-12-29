@@ -1,0 +1,249 @@
+[
+  {
+    "case": "slice",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "14",
+        "14"
+      ]
+    ],
+    "last": " no inert perk\nPASS live ranged projectiles are visible in snapshots\nPASS living allies reacquire different enemy targets after kills\nPASS snapshot actors/projectiles stay bounded\nPASS snapshots have unique IDs, finite arena positions, bounded HP and valid animation flags\nWBC battle slice: 14/14 checks. Natural simulated duration (seconds): 135.05\n"
+  },
+  {
+    "case": "combat",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "44",
+        "44"
+      ]
+    ],
+    "last": "S tier II is winnable with rank-5 defense at seed 271\nPASS tier II can defeat the initial lineup at seed 313\nPASS tier II is winnable with rank-5 defense at seed 313\nPASS unlocked support grants real shields without blocking a full clear\nPASS unlocked area strike damages multiple unique enemies on the same real attack tick\nWBC combat: 44/44 checks\n"
+  },
+  {
+    "case": "stage",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "51",
+        "51"
+      ]
+    ],
+    "last": "ticks=10906 elapsed1x=565.300000000034 payout=45 ratio/min=4.77622501326701 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1, 1]\nMATRIX 02II rank5 support+balanced seed 313 ticks=10928 elapsed1x=566.400000000033 payout=45 ratio/min=4.7669491525421 max_alive=3 max_shots=4 max_hazards=1 phase2=[-1, 1, -1, 1, -1]\nWBC Stage02: 51/51 PASS\n"
+  },
+  {
+    "case": "mastery-combat",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "188",
+        "188"
+      ]
+    ],
+    "last": "asophil\",\"key\":\"stage02/2/support/271\",\"max_enemies\":4,\"max_hazards\":1,\"max_projectiles\":3,\"ticks\":11013,\"won\":true},{\"base_core\":320,\"base_ticks\":11014,\"base_won\":true,\"core\":320,\"differs\":false,\"focus\":\"basophil\",\"key\":\"stage02/2/support/313\",\"max_enemies\":4,\"max_hazards\":1,\"max_projectiles\":3,\"ticks\":11014,\"won\":true}]\nWBC mastery: 188/188 PASS\n"
+  },
+  {
+    "case": "profile",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "277",
+        "277"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC profile: 277/277 PASS\n"
+  },
+  {
+    "case": "entry-slice",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "34",
+        "34"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC native entrypoint S1: 34/34 PASS\n"
+  },
+  {
+    "case": "entry-full",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "52",
+        "52"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC native entrypoint S2: 52/52 PASS\n"
+  },
+  {
+    "case": "entry-returning",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "13",
+        "13"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC native returning-V1 UI: 13/13 PASS\n"
+  },
+  {
+    "case": "entry-returning-stage2",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "18",
+        "18"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC native returning-V1 UI: 18/18 PASS\n"
+  },
+  {
+    "case": "mastery-entry",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "30",
+        "30"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC native mastery/swap entrypoint: 30/30 PASS\n"
+  },
+  {
+    "case": "result-contact-1x",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "9",
+        "9"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC result contact \u00d71: 9/9 PASS\n"
+  },
+  {
+    "case": "result-contact-4x",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "9",
+        "9"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC result contact \u00d74: 9/9 PASS\n"
+  },
+  {
+    "case": "presentation",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "12",
+        "12"
+      ]
+    ],
+    "last": "o extrapolation or mutation of authority\nPASS despawn drops tracks immediately; spawned actor starts exact\nPASS wave relocation snaps; no invented travel\nPASS perk modal freezes visual clock and has exact position\nPASS multi-tick catchup/high-speed jumps to latest endpoint\nPASS new run reusing IDs has no previous ghost\nWBC presentation: 12/12 PASS\n"
+  },
+  {
+    "case": "contact",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "35",
+        "35"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC arena contacts: 35/35 PASS\n"
+  },
+  {
+    "case": "golden",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [],
+    "last": ",10],\"win\":true},{\"core\":320,\"events_sha256\":\"14dde757430c166f29f43369578c6a672c21ba20c80bbc0e73578ad04a8de7a3\",\"preset\":\"defense\",\"rank\":0,\"roster\":[\"basophil\",\"monocyte\",\"eosinophil\"],\"seed\":104,\"snapshots_sha256\":\"dd74b695d818472b99466871ca9f0ffea189e7123516aaa0e266a98a1e8b7462\",\"ticks\":10986,\"tier\":1,\"waves\":[1,2,3,4,5,6,7,8,9,10],\"win\":true}]\n"
+  },
+  {
+    "case": "route-queue-win",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "17",
+        "17"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC stage routing queue-win: 17/17 PASS (paid 10, +45; result win)\n"
+  },
+  {
+    "case": "route-queue-loss",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "17",
+        "17"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC stage routing queue-loss: 17/17 PASS (paid 8, +24; result lose)\n"
+  },
+  {
+    "case": "route-reverse-loss",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "17",
+        "17"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC stage routing reverse-loss: 17/17 PASS (paid 9, +36; result lose)\n"
+  },
+  {
+    "case": "route-same-loss",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "12",
+        "12"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC stage routing same-loss: 12/12 PASS (paid 9, +36; result lose)\n"
+  },
+  {
+    "case": "route-clear02i",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "12",
+        "12"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC stage routing clear02i: 12/12 PASS (paid 10, +45; result win)\n"
+  },
+  {
+    "case": "route-clear02ii",
+    "exit": 0,
+    "script_errors": 0,
+    "counts": [
+      [
+        "12",
+        "12"
+      ]
+    ],
+    "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC stage routing clear02ii: 12/12 PASS (paid 10, +55; result win)\n"
+  }
+]

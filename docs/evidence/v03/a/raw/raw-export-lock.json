@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "runtime_source_sha": "765f77ed81b7260d850b807eed9abb7c3c9c21b6",
+  "runtime_tree_sha": "fd6f6dc69ffeb00474d07bdc8b764537c6102e9d",
+  "raw_files": {
+    "index.html": {
+      "bytes": 8935,
+      "sha256": "577af7633bfa48198944957ab4384ca8e5018cdfc104ba5d2d405fa9ab9a2f07"
+    },
+    "index.js": {
+      "bytes": 282807,
+      "sha256": "c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16"
+    },
+    "index.wasm": {
+      "bytes": 32012415,
+      "sha256": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0"
+    },
+    "index.pck": {
+      "bytes": 383000,
+      "sha256": "7416b7284ddb66329b479e2c0b46beb501739a155910175b340a63792096e673"
+    },
+    "index.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "index.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "index.audio.position.worklet.js": {
+      "bytes": 2968,
+      "sha256": "9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9"
+    }
+  }
+}

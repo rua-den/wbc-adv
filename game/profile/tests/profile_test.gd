@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Model = preload("res://game/profile/profile.gd")
+const Data = preload("res://game/data/battle_data.gd")
 var checks := 0
 var failures := 0
 
@@ -69,6 +70,7 @@ func _run() -> void:
 			DirAccess.remove_absolute(file)
 	_test_tier2_and_migration(prefix + "-v02a")
 	_test_stage2_and_migration(prefix + "-v02b")
+	_test_mastery(prefix + "-v03a")
 	print("WBC profile: %d/%d PASS" % [checks - failures,checks])
 	quit(0 if failures == 0 else 1)
 
@@ -93,6 +95,7 @@ func _test_tier2_and_migration(prefix: String) -> void:
 	expected.run_stage = "stage01"
 	expected.stage2_tier = 1
 	expected.stage2_bonus_mask = 0
+	expected.merge(_empty_mastery())
 	_ok(p.data == expected, "all legacy progress, revision, wallet and settings preserved exactly")
 	_ok(FileAccess.get_file_as_string(prefix + ".1.json") == old_raw, "opening old journal does not rewrite it or grant a bonus")
 	_ok(p.tier_clear_reward(1) == 25 and p.tier_clear_reward(2) == 35 and p.tier_clear_reward(0) == 0 and p.tier_clear_reward(3) == 0, "payout previews return only supported tier base totals")
@@ -205,6 +208,7 @@ func _test_stage2_and_migration(prefix: String) -> void:
 	expected.run_stage = "stage01"
 	expected.stage2_tier = 1
 	expected.stage2_bonus_mask = 0
+	expected.merge(_empty_mastery())
 	_ok(p.data == expected and FileAccess.get_file_as_string(prefix + ".1.json") == raw, "A migration preserves every old field, slot, wallet, and old 01II claimed bonus")
 	_ok(p.tier_clear_reward(1) == 25 and p.tier_clear_reward(2) == 35 and p.tier_clear_reward(1,"stage02") == 35 and p.tier_clear_reward(2,"stage02") == 45, "all four regular reward previews")
 	_ok(p.first_clear_bonus_available(1,"stage02") and p.first_clear_bonus_available(2,"stage02") and not p.first_clear_bonus_available(2) and not p.first_clear_bonus_available(1,"bad"), "stage2 bonuses separate from old receipt and invalid stage")
@@ -279,6 +283,100 @@ func _test_stage2_and_migration(prefix: String) -> void:
 	var lost_02 := recovered.begin_run(2,9543,"stage02")
 	_ok(recovered.choose_stage("stage01",1,9543) and recovered.backoff_defeat(lost_02,9543) and recovered.data.chosen_stage == "stage01" and int(recovered.data.chosen_tier) == 1, "02II defeat does not override queued 01I")
 	_cleanup_fixture(prefix)
+
+func _empty_mastery() -> Dictionary:
+	return {"mastery_xp":[0,0,0,0,0], "mastery_mask":0, "focus_next":"", "run_roster":[], "run_focus":""}
+
+func _test_mastery(prefix: String) -> void:
+	var legacy := {
+		"schema":1, "rev":1, "coins":15, "rank":0, "cleared":40,
+		"tier":2, "chosen_tier":2, "run":9, "run_tier":2, "paid_through":3, "class_mask":0,
+		"perk_preset":"defense", "wall":9000, "carry":57,
+		"roster":["neutrophil","monocyte","lymphocyte"], "tier2_bonus_claimed":true,
+		"chosen_stage":"stage01", "run_stage":"stage01", "stage2_tier":1, "stage2_bonus_mask":0,
+	}
+	var old_raw := JSON.stringify(legacy)
+	_ok(_write_fixture(prefix + ".1.json", old_raw), "raw V0.2B journal fixture")
+	var p := Model.new()
+	var expected := legacy.duplicate(true)
+	expected.merge(_empty_mastery())
+	_ok(p.open(9000,prefix) and p.data == expected and FileAccess.get_file_as_string(prefix + ".1.json") == old_raw, "V0.2B open preserves all old fields and bytes with no retro XP")
+	_ok(p.active_roster().is_empty() and p.active_focus().is_empty() and p.next_focus().is_empty(), "legacy active roster sentinel does not infer old team")
+	_ok(p.credit_wave(9,3,9000) == 0 and p.credit_wave(9,4,9000) == 3 and p.data.mastery_xp == [0,0,0,0,0], "legacy run can still pay native next-wave tokens without guessing XP")
+	_ok(p.collect_offline(9543) == 1 and p.data.mastery_xp == [0,0,0,0,0], "offline tokens/clock complete with no XP")
+	_ok(not p.buy_mastery("bad",9543) and not p.buy_mastery("basophil",9543) and not p.buy_mastery("neutrophil",9543) and not p.select_focus("neutrophil",9543), "invalid, locked, XP-gated and unlearned actions rejected")
+
+	var first := p.begin_run(1,9543)
+	_ok(first == 10 and p.active_roster() == p.roster() and p.active_focus().is_empty(), "new run freezes roster and empty focus")
+	var before := p.data.duplicate(true)
+	var obstruct := _obstruct_next_slot(prefix, p)
+	_ok(not obstruct.is_empty(), "prepare real write fault for XP receipt")
+	_ok(p.credit_wave(first,1,9543) == -1 and p.data == before, "journal failure changes neither wallet, receipt, XP nor run roster")
+	var re := Model.new()
+	_ok(re.open(9543,prefix) and re.data == before and DirAccess.remove_absolute(obstruct) == OK, "cold recovery and obstruction removal")
+	_ok(re.credit_wave(first,1,9543) == 2 and re.data.mastery_xp == [1,1,1,0,0], "next write commits exactly one XP to active roster alongside tokens")
+	_ok(re.credit_wave(first,1,9543) == 0 and re.credit_wave(first,3,9543) == 0 and re.data.mastery_xp == [1,1,1,0,0], "duplicate and skipped awards grant no extra XP")
+	var bench: Array[String] = ["eosinophil","monocyte","lymphocyte"]
+	_ok(re.buy_class("eosinophil",9543) and re.select_roster(bench,9543), "queue a bench replacement midrun")
+	_ok(re.active_roster() == ["neutrophil","monocyte","lymphocyte"] and re.roster() == bench, "actual and next roster independent")
+	for wave in range(2,11):
+		re.credit_wave(first,wave,9543)
+	_ok(re.data.mastery_xp == [10,10,10,0,0], "all 10 wins including boss are one XP per frozen starter; bench gets none")
+	var second := re.begin_run(1,9543,"stage02")
+	_ok(re.active_roster() == bench and re.credit_wave(first,10,9543) == 0 and re.data.mastery_xp == [10,10,10,0,0], "next run takes queued team; stale callback harmless")
+	for wave in range(1,11):
+		re.credit_wave(second,wave,9543)
+	_ok(re.data.mastery_xp == [10,20,20,10,0] and int(re.data.stage2_bonus_mask) == 1, "stage first-clear bonuses do not multiply XP")
+	var wallet := int(re.data.coins)
+	before = re.data.duplicate(true)
+	obstruct = _obstruct_next_slot(prefix, re)
+	_ok(not obstruct.is_empty(), "prepare real write fault for learn")
+	_ok(not re.buy_mastery("monocyte",9543) and re.data == before and not re.has_mastery("monocyte"), "failed buy leaves wallet, mastery and focus untouched")
+	_ok(DirAccess.remove_absolute(obstruct) == OK, "clear buy obstruction")
+	_ok(re.buy_mastery("monocyte",9543) and re.has_mastery("monocyte") and int(re.data.coins) == wallet - Data.MASTERY_COST and re.next_focus().is_empty(), "explicit learn spends exactly 30 and never auto-picks")
+	_ok(not re.buy_mastery("monocyte",9543) and int(re.data.coins) == wallet - Data.MASTERY_COST, "duplicate learn cannot spend")
+	_ok(re.select_focus("monocyte",9543) and re.next_focus() == "monocyte" and re.active_focus().is_empty(), "focus queues only for next run")
+	var third := re.begin_run(1,9543)
+	_ok(re.active_focus() == "monocyte" and re.active_roster() == bench, "begin-run commits queued focus and roster")
+	var replacement: Array[String] = ["eosinophil","neutrophil","lymphocyte"]
+	_ok(re.select_roster(replacement,9543) and re.next_focus().is_empty() and re.active_focus() == "monocyte", "saving roster removing focus clears only pending focus")
+	_ok(not re.select_focus("monocyte",9543) and re.buy_mastery("lymphocyte",9543), "learned bench cannot equip, eligible active class can learn")
+	var spent := int(re.data.coins)
+	_ok(re.select_focus("lymphocyte",9543) and re.select_focus("",9543) and re.select_focus("lymphocyte",9543) and int(re.data.coins) == spent and re.active_focus() == "monocyte", "choose and clear free; old active focus unchanged")
+	var cold := Model.new()
+	_ok(cold.open(9543,prefix) and cold.data == re.data and cold.next_focus() == "lymphocyte" and cold.active_focus() == "monocyte", "active and queued focus survive cold reopen")
+	for wave in range(1,11):
+		cold.credit_wave(third,wave,9543)
+	_ok(cold.data.mastery_xp == [10,20,20,20,0], "XP caps at 20 and uses originally started roster across queued changes")
+	_ok(cold.buy_rank(9543) and int(cold.data.coins) < Data.MASTERY_COST and not cold.buy_mastery("eosinophil",9543), "eligible XP alone cannot learn after prior rank spend leaves fewer than 30 tokens")
+	var last := cold.begin_run(1,9543)
+	_ok(last > third and cold.active_focus() == "lymphocyte" and cold.active_roster() == replacement, "next run takes replacement and queued focus")
+
+	var malformations := [
+		["mastery_xp", [10,20,21,20,0]], ["mastery_xp", [10,20,20,20]],
+		["mastery_xp", [10,20,20,20,1]], ["mastery_xp", [10,20.5,20,20,0]],
+		["mastery_mask", 32], ["mastery_mask", 7], ["mastery_mask", "6"],
+		["run_roster", ["eosinophil","eosinophil","lymphocyte"]], ["run_roster", ["eosinophil","basophil","lymphocyte"]],
+		["run_roster", []], ["focus_next", "monocyte"], ["run_focus", false],
+	]
+	for sample in malformations:
+		var malformed := cold.data.duplicate(true)
+		malformed[sample[0]] = sample[1]
+		_assert_invalid_mastery_slot(prefix,cold,malformed,str(sample))
+	var partial := cold.data.duplicate(true)
+	partial.erase("run_focus")
+	_assert_invalid_mastery_slot(prefix,cold,partial,"partial record")
+	_cleanup_fixture(prefix)
+
+func _obstruct_next_slot(prefix: String, p: RefCounted) -> String:
+	var path := ProjectSettings.globalize_path("%s.%d.json.tmp" % [prefix,(int(p.data.rev)+1)%2])
+	return path if DirAccess.make_dir_absolute(path) == OK else ""
+
+func _assert_invalid_mastery_slot(prefix: String, good: RefCounted, bad: Dictionary, note: String) -> void:
+	bad.rev = int(good.data.rev) + 1
+	var wrote := _write_fixture("%s.%d.json" % [prefix,int(bad.rev)%2], JSON.stringify(bad))
+	var read := Model.new()
+	_ok(wrote and read.open(9543,prefix) and read.data == good.data, "reject malformed newest mastery slot: " + note)
 
 func _write_fixture(path: String, contents: String) -> bool:
 	var file := FileAccess.open(path, FileAccess.WRITE)
