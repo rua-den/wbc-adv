@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FAIL: real contact visible at result countdown start
+WBC result contact ×4: 8/9 PASS

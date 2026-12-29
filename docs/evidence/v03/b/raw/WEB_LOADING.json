@@ -1,0 +1,740 @@
+{
+  "source": "9f1d10edbcb46f0d770b7cc4e6933d59a9e4d460",
+  "lane": "real initial versioned boot loader, standard/reduced motion, dual-lock retry. Isolated QA CDP throttle plus actual compressed WASM socket capped 1.5MB/s; no artificial start delay, unchanged bytes and scripts.",
+  "start_epoch": 1798562094.7099059,
+  "end_epoch": 1798562143.555911,
+  "checks": [
+    {
+      "id": "real visible initial loader animates before engine ready",
+      "ok": true,
+      "detail": {
+        "before": {
+          "statusVisible": true,
+          "text": "Đang nạp WBC ADV… 0%",
+          "statusRect": [
+            68,
+            331.296875,
+            254,
+            181.390625
+          ],
+          "active": [
+            {
+              "name": "wbc-cell-idle",
+              "state": "running",
+              "time": 333.3079999887617,
+              "rate": 1
+            }
+          ],
+          "reduce": false,
+          "retry": false,
+          "profile": null,
+          "ariaBusy": null,
+          "loaderVisible": true,
+          "progress": 0,
+          "progressMax": 100,
+          "visible_after_capture": true,
+          "loader_after_capture": true
+        },
+        "after": {
+          "statusVisible": true,
+          "text": "Đang nạp WBC ADV… 1%",
+          "statusRect": [
+            68,
+            331.296875,
+            254,
+            181.390625
+          ],
+          "active": [
+            {
+              "name": "wbc-cell-idle",
+              "state": "running",
+              "time": 1650.0079999887619,
+              "rate": 1
+            }
+          ],
+          "reduce": false,
+          "retry": false,
+          "profile": null,
+          "ariaBusy": null,
+          "loaderVisible": true,
+          "progress": 1,
+          "progressMax": 100,
+          "visible_after_capture": true,
+          "loader_after_capture": true
+        },
+        "changed_pixels_bbox": [
+          180,
+          719,
+          549,
+          971
+        ]
+      }
+    },
+    {
+      "id": "boot loading does not mint a wave, profile absent or zero fresh",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "motion actual onProgress values within 0..100 / may be indeterminate before known total",
+      "ok": true,
+      "detail": {
+        "values": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          20
+        ],
+        "indeterminate_samples": 0,
+        "samples": 20
+      }
+    },
+    {
+      "id": "motion real pinned engine hides loader at Home",
+      "ok": true,
+      "detail": {
+        "profile": {
+          "carry": 0,
+          "chosen_stage": "stage01",
+          "chosen_tier": 1,
+          "class_mask": 0,
+          "cleared": 0,
+          "coins": 0,
+          "focus_next": "",
+          "mastery_mask": 0,
+          "mastery_xp": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "paid_through": 0,
+          "perk_preset": "balanced",
+          "rank": 0,
+          "rev": 1,
+          "roster": [
+            "neutrophil",
+            "monocyte",
+            "lymphocyte"
+          ],
+          "run": 0,
+          "run_focus": "",
+          "run_roster": [],
+          "run_stage": "stage01",
+          "run_tier": 1,
+          "schema": 1,
+          "stage2_bonus_mask": 0,
+          "stage2_tier": 0,
+          "tier": 1,
+          "tier2_bonus_claimed": false,
+          "wall": 1798562106
+        },
+        "version": {
+          "worker": "http://127.0.0.1:34985/wbc-wasm-sw-9f1d10e-gl-b9a43d4-r2.js",
+          "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+          "origin": "http://127.0.0.1:34985",
+          "dpr": 2,
+          "backing": [
+            783,
+            1392
+          ],
+          "loaded_pack": {
+            "url": "http://127.0.0.1:34985/index-9f1d10e-gl-b9a43d4.pck",
+            "status": 200
+          }
+        },
+        "hidden": {
+          "statusVisible": false,
+          "text": "Đang nạp WBC ADV… 100%Thử lại",
+          "statusRect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "active": [],
+          "reduce": false,
+          "retry": false,
+          "profile": "{\"carry\":0,\"chosen_stage\":\"stage01\",\"chosen_tier\":1,\"class_mask\":0,\"cleared\":0,\"coins\":0,\"focus_next\":\"\",\"mastery_mask\":0,\"mastery_xp\":[0,0,0,0,0],\"paid_through\":0,\"perk_preset\":\"balanced\",\"rank\":0,\"rev\":1,\"roster\":[\"neutrophil\",\"monocyte\",\"lymphocyte\"],\"run\":0,\"run_focus\":\"\",\"run_roster\":[],\"run_stage\":\"stage01\",\"run_tier\":1,\"schema\":1,\"stage2_bonus_mask\":0,\"stage2_tier\":0,\"tier\":1,\"tier2_bonus_claimed\":false,\"wall\":1798562106}",
+          "ariaBusy": null,
+          "loaderVisible": false,
+          "progress": 100,
+          "progressMax": 100
+        }
+      }
+    },
+    {
+      "id": "blocked second tab shows actual safe retry not fake loading loop, no writer",
+      "ok": true,
+      "detail": {
+        "statusVisible": true,
+        "text": "WBC ADV đang chạy ở tab khác. Đóng tab đó rồi bấm Thử lại.\nThử lại",
+        "statusRect": [
+          35,
+          346.609375,
+          320,
+          150.78125
+        ],
+        "active": [],
+        "reduce": false,
+        "retry": true,
+        "profile": "{\"carry\":0,\"chosen_stage\":\"stage01\",\"chosen_tier\":1,\"class_mask\":0,\"cleared\":0,\"coins\":0,\"focus_next\":\"\",\"mastery_mask\":0,\"mastery_xp\":[0,0,0,0,0],\"paid_through\":0,\"perk_preset\":\"balanced\",\"rank\":0,\"rev\":1,\"roster\":[\"neutrophil\",\"monocyte\",\"lymphocyte\"],\"run\":0,\"run_focus\":\"\",\"run_roster\":[],\"run_stage\":\"stage01\",\"run_tier\":1,\"schema\":1,\"stage2_bonus_mask\":0,\"stage2_tier\":0,\"tier\":1,\"tier2_bonus_claimed\":false,\"wall\":1798562106}",
+        "ariaBusy": null,
+        "loaderVisible": false,
+        "progress": null,
+        "progressMax": 100
+      }
+    },
+    {
+      "id": "retry after original closes boots exact game no wave/spend",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 0,
+        "coins": 0,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 3,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 0,
+        "run_focus": "",
+        "run_roster": [],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 0,
+        "tier": 1,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562125
+      }
+    },
+    {
+      "id": "reduced-motion boot status visible but no running animation",
+      "ok": true,
+      "detail": [
+        {
+          "statusVisible": true,
+          "text": "Đang nạp WBC ADV… 0%",
+          "statusRect": [
+            68,
+            331.296875,
+            254,
+            181.390625
+          ],
+          "active": [],
+          "reduce": true,
+          "retry": false,
+          "profile": null,
+          "ariaBusy": null,
+          "loaderVisible": true,
+          "progress": 0,
+          "progressMax": 100,
+          "visible_after_capture": true,
+          "loader_after_capture": true
+        },
+        {
+          "statusVisible": true,
+          "text": "Đang nạp WBC ADV… 1%",
+          "statusRect": [
+            68,
+            331.296875,
+            254,
+            181.390625
+          ],
+          "active": [],
+          "reduce": true,
+          "retry": false,
+          "profile": null,
+          "ariaBusy": null,
+          "loaderVisible": true,
+          "progress": 1,
+          "progressMax": 100,
+          "visible_after_capture": true,
+          "loader_after_capture": true
+        }
+      ]
+    },
+    {
+      "id": "boot loading does not mint a wave, profile absent or zero fresh",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "reduced actual onProgress values within 0..100 / may be indeterminate before known total",
+      "ok": true,
+      "detail": {
+        "values": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          59
+        ],
+        "indeterminate_samples": 0,
+        "samples": 23
+      }
+    },
+    {
+      "id": "reduced real pinned engine hides loader at Home",
+      "ok": true,
+      "detail": {
+        "profile": {
+          "carry": 0,
+          "chosen_stage": "stage01",
+          "chosen_tier": 1,
+          "class_mask": 0,
+          "cleared": 0,
+          "coins": 0,
+          "focus_next": "",
+          "mastery_mask": 0,
+          "mastery_xp": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "paid_through": 0,
+          "perk_preset": "balanced",
+          "rank": 0,
+          "rev": 1,
+          "roster": [
+            "neutrophil",
+            "monocyte",
+            "lymphocyte"
+          ],
+          "run": 0,
+          "run_focus": "",
+          "run_roster": [],
+          "run_stage": "stage01",
+          "run_tier": 1,
+          "schema": 1,
+          "stage2_bonus_mask": 0,
+          "stage2_tier": 0,
+          "tier": 1,
+          "tier2_bonus_claimed": false,
+          "wall": 1798562138
+        },
+        "version": {
+          "worker": "http://127.0.0.1:34985/wbc-wasm-sw-9f1d10e-gl-b9a43d4-r2.js",
+          "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+          "origin": "http://127.0.0.1:34985",
+          "dpr": 2,
+          "backing": [
+            783,
+            1392
+          ],
+          "loaded_pack": {
+            "url": "http://127.0.0.1:34985/index-9f1d10e-gl-b9a43d4.pck",
+            "status": 200
+          }
+        },
+        "hidden": {
+          "statusVisible": false,
+          "text": "Đang nạp WBC ADV… 100%Thử lại",
+          "statusRect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "active": [],
+          "reduce": true,
+          "retry": false,
+          "profile": "{\"carry\":0,\"chosen_stage\":\"stage01\",\"chosen_tier\":1,\"class_mask\":0,\"cleared\":0,\"coins\":0,\"focus_next\":\"\",\"mastery_mask\":0,\"mastery_xp\":[0,0,0,0,0],\"paid_through\":0,\"perk_preset\":\"balanced\",\"rank\":0,\"rev\":1,\"roster\":[\"neutrophil\",\"monocyte\",\"lymphocyte\"],\"run\":0,\"run_focus\":\"\",\"run_roster\":[],\"run_stage\":\"stage01\",\"run_tier\":1,\"schema\":1,\"stage2_bonus_mask\":0,\"stage2_tier\":0,\"tier\":1,\"tier2_bonus_claimed\":false,\"wall\":1798562138}",
+          "ariaBusy": null,
+          "loaderVisible": false,
+          "progress": 100,
+          "progressMax": 100
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "events": [
+    {
+      "tag": "motion",
+      "before": {
+        "statusVisible": true,
+        "text": "Đang nạp WBC ADV… 0%",
+        "statusRect": [
+          68,
+          331.296875,
+          254,
+          181.390625
+        ],
+        "active": [
+          {
+            "name": "wbc-cell-idle",
+            "state": "running",
+            "time": 333.3079999887617,
+            "rate": 1
+          }
+        ],
+        "reduce": false,
+        "retry": false,
+        "profile": null,
+        "ariaBusy": null,
+        "loaderVisible": true,
+        "progress": 0,
+        "progressMax": 100,
+        "visible_after_capture": true,
+        "loader_after_capture": true
+      },
+      "after": {
+        "statusVisible": true,
+        "text": "Đang nạp WBC ADV… 1%",
+        "statusRect": [
+          68,
+          331.296875,
+          254,
+          181.390625
+        ],
+        "active": [
+          {
+            "name": "wbc-cell-idle",
+            "state": "running",
+            "time": 1650.0079999887619,
+            "rate": 1
+          }
+        ],
+        "reduce": false,
+        "retry": false,
+        "profile": null,
+        "ariaBusy": null,
+        "loaderVisible": true,
+        "progress": 1,
+        "progressMax": 100,
+        "visible_after_capture": true,
+        "loader_after_capture": true
+      },
+      "whole_view_pixel_change": [
+        180,
+        719,
+        549,
+        971
+      ]
+    },
+    {
+      "tag": "reduced",
+      "before": {
+        "statusVisible": true,
+        "text": "Đang nạp WBC ADV… 0%",
+        "statusRect": [
+          68,
+          331.296875,
+          254,
+          181.390625
+        ],
+        "active": [],
+        "reduce": true,
+        "retry": false,
+        "profile": null,
+        "ariaBusy": null,
+        "loaderVisible": true,
+        "progress": 0,
+        "progressMax": 100,
+        "visible_after_capture": true,
+        "loader_after_capture": true
+      },
+      "after": {
+        "statusVisible": true,
+        "text": "Đang nạp WBC ADV… 1%",
+        "statusRect": [
+          68,
+          331.296875,
+          254,
+          181.390625
+        ],
+        "active": [],
+        "reduce": true,
+        "retry": false,
+        "profile": null,
+        "ariaBusy": null,
+        "loaderVisible": true,
+        "progress": 1,
+        "progressMax": 100,
+        "visible_after_capture": true,
+        "loader_after_capture": true
+      },
+      "whole_view_pixel_change": [
+        180,
+        893,
+        549,
+        971
+      ]
+    }
+  ],
+  "progress_observed": {
+    "motion": [
+      {
+        "visible": true,
+        "value": 0,
+        "text": "Đang nạp WBC ADV… 0%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 20,
+        "text": "Đang nạp WBC ADV… 20%"
+      },
+      {
+        "visible": false,
+        "value": 100,
+        "text": "Đang nạp WBC ADV… 100%Thử lại"
+      }
+    ],
+    "reduced": [
+      {
+        "visible": true,
+        "value": 0,
+        "text": "Đang nạp WBC ADV… 0%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 1,
+        "text": "Đang nạp WBC ADV… 1%"
+      },
+      {
+        "visible": true,
+        "value": 59,
+        "text": "Đang nạp WBC ADV… 59%"
+      },
+      {
+        "visible": false,
+        "value": 100,
+        "text": "Đang nạp WBC ADV… 100%Thử lại"
+      }
+    ]
+  }
+}

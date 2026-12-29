@@ -1,0 +1,1289 @@
+[
+  {
+    "original_sha256": "47498407b109037f858eb294436dee3e2af12b07f04094fe7266fb6886519e47",
+    "original_name": "probe-1-104.log",
+    "record": {
+      "after_present": [
+        {
+          "age": 0.0,
+          "frame": 0,
+          "fresh": false,
+          "pos": "(145.0, 150.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 427,
+          "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+        }
+      ],
+      "before_terminal_frame": [],
+      "contacts_at_hit_event": [
+        {
+          "age": 0.0,
+          "frame": 0,
+          "fresh": true,
+          "pos": "(145.0, 150.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 427,
+          "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+        }
+      ],
+      "last5": [
+        {
+          "contacts": [
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(145.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 427,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            }
+          ],
+          "target": 427,
+          "tick": 10779
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(145.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 427,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(154.0, 149.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 428,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            }
+          ],
+          "target": 428,
+          "tick": 10782
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(145.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 427,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(154.0, 149.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 428,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            }
+          ],
+          "target": 427,
+          "tick": 10782
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(147.0, 166.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 1,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 1,
+          "tick": 10787
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(145.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 427,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            }
+          ],
+          "target": 427,
+          "tick": 10792
+        }
+      ],
+      "paid": 10,
+      "result": "win",
+      "seed": 104,
+      "speed": 1,
+      "terminal_hit": {
+        "amount": 8,
+        "id": 1,
+        "pos": "(145.0, 150.0)",
+        "target_id": 427,
+        "tick": 10792,
+        "type": "hit"
+      },
+      "tick": 10792
+    }
+  },
+  {
+    "original_sha256": "cd59477035a506908b04a8c70785697f0a24bad6ba23522508e428b1e0f30587",
+    "original_name": "probe-1-271.log",
+    "record": {
+      "after_present": [],
+      "before_terminal_frame": [
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(158.0, 163.0)",
+          "row": 1,
+          "shield": false,
+          "target_id": 419,
+          "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+        }
+      ],
+      "contacts_at_hit_event": [
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(158.0, 163.0)",
+          "row": 1,
+          "shield": false,
+          "target_id": 419,
+          "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+        }
+      ],
+      "last5": [
+        {
+          "contacts": [
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": false,
+              "pos": "(169.0, 153.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": false,
+              "pos": "(150.0, 146.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 419,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(171.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 2,
+          "tick": 10784
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.15,
+              "frame": 2,
+              "fresh": false,
+              "pos": "(169.0, 153.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.15,
+              "frame": 2,
+              "fresh": false,
+              "pos": "(150.0, 146.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 419,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(171.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 2,
+          "tick": 10787
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(157.0, 160.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            }
+          ],
+          "target": 420,
+          "tick": 10793
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.05,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(157.0, 160.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(158.0, 163.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 419,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            }
+          ],
+          "target": 419,
+          "tick": 10795
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.15,
+              "frame": 2,
+              "fresh": false,
+              "pos": "(158.0, 163.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 419,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            }
+          ],
+          "target": 419,
+          "tick": 10799
+        }
+      ],
+      "paid": 10,
+      "result": "win",
+      "seed": 271,
+      "speed": 1,
+      "terminal_hit": {
+        "amount": 9,
+        "id": 3,
+        "pos": "(158.0, 163.0)",
+        "target_id": 419,
+        "tick": 10799,
+        "type": "hit"
+      },
+      "tick": 10799
+    }
+  },
+  {
+    "original_sha256": "df05985f9111fbbd5eb0812f95e7bdf5f9b74bd48eeab6d66ba50cbc6410dc36",
+    "original_name": "probe-1-313.log",
+    "record": {
+      "after_present": [
+        {
+          "age": 0.0,
+          "frame": 0,
+          "fresh": false,
+          "pos": "(188.0, 157.0)",
+          "row": 1,
+          "shield": false,
+          "target_id": 421,
+          "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+        },
+        {
+          "age": 0.0,
+          "frame": 0,
+          "fresh": false,
+          "pos": "(172.0, 161.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 420,
+          "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+        }
+      ],
+      "before_terminal_frame": [],
+      "contacts_at_hit_event": [
+        {
+          "age": 0.0,
+          "frame": 0,
+          "fresh": true,
+          "pos": "(188.0, 157.0)",
+          "row": 1,
+          "shield": false,
+          "target_id": 421,
+          "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+        },
+        {
+          "age": 0.0,
+          "frame": 0,
+          "fresh": true,
+          "pos": "(172.0, 161.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 420,
+          "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+        }
+      ],
+      "last5": [
+        {
+          "contacts": [
+            {
+              "age": 0.05,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(189.0, 149.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 421,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(160.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(186.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 2,
+          "tick": 10772
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(160.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(186.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 2,
+          "tick": 10775
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(188.0, 157.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 421,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            }
+          ],
+          "target": 421,
+          "tick": 10782
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(188.0, 157.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 421,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(172.0, 161.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            }
+          ],
+          "target": 420,
+          "tick": 10782
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(188.0, 157.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 421,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(172.0, 161.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            }
+          ],
+          "target": 420,
+          "tick": 10782
+        }
+      ],
+      "paid": 10,
+      "result": "win",
+      "seed": 313,
+      "speed": 1,
+      "terminal_hit": {
+        "amount": 8,
+        "id": 2,
+        "pos": "(172.0, 161.0)",
+        "target_id": 420,
+        "tick": 10782,
+        "type": "hit"
+      },
+      "tick": 10782
+    }
+  },
+  {
+    "original_sha256": "e485882163143f111b0012e39d0aba0b3d34dbd1c9fb635b66facdc26c920926",
+    "original_name": "probe-4-104.log",
+    "record": {
+      "after_present": [],
+      "before_terminal_frame": [
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(145.0, 150.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 427,
+          "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+        }
+      ],
+      "contacts_at_hit_event": [
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(145.0, 150.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 427,
+          "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+        }
+      ],
+      "last5": [
+        {
+          "contacts": [
+            {
+              "age": 0.05,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(147.0, 166.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 1,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            },
+            {
+              "age": 0.05,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(154.0, 149.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 428,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(145.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 427,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            }
+          ],
+          "target": 427,
+          "tick": 10779
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(147.0, 166.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 1,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            },
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(154.0, 149.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 428,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": false,
+              "pos": "(145.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 427,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            }
+          ],
+          "target": 428,
+          "tick": 10782
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(147.0, 166.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 1,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            },
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(154.0, 149.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 428,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": false,
+              "pos": "(145.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 427,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            }
+          ],
+          "target": 427,
+          "tick": 10782
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.15,
+              "frame": 2,
+              "fresh": false,
+              "pos": "(147.0, 166.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 1,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            },
+            {
+              "age": 0.15,
+              "frame": 2,
+              "fresh": false,
+              "pos": "(154.0, 149.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 428,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.05,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(145.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 427,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            }
+          ],
+          "target": 1,
+          "tick": 10787
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.15,
+              "frame": 2,
+              "fresh": false,
+              "pos": "(145.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 427,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            }
+          ],
+          "target": 427,
+          "tick": 10792
+        }
+      ],
+      "paid": 10,
+      "result": "win",
+      "seed": 104,
+      "speed": 4,
+      "terminal_hit": {
+        "amount": 8,
+        "id": 1,
+        "pos": "(145.0, 150.0)",
+        "target_id": 427,
+        "tick": 10792,
+        "type": "hit"
+      },
+      "tick": 10792
+    }
+  },
+  {
+    "original_sha256": "632888673b7d2ccf685e6cc2ae5f18153c99f03116713cb351d15734f4838e2f",
+    "original_name": "probe-4-271.log",
+    "record": {
+      "after_present": [],
+      "before_terminal_frame": [
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(169.0, 153.0)",
+          "row": 1,
+          "shield": false,
+          "target_id": 420,
+          "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+        },
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(150.0, 146.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 419,
+          "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+        },
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(171.0, 173.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 2,
+          "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+        }
+      ],
+      "contacts_at_hit_event": [
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(169.0, 153.0)",
+          "row": 1,
+          "shield": false,
+          "target_id": 420,
+          "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+        },
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(150.0, 146.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 419,
+          "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+        },
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(171.0, 173.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 2,
+          "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+        }
+      ],
+      "last5": [
+        {
+          "contacts": [
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(169.0, 153.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(150.0, 146.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 419,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(171.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 2,
+          "tick": 10784
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": false,
+              "pos": "(169.0, 153.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": false,
+              "pos": "(150.0, 146.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 419,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": false,
+              "pos": "(171.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 2,
+          "tick": 10787
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.05,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(169.0, 153.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.05,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(150.0, 146.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 419,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.05,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(171.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 420,
+          "tick": 10793
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(169.0, 153.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(150.0, 146.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 419,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(171.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 419,
+          "tick": 10795
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.15,
+              "frame": 2,
+              "fresh": false,
+              "pos": "(169.0, 153.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.15,
+              "frame": 2,
+              "fresh": false,
+              "pos": "(150.0, 146.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 419,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.15,
+              "frame": 2,
+              "fresh": false,
+              "pos": "(171.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 419,
+          "tick": 10799
+        }
+      ],
+      "paid": 10,
+      "result": "win",
+      "seed": 271,
+      "speed": 4,
+      "terminal_hit": {
+        "amount": 9,
+        "id": 3,
+        "pos": "(158.0, 163.0)",
+        "target_id": 419,
+        "tick": 10799,
+        "type": "hit"
+      },
+      "tick": 10799
+    }
+  },
+  {
+    "original_sha256": "3d300eaf314ec9894b34111086545fc8180343f473fd118c176d9b7d03633253",
+    "original_name": "probe-4-313.log",
+    "record": {
+      "after_present": [
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(189.0, 149.0)",
+          "row": 1,
+          "shield": false,
+          "target_id": 421,
+          "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+        },
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(160.0, 150.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 420,
+          "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+        },
+        {
+          "age": 0.15,
+          "frame": 2,
+          "fresh": false,
+          "pos": "(186.0, 173.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 2,
+          "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+        }
+      ],
+      "before_terminal_frame": [
+        {
+          "age": 0.1,
+          "frame": 1,
+          "fresh": false,
+          "pos": "(189.0, 149.0)",
+          "row": 1,
+          "shield": false,
+          "target_id": 421,
+          "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+        },
+        {
+          "age": 0.1,
+          "frame": 1,
+          "fresh": false,
+          "pos": "(160.0, 150.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 420,
+          "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+        },
+        {
+          "age": 0.1,
+          "frame": 1,
+          "fresh": false,
+          "pos": "(186.0, 173.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 2,
+          "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+        }
+      ],
+      "contacts_at_hit_event": [
+        {
+          "age": 0.1,
+          "frame": 1,
+          "fresh": false,
+          "pos": "(189.0, 149.0)",
+          "row": 1,
+          "shield": false,
+          "target_id": 421,
+          "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+        },
+        {
+          "age": 0.1,
+          "frame": 1,
+          "fresh": false,
+          "pos": "(160.0, 150.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 420,
+          "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+        },
+        {
+          "age": 0.1,
+          "frame": 1,
+          "fresh": false,
+          "pos": "(186.0, 173.0)",
+          "row": 0,
+          "shield": false,
+          "target_id": 2,
+          "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+        }
+      ],
+      "last5": [
+        {
+          "contacts": [
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(189.0, 149.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 421,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(160.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": true,
+              "pos": "(186.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 2,
+          "tick": 10772
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": false,
+              "pos": "(189.0, 149.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 421,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": false,
+              "pos": "(160.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.0,
+              "frame": 0,
+              "fresh": false,
+              "pos": "(186.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 2,
+          "tick": 10775
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(189.0, 149.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 421,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(160.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(186.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 421,
+          "tick": 10782
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(189.0, 149.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 421,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(160.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(186.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 420,
+          "tick": 10782
+        },
+        {
+          "contacts": [
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(189.0, 149.0)",
+              "row": 1,
+              "shield": false,
+              "target_id": 421,
+              "tint": "(0.7373, 0.9333, 1.0, 1.0)"
+            },
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(160.0, 150.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 420,
+              "tint": "(0.7216, 0.9725, 0.8863, 1.0)"
+            },
+            {
+              "age": 0.1,
+              "frame": 1,
+              "fresh": false,
+              "pos": "(186.0, 173.0)",
+              "row": 0,
+              "shield": false,
+              "target_id": 2,
+              "tint": "(0.9373, 0.6667, 0.6353, 0.7412)"
+            }
+          ],
+          "target": 420,
+          "tick": 10782
+        }
+      ],
+      "paid": 10,
+      "result": "win",
+      "seed": 313,
+      "speed": 4,
+      "terminal_hit": {
+        "amount": 8,
+        "id": 2,
+        "pos": "(172.0, 161.0)",
+        "target_id": 420,
+        "tick": 10782,
+        "type": "hit"
+      },
+      "tick": 10782
+    }
+  }
+]

@@ -1,0 +1,867 @@
+{
+  "before": [
+    {
+      "checkpoints": [
+        {
+          "allies": [
+            {
+              "hp": 141,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 287,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_started",
+          "tick": 8443,
+          "wave": 9
+        },
+        {
+          "allies": [
+            {
+              "hp": 7,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 32,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_cleared",
+          "tick": 9550,
+          "wave": 9
+        },
+        {
+          "allies": [
+            {
+              "hp": 111,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 233,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_started",
+          "tick": 9576,
+          "wave": 10
+        },
+        {
+          "allies": [
+            {
+              "hp": 0,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 0,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 4,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 309,
+          "event": "wave_cleared",
+          "tick": 10873,
+          "wave": 10
+        }
+      ],
+      "core_hp": 309,
+      "picked": [
+        "tempo",
+        "flow"
+      ],
+      "preset": "balanced",
+      "remaining": [
+        {
+          "hp": 0,
+          "id": 1,
+          "kind": "neutrophil",
+          "max_hp": 157,
+          "shield": 0,
+          "side": "ally"
+        },
+        {
+          "hp": 0,
+          "id": 2,
+          "kind": "monocyte",
+          "max_hp": 305,
+          "shield": 0,
+          "side": "ally"
+        },
+        {
+          "hp": 4,
+          "id": 3,
+          "kind": "lymphocyte",
+          "max_hp": 115,
+          "shield": 0,
+          "side": "ally"
+        }
+      ],
+      "result": "win",
+      "summary": {},
+      "ticks": 10873,
+      "wave": 10
+    },
+    {
+      "checkpoints": [
+        {
+          "allies": [
+            {
+              "hp": 157,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 280,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_started",
+          "tick": 8408,
+          "wave": 9
+        },
+        {
+          "allies": [
+            {
+              "hp": 21,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 46,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_cleared",
+          "tick": 9514,
+          "wave": 9
+        },
+        {
+          "allies": [
+            {
+              "hp": 125,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 247,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_started",
+          "tick": 9540,
+          "wave": 10
+        },
+        {
+          "allies": [
+            {
+              "hp": 0,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 0,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 97,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 309,
+          "event": "wave_cleared",
+          "tick": 10837,
+          "wave": 10
+        }
+      ],
+      "core_hp": 309,
+      "picked": [
+        "surge",
+        "precision"
+      ],
+      "preset": "attack",
+      "remaining": [
+        {
+          "hp": 0,
+          "id": 1,
+          "kind": "neutrophil",
+          "max_hp": 157,
+          "shield": 0,
+          "side": "ally"
+        },
+        {
+          "hp": 0,
+          "id": 2,
+          "kind": "monocyte",
+          "max_hp": 305,
+          "shield": 0,
+          "side": "ally"
+        },
+        {
+          "hp": 97,
+          "id": 3,
+          "kind": "lymphocyte",
+          "max_hp": 115,
+          "shield": 0,
+          "side": "ally"
+        }
+      ],
+      "result": "win",
+      "summary": {},
+      "ticks": 10837,
+      "wave": 10
+    },
+    {
+      "checkpoints": [
+        {
+          "allies": [
+            {
+              "hp": 157,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 305,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_started",
+          "tick": 8526,
+          "wave": 9
+        },
+        {
+          "allies": [
+            {
+              "hp": 81,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 90,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_cleared",
+          "tick": 9661,
+          "wave": 9
+        },
+        {
+          "allies": [
+            {
+              "hp": 157,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 291,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_started",
+          "tick": 9687,
+          "wave": 10
+        },
+        {
+          "allies": [
+            {
+              "hp": 67,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 66,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 105,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_cleared",
+          "tick": 10941,
+          "wave": 10
+        }
+      ],
+      "core_hp": 320,
+      "picked": [
+        "bulwark",
+        "aegis"
+      ],
+      "preset": "defense",
+      "remaining": [
+        {
+          "hp": 67,
+          "id": 1,
+          "kind": "neutrophil",
+          "max_hp": 157,
+          "shield": 0,
+          "side": "ally"
+        },
+        {
+          "hp": 66,
+          "id": 2,
+          "kind": "monocyte",
+          "max_hp": 305,
+          "shield": 0,
+          "side": "ally"
+        },
+        {
+          "hp": 105,
+          "id": 3,
+          "kind": "lymphocyte",
+          "max_hp": 115,
+          "shield": 0,
+          "side": "ally"
+        }
+      ],
+      "result": "win",
+      "summary": {},
+      "ticks": 10941,
+      "wave": 10
+    }
+  ],
+  "after": [
+    {
+      "checkpoints": [
+        {
+          "allies": [
+            {
+              "hp": 157,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 241,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_started",
+          "tick": 8441,
+          "wave": 9
+        },
+        {
+          "allies": [
+            {
+              "hp": 0,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 0,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 97,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 302,
+          "event": "wave_cleared",
+          "tick": 9632,
+          "wave": 9
+        },
+        {
+          "allies": [
+            {
+              "hp": 89,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 174,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_started",
+          "tick": 9658,
+          "wave": 10
+        }
+      ],
+      "core_hp": 0,
+      "picked": [
+        "tempo",
+        "flow"
+      ],
+      "preset": "balanced",
+      "remaining": [
+        {
+          "hp": 0,
+          "id": 1,
+          "kind": "neutrophil",
+          "max_hp": 157,
+          "shield": 0,
+          "side": "ally"
+        },
+        {
+          "hp": 0,
+          "id": 2,
+          "kind": "monocyte",
+          "max_hp": 305,
+          "shield": 0,
+          "side": "ally"
+        },
+        {
+          "hp": 0,
+          "id": 3,
+          "kind": "lymphocyte",
+          "max_hp": 115,
+          "shield": 0,
+          "side": "ally"
+        },
+        {
+          "hp": 324,
+          "id": 403,
+          "kind": "boss",
+          "max_hp": 1295,
+          "shield": 0,
+          "side": "enemy"
+        },
+        {
+          "hp": 16,
+          "id": 416,
+          "kind": "spike",
+          "max_hp": 74,
+          "shield": 0,
+          "side": "enemy"
+        },
+        {
+          "hp": 107,
+          "id": 417,
+          "kind": "prism",
+          "max_hp": 107,
+          "shield": 0,
+          "side": "enemy"
+        },
+        {
+          "hp": 157,
+          "id": 430,
+          "kind": "rod",
+          "max_hp": 157,
+          "shield": 0,
+          "side": "enemy"
+        },
+        {
+          "hp": 107,
+          "id": 431,
+          "kind": "prism",
+          "max_hp": 107,
+          "shield": 0,
+          "side": "enemy"
+        }
+      ],
+      "result": "lose",
+      "summary": {
+        "attack": {
+          "amount": 0,
+          "procs": 0,
+          "rank": 0
+        },
+        "balanced": {
+          "amount": 395,
+          "procs": 55,
+          "rank": 2
+        },
+        "defense": {
+          "amount": 0,
+          "procs": 0,
+          "rank": 0
+        }
+      },
+      "ticks": 10776,
+      "wave": 10
+    },
+    {
+      "checkpoints": [
+        {
+          "allies": [
+            {
+              "hp": 157,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 304,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_started",
+          "tick": 8397,
+          "wave": 9
+        },
+        {
+          "allies": [
+            {
+              "hp": 21,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 145,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_cleared",
+          "tick": 9503,
+          "wave": 9
+        },
+        {
+          "allies": [
+            {
+              "hp": 125,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 305,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_started",
+          "tick": 9529,
+          "wave": 10
+        },
+        {
+          "allies": [
+            {
+              "hp": 62,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 32,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_cleared",
+          "tick": 10780,
+          "wave": 10
+        }
+      ],
+      "core_hp": 320,
+      "picked": [
+        "surge",
+        "precision"
+      ],
+      "preset": "attack",
+      "remaining": [
+        {
+          "hp": 62,
+          "id": 1,
+          "kind": "neutrophil",
+          "max_hp": 157,
+          "shield": 0,
+          "side": "ally"
+        },
+        {
+          "hp": 32,
+          "id": 2,
+          "kind": "monocyte",
+          "max_hp": 305,
+          "shield": 0,
+          "side": "ally"
+        },
+        {
+          "hp": 115,
+          "id": 3,
+          "kind": "lymphocyte",
+          "max_hp": 115,
+          "shield": 0,
+          "side": "ally"
+        }
+      ],
+      "result": "win",
+      "summary": {
+        "attack": {
+          "amount": 950,
+          "procs": 70,
+          "rank": 2
+        },
+        "balanced": {
+          "amount": 0,
+          "procs": 0,
+          "rank": 0
+        },
+        "defense": {
+          "amount": 0,
+          "procs": 0,
+          "rank": 0
+        }
+      },
+      "ticks": 10780,
+      "wave": 10
+    },
+    {
+      "checkpoints": [
+        {
+          "allies": [
+            {
+              "hp": 157,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 305,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_started",
+          "tick": 8526,
+          "wave": 9
+        },
+        {
+          "allies": [
+            {
+              "hp": 100,
+              "kind": "neutrophil",
+              "shield": 14
+            },
+            {
+              "hp": 218,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_cleared",
+          "tick": 9661,
+          "wave": 9
+        },
+        {
+          "allies": [
+            {
+              "hp": 157,
+              "kind": "neutrophil",
+              "shield": 0
+            },
+            {
+              "hp": 305,
+              "kind": "monocyte",
+              "shield": 0
+            },
+            {
+              "hp": 115,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_started",
+          "tick": 9687,
+          "wave": 10
+        },
+        {
+          "allies": [
+            {
+              "hp": 85,
+              "kind": "neutrophil",
+              "shield": 14
+            },
+            {
+              "hp": 192,
+              "kind": "monocyte",
+              "shield": 10
+            },
+            {
+              "hp": 104,
+              "kind": "lymphocyte",
+              "shield": 0
+            }
+          ],
+          "core": 320,
+          "event": "wave_cleared",
+          "tick": 10941,
+          "wave": 10
+        }
+      ],
+      "core_hp": 320,
+      "picked": [
+        "bulwark",
+        "aegis"
+      ],
+      "preset": "defense",
+      "remaining": [
+        {
+          "hp": 85,
+          "id": 1,
+          "kind": "neutrophil",
+          "max_hp": 157,
+          "shield": 14,
+          "side": "ally"
+        },
+        {
+          "hp": 192,
+          "id": 2,
+          "kind": "monocyte",
+          "max_hp": 305,
+          "shield": 10,
+          "side": "ally"
+        },
+        {
+          "hp": 104,
+          "id": 3,
+          "kind": "lymphocyte",
+          "max_hp": 115,
+          "shield": 0,
+          "side": "ally"
+        }
+      ],
+      "result": "win",
+      "summary": {
+        "attack": {
+          "amount": 0,
+          "procs": 0,
+          "rank": 0
+        },
+        "balanced": {
+          "amount": 0,
+          "procs": 0,
+          "rank": 0
+        },
+        "defense": {
+          "amount": 776,
+          "procs": 64,
+          "rank": 2
+        }
+      },
+      "ticks": 10941,
+      "wave": 10
+    }
+  ],
+  "raw_sha256": {
+    "balance-probe-271-candidate.log": "ca718caf678912f2f66aa0724df0c3bf93581c71bdc3c0bd36d7f26b5034f96f",
+    "balance-probe-271-v8.log": "5edc01f5889c509e5b7fee863804d0e841d03dadd627cba2a21cf64d825d970a"
+  }
+}

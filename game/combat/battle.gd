@@ -54,6 +54,13 @@ var _intermission_ticks: int = 0
 var _bonus_damage: int = 0
 var _bonus_guard: int = 0
 var _bonus_tempo: int = 0
+var _synergies := {
+	"attack": {"rank":0, "procs":0, "amount":0},
+	"defense": {"rank":0, "procs":0, "amount":0},
+	"balanced": {"rank":0, "procs":0, "amount":0},
+}
+var _defense_ready_tick: int = 0
+var _balanced_ready_tick: int = 0
 var _rally_ticks: int = 0
 var _rally_cooldown: int = 0
 var _rally_point: Vector2 = Vector2.ZERO
@@ -97,6 +104,10 @@ func start_run(tier: int, roster: Array[String], team_rank: int, seed: int, stag
 	_bonus_damage = 0
 	_bonus_guard = 0
 	_bonus_tempo = 0
+	for family: String in _synergies:
+		_synergies[family] = {"rank":0, "procs":0, "amount":0}
+	_defense_ready_tick = 0
+	_balanced_ready_tick = 0
 	_rally_ticks = 0
 	_rally_cooldown = 0
 	_rally_point = Vector2.ZERO
@@ -164,23 +175,19 @@ func choose_perk(id: String) -> bool:
 	for option: Dictionary in _perk_choices:
 		if str(option["id"]) != id:
 			continue
-		match id:
-			"surge":
-				_bonus_damage += 28
-			"precision":
-				_bonus_damage += 34
-			"bulwark":
-				_bonus_guard += 22
-				_heal_core(25)
-			"aegis":
-				_bonus_guard += 26
-				_heal_core(35)
-			"tempo":
-				_bonus_tempo += 18
-				_heal_allies(25)
-			"flow":
-				_bonus_tempo += 20
-				_heal_allies(35)
+		var family := String(option["family"])
+		var bonus := int(option["bonus_percent"])
+		var heal := int(option["heal_percent"])
+		match family:
+			"attack":
+				_bonus_damage += bonus
+			"defense":
+				_bonus_guard += bonus
+				_heal_core(heal)
+			"balanced":
+				_bonus_tempo += bonus
+				_heal_allies(heal)
+		_synergies[family]["rank"] = int(option["rank"])
 		_picked_perks.append(id)
 		_perk_choices.clear()
 		_perk_ticks = 0
@@ -213,7 +220,7 @@ func snapshot() -> Dictionary:
 	var shots: Array[Dictionary] = []
 	for shot: Dictionary in _shots:
 		shots.append({"id": shot["id"], "side": shot["side"], "kind": shot["kind"], "pos": shot["pos"]})
-	return {
+	var state := {
 		"wave": _wave, "wave_limit": _end_wave, "tier": _tier, "phase": _phase,
 		"result": _result, "speed": _speed, "battle_tick": _game_tick,
 		"core_hp": _core_hp, "core_max": _core_max, "core_pos": CORE_POS,
@@ -224,6 +231,9 @@ func snapshot() -> Dictionary:
 		"perk_remaining": maxf(0.0, float(_perk_ticks) * TICK_SECONDS - _leftover),
 		"picked_perks": _picked_perks.duplicate(), "stage_id": _stage_id,
 	}
+	if not _picked_perks.is_empty():
+		state["synergy_summary"] = _synergies.duplicate(true)
+	return state
 
 
 func _begin_wave(number: int) -> void:
@@ -594,13 +604,107 @@ func _damage(target_id: int, amount: int, source: int) -> void:
 		target["shield"] = shield - absorbed
 		done -= absorbed
 	var before := int(target["hp"])
+	var cross_extra := 0
+	var attack_rank := int(_synergies["attack"]["rank"])
+	var allied_hit: bool = target["side"] == "enemy" and _is_ally_source(source)
+	if allied_hit and attack_rank > 0 and done > 0 and _game_tick >= int(target.get("synergy_attack_ready", 0)):
+		var mark_source := int(target.get("synergy_mark_source", NO_TARGET))
+		var mark_tick := int(target.get("synergy_mark_tick", -1))
+		if mark_source != NO_TARGET and mark_source != source and _game_tick - mark_tick <= Data.SYNERGY_ATTACK_WINDOW:
+			var amplified := _scaled(done, 100 + int(Data.SYNERGY_VALUES["attack"][attack_rank]))
+			cross_extra = mini(before, amplified) - mini(before, done)
+			if cross_extra > 0:
+				done = amplified
+				target.erase("synergy_mark_source")
+				target.erase("synergy_mark_tick")
+				target["synergy_attack_ready"] = _game_tick + Data.SYNERGY_ATTACK_LOCK
 	target["hp"] = maxi(0, before - done)
-	_event("hit", {"id": source, "target_id": target_id, "amount": before - int(target["hp"]), "pos": target["pos"]})
+	var loss := before - int(target["hp"])
+	_event("hit", {"id": source, "target_id": target_id, "amount": loss, "pos": target["pos"]})
+	if cross_extra > 0:
+		_record_synergy("attack", source, target, cross_extra)
+	if loss > 0 and int(target["hp"]) > 0:
+		if allied_hit and attack_rank > 0 and cross_extra == 0 and _game_tick >= int(target.get("synergy_attack_ready", 0)):
+			# Keep the first valid mark; same-source repeats must not refresh
+			# the two-second window. The next live hit can prime after expiry.
+			if not target.has("synergy_mark_tick") or _game_tick - int(target["synergy_mark_tick"]) > Data.SYNERGY_ATTACK_WINDOW:
+				target["synergy_mark_source"] = source
+				target["synergy_mark_tick"] = _game_tick
+		elif target["side"] == "ally":
+			_try_defense_synergy(target)
 	if int(target["hp"]) == 0:
 		target["anim"] = "death"
 		target["target"] = NO_TARGET
 		target["death_ticks"] = 10
 		_event("death", {"id": target_id, "kind": target["kind"], "side": target["side"], "pos": target["pos"]})
+		target.erase("synergy_attack_ready")
+		target.erase("synergy_mark_source")
+		target.erase("synergy_mark_tick")
+		if allied_hit and loss > 0:
+			_try_balanced_synergy(source)
+
+
+func _is_ally_source(source: int) -> bool:
+	# Three allies always allocate IDs 1..3 at the start of each run.
+	# A projectile already in flight can still hit after its caster dies.
+	return source >= 1 and source <= 3
+
+
+func _record_synergy(family: String, source: int, target: Dictionary, amount: int) -> void:
+	var state: Dictionary = _synergies[family]
+	state["procs"] = int(state["procs"]) + 1
+	state["amount"] = int(state["amount"]) + amount
+	_event("synergy", {"family":family, "rank":state["rank"], "id":source,
+		"target_id":target["id"], "amount":amount, "pos":target["pos"]})
+
+
+func _try_defense_synergy(target: Dictionary) -> void:
+	var rank := int(_synergies["defense"]["rank"])
+	var old_shield := int(target["shield"])
+	if rank == 0 or _game_tick < _defense_ready_tick or old_shield >= Data.SYNERGY_SHIELD_CAP:
+		return
+	var near: Dictionary = {}
+	var limit := Data.SYNERGY_GUARD_REACH * Data.SYNERGY_GUARD_REACH
+	var distance_best := INF
+	var there: Vector2 = target["pos"]
+	for other: Dictionary in _actors:
+		if other["side"] != "ally" or other["id"] == target["id"] or int(other["hp"]) <= 0:
+			continue
+		var here: Vector2 = other["pos"]
+		var distance := here.distance_squared_to(there)
+		if distance <= limit and distance < distance_best:
+			distance_best = distance
+			near = other
+	if near.is_empty():
+		return
+	var shield := mini(Data.SYNERGY_SHIELD_CAP, old_shield + int(Data.SYNERGY_VALUES["defense"][rank]))
+	if shield <= old_shield:
+		return
+	target["shield"] = shield
+	_defense_ready_tick = _game_tick + int(Data.SYNERGY_SHARED_CD["defense"][rank])
+	_event("shield", {"id":near["id"], "target_id":target["id"], "amount":shield, "pos":there})
+	_record_synergy("defense", int(near["id"]), target, shield - old_shield)
+
+
+func _try_balanced_synergy(source: int) -> void:
+	var rank := int(_synergies["balanced"]["rank"])
+	if rank == 0 or _game_tick < _balanced_ready_tick:
+		return
+	var selected: Dictionary = {}
+	var largest := 0
+	for other: Dictionary in _actors:
+		if other["side"] != "ally" or int(other["id"]) == source or int(other["hp"]) <= 0:
+			continue
+		var cooldown := int(other["cooldown"])
+		if cooldown > largest:
+			selected = other
+			largest = cooldown
+	if selected.is_empty():
+		return
+	var amount := mini(largest, int(Data.SYNERGY_VALUES["balanced"][rank]))
+	selected["cooldown"] = largest - amount
+	_balanced_ready_tick = _game_tick + int(Data.SYNERGY_SHARED_CD["balanced"][rank])
+	_record_synergy("balanced", source, selected, amount)
 
 
 func _complete_wave() -> void:
@@ -618,7 +722,11 @@ func _complete_wave() -> void:
 		var options: Array = Data.PERKS[_wave]
 		_perk_choices.clear()
 		for option: Dictionary in options:
-			_perk_choices.append(option.duplicate(true))
+			var choice := option.duplicate(true)
+			var family := String(choice["family"])
+			choice["rank"] = mini(2, int(_synergies[family]["rank"]) + 1)
+			choice["description"] = String(choice["base_description"]) + "\n" + String(Data.SYNERGY_DESCRIPTIONS[family][choice["rank"]])
+			_perk_choices.append(choice)
 		_phase = "perk"
 		_perk_ticks = PERK_TICKS
 		_event("perk_offered", {"wave": _wave})

@@ -1,0 +1,259 @@
+{
+  "source": "9f1d10edbcb46f0d770b7cc4e6933d59a9e4d460",
+  "lane": "actual WBC perk deep",
+  "start_epoch": 1798562415.8206716,
+  "end_epoch": 1798562570.0679655,
+  "checks": [
+    {
+      "id": "exact candidate loaded",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:44683/wbc-wasm-sw-9f1d10e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:44683",
+        "dpr": 2,
+        "backing": [
+          639,
+          1136
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:44683/index-9f1d10e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "exact W3 receipt, first three paid waves",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 3,
+        "coins": 6,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          3,
+          3,
+          3,
+          0,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 8,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 0,
+        "tier": 1,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562457
+      }
+    },
+    {
+      "id": "choice or timeout returns and pays W4",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 4,
+        "coins": 8,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          4,
+          4,
+          4,
+          0,
+          0
+        ],
+        "paid_through": 4,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 11,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 0,
+        "tier": 1,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562474
+      }
+    },
+    {
+      "id": "actual selected cooperation status visible W5-real-active-family",
+      "ok": true,
+      "detail": {
+        "gold_pixels": 710,
+        "ocr": "OFFLINE_VISUAL_REVIEW"
+      }
+    },
+    {
+      "id": "manual/auto second choice exact paid W7",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 7,
+        "coins": 14,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          7,
+          7,
+          7,
+          0,
+          0
+        ],
+        "paid_through": 7,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 19,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 0,
+        "tier": 1,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562520
+      }
+    },
+    {
+      "id": "actual selected cooperation status visible W8-actual-build-active",
+      "ok": true,
+      "detail": {
+        "gold_pixels": 772,
+        "ocr": "OFFLINE_VISUAL_REVIEW"
+      }
+    },
+    {
+      "id": "W10 actual payout unaffected",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 25,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          10,
+          10,
+          10,
+          0,
+          0
+        ],
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 26,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562565
+      }
+    },
+    {
+      "id": "automatic same-tier replay no forced interaction",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "actual W1 no previous build counter",
+      "ok": true,
+      "detail": {
+        "gold_pixels": 0,
+        "ocr": "OFFLINE_VISUAL_REVIEW"
+      }
+    }
+  ],
+  "errors": [],
+  "events": [],
+  "deferred_visual_crop": {
+    "W3-cards-text": "W3-cards-text.crop.png",
+    "W5-real-active-family-line": "W5-real-active-family-line.crop.png",
+    "W6-cards-text": "W6-cards-text.crop.png",
+    "W8-actual-build-active-line": "W8-actual-build-active-line.crop.png",
+    "new-W1-no-prior-build-line": "new-W1-no-prior-build-line.crop.png"
+  },
+  "actual_status_pixels": {
+    "W5-real-active-family": {
+      "distinct_gold_pixels": 710,
+      "ocr": "OFFLINE_VISUAL_REVIEW"
+    },
+    "W8-actual-build-active": {
+      "distinct_gold_pixels": 772,
+      "ocr": "OFFLINE_VISUAL_REVIEW"
+    },
+    "new-W1-no-prior-build": {
+      "distinct_gold_pixels": 0,
+      "ocr": "OFFLINE_VISUAL_REVIEW"
+    }
+  },
+  "actual_s": 145.142
+}

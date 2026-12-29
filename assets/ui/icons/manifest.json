@@ -1,0 +1,688 @@
+{
+  "schema_version": 1,
+  "provenance": "Original hand-authored SVG path geometry for WBC ADV. No third-party assets, code, fonts, external links or ImageGen used. Loading cell is a new simple stylized white blood cell, inspired by the existing WBC Neutrophil visual language; no actor sprites altered.",
+  "style": "Monochrome white transparent tintable semantic UI family; loader is a separate mint/ivory/slate shape. Square geometry, rounded ends, mostly 2.15 logical strokes; 48px intrinsic for linear rendering at 16/20/24px.",
+  "rendering": "Nearest for existing pixel actors only, linear for SVG icons. Use accompanying Vietnamese UI text/accessibility labels; icons do not replace state information or touch targets.",
+  "loading_svg": "Embed exact loading_cell.svg markup; animate CSS transform only, respect reduced motion, no script or external assets in SVG.",
+  "technical_qa": "Godot 4.8 headless import, 19/19 actual imported 48x48 textures, transparent gutter, correct alpha bounds, monochrome for 18, 16/20/24 renders inspected separately. Asset register only; not the game viewport.",
+  "icons": {
+    "heart": {
+      "path": "res://assets/ui/icons/heart.svg",
+      "semantic": "HP / health",
+      "silhouette": "Heart",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "9a0d0f2610c2e1cae5ef5dd60764791e4e236055e8c40c2ba972014074318b33",
+      "source_bytes": 264,
+      "godot_import_alpha_bounds_48px": [
+        4,
+        9,
+        44,
+        44
+      ]
+    },
+    "attack": {
+      "path": "res://assets/ui/icons/attack.svg",
+      "semantic": "ATK / damage",
+      "silhouette": "Short sword",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "186e25af0d54354ac0b5da6d884ac01e9e6496f5d010c2fe520135d254aca261",
+      "source_bytes": 279,
+      "godot_import_alpha_bounds_48px": [
+        4,
+        3,
+        43,
+        44
+      ]
+    },
+    "shield": {
+      "path": "res://assets/ui/icons/shield.svg",
+      "semantic": "Defense / guard",
+      "silhouette": "Shield",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "eec6269686d321b0398e85cd7f207d0350b7e5ece274e4e88b4e062f734959d6",
+      "source_bytes": 284,
+      "godot_import_alpha_bounds_48px": [
+        5,
+        3,
+        43,
+        45
+      ]
+    },
+    "clock": {
+      "path": "res://assets/ui/icons/clock.svg",
+      "semantic": "Cooldown / time",
+      "silhouette": "Clock",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "e7de622271bef9677bc070fa0a0d4feb09ca7b36124a03e8a5a9b57a5a8d01ed",
+      "source_bytes": 245,
+      "godot_import_alpha_bounds_48px": [
+        4,
+        4,
+        44,
+        44
+      ]
+    },
+    "range": {
+      "path": "res://assets/ui/icons/range.svg",
+      "semantic": "Attack range / distance",
+      "silhouette": "Crosshair",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "4ae4c7550a0db4c47f8fdd3c797d959c0c5f9ab68375aac7b60e8bf13b9eef0b",
+      "source_bytes": 331,
+      "godot_import_alpha_bounds_48px": [
+        3,
+        3,
+        45,
+        45
+      ]
+    },
+    "token": {
+      "path": "res://assets/ui/icons/token.svg",
+      "semantic": "Shared token currency",
+      "silhouette": "Faceted diamond",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "61cfff651fee97f06a7d80c53407d0ec19de976285d0ef370d52bc07a799375e",
+      "source_bytes": 270,
+      "godot_import_alpha_bounds_48px": [
+        3,
+        3,
+        45,
+        45
+      ]
+    },
+    "xp": {
+      "path": "res://assets/ui/icons/xp.svg",
+      "semantic": "Mastery XP / progression",
+      "silhouette": "Five pointed star",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "48e598293170fe977833a9a9ffecbe72797fff8be70113fc17f829c6a77517c0",
+      "source_bytes": 275,
+      "godot_import_alpha_bounds_48px": [
+        4,
+        4,
+        44,
+        42
+      ]
+    },
+    "link": {
+      "path": "res://assets/ui/icons/link.svg",
+      "semantic": "Synergy / connection",
+      "silhouette": "Chain links",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "14b8b22b3704a8295ccf520ac26b3ffe7903373783a396ce68e6a9292a916cfc",
+      "source_bytes": 309,
+      "godot_import_alpha_bounds_48px": [
+        5,
+        4,
+        43,
+        44
+      ]
+    },
+    "team": {
+      "path": "res://assets/ui/icons/team.svg",
+      "semantic": "Roster / team",
+      "silhouette": "Two persons",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "97d420a50ae96033bd17e8d5c52061808409e2bfe8b3a389bf770dcdde2e011f",
+      "source_bytes": 323,
+      "godot_import_alpha_bounds_48px": [
+        3,
+        6,
+        45,
+        43
+      ]
+    },
+    "upgrade": {
+      "path": "res://assets/ui/icons/upgrade.svg",
+      "semantic": "Upgrade action / enhancement",
+      "silhouette": "Up arrow and baseline",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "7a3bd8cea9064f0c45897e9544112b9302067512402f57dc020baabe676dad57",
+      "source_bytes": 238,
+      "godot_import_alpha_bounds_48px": [
+        7,
+        4,
+        41,
+        44
+      ]
+    },
+    "stage": {
+      "path": "res://assets/ui/icons/stage.svg",
+      "semantic": "Stage / destination",
+      "silhouette": "Map marker",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "5324724bc0aab7268f49e280434ed1586f160134ded15b3337c71d1e2487f59d",
+      "source_bytes": 296,
+      "godot_import_alpha_bounds_48px": [
+        6,
+        2,
+        42,
+        45
+      ]
+    },
+    "wave": {
+      "path": "res://assets/ui/icons/wave.svg",
+      "semantic": "Enemy wave / wave count",
+      "silhouette": "Three wave lines",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "8fbfe86e1a9d90992ce9cf942a7856d61d7705718c4a572f55e7bfccbb5ef3fb",
+      "source_bytes": 269,
+      "godot_import_alpha_bounds_48px": [
+        3,
+        9,
+        45,
+        39
+      ]
+    },
+    "swap": {
+      "path": "res://assets/ui/icons/swap.svg",
+      "semantic": "Swap selection / roster edit",
+      "silhouette": "Opposing arrows",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "6865abdf1463f26439c2bfed2354868eac3f05ec5e3e632d6a3d897854364961",
+      "source_bytes": 247,
+      "godot_import_alpha_bounds_48px": [
+        4,
+        2,
+        44,
+        46
+      ]
+    },
+    "lock": {
+      "path": "res://assets/ui/icons/lock.svg",
+      "semantic": "Locked / unavailable",
+      "silhouette": "Closed padlock",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "759ddbc665341464eb233b2b1361f3b22a68c2e8fbea92216859109d54bf0742",
+      "source_bytes": 298,
+      "godot_import_alpha_bounds_48px": [
+        8,
+        4,
+        40,
+        43
+      ]
+    },
+    "check": {
+      "path": "res://assets/ui/icons/check.svg",
+      "semantic": "Selected / confirmed",
+      "silhouette": "Checkmark",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "c81c611b3aff8d137daa17a90681b99d4a987aef84ea022770db31ba84f6004a",
+      "source_bytes": 221,
+      "godot_import_alpha_bounds_48px": [
+        6,
+        10,
+        42,
+        36
+      ]
+    },
+    "info": {
+      "path": "res://assets/ui/icons/info.svg",
+      "semantic": "Details / information",
+      "silhouette": "Information symbol",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "a28244a597f8d1188f3bbb005c22c86d6a271a7391463afc06ea2b251112f09f",
+      "source_bytes": 298,
+      "godot_import_alpha_bounds_48px": [
+        4,
+        4,
+        44,
+        44
+      ]
+    },
+    "auto": {
+      "path": "res://assets/ui/icons/auto.svg",
+      "semantic": "Auto battle or repeat",
+      "silhouette": "Circular arrows",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "daa590ae38fe9d5e30d1f24d5355db9e1d7f38845361b80449413838db94dee9",
+      "source_bytes": 296,
+      "godot_import_alpha_bounds_48px": [
+        5,
+        5,
+        43,
+        43
+      ]
+    },
+    "play": {
+      "path": "res://assets/ui/icons/play.svg",
+      "semantic": "Start / play",
+      "silhouette": "Filled triangle",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        16,
+        20,
+        24
+      ],
+      "tintable": true,
+      "recommended_tints": [
+        "#8ce6cb",
+        "#101829",
+        "#ffda85",
+        "#eff6f8",
+        "#94afc8"
+      ],
+      "source_sha256": "2dc9b2eb16237f210db7942b53065706d312f4a537f518d57920c2938ed03721",
+      "source_bytes": 247,
+      "godot_import_alpha_bounds_48px": [
+        14,
+        8,
+        39,
+        40
+      ]
+    },
+    "loading_cell": {
+      "path": "res://assets/ui/icons/loading_cell.svg",
+      "semantic": "WBC loader art",
+      "silhouette": "Finned white blood cell",
+      "view_box": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "intrinsic_px": [
+        48,
+        48
+      ],
+      "logical_sizes_px": [
+        24,
+        32,
+        48
+      ],
+      "tintable": false,
+      "recommended_tints": [],
+      "source_sha256": "5640dfdb742df3e7388e8110361e7b07fc7a0dfb8f6bcf4f84548a42f368e551",
+      "source_bytes": 594,
+      "godot_import_alpha_bounds_48px": [
+        2,
+        5,
+        44,
+        43
+      ]
+    }
+  }
+}

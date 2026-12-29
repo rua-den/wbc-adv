@@ -1,0 +1,540 @@
+{
+  "source": "cac3fa0ade1b4a229488cd63fb0cb05a3115ed51",
+  "results": [
+    {
+      "case": "slice",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/combat/tests/battle_slice_suite.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          14,
+          14
+        ]
+      ],
+      "last": "sisted three-wave slice wins\nPASS three unique clear callbacks and one terminal result\nPASS S1 uses spike and rod only\nPASS terminal slice wave grants no inert perk\nPASS live ranged projectiles are visible in snapshots\nPASS living allies reacquire different enemy targets after kills\nPASS snapshot actors/projectiles stay bounded\nPASS snapshots have unique IDs, finite arena positions, bounded HP and valid animation flags\nWBC battle slice: 14/14 checks. Natural simulated duration (seconds): 135.05\n"
+    },
+    {
+      "case": "combat",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/combat/tests/battle_suite.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          44,
+          44
+        ]
+      ],
+      "last": "eat the initial lineup at seed 104\nPASS tier II is winnable with rank-5 defense at seed 104\nPASS tier II can defeat the initial lineup at seed 271\nPASS tier II is winnable with rank-5 defense at seed 271\nPASS tier II can defeat the initial lineup at seed 313\nPASS tier II is winnable with rank-5 defense at seed 313\nPASS unlocked support grants real shields without blocking a full clear\nPASS unlocked area strike damages multiple unique enemies on the same real attack tick\nWBC combat: 44/44 checks\n"
+    },
+    {
+      "case": "stage",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/combat/tests/stage_suite.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          51,
+          51
+        ]
+      ],
+      "last": "560.000000000038 payout=35 ratio/min=3.74999999999974 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1]\nMATRIX 02II rank5 defense seed 313 ticks=10906 elapsed1x=565.300000000034 payout=45 ratio/min=4.77622501326701 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1, 1]\nMATRIX 02II rank5 support+balanced seed 313 ticks=10935 elapsed1x=566.750000000032 payout=45 ratio/min=4.76400529333894 max_alive=3 max_shots=4 max_hazards=1 phase2=[-1, 1, -1, 1, -1]\nWBC Stage02: 51/51 PASS\n"
+    },
+    {
+      "case": "mastery-combat",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/combat/tests/mastery_suite.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          188,
+          188
+        ]
+      ],
+      "last": "max_hazards\":1,\"max_projectiles\":3,\"ticks\":11011,\"won\":true},{\"base_core\":320,\"base_ticks\":11013,\"base_won\":true,\"core\":320,\"differs\":false,\"focus\":\"basophil\",\"key\":\"stage02/2/support/271\",\"max_enemies\":4,\"max_hazards\":1,\"max_projectiles\":3,\"ticks\":11013,\"won\":true},{\"base_core\":320,\"base_ticks\":11014,\"base_won\":true,\"core\":320,\"differs\":false,\"focus\":\"basophil\",\"key\":\"stage02/2/support/313\",\"max_enemies\":4,\"max_hazards\":1,\"max_projectiles\":3,\"ticks\":11014,\"won\":true}]\nWBC mastery: 188/188 PASS\n"
+    },
+    {
+      "case": "profile",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/profile_test.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          277,
+          277
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC profile: 277/277 PASS\n"
+    },
+    {
+      "case": "entry-slice",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/entrypoint_test.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          36,
+          36
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC native entrypoint S1: 36/36 PASS\n"
+    },
+    {
+      "case": "entry-full",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/entrypoint_test.gd",
+        "--",
+        "--full"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          54,
+          54
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC native entrypoint S2: 54/54 PASS\n"
+    },
+    {
+      "case": "entry-returning",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/entrypoint_test.gd",
+        "--",
+        "--returning"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          15,
+          15
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC native returning-V1 UI: 15/15 PASS\n"
+    },
+    {
+      "case": "entry-returning-stage2",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/entrypoint_test.gd",
+        "--",
+        "--returning-stage2"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          20,
+          20
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC native returning-V1 UI: 20/20 PASS\n"
+    },
+    {
+      "case": "mastery-entry",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/mastery_entrypoint_test.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          30,
+          30
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC native mastery/swap entrypoint: 30/30 PASS\n"
+    },
+    {
+      "case": "result-contact-1x",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/result_contact_test.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          9,
+          9
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC result contact \u00d71 (visible): 9/9 PASS\n"
+    },
+    {
+      "case": "result-contact-4x-coalesced",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/result_contact_test.gd",
+        "--",
+        "--x4"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          9,
+          9
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC result contact \u00d74 (coalesced): 9/9 PASS\n"
+    },
+    {
+      "case": "result-contact-4x-visible",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/result_contact_test.gd",
+        "--",
+        "--x4",
+        "--visible-result"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          9,
+          9
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC result contact \u00d74 (visible): 9/9 PASS\n"
+    },
+    {
+      "case": "presentation",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/docs/evidence/performance/presentation_test.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          12,
+          12
+        ]
+      ],
+      "last": " observed displacement\nPASS second unchanged tick has distinct intermediate visual position\nPASS third 60Hz render reaches actual 20Hz endpoint\nPASS no extrapolation or mutation of authority\nPASS despawn drops tracks immediately; spawned actor starts exact\nPASS wave relocation snaps; no invented travel\nPASS perk modal freezes visual clock and has exact position\nPASS multi-tick catchup/high-speed jumps to latest endpoint\nPASS new run reusing IDs has no previous ghost\nWBC presentation: 12/12 PASS\n"
+    },
+    {
+      "case": "contact",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/ui/tests/arena_contact_suite.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          35,
+          35
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC arena contacts: 35/35 PASS\n"
+    },
+    {
+      "case": "stage01-intentional-new-trace",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/docs/evidence/v02/stage01_trace.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [],
+      "last": "e\"],\"seed\":313,\"snapshots_sha256\":\"2d9d6b8b390fcb33972ab5f170b51830092104c2e4394fb481e8e36550ee1949\",\"ticks\":10932,\"tier\":2,\"waves\":[1,2,3,4,5,6,7,8,9,10],\"win\":true},{\"core\":320,\"events_sha256\":\"61e5bbc82d16d3b9f5ca870dfc183006fc158591249bad8b104b1f984058a313\",\"preset\":\"defense\",\"rank\":0,\"roster\":[\"basophil\",\"monocyte\",\"eosinophil\"],\"seed\":104,\"snapshots_sha256\":\"aa70263fe69f47a810b70540b9e6d4ce533dd329bdc79b06b962e2a1edf26433\",\"ticks\":10986,\"tier\":1,\"waves\":[1,2,3,4,5,6,7,8,9,10],\"win\":true}]\n"
+    },
+    {
+      "case": "route-queue-win",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/stage_route_test.gd",
+        "--",
+        "queue-win"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          17,
+          17
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC stage routing queue-win: 17/17 PASS (paid 10, +45; result win)\n"
+    },
+    {
+      "case": "route-queue-loss",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/stage_route_test.gd",
+        "--",
+        "queue-loss"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          17,
+          17
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC stage routing queue-loss: 17/17 PASS (paid 8, +24; result lose)\n"
+    },
+    {
+      "case": "route-reverse-loss",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/stage_route_test.gd",
+        "--",
+        "reverse-loss"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          17,
+          17
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC stage routing reverse-loss: 17/17 PASS (paid 9, +36; result lose)\n"
+    },
+    {
+      "case": "route-same-loss",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/stage_route_test.gd",
+        "--",
+        "same-loss"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          12,
+          12
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC stage routing same-loss: 12/12 PASS (paid 9, +36; result lose)\n"
+    },
+    {
+      "case": "route-clear02i",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/stage_route_test.gd",
+        "--",
+        "clear02i"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          12,
+          12
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC stage routing clear02i: 12/12 PASS (paid 10, +45; result win)\n"
+    },
+    {
+      "case": "route-clear02ii",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/stage_route_test.gd",
+        "--",
+        "clear02ii"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          12,
+          12
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC stage routing clear02ii: 12/12 PASS (paid 10, +55; result win)\n"
+    },
+    {
+      "case": "v03b-synergy_preoffer_trace",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/combat/tests/synergy_preoffer_trace.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [],
+      "last": "5de6b782d152c1e1801dd9f56e721992\",\"phase\":\"perk\",\"roster\":[\"neutrophil\",\"lymphocyte\",\"eosinophil\"],\"seed\":313,\"snapshots\":\"efa19eebf3ff7399d603006020714056f2c8f2479708eec212722ddea9d0cfc9\",\"stage\":\"stage02\",\"ticks\":2753,\"tier\":2},{\"events\":\"daf950a2c79f0a218f488dab8cff7ad6cfc3c419b6040a4038a2ed609b5c0f33\",\"phase\":\"perk\",\"roster\":[\"monocyte\",\"lymphocyte\",\"basophil\"],\"seed\":313,\"snapshots\":\"6e5d6f7857958de58e0294008c216d6eacd8341aed23bfe9e117bc19c0c89012\",\"stage\":\"stage02\",\"ticks\":2768,\"tier\":2}]\n"
+    },
+    {
+      "case": "v03b-synergy_suite",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/combat/tests/synergy_suite.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          511,
+          511
+        ]
+      ],
+      "last": "ense\":{\"amount\":208,\"procs\":26,\"rank\":1}},\"ticks\":10956,\"valid\":true,\"won\":true},{\"caps\":[3,4,1],\"core\":320,\"events\":\"bc6aaf1c7638576d4ad12d9d7cb51bd9ff7221f6ba96b179de12c3d986fd863f\",\"first\":\"tempo\",\"mode\":{\"rank\":5,\"stage\":\"stage02\",\"tier\":2},\"roster\":\"support\",\"second\":\"flow\",\"seed\":313,\"summary\":{\"attack\":{\"amount\":0,\"procs\":0,\"rank\":0},\"balanced\":{\"amount\":430,\"procs\":55,\"rank\":2},\"defense\":{\"amount\":0,\"procs\":0,\"rank\":0}},\"ticks\":10942,\"valid\":true,\"won\":true}]\nWBC synergies: 511/511 PASS\n"
+    },
+    {
+      "case": "v03b-synergy_entrypoint_test",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/synergy_entrypoint_test.gd"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          49,
+          49
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC synergy UI deepen: 49/49 PASS\n"
+    },
+    {
+      "case": "v03b-synergy-entrypoint-mix",
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "/tmp/wbc-adv",
+        "-s",
+        "/tmp/wbc-adv/game/profile/tests/synergy_entrypoint_test.gd",
+        "--",
+        "--mix"
+      ],
+      "exit": 0,
+      "errors": 0,
+      "counts": [
+        [
+          48,
+          48
+        ]
+      ],
+      "last": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nWBC synergy UI mix: 48/48 PASS\n"
+    }
+  ]
+}

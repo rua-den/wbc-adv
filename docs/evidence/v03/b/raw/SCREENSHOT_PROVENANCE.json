@@ -1,0 +1,186 @@
+{
+  "hud-320.jpg": {
+    "source": "icons/RC-320-battle.png",
+    "source_sha256": "4221589d9c5b7aee8befc781dbb305942d2f27149580c77c4a46523f0db4718a",
+    "source_size": [
+      640,
+      1136
+    ],
+    "preview_size": [
+      631,
+      1120
+    ],
+    "encoding": "actual Chrome compositor image, JPEG preview resize only"
+  },
+  "stats-320.jpg": {
+    "source": "icons/RC-320-stats-neut.png",
+    "source_sha256": "e26899ae96d236a89b07b2706d527bf1dd678b72c5ff5f772301a07a68b216f6",
+    "source_size": [
+      640,
+      1136
+    ],
+    "preview_size": [
+      631,
+      1120
+    ],
+    "encoding": "actual Chrome compositor image, JPEG preview resize only"
+  },
+  "roster-320.jpg": {
+    "source": "icons/RC-320-formation.png",
+    "source_sha256": "7b109ce0a2af63cb8c4d0a7a64983b3945fa2831c37f3383cc4e7af39a0d4b78",
+    "source_size": [
+      640,
+      1136
+    ],
+    "preview_size": [
+      631,
+      1120
+    ],
+    "encoding": "actual Chrome compositor image, JPEG preview resize only"
+  },
+  "v8-hud-320.jpg": {
+    "source": "icons/V8-320-battle.png",
+    "source_sha256": "c64d2080a745c8b0f025eed3af2f389723822cf4ddfaf89d385b91c38bf5f329",
+    "source_size": [
+      640,
+      1136
+    ],
+    "preview_size": [
+      631,
+      1120
+    ],
+    "encoding": "actual Chrome compositor image, JPEG preview resize only"
+  },
+  "v8-stats-320.jpg": {
+    "source": "icons/V8-320-stats-neut.png",
+    "source_sha256": "ae4049e564f0349880c5c36cd1acb946bde3dac7ea002af251a966f842b7b57c",
+    "source_size": [
+      640,
+      1136
+    ],
+    "preview_size": [
+      631,
+      1120
+    ],
+    "encoding": "actual Chrome compositor image, JPEG preview resize only"
+  },
+  "desktop-stats.jpg": {
+    "source": "icons/RC-664-stats-neut.png",
+    "source_sha256": "c611139a225d1a85d107b7534120b8da1e44e21cf74d3b22a42abb26d6b97b2b",
+    "source_size": [
+      664,
+      1036
+    ],
+    "preview_size": [
+      664,
+      1036
+    ],
+    "encoding": "actual Chrome compositor image, JPEG preview resize only"
+  },
+  "loading-first.png": {
+    "source": "loading-throttled/motion-first.png",
+    "source_sha256": "b44c0fc2baef12cdf710d88d4793301534b890870b31e2131971911c9253a47e",
+    "encoding": "exact original actual screenshot"
+  },
+  "loading-next.png": {
+    "source": "loading-throttled/motion-next.png",
+    "source_sha256": "f7165dd0f3c41ed1c51d9d43905c6721564778a44c83593b8b6c50182b393c09",
+    "encoding": "exact original actual screenshot"
+  },
+  "loading-reduced.png": {
+    "source": "loading-throttled/reduced-first.png",
+    "source_sha256": "ff0cd4b2fd1b837d74cd6f2851259fdb71b2906c398f83f228b98150f6f06e10",
+    "encoding": "exact original actual screenshot"
+  },
+  "W3-actual.png": {
+    "source": "deep/W3-cards.png",
+    "source_sha256": "e71848a43e66943c00c455d417cb10c732bcb5fba48957e61e05a0284e23df48",
+    "source_size": [
+      640,
+      1136
+    ],
+    "preview_size": [
+      640,
+      1136
+    ],
+    "encoding": "exact original actual screenshot"
+  },
+  "W6-actual.png": {
+    "source": "deep/W6-deepen-mix-cards.png",
+    "source_sha256": "0f591aaec898879771da3bde65d4ff13b665596945a4dea528af06729b586838",
+    "source_size": [
+      640,
+      1136
+    ],
+    "preview_size": [
+      640,
+      1136
+    ],
+    "encoding": "exact original actual screenshot"
+  },
+  "mixed-W8.jpg": {
+    "source": "mix/W8-actual-build-active.png",
+    "source_sha256": "a5d6d3c3de525776cd9f34a50ad2c1a235d30daa805a09539301ae50b49f5a93",
+    "source_size": [
+      780,
+      1688
+    ],
+    "preview_size": [
+      462,
+      1000
+    ],
+    "encoding": "actual Chrome compositor image, JPEG preview resize only"
+  },
+  "deep-W10.jpg": {
+    "source": "deep/real-W10.png",
+    "source_sha256": "ae8256f924b7645121aa894d8af49d64f21b4405feb807fa7dd215143a6a3018",
+    "source_size": [
+      640,
+      1136
+    ],
+    "preview_size": [
+      563,
+      1000
+    ],
+    "encoding": "actual Chrome compositor image, JPEG preview resize only"
+  },
+  "desktop-W6.jpg": {
+    "source": "desktop/W6-deepen-mix-cards.png",
+    "source_sha256": "8ff24473f3e8ee20410218e36bee34ac2e6178c78d7e017f56102a3202b30cdc",
+    "source_size": [
+      664,
+      1036
+    ],
+    "preview_size": [
+      664,
+      1036
+    ],
+    "encoding": "actual Chrome compositor image, JPEG preview resize only; 360 W3 screenshot before timing harness failure"
+  },
+  "desktop-W8.jpg": {
+    "source": "desktop/W8-actual-build-active.png",
+    "source_sha256": "0888715c11304f91d13a406b1f4cc1845ecb1de8622487d38082201c13400933",
+    "source_size": [
+      664,
+      1036
+    ],
+    "preview_size": [
+      664,
+      1036
+    ],
+    "encoding": "actual Chrome compositor image, JPEG preview resize only; 360 W3 screenshot before timing harness failure"
+  },
+  "W3-360.jpg": {
+    "source": "auto-screenshot-poll-provisional/W3-cards.png",
+    "source_sha256": "e0fec27f592bead7988600964210e7597c3faaa2c73bab52b565d6bf197d380f",
+    "source_size": [
+      360,
+      640
+    ],
+    "preview_size": [
+      360,
+      640
+    ],
+    "encoding": "actual Chrome compositor image, JPEG preview resize only; 360 W3 screenshot before timing harness failure"
+  }
+}

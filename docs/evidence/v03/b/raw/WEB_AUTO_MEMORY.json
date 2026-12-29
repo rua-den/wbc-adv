@@ -1,0 +1,1658 @@
+{
+  "source": "9f1d10edbcb46f0d770b7cc4e6933d59a9e4d460",
+  "lane": "actual WBC perk auto",
+  "start_epoch": 1798563309.4964623,
+  "end_epoch": 1798563963.8469174,
+  "checks": [
+    {
+      "id": "exact candidate loaded",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:43441/wbc-wasm-sw-9f1d10e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:43441",
+        "dpr": 1,
+        "backing": [
+          360,
+          640
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:43441/index-9f1d10e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "exact W3 receipt, first three paid waves",
+      "ok": true,
+      "detail": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 3,
+        "coins": 6,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          3,
+          3,
+          3,
+          0,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 8,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 0,
+        "tier": 1,
+        "tier2_bonus_claimed": false,
+        "wall": 1798563349
+      }
+    },
+    {
+      "id": "actual injected visibility bridge freezes real timer and cards >11s",
+      "ok": true,
+      "detail": {
+        "wall_s": 12.192,
+        "state": {
+          "carry": 0,
+          "chosen_stage": "stage01",
+          "chosen_tier": 1,
+          "class_mask": 0,
+          "cleared": 3,
+          "coins": 6,
+          "focus_next": "",
+          "mastery_mask": 0,
+          "mastery_xp": [
+            3,
+            3,
+            3,
+            0,
+            0
+          ],
+          "paid_through": 3,
+          "perk_preset": "balanced",
+          "rank": 0,
+          "rev": 9,
+          "roster": [
+            "neutrophil",
+            "monocyte",
+            "lymphocyte"
+          ],
+          "run": 1,
+          "run_focus": "",
+          "run_roster": [
+            "neutrophil",
+            "monocyte",
+            "lymphocyte"
+          ],
+          "run_stage": "stage01",
+          "run_tier": 1,
+          "schema": 1,
+          "stage2_bonus_mask": 0,
+          "stage2_tier": 0,
+          "tier": 1,
+          "tier2_bonus_claimed": false,
+          "wall": 1798563351
+        }
+      }
+    },
+    {
+      "id": "actual compositor timeout ~10 visible seconds after >11s hidden",
+      "ok": true,
+      "detail": {
+        "last_visible_s": 9.908215045928955,
+        "first_closed_s": 10.074874877929688,
+        "observed_frames": 56,
+        "method": "actual CDP compositor timestamps, receipt offered detection & disclosed bridge pause; native deterministic exact10s separately"
+      }
+    },
+    {
+      "id": "choice or timeout returns and pays W4",
+      "ok": true,
+      "detail": {
+        "carry": 14,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 4,
+        "coins": 8,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          4,
+          4,
+          4,
+          0,
+          0
+        ],
+        "paid_through": 4,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 13,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 0,
+        "tier": 1,
+        "tier2_bonus_claimed": false,
+        "wall": 1798563387
+      }
+    },
+    {
+      "id": "actual selected cooperation status visible W5-real-active-family",
+      "ok": true,
+      "detail": {
+        "gold_pixels": 256,
+        "ocr": "OFFLINE_VISUAL_REVIEW"
+      }
+    },
+    {
+      "id": "manual/auto second choice exact paid W7",
+      "ok": true,
+      "detail": {
+        "carry": 14,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 7,
+        "coins": 14,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          7,
+          7,
+          7,
+          0,
+          0
+        ],
+        "paid_through": 7,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 21,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 0,
+        "tier": 1,
+        "tier2_bonus_claimed": false,
+        "wall": 1798563440
+      }
+    },
+    {
+      "id": "actual selected cooperation status visible W8-actual-build-active",
+      "ok": true,
+      "detail": {
+        "gold_pixels": 279,
+        "ocr": "OFFLINE_VISUAL_REVIEW"
+      }
+    },
+    {
+      "id": "W10 actual payout unaffected",
+      "ok": true,
+      "detail": {
+        "carry": 14,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 25,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          10,
+          10,
+          10,
+          0,
+          0
+        ],
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 29,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798563485
+      }
+    },
+    {
+      "id": "automatic same-tier replay no forced interaction",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "actual W1 no previous build counter",
+      "ok": true,
+      "detail": {
+        "gold_pixels": 0,
+        "ocr": "OFFLINE_VISUAL_REVIEW"
+      }
+    },
+    {
+      "id": "full unattended replay 2",
+      "ok": true,
+      "detail": {
+        "carry": 14,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 20,
+        "coins": 50,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 55,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798563643
+      }
+    },
+    {
+      "id": "full unattended replay 3",
+      "ok": true,
+      "detail": {
+        "carry": 14,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 30,
+        "coins": 75,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 82,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798563801
+      }
+    },
+    {
+      "id": "full unattended replay 4",
+      "ok": true,
+      "detail": {
+        "carry": 14,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 40,
+        "coins": 100,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 10,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 109,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798563959
+      }
+    },
+    {
+      "id": "actual weak-key GL API observer recorded live object counts post-GC after repeated replays",
+      "ok": true,
+      "detail": [
+        {
+          "buffer": {
+            "created": 411,
+            "deleted": 361,
+            "outstanding": 50,
+            "peak": 58
+          },
+          "vao": {
+            "created": 222,
+            "deleted": 202,
+            "outstanding": 20,
+            "peak": 24
+          },
+          "sync": {
+            "created": 68,
+            "deleted": 64,
+            "outstanding": 4,
+            "peak": 4
+          },
+          "texture": {
+            "created": 50,
+            "deleted": 1,
+            "outstanding": 49,
+            "peak": 49
+          },
+          "program": {
+            "created": 22,
+            "deleted": 0,
+            "outstanding": 22,
+            "peak": 22
+          },
+          "shader": {
+            "created": 44,
+            "deleted": 0,
+            "outstanding": 44,
+            "peak": 44
+          },
+          "framebuffer": {
+            "created": 5,
+            "deleted": 0,
+            "outstanding": 5,
+            "peak": 5
+          },
+          "renderbuffer": {
+            "created": 2,
+            "deleted": 0,
+            "outstanding": 2,
+            "peak": 2
+          },
+          "sampler": {
+            "created": 0,
+            "deleted": 0,
+            "outstanding": 0,
+            "peak": 0
+          },
+          "query": {
+            "created": 768,
+            "deleted": 0,
+            "outstanding": 768,
+            "peak": 768
+          },
+          "transformFeedback": {
+            "created": 0,
+            "deleted": 0,
+            "outstanding": 0,
+            "peak": 0
+          }
+        },
+        {
+          "buffer": {
+            "created": 59287,
+            "deleted": 59237,
+            "outstanding": 50,
+            "peak": 66
+          },
+          "vao": {
+            "created": 33290,
+            "deleted": 33270,
+            "outstanding": 20,
+            "peak": 32
+          },
+          "sync": {
+            "created": 7853,
+            "deleted": 7849,
+            "outstanding": 4,
+            "peak": 4
+          },
+          "texture": {
+            "created": 53,
+            "deleted": 1,
+            "outstanding": 52,
+            "peak": 52
+          },
+          "program": {
+            "created": 22,
+            "deleted": 0,
+            "outstanding": 22,
+            "peak": 22
+          },
+          "shader": {
+            "created": 44,
+            "deleted": 0,
+            "outstanding": 44,
+            "peak": 44
+          },
+          "framebuffer": {
+            "created": 5,
+            "deleted": 0,
+            "outstanding": 5,
+            "peak": 5
+          },
+          "renderbuffer": {
+            "created": 2,
+            "deleted": 0,
+            "outstanding": 2,
+            "peak": 2
+          },
+          "sampler": {
+            "created": 0,
+            "deleted": 0,
+            "outstanding": 0,
+            "peak": 0
+          },
+          "query": {
+            "created": 768,
+            "deleted": 0,
+            "outstanding": 768,
+            "peak": 768
+          },
+          "transformFeedback": {
+            "created": 0,
+            "deleted": 0,
+            "outstanding": 0,
+            "peak": 0
+          }
+        },
+        {
+          "buffer": {
+            "created": 117145,
+            "deleted": 117093,
+            "outstanding": 52,
+            "peak": 66
+          },
+          "vao": {
+            "created": 65793,
+            "deleted": 65772,
+            "outstanding": 21,
+            "peak": 32
+          },
+          "sync": {
+            "created": 15222,
+            "deleted": 15218,
+            "outstanding": 4,
+            "peak": 4
+          },
+          "texture": {
+            "created": 53,
+            "deleted": 1,
+            "outstanding": 52,
+            "peak": 52
+          },
+          "program": {
+            "created": 22,
+            "deleted": 0,
+            "outstanding": 22,
+            "peak": 22
+          },
+          "shader": {
+            "created": 44,
+            "deleted": 0,
+            "outstanding": 44,
+            "peak": 44
+          },
+          "framebuffer": {
+            "created": 5,
+            "deleted": 0,
+            "outstanding": 5,
+            "peak": 5
+          },
+          "renderbuffer": {
+            "created": 2,
+            "deleted": 0,
+            "outstanding": 2,
+            "peak": 2
+          },
+          "sampler": {
+            "created": 0,
+            "deleted": 0,
+            "outstanding": 0,
+            "peak": 0
+          },
+          "query": {
+            "created": 768,
+            "deleted": 0,
+            "outstanding": 768,
+            "peak": 768
+          },
+          "transformFeedback": {
+            "created": 0,
+            "deleted": 0,
+            "outstanding": 0,
+            "peak": 0
+          }
+        },
+        {
+          "buffer": {
+            "created": 171072,
+            "deleted": 171020,
+            "outstanding": 52,
+            "peak": 66
+          },
+          "vao": {
+            "created": 96081,
+            "deleted": 96060,
+            "outstanding": 21,
+            "peak": 32
+          },
+          "sync": {
+            "created": 22068,
+            "deleted": 22064,
+            "outstanding": 4,
+            "peak": 4
+          },
+          "texture": {
+            "created": 53,
+            "deleted": 1,
+            "outstanding": 52,
+            "peak": 52
+          },
+          "program": {
+            "created": 22,
+            "deleted": 0,
+            "outstanding": 22,
+            "peak": 22
+          },
+          "shader": {
+            "created": 44,
+            "deleted": 0,
+            "outstanding": 44,
+            "peak": 44
+          },
+          "framebuffer": {
+            "created": 5,
+            "deleted": 0,
+            "outstanding": 5,
+            "peak": 5
+          },
+          "renderbuffer": {
+            "created": 2,
+            "deleted": 0,
+            "outstanding": 2,
+            "peak": 2
+          },
+          "sampler": {
+            "created": 0,
+            "deleted": 0,
+            "outstanding": 0,
+            "peak": 0
+          },
+          "query": {
+            "created": 768,
+            "deleted": 0,
+            "outstanding": 768,
+            "peak": 768
+          },
+          "transformFeedback": {
+            "created": 0,
+            "deleted": 0,
+            "outstanding": 0,
+            "peak": 0
+          }
+        },
+        {
+          "buffer": {
+            "created": 225569,
+            "deleted": 225517,
+            "outstanding": 52,
+            "peak": 66
+          },
+          "vao": {
+            "created": 126701,
+            "deleted": 126680,
+            "outstanding": 21,
+            "peak": 32
+          },
+          "sync": {
+            "created": 28983,
+            "deleted": 28979,
+            "outstanding": 4,
+            "peak": 4
+          },
+          "texture": {
+            "created": 53,
+            "deleted": 1,
+            "outstanding": 52,
+            "peak": 52
+          },
+          "program": {
+            "created": 22,
+            "deleted": 0,
+            "outstanding": 22,
+            "peak": 22
+          },
+          "shader": {
+            "created": 44,
+            "deleted": 0,
+            "outstanding": 44,
+            "peak": 44
+          },
+          "framebuffer": {
+            "created": 5,
+            "deleted": 0,
+            "outstanding": 5,
+            "peak": 5
+          },
+          "renderbuffer": {
+            "created": 2,
+            "deleted": 0,
+            "outstanding": 2,
+            "peak": 2
+          },
+          "sampler": {
+            "created": 0,
+            "deleted": 0,
+            "outstanding": 0,
+            "peak": 0
+          },
+          "query": {
+            "created": 768,
+            "deleted": 0,
+            "outstanding": 768,
+            "peak": 768
+          },
+          "transformFeedback": {
+            "created": 0,
+            "deleted": 0,
+            "outstanding": 0,
+            "peak": 0
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "events": [],
+  "memory_at_matched_W1": [
+    {
+      "tag": "initial",
+      "receipt": {
+        "carry": 0,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 0,
+        "coins": 0,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 2,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 1,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 0,
+        "tier": 1,
+        "tier2_bonus_claimed": false,
+        "wall": 1798563315
+      },
+      "heap": {
+        "usedSize": 8807340,
+        "totalSize": 9539584,
+        "embedderHeapUsedSize": 804592,
+        "backingStorageSize": 804511
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 56,
+        "jsEventListeners": 67
+      },
+      "wasm_capacity": [
+        58064896
+      ],
+      "gl_real_api_create_delete": {
+        "buffer": {
+          "created": 411,
+          "deleted": 361,
+          "outstanding": 50,
+          "peak": 58
+        },
+        "vao": {
+          "created": 222,
+          "deleted": 202,
+          "outstanding": 20,
+          "peak": 24
+        },
+        "sync": {
+          "created": 68,
+          "deleted": 64,
+          "outstanding": 4,
+          "peak": 4
+        },
+        "texture": {
+          "created": 50,
+          "deleted": 1,
+          "outstanding": 49,
+          "peak": 49
+        },
+        "program": {
+          "created": 22,
+          "deleted": 0,
+          "outstanding": 22,
+          "peak": 22
+        },
+        "shader": {
+          "created": 44,
+          "deleted": 0,
+          "outstanding": 44,
+          "peak": 44
+        },
+        "framebuffer": {
+          "created": 5,
+          "deleted": 0,
+          "outstanding": 5,
+          "peak": 5
+        },
+        "renderbuffer": {
+          "created": 2,
+          "deleted": 0,
+          "outstanding": 2,
+          "peak": 2
+        },
+        "sampler": {
+          "created": 0,
+          "deleted": 0,
+          "outstanding": 0,
+          "peak": 0
+        },
+        "query": {
+          "created": 768,
+          "deleted": 0,
+          "outstanding": 768,
+          "peak": 768
+        },
+        "transformFeedback": {
+          "created": 0,
+          "deleted": 0,
+          "outstanding": 0,
+          "peak": 0
+        }
+      }
+    },
+    {
+      "tag": "after-win1",
+      "receipt": {
+        "carry": 14,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 10,
+        "coins": 25,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          10,
+          10,
+          10,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 30,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 2,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798563488
+      },
+      "heap": {
+        "usedSize": 8970924,
+        "totalSize": 9801728,
+        "embedderHeapUsedSize": 1091792,
+        "backingStorageSize": 804527
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 56,
+        "jsEventListeners": 67
+      },
+      "wasm_capacity": [
+        58064896
+      ],
+      "gl_real_api_create_delete": {
+        "buffer": {
+          "created": 59287,
+          "deleted": 59237,
+          "outstanding": 50,
+          "peak": 66
+        },
+        "vao": {
+          "created": 33290,
+          "deleted": 33270,
+          "outstanding": 20,
+          "peak": 32
+        },
+        "sync": {
+          "created": 7853,
+          "deleted": 7849,
+          "outstanding": 4,
+          "peak": 4
+        },
+        "texture": {
+          "created": 53,
+          "deleted": 1,
+          "outstanding": 52,
+          "peak": 52
+        },
+        "program": {
+          "created": 22,
+          "deleted": 0,
+          "outstanding": 22,
+          "peak": 22
+        },
+        "shader": {
+          "created": 44,
+          "deleted": 0,
+          "outstanding": 44,
+          "peak": 44
+        },
+        "framebuffer": {
+          "created": 5,
+          "deleted": 0,
+          "outstanding": 5,
+          "peak": 5
+        },
+        "renderbuffer": {
+          "created": 2,
+          "deleted": 0,
+          "outstanding": 2,
+          "peak": 2
+        },
+        "sampler": {
+          "created": 0,
+          "deleted": 0,
+          "outstanding": 0,
+          "peak": 0
+        },
+        "query": {
+          "created": 768,
+          "deleted": 0,
+          "outstanding": 768,
+          "peak": 768
+        },
+        "transformFeedback": {
+          "created": 0,
+          "deleted": 0,
+          "outstanding": 0,
+          "peak": 0
+        }
+      }
+    },
+    {
+      "tag": "after-win2",
+      "receipt": {
+        "carry": 14,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 20,
+        "coins": 50,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 57,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 3,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798563646
+      },
+      "heap": {
+        "usedSize": 8885444,
+        "totalSize": 9801728,
+        "embedderHeapUsedSize": 1158728,
+        "backingStorageSize": 803801
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 56,
+        "jsEventListeners": 67
+      },
+      "wasm_capacity": [
+        58064896
+      ],
+      "gl_real_api_create_delete": {
+        "buffer": {
+          "created": 117145,
+          "deleted": 117093,
+          "outstanding": 52,
+          "peak": 66
+        },
+        "vao": {
+          "created": 65793,
+          "deleted": 65772,
+          "outstanding": 21,
+          "peak": 32
+        },
+        "sync": {
+          "created": 15222,
+          "deleted": 15218,
+          "outstanding": 4,
+          "peak": 4
+        },
+        "texture": {
+          "created": 53,
+          "deleted": 1,
+          "outstanding": 52,
+          "peak": 52
+        },
+        "program": {
+          "created": 22,
+          "deleted": 0,
+          "outstanding": 22,
+          "peak": 22
+        },
+        "shader": {
+          "created": 44,
+          "deleted": 0,
+          "outstanding": 44,
+          "peak": 44
+        },
+        "framebuffer": {
+          "created": 5,
+          "deleted": 0,
+          "outstanding": 5,
+          "peak": 5
+        },
+        "renderbuffer": {
+          "created": 2,
+          "deleted": 0,
+          "outstanding": 2,
+          "peak": 2
+        },
+        "sampler": {
+          "created": 0,
+          "deleted": 0,
+          "outstanding": 0,
+          "peak": 0
+        },
+        "query": {
+          "created": 768,
+          "deleted": 0,
+          "outstanding": 768,
+          "peak": 768
+        },
+        "transformFeedback": {
+          "created": 0,
+          "deleted": 0,
+          "outstanding": 0,
+          "peak": 0
+        }
+      }
+    },
+    {
+      "tag": "after-win3",
+      "receipt": {
+        "carry": 14,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 30,
+        "coins": 75,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 84,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 4,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798563805
+      },
+      "heap": {
+        "usedSize": 8880452,
+        "totalSize": 9801728,
+        "embedderHeapUsedSize": 1176992,
+        "backingStorageSize": 803801
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 56,
+        "jsEventListeners": 67
+      },
+      "wasm_capacity": [
+        58064896
+      ],
+      "gl_real_api_create_delete": {
+        "buffer": {
+          "created": 171072,
+          "deleted": 171020,
+          "outstanding": 52,
+          "peak": 66
+        },
+        "vao": {
+          "created": 96081,
+          "deleted": 96060,
+          "outstanding": 21,
+          "peak": 32
+        },
+        "sync": {
+          "created": 22068,
+          "deleted": 22064,
+          "outstanding": 4,
+          "peak": 4
+        },
+        "texture": {
+          "created": 53,
+          "deleted": 1,
+          "outstanding": 52,
+          "peak": 52
+        },
+        "program": {
+          "created": 22,
+          "deleted": 0,
+          "outstanding": 22,
+          "peak": 22
+        },
+        "shader": {
+          "created": 44,
+          "deleted": 0,
+          "outstanding": 44,
+          "peak": 44
+        },
+        "framebuffer": {
+          "created": 5,
+          "deleted": 0,
+          "outstanding": 5,
+          "peak": 5
+        },
+        "renderbuffer": {
+          "created": 2,
+          "deleted": 0,
+          "outstanding": 2,
+          "peak": 2
+        },
+        "sampler": {
+          "created": 0,
+          "deleted": 0,
+          "outstanding": 0,
+          "peak": 0
+        },
+        "query": {
+          "created": 768,
+          "deleted": 0,
+          "outstanding": 768,
+          "peak": 768
+        },
+        "transformFeedback": {
+          "created": 0,
+          "deleted": 0,
+          "outstanding": 0,
+          "peak": 0
+        }
+      }
+    },
+    {
+      "tag": "after-win4",
+      "receipt": {
+        "carry": 14,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 0,
+        "cleared": 40,
+        "coins": 100,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 110,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 5,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798563962
+      },
+      "heap": {
+        "usedSize": 8887204,
+        "totalSize": 9801728,
+        "embedderHeapUsedSize": 1181904,
+        "backingStorageSize": 803801
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 56,
+        "jsEventListeners": 67
+      },
+      "wasm_capacity": [
+        69730304
+      ],
+      "gl_real_api_create_delete": {
+        "buffer": {
+          "created": 225569,
+          "deleted": 225517,
+          "outstanding": 52,
+          "peak": 66
+        },
+        "vao": {
+          "created": 126701,
+          "deleted": 126680,
+          "outstanding": 21,
+          "peak": 32
+        },
+        "sync": {
+          "created": 28983,
+          "deleted": 28979,
+          "outstanding": 4,
+          "peak": 4
+        },
+        "texture": {
+          "created": 53,
+          "deleted": 1,
+          "outstanding": 52,
+          "peak": 52
+        },
+        "program": {
+          "created": 22,
+          "deleted": 0,
+          "outstanding": 22,
+          "peak": 22
+        },
+        "shader": {
+          "created": 44,
+          "deleted": 0,
+          "outstanding": 44,
+          "peak": 44
+        },
+        "framebuffer": {
+          "created": 5,
+          "deleted": 0,
+          "outstanding": 5,
+          "peak": 5
+        },
+        "renderbuffer": {
+          "created": 2,
+          "deleted": 0,
+          "outstanding": 2,
+          "peak": 2
+        },
+        "sampler": {
+          "created": 0,
+          "deleted": 0,
+          "outstanding": 0,
+          "peak": 0
+        },
+        "query": {
+          "created": 768,
+          "deleted": 0,
+          "outstanding": 768,
+          "peak": 768
+        },
+        "transformFeedback": {
+          "created": 0,
+          "deleted": 0,
+          "outstanding": 0,
+          "peak": 0
+        }
+      }
+    }
+  ],
+  "deferred_visual_crop": {
+    "W3-cards-text": "W3-cards-text.crop.png",
+    "W5-real-active-family-line": "W5-real-active-family-line.crop.png",
+    "W6-cards-text": "W6-cards-text.crop.png",
+    "W8-actual-build-active-line": "W8-actual-build-active-line.crop.png",
+    "new-W1-no-prior-build-line": "new-W1-no-prior-build-line.crop.png"
+  },
+  "timeout_compositor_frames": [
+    [
+      1.459,
+      true
+    ],
+    [
+      1.609,
+      true
+    ],
+    [
+      1.742,
+      true
+    ],
+    [
+      1.925,
+      true
+    ],
+    [
+      2.075,
+      true
+    ],
+    [
+      2.175,
+      true
+    ],
+    [
+      2.292,
+      true
+    ],
+    [
+      2.525,
+      true
+    ],
+    [
+      2.659,
+      true
+    ],
+    [
+      2.825,
+      true
+    ],
+    [
+      2.992,
+      true
+    ],
+    [
+      3.092,
+      true
+    ],
+    [
+      3.225,
+      true
+    ],
+    [
+      3.375,
+      true
+    ],
+    [
+      3.508,
+      true
+    ],
+    [
+      3.642,
+      true
+    ],
+    [
+      3.758,
+      true
+    ],
+    [
+      3.908,
+      true
+    ],
+    [
+      4.075,
+      true
+    ],
+    [
+      4.292,
+      true
+    ],
+    [
+      4.375,
+      true
+    ],
+    [
+      4.492,
+      true
+    ],
+    [
+      4.725,
+      true
+    ],
+    [
+      4.942,
+      true
+    ],
+    [
+      5.058,
+      true
+    ],
+    [
+      5.242,
+      true
+    ],
+    [
+      5.392,
+      true
+    ],
+    [
+      5.508,
+      true
+    ],
+    [
+      5.592,
+      true
+    ],
+    [
+      5.742,
+      true
+    ],
+    [
+      5.892,
+      true
+    ],
+    [
+      6.025,
+      true
+    ],
+    [
+      6.225,
+      true
+    ],
+    [
+      6.375,
+      true
+    ],
+    [
+      6.542,
+      true
+    ],
+    [
+      6.708,
+      true
+    ],
+    [
+      6.925,
+      true
+    ],
+    [
+      7.058,
+      true
+    ],
+    [
+      7.208,
+      true
+    ],
+    [
+      7.375,
+      true
+    ],
+    [
+      7.658,
+      true
+    ],
+    [
+      7.858,
+      true
+    ],
+    [
+      7.992,
+      true
+    ],
+    [
+      8.125,
+      true
+    ],
+    [
+      8.308,
+      true
+    ],
+    [
+      8.458,
+      true
+    ],
+    [
+      8.608,
+      true
+    ],
+    [
+      8.825,
+      true
+    ],
+    [
+      8.975,
+      true
+    ],
+    [
+      9.108,
+      true
+    ],
+    [
+      9.258,
+      true
+    ],
+    [
+      9.392,
+      true
+    ],
+    [
+      9.525,
+      true
+    ],
+    [
+      9.692,
+      true
+    ],
+    [
+      9.908,
+      true
+    ],
+    [
+      10.075,
+      false
+    ]
+  ],
+  "actual_status_pixels": {
+    "W5-real-active-family": {
+      "distinct_gold_pixels": 256,
+      "ocr": "OFFLINE_VISUAL_REVIEW"
+    },
+    "W8-actual-build-active": {
+      "distinct_gold_pixels": 279,
+      "ocr": "OFFLINE_VISUAL_REVIEW"
+    },
+    "new-W1-no-prior-build": {
+      "distinct_gold_pixels": 0,
+      "ocr": "OFFLINE_VISUAL_REVIEW"
+    }
+  },
+  "auto_cycle_scope": "First natural run includes one disclosed injected visibility freeze for the timed-perk test. After resume, 3 further complete uninterrupted visible automatic runs (runs2/3/4), no control input after initial speed setup. Independent hour stays untouched.",
+  "gl_caveat": "Isolated test-page wrappers counted successful create and matching delete via WeakSet; no GL object retained by QA, no internal Emscripten Map backing or GPU memory inferred. Matched heap includes instrumentation overhead. Exclusive rAF and literal x1-hour have no such instrumentation; exact audited sparse loader unchanged.",
+  "actual_s": 646.781
+}

@@ -20,6 +20,8 @@ const MINT := Color("#8ce6cb")
 const GOLD := Color("#ffda85")
 const ROSE := Color("#ff9494")
 const PRESET_NAMES := {"balanced": "Cân bằng", "attack": "Tấn công", "defense": "Phòng thủ"}
+const SYNERGY_ORDER := ["attack", "defense", "balanced"]
+const SYNERGY_NAMES := {"attack": "Liên kích", "defense": "Hộ vệ", "balanced": "Tiếp nhịp"}
 const CLASS_NAMES := ["Neutrophil", "Monocyte", "Lymphocyte", "Eosinophil", "Basophil"]
 var profile := ProfileModel.new()
 var battle: Battle
@@ -31,6 +33,10 @@ var hp_label: Label
 var hp_bar: ColorRect
 var status_label: Label
 var hint_label: Label
+var synergy_label: Label
+var synergy_icon: TextureRect
+var ui_textures: Dictionary = {}
+var shown_synergy: Dictionary = {}
 var speed_button: Button
 var footer: Array[Button] = []
 var modal: Control
@@ -187,7 +193,7 @@ func _start_run() -> void:
 	if modal_kind == "home":
 		_close_modal()
 	run_stage = String(profile.data.chosen_stage)
-	stage_label.text = "ẢI " + _stage_number(run_stage)
+	stage_label.text = "Ải " + _stage_number(run_stage)
 	run_tier = int(profile.data.chosen_tier)
 	if not field.set_stage(run_stage):
 		_stop("Không tải được hình ảnh của ải đã chọn.")
@@ -274,14 +280,14 @@ func _present(delta: float) -> void:
 	var hp := int(snap.get("core_hp", 0))
 	var cap := int(snap.get("core_max", 1))
 	wave_label.text = "%s  ·  %02d/%02d" % [_tier(run_tier), wave, wave_limit]
-	hp_label.text = "LÕI     %d/%d" % [hp, cap]
-	hp_bar.size.x = roundf(330.0 * clampf(float(hp) / float(maxi(1,cap)), 0.0, 1.0))
+	hp_label.text = "%d/%d" % [hp, cap]
+	hp_bar.size.x = roundf(310.0 * clampf(float(hp) / float(maxi(1,cap)), 0.0, 1.0))
 	hp_bar.color = MINT if hp * 3 > cap else ROSE
 	if phase != rendered_phase:
 		rendered_phase = phase
 		if phase == "perk":
 			_close_modal()
-			_show_perks(snap.get("perk_choices", []))
+			_show_perks(snap.get("perk_choices", []), snap.get("synergy_summary", {}))
 			last_frame_usec = Time.get_ticks_usec()
 		elif modal_kind == "perk":
 			_close_modal()
@@ -302,7 +308,35 @@ func _present(delta: float) -> void:
 		status_label.text = "Đợt tiếp theo đang tới"
 	else:
 		status_label.text = "Phòng thủ · Đợt %02d" % wave
+	_update_synergy_summary(snap.get("synergy_summary", {}))
 	_update_hint(float(snap.get("rally_cooldown", 0.0)))
+
+func _rank_name(rank: int) -> String:
+	return "II" if rank == 2 else "I"
+
+func _synergy_text(summary: Dictionary) -> String:
+	var entries := PackedStringArray()
+	for family in SYNERGY_ORDER:
+		var state: Dictionary = summary.get(family, {})
+		var rank := int(state.get("rank", 0))
+		if rank > 0:
+			entries.append("%s %s: %d lần" % [SYNERGY_NAMES[family], _rank_name(rank), int(state.get("procs", 0))])
+	return " · ".join(entries)
+
+func _update_synergy_summary(summary: Dictionary) -> void:
+	if summary == shown_synergy:
+		return
+	shown_synergy = summary.duplicate(true)
+	var current := _synergy_text(summary)
+	var has_synergy := not current.is_empty()
+	synergy_label.text = current if has_synergy else ""
+	if synergy_label.visible != has_synergy:
+		synergy_label.visible = has_synergy
+		synergy_icon.visible = has_synergy
+		status_label.add_theme_font_size_override("font_size", 14 if has_synergy else 16)
+		hint_label.add_theme_font_size_override("font_size", 12 if has_synergy else 13)
+		_place(status_label, Rect2(14,512,332,20) if has_synergy else Rect2(14,514,332,27))
+		_place(hint_label, Rect2(14,555,332,20) if has_synergy else Rect2(14,540,332,23))
 
 func _notice(message: String, seconds: float = 3.0) -> void:
 	toast = message
@@ -356,7 +390,7 @@ func _refresh_profile() -> void:
 		return
 	coin_label.text = "%d" % int(profile.data.coins)
 	if battle == null:
-		stage_label.text = "ẢI " + _stage_number(String(profile.data.chosen_stage))
+		stage_label.text = "Ải " + _stage_number(String(profile.data.chosen_stage))
 		wave_label.text = "%s  ·  —/%02d" % [_tier(int(profile.data.chosen_tier)), wave_limit]
 	_refresh_mastery_panel()
 	_update_hint()
@@ -366,78 +400,127 @@ func _setup_ui() -> void:
 	_color(self, Rect2(0,0,360,70), PANEL)
 	_color(self, Rect2(0,68,360,2), EDGE)
 	_label(self, "WBC ADV", Rect2(14,5,99,23), 15, TEXT)
-	stage_label = _label(self, "ẢI 01", Rect2(14,29,99,14), 11, SUB)
-	wave_label = _label(self, "I  ·  —/03", Rect2(112,8,94,37), 16, MINT, HORIZONTAL_ALIGNMENT_CENTER)
+	_ui_icon(self, "stage", Rect2(14,29,14,14), SUB)
+	stage_label = _label(self, "Ải 01", Rect2(31,28,77,16), 11, SUB)
+	_ui_icon(self, "wave", Rect2(112,17,19,19), MINT)
+	wave_label = _label(self, "I  ·  —/03", Rect2(132,8,78,37), 14, MINT, HORIZONTAL_ALIGNMENT_CENTER)
 	_color(self, Rect2(213,13,82,29), Color("#101a2b"))
-	var gem := _color(self, Rect2(225,23,8,8), GOLD)
-	gem.pivot_offset = Vector2(4,4)
-	gem.rotation = PI / 4.0
-	coin_label = _label(self, "0", Rect2(240,8,45,37), 16, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
+	_ui_icon(self, "token", Rect2(221,17,20,20), GOLD)
+	coin_label = _label(self, "0", Rect2(243,8,45,37), 16, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
 	speed_button = _button(self, "×1", Rect2(304,3,44,44), _set_speed)
-	_color(self, Rect2(14,49,332,14), Color("#0e1728"))
-	hp_bar = _color(self, Rect2(15,50,330,12), MINT)
-	hp_label = _label(self, "LÕI", Rect2(14,47,332,17), 12, INK, HORIZONTAL_ALIGNMENT_CENTER)
+	_color(self, Rect2(34,49,312,14), Color("#0e1728"))
+	hp_bar = _color(self, Rect2(35,50,310,12), MINT)
+	_ui_icon(self, "heart", Rect2(14,48,17,17), MINT)
+	hp_label = _label(self, "320/320", Rect2(34,47,312,17), 12, TEXT, HORIZONTAL_ALIGNMENT_CENTER)
+	hp_label.add_theme_color_override("font_outline_color", INK)
+	hp_label.add_theme_constant_override("outline_size", 3)
+	hp_label.tooltip_text = "HP lõi"
 	field = ArenaView.new()
 	_place(field, Rect2(0,70,360,440))
 	field.gui_input.connect(_field_input)
 	add_child(field)
 	_color(self, Rect2(0,510,360,2), EDGE)
-	_color(self, Rect2(0,512,360,58), PANEL)
+	_color(self, Rect2(0,512,360,64), PANEL)
 	status_label = _label(self, "Phòng tuyến của bạn", Rect2(14,514,332,27), 16, TEXT)
 	hint_label = _label(self, "", Rect2(14,540,332,23), 13, SUB)
+	synergy_icon = _ui_icon(self, "link", Rect2(14,535,16,16), GOLD)
+	synergy_icon.hide()
+	synergy_label = _label(self, "", Rect2(34,532,312,23), 12, GOLD)
+	synergy_label.name = "SynergyStatus"
+	synergy_label.tooltip_text = "Hiệp lực · số lần kích hoạt thật"
+	synergy_label.hide()
 	footer.append(_button(self, "Đội hình", Rect2(12,578,104,46), _show_roster))
 	footer.append(_button(self, "Nâng cấp", Rect2(128,578,104,46), _show_upgrade))
 	footer.append(_button(self, "Ải", Rect2(244,578,104,46), _show_tiers))
+	for i in footer.size():
+		_button_icon(footer[i], ["team","upgrade","stage"][i], TEXT, 18, 13)
 
 func _show_home() -> void:
 	stage_picker_from_home = false
 	var box := _open_modal("home", Rect2(28,96,304,386))
 	var first := int(profile.data.run) == 0
 	var chosen_stage := String(profile.data.chosen_stage)
-	_label(box, "ẢI " + _stage_number(chosen_stage) + "  /  " + ("BẮT ĐẦU" if first else "TRỞ LẠI"), Rect2(20,14,180,22), 13, MINT)
+	_ui_icon(box, "stage", Rect2(20,16,18,18), MINT)
+	_label(box, "ẢI " + _stage_number(chosen_stage) + "  /  " + ("BẮT ĐẦU" if first else "TRỞ LẠI"), Rect2(44,14,150,22), 13, MINT)
 	var picker := _button(box, "", Rect2(196,6,88,44), _show_home_tiers)
 	picker.name = "HomeStagePicker"
 	_label(picker, "ĐỘ KHÓ " + _tier(int(profile.data.chosen_tier)), Rect2(3,2,82,19), 10, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 	_label(picker, "Chọn ải", Rect2(3,21,82,19), 11, TEXT, HORIZONTAL_ALIGNMENT_CENTER)
 	_label(box, "NGÃ BA\nMẠCH" if chosen_stage == "stage02" else "PHÒNG TUYẾN\nMẠCH MÁU", Rect2(20,40,264,64), 24, TEXT)
 	_color(box, Rect2(20,112,264,30), INK)
-	_label(box, "Giữ lõi qua %d đợt%s" % [wave_limit, " · Boss cuối" if wave_limit == 10 else ""], Rect2(30,114,244,26), 14, GOLD)
+	_ui_icon(box, "heart", Rect2(30,117,20,20), GOLD)
+	_label(box, "%d đợt%s" % [wave_limit, " · Boss cuối" if wave_limit == 10 else ""], Rect2(57,114,217,26), 14, GOLD)
 	# Keep a single Start tap, regardless of first or returning profile.
 	# The three rows are informative; no tutorial overlay blocks actual play.
-	_home_tip(box, "3/3", "Tự đánh · Chạm sân tập hợp", 155)
-	_home_tip(box, "×4", "Tăng tốc ×1 / ×2 / ×4", 186)
-	_home_tip(box, "10s", "Tự chọn trợ lực khi hết giờ", 217)
-	_label(box, "Tự chơi lại · Đổi ải / độ khó ở nút Ải", Rect2(20,242,264,23), 13, SUB)
-	_button(box, _preset_caption(), Rect2(20,263,264,44), func() -> void: _cycle_preset("home"))
-	_button(box, "Bắt đầu", Rect2(20,321,264,48), _start_run, true)
+	_home_tip(box, "team", "Tự đánh · Chạm sân tập hợp", 155)
+	_home_tip(box, "clock", "Tăng tốc ×1 / ×2 / ×4", 186)
+	_home_tip(box, "auto", "10s tự chọn hiệp lực", 217)
+	_label(box, "Tự chơi lại · Đổi ải ở nút Ải", Rect2(20,242,264,23), 13, SUB)
+	_button_icon(_button(box, _preset_caption(), Rect2(20,263,264,44), func() -> void: _cycle_preset("home")), "auto", TEXT)
+	_button_icon(_button(box, "Bắt đầu", Rect2(20,321,264,48), _start_run, true), "play", INK, 22)
 
 func _home_tip(box: Control, marker: String, content: String, y: int) -> void:
 	_color(box, Rect2(20,y,34,25), Color("#243953"))
-	_label(box, marker, Rect2(22,y,30,25), 11, MINT, HORIZONTAL_ALIGNMENT_CENTER)
+	_ui_icon(box, marker, Rect2(27,y+3,20,20), MINT)
 	_label(box, content, Rect2(62,y,222,25), 12, TEXT)
 
-func _show_perks(options: Array) -> void:
-	var box := _open_modal("perk", Rect2(28,143,304,350))
-	_label(box, "ĐỘT BIẾN   /   CHỌN 1", Rect2(20,13,220,30), 17, MINT)
+func _perk_mechanism(option: Dictionary) -> String:
+	var family := String(option.family)
+	var rank := int(option.rank)
+	var full := String(option.description)
+	var mechanism := full.trim_prefix(String(option.base_description) + "\n")
+	return mechanism.trim_prefix("%s %s: " % [SYNERGY_NAMES[family], _rank_name(rank)])
+
+func _perk_row_value(parent: Control, icon: String, caption: String, at: Vector2, tint: Color, node_name: String) -> void:
+	_ui_icon(parent, icon, Rect2(at,Vector2(17,17)), tint)
+	var item := _label(parent, caption, Rect2(at + Vector2(21,-3),Vector2(104,23)), 12, tint)
+	item.name = node_name
+
+func _show_perks(options: Array, summary: Dictionary) -> void:
+	var box := _open_modal("perk", Rect2(28,82,304,476))
+	_ui_icon(box, "link", Rect2(20,18,22,22), MINT)
+	_label(box, "HIỆP LỰC / CHỌN 1", Rect2(50,13,190,30), 16, MINT)
 	perk_timer = _label(box, "10 s", Rect2(241,13,43,30), 16, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
+	perk_timer.name = "PerkTimer"
 	_color(box, Rect2(20,49,264,4), EDGE)
 	perk_meter = _color(box, Rect2(20,49,264,4), GOLD)
 	perk_labels.clear()
+	var current := _synergy_text(summary)
+	_label(box, "Đang có: " + current if not current.is_empty() else "Hiệu lực đến hết lượt.", Rect2(20,54,264,21), 12, SUB)
 	var preset := String(profile.data.perk_preset)
 	for i in mini(3, options.size()):
 		var option: Dictionary = options[i]
-		var id := String(option.get("id", ""))
-		var title := String(option.get("label", id))
+		var id := String(option.id)
+		var title := String(option.label)
+		var family := String(option.family)
+		var rank := int(option.rank)
+		var icon := String({"attack":"attack", "defense":"shield", "balanced":"clock"}[family])
+		var bonus := int(option.bonus_percent)
+		var heal := int(option.heal_percent)
+		var auto_default := String(option.preset) == preset
+		var foreground := INK if auto_default else TEXT
+		var secondary := INK if auto_default else SUB
 		perk_labels[id] = title
-		var auto_default := String(option.get("preset", "")) == preset
-		var btn := _button(box, "", Rect2(20,68 + i * 76,264,66), func() -> void: _pick_perk(id), auto_default)
-		_label(btn, title, Rect2(10,5,167,22), 16, INK if auto_default else TEXT)
+		var btn := _button(box, "", Rect2(20,77+i*122,264,116), func() -> void: _pick_perk(id), auto_default)
+		btn.name = "Perk_" + id
+		btn.tooltip_text = String(option.description)
+		_ui_icon(btn, icon, Rect2(10,6,23,23), INK if auto_default else MINT)
+		_label(btn, title, Rect2(40,4,132,26), 16, foreground)
 		if auto_default:
-			_label(btn, "TỰ CHỌN", Rect2(175,5,78,22), 11, INK, HORIZONTAL_ALIGNMENT_RIGHT)
-		var desc := _label(btn, String(option.get("description","")), Rect2(10,26,244,34), 12, INK if auto_default else SUB)
+			_ui_icon(btn, "auto", Rect2(163,8,14,14), INK)
+			_label(btn, "TỰ CHỌN", Rect2(180,5,74,22), 10, INK, HORIZONTAL_ALIGNMENT_RIGHT)
+		var action := "Nâng bậc" if rank == 2 else ("Mở thêm" if not current.is_empty() else "Mở")
+		var rank_label := _label(btn, "%s · %s %s" % [action, SYNERGY_NAMES[family], _rank_name(rank)], Rect2(10,26,244,20), 13, INK if auto_default else MINT)
+		rank_label.name = "PerkRank"
+		var caption := "+%d%% ATK" % bonus if family == "attack" else ("−%d%% ST nhận" % bonus if family == "defense" else "−%d%% hồi đòn" % bonus)
+		_perk_row_value(btn, icon, caption, Vector2(10,48), foreground, "PerkBonus")
+		if heal > 0:
+			_perk_row_value(btn, "heart", "+%d%% %s" % [heal, "lõi" if family == "defense" else "đội"], Vector2(138,48), foreground, "PerkHeal")
+		var desc := _label(btn, "", Rect2(10,68,244,43), 12, secondary)
 		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		desc.size = Vector2(244,34)
-	_label(box, "Hết giờ sẽ nhận lựa chọn được tô sáng.", Rect2(20,301,264,29), 13, SUB)
+		desc.text = _perk_mechanism(option)
+		desc.name = "PerkEffect"
+	_label(box, "Hết giờ: tự chọn thẻ sáng.", Rect2(20,449,264,23), 12, SUB)
 
 func _preset_caption() -> String:
 	return "Tự chọn: %s" % PRESET_NAMES.get(String(profile.data.perk_preset), "Cân bằng")
@@ -471,11 +554,13 @@ func _show_roster() -> void:
 
 func _render_roster() -> void:
 	var box := _open_modal("roster", Rect2(20,19,320,602))
-	_label(box, "ĐỘI HÌNH", Rect2(16,12,192,30), 19, TEXT)
+	_ui_icon(box, "team", Rect2(16,15,24,24), MINT)
+	_label(box, "ĐỘI HÌNH", Rect2(47,12,162,30), 19, TEXT)
 	_button(box, "×", Rect2(260,7,44,44), _close_modal)
 	var dirty := draft_roster != profile.roster()
-	_label(box, "Đội nháp chưa lưu · Áp dụng lượt sau" if dirty else "3/3 tế bào · Đổi để xếp đội lượt sau", Rect2(16,49,288,23), 13, GOLD if dirty else SUB)
-	_label(box, "Chạm Đổi ở hàng dự bị · i: Tinh thông", Rect2(16,73,288,22), 12, SUB)
+	_label(box, "Chưa lưu · Áp dụng lượt sau" if dirty else "3/3 tế bào · Đổi cho lượt sau", Rect2(16,49,288,23), 13, GOLD if dirty else SUB)
+	_ui_icon(box, "info", Rect2(16,76,16,16), MINT)
+	_label(box, "Kỹ năng & Tinh thông", Rect2(38,73,266,22), 12, SUB)
 	for i in CLASS_NAMES.size():
 		var id: String = ProfileModel.CLASSES[i]
 		var info: Dictionary = BattleData.ALLIES[id]
@@ -493,10 +578,21 @@ func _render_roster() -> void:
 		_label(row, CLASS_NAMES[i], Rect2(49,2,121,28), 15, INK if is_selected else TEXT)
 		var role := String(ROLE_NAMES[info.role])
 		_label(row, role, Rect2(49,28,116,24), 12, INK if is_selected else SUB)
-		var mark := "%d mảnh" % cost if is_locked else ("Đã chọn" if is_selected else "Đổi")
-		_label(row, mark, Rect2(164,11,64,35), 12, INK if is_selected else (GOLD if is_locked else MINT), HORIZONTAL_ALIGNMENT_RIGHT)
-		var detail_btn := _button(box, "i", Rect2(260,107 + i * 66,44,48), func() -> void: _show_role(id))
+		if is_locked:
+			_ui_icon(row, "lock", Rect2(174,20,17,17), GOLD)
+			_label(row, str(cost), Rect2(194,11,22,35), 12, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+			_ui_icon(row, "token", Rect2(216,20,14,14), GOLD)
+			row.tooltip_text = "Mở " + CLASS_NAMES[i] + " · %d mảnh" % cost
+		elif is_selected:
+			_ui_icon(row, "check", Rect2(200,18,24,24), INK)
+			row.tooltip_text = "Đã chọn " + CLASS_NAMES[i]
+		else:
+			_ui_icon(row, "swap", Rect2(174,19,20,20), MINT)
+			_label(row, "Đổi", Rect2(196,11,34,35), 12, MINT)
+			row.tooltip_text = "Đổi vào đội lượt sau"
+		var detail_btn := _button(box, "", Rect2(260,107 + i * 66,44,48), func() -> void: _show_role(id))
 		detail_btn.name = "Details_" + id
+		_ui_icon(detail_btn, "info", Rect2(10,12,24,24), TEXT)
 		detail_btn.tooltip_text = "Kỹ năng và chỉ số " + CLASS_NAMES[i]
 	_color(box, Rect2(16,432,288,96), INK)
 	roster_actual = _label(box, "", Rect2(24,436,272,20), 11, TEXT)
@@ -509,6 +605,7 @@ func _render_roster() -> void:
 	roster_focus_next.name = "NextFocus"
 	_refresh_mastery_panel()
 	var apply := _button(box, "Lưu đội hình", Rect2(16,540,288,48), _save_roster, true)
+	_button_icon(apply, "check", INK)
 	apply.disabled = not dirty
 
 func _show_role(id: String) -> void:
@@ -519,7 +616,8 @@ func _show_role(id: String) -> void:
 	var index := ProfileModel.CLASSES.find(id)
 	var box := _open_modal("role", Rect2(28,18,304,604))
 	role_id = id
-	_label(box, "TẾ BÀO  /  CHI TIẾT", Rect2(16,11,204,26), 13, MINT)
+	_ui_icon(box, "info", Rect2(16,14,20,20), MINT)
+	_label(box, "CHI TIẾT TẾ BÀO", Rect2(43,11,188,26), 13, MINT)
 	_button(box, "×", Rect2(244,7,44,44), _render_roster)
 	var portrait_box := Control.new()
 	_place(portrait_box, Rect2(16,50,72,72))
@@ -530,14 +628,16 @@ func _show_role(id: String) -> void:
 	_label(box, String(ROLE_NAMES[role]), Rect2(100,87,188,26), 14, GOLD)
 	_label(box, "KỸ NĂNG", Rect2(16,132,272,22), 12, MINT)
 	_label(box, String(ROLE_SKILLS[role]), Rect2(16,155,272,48), 13, TEXT)
-	_stat_card(box, "HP cơ bản", str(info.hp), Vector2(16,214))
-	_stat_card(box, "ATK cơ bản", str(info.damage), Vector2(156,214))
-	_stat_card(box, "Hồi đòn", "%.2f s" % (float(info.interval) / float(BattleModel.TICKS_PER_SECOND)), Vector2(16,266))
-	_stat_card(box, "Tầm đánh", "%d px" % int(info.range), Vector2(156,266))
+	_stat_card(box, "heart", "HP gốc", str(info.hp), Vector2(16,214))
+	_stat_card(box, "attack", "ATK gốc", str(info.damage), Vector2(156,214))
+	_stat_card(box, "clock", "Hồi đòn", "%.2f s" % (float(info.interval) / float(BattleModel.TICKS_PER_SECOND)), Vector2(16,266))
+	_stat_card(box, "range", "Tầm đánh", "%d px" % int(info.range), Vector2(156,266))
 	var technique: Dictionary = BattleData.MASTERY_TECHNIQUES[id]
 	_color(box, Rect2(16,322,272,153), INK)
-	_label(box, "Tinh thông", Rect2(26,329,116,22), 14, MINT)
-	role_mastery_xp = _label(box, "", Rect2(150,329,128,22), 12, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
+	_ui_icon(box, "link", Rect2(26,330,18,18), MINT)
+	_label(box, "Tinh thông", Rect2(50,329,116,22), 14, MINT)
+	_ui_icon(box, "xp", Rect2(174,331,16,16), GOLD)
+	role_mastery_xp = _label(box, "", Rect2(193,329,85,22), 12, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
 	role_mastery_xp.name = "MasteryXp"
 	_label(box, String(technique.label), Rect2(26,353,252,22), 15, TEXT)
 	var description := _label(box, "", Rect2(26,376,252,37), 13, SUB)
@@ -546,10 +646,11 @@ func _show_role(id: String) -> void:
 	description.name = "MasteryEffect"
 	role_mastery_status = _label(box, "", Rect2(26,416,252,23), 11, MINT)
 	role_mastery_status.name = "MasteryStatus"
-	_label(box, "1 kỹ thuật / lượt · Chọn cho lượt sau", Rect2(26,440,252,23), 12, SUB)
+	_label(box, "1 kỹ thuật · Hiệu lực lượt sau", Rect2(26,440,252,23), 12, SUB)
 	role_mastery_action = _button(box, "", Rect2(16,482,272,46), func() -> void: _mastery_action(id), true)
 	role_mastery_action.name = "MasteryAction"
-	_button(box, "Quay lại đội hình", Rect2(16,546,272,44), _render_roster)
+	_button_icon(role_mastery_action, "link", INK)
+	_button_icon(_button(box, "Quay lại đội hình", Rect2(16,546,272,44), _render_roster), "team", TEXT)
 	_refresh_mastery_panel()
 
 func _focus_name(id: String) -> String:
@@ -613,10 +714,11 @@ func _mastery_action(id: String) -> void:
 	elif not profile.io_error.is_empty():
 		_stop(profile.io_error)
 
-func _stat_card(box: Control, title: String, value: String, at: Vector2) -> void:
+func _stat_card(box: Control, icon: String, title: String, value: String, at: Vector2) -> void:
 	_color(box, Rect2(at,Vector2(132,45)), INK)
-	_label(box, title, Rect2(at + Vector2(8,2),Vector2(116,18)), 11, SUB)
-	_label(box, value, Rect2(at + Vector2(8,19),Vector2(116,24)), 16, MINT)
+	_ui_icon(box, icon, Rect2(at+Vector2(9,11),Vector2(23,23)), MINT)
+	_label(box, title, Rect2(at + Vector2(40,2),Vector2(84,18)), 11, SUB)
+	_label(box, value, Rect2(at + Vector2(40,19),Vector2(84,24)), 16, MINT)
 
 func _toggle_class(id: String) -> void:
 	if not _may_open() or modal_kind != "roster":
@@ -641,7 +743,8 @@ func _show_replacement(incoming: String) -> void:
 	var box := _open_modal("replacement", Rect2(28,141,304,358))
 	_label(box, "Đổi %s với ai?" % _focus_name(incoming), Rect2(16,11,224,32), 17, TEXT)
 	_button(box, "×", Rect2(244,7,44,44), _render_roster)
-	_label(box, "Chọn một tế bào trong đội nháp.", Rect2(16,55,272,25), 13, SUB)
+	_ui_icon(box, "swap", Rect2(16,58,20,20), MINT)
+	_label(box, "Chọn tế bào thay thế", Rect2(43,55,245,25), 13, SUB)
 	for slot in draft_roster.size():
 		var outgoing := draft_roster[slot]
 		var button := _button(box, "", Rect2(16,91 + slot * 65,272,55), func() -> void: _replace_slot(incoming, outgoing))
@@ -652,8 +755,8 @@ func _show_replacement(incoming: String) -> void:
 		button.add_child(portrait)
 		field.icon(outgoing, portrait)
 		_label(button, _focus_name(outgoing), Rect2(52,2,194,48), 16, TEXT)
-	_label(box, "Lưu đội hình để áp dụng lượt sau.", Rect2(16,289,272,22), 13, MINT)
-	_label(box, "Trận hiện tại không đổi.", Rect2(16,317,272,22), 12, SUB)
+	_label(box, "Lưu để áp dụng lượt sau.", Rect2(16,289,272,22), 13, MINT)
+	_label(box, "Trận này không đổi.", Rect2(16,317,272,22), 12, SUB)
 
 func _replace_slot(incoming: String, outgoing: String) -> void:
 	if not _may_open() or modal_kind != "replacement" or incoming in draft_roster or not profile.is_class_unlocked(incoming):
@@ -678,15 +781,19 @@ func _show_upgrade() -> void:
 	if not _may_open():
 		return
 	var box := _open_modal("upgrade", Rect2(28,181,304,252))
-	_label(box, "NÂNG CẤP", Rect2(20,13,190,32), 19, TEXT)
+	_ui_icon(box, "upgrade", Rect2(20,17,24,24), MINT)
+	_label(box, "NÂNG CẤP", Rect2(52,13,158,32), 19, TEXT)
 	_button(box, "×", Rect2(244,7,44,44), _close_modal)
 	var rank := int(profile.data.rank)
-	_label(box, "ATK  %d/5   ·   +%d%%" % [rank, rank * 4], Rect2(20,61,264,39), 25, MINT)
-	_label(box, "Mỗi bậc +4% ATK · Hiệu lực lượt sau", Rect2(20,108,264,24), 13, SUB)
-	_label(box, "%d mảnh hiện có" % int(profile.data.coins), Rect2(20,139,264,25), 14, GOLD)
+	_ui_icon(box, "attack", Rect2(20,70,28,28), MINT)
+	_label(box, "ATK  %d/5   ·   +%d%%" % [rank, rank * 4], Rect2(56,61,228,39), 23, MINT)
+	_label(box, "+4% mỗi bậc · Lượt sau", Rect2(20,108,264,24), 13, SUB)
+	_ui_icon(box, "token", Rect2(20,143,20,20), GOLD)
+	_label(box, "%d mảnh" % int(profile.data.coins), Rect2(47,139,237,25), 14, GOLD)
 	var maxed := rank >= ProfileModel.COSTS.size()
 	var cost := 0 if maxed else int(ProfileModel.COSTS[rank])
 	var btn := _button(box, "Đã tối đa" if maxed else "Nâng cấp   ·   %d mảnh" % cost, Rect2(20,181,264,48), _buy_upgrade, true)
+	_button_icon(btn, "upgrade", INK)
 	btn.disabled = maxed or int(profile.data.coins) < cost
 
 func _buy_upgrade() -> void:
@@ -728,7 +835,8 @@ func _preview_stage(stage_id: String) -> void:
 
 func _render_tiers() -> void:
 	var box := _open_modal("tier", Rect2(20,39,320,562))
-	_label(box, "ẢI  /  CHỌN LƯỢT SAU", Rect2(16,13,236,31), 18, TEXT)
+	_ui_icon(box, "stage", Rect2(16,17,23,23), MINT)
+	_label(box, "ẢI / LƯỢT SAU", Rect2(47,13,205,31), 18, TEXT)
 	_button(box, "×", Rect2(260,7,44,44), _close_stage_picker)
 	for i in 2:
 		var stage_id: String = ProfileModel.STAGES[i]
@@ -775,8 +883,10 @@ func _render_tiers() -> void:
 		_label(row, mark, Rect2(174,7,102,25), 12, fg, HORIZONTAL_ALIGNMENT_RIGHT)
 		var clear_reward := profile.tier_clear_reward(tier, stage_id)
 		var wave_reward := profile.wave_reward(tier, stage_id)
-		_label(row, "%d mảnh / đợt · Boss cuối +%d" % [wave_reward, ProfileModel.BOSS_REWARD], Rect2(12,35,264,24), 13, secondary)
-		_label(row, "Thắng đủ 10 đợt: %d mảnh" % clear_reward, Rect2(12,59,264,23), 15, reward_color)
+		_ui_icon(row, "token", Rect2(12,39,18,18), secondary)
+		_label(row, "%d/đợt · Boss +%d" % [wave_reward, ProfileModel.BOSS_REWARD], Rect2(36,35,240,24), 13, secondary)
+		_ui_icon(row, "check", Rect2(12,61,18,18), reward_color)
+		_label(row, "10 đợt: %d mảnh" % clear_reward, Rect2(36,59,240,23), 15, reward_color)
 		if profile.first_clear_bonus_available(tier, stage_id):
 			_label(row, "+%d mảnh lần đầu từ V0.2" % ProfileModel.TIER2_FIRST_CLEAR_BONUS, Rect2(12,81,264,19), 12, reward_color)
 		else:
@@ -786,10 +896,13 @@ func _render_tiers() -> void:
 			_label(row, note, Rect2(12,81,264,19), 12, secondary)
 	var gate := "Mở bằng chiến thắng Ải 01/I" if profile.max_tier(preview_stage) == 0 else "Độ khó II mở khi thắng độ khó I"
 	_label(box, gate, Rect2(16,404,288,22), 12, SUB)
-	_button(box, _preset_caption(), Rect2(16,430,288,44), func() -> void: _cycle_preset("tier"))
-	_label(box, "Đổi ải không hủy trận đang chơi.", Rect2(16,482,288,22), 13, SUB)
-	_label(box, "Thua II về I nếu vẫn chọn đúng ải đó.", Rect2(16,506,288,22), 12, SUB)
-	_label(box, "Nghỉ sau W1: 1 mảnh/10p · tối đa 4h", Rect2(16,532,288,19), 11, SUB)
+	_button_icon(_button(box, _preset_caption(), Rect2(16,430,288,44), func() -> void: _cycle_preset("tier")), "auto", TEXT)
+	_ui_icon(box, "swap", Rect2(16,484,17,17), SUB)
+	_label(box, "Đổi ải từ lượt sau", Rect2(39,482,265,22), 13, SUB)
+	_ui_icon(box, "shield", Rect2(16,508,17,17), SUB)
+	_label(box, "Thua II về I nếu cùng ải đã chọn", Rect2(39,506,265,22), 12, SUB)
+	_ui_icon(box, "clock", Rect2(16,533,15,15), SUB)
+	_label(box, "Sau W1: 1 mảnh/10p · tối đa 4h", Rect2(39,532,265,19), 11, SUB)
 
 # Legacy UI helper remains an explicit choice of the currently previewed stage.
 func _select_tier(tier: int) -> void:
@@ -883,6 +996,34 @@ func _label(parent: Control, value: String, rect: Rect2, font_size: int, tint: C
 	_place(view,rect)
 	parent.add_child(view)
 	return view
+
+func _ui_texture(id: String) -> Texture2D:
+	if not ui_textures.has(id):
+		ui_textures[id] = load("res://assets/ui/icons/" + id + ".svg")
+	return ui_textures[id] as Texture2D
+
+func _ui_icon(parent: Control, id: String, rect: Rect2, tint: Color) -> TextureRect:
+	var icon := TextureRect.new()
+	icon.texture = _ui_texture(id)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	icon.modulate = tint
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_place(icon, rect)
+	parent.add_child(icon)
+	return icon
+
+func _button_icon(button: Button, id: String, tint: Color, max_width := 20, font_size := 15) -> void:
+	button.icon = _ui_texture(id)
+	button.expand_icon = true
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.add_theme_constant_override("icon_max_width", max_width)
+	button.add_theme_constant_override("h_separation", 4)
+	button.add_theme_font_size_override("font_size", font_size)
+	for key in ["icon_normal_color","icon_hover_color","icon_pressed_color","icon_focus_color","icon_hover_pressed_color"]:
+		button.add_theme_color_override(key, tint)
+	button.add_theme_color_override("icon_disabled_color", SUB.darkened(.24))
 
 func _style(fill: Color, border: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()

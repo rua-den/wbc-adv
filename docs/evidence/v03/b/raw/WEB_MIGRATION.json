@@ -1,0 +1,380 @@
+{
+  "source": "9f1d10edbcb46f0d770b7cc4e6933d59a9e4d460",
+  "lane": "actual local same-origin V8→V0.3B. Earned prior QA V8 profile, no personal state. Browser reads versioned real game PCK. During dual-tab unfinished-perk test only, injected visibility bridge freezes source modal, not a physical OS test.",
+  "start_epoch": 1798562006.526259,
+  "end_epoch": 1798562100.1323686,
+  "checks": [
+    {
+      "id": "exact V8 old versioned pack",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:35679/wbc-wasm-sw-765f77e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:35679",
+        "dpr": 2,
+        "backing": [
+          783,
+          1392
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:35679/index-765f77e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "V8 actual next paid wave increments only active unlocked trio",
+      "ok": true,
+      "detail": {
+        "carry": 7,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 42,
+        "coins": 59,
+        "focus_next": "",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          2,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 123,
+        "roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "",
+        "run_roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562027
+      }
+    },
+    {
+      "id": "same origin, distinct cache-versioned worker and engine PCK",
+      "ok": true,
+      "detail": [
+        {
+          "worker": "http://127.0.0.1:35679/wbc-wasm-sw-765f77e-gl-b9a43d4-r2.js",
+          "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+          "origin": "http://127.0.0.1:35679",
+          "dpr": 2,
+          "backing": [
+            783,
+            1392
+          ],
+          "loaded_pack": {
+            "url": "http://127.0.0.1:35679/index-765f77e-gl-b9a43d4.pck",
+            "status": 200
+          }
+        },
+        {
+          "worker": "http://127.0.0.1:35679/wbc-wasm-sw-9f1d10e-gl-b9a43d4-r2.js",
+          "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+          "origin": "http://127.0.0.1:35679",
+          "dpr": 2,
+          "backing": [
+            783,
+            1392
+          ],
+          "loaded_pack": {
+            "url": "http://127.0.0.1:35679/index-9f1d10e-gl-b9a43d4.pck",
+            "status": 200
+          }
+        }
+      ]
+    },
+    {
+      "id": "same exact decoded official engine and approved sparse loader",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "all old V8 fields unchanged, no persisted synergy keys",
+      "ok": true,
+      "detail": {
+        "old": {
+          "carry": 7,
+          "chosen_stage": "stage01",
+          "chosen_tier": 1,
+          "class_mask": 1,
+          "cleared": 42,
+          "coins": 59,
+          "focus_next": "",
+          "mastery_mask": 1,
+          "mastery_xp": [
+            20,
+            20,
+            20,
+            2,
+            0
+          ],
+          "paid_through": 1,
+          "perk_preset": "balanced",
+          "rank": 0,
+          "rev": 123,
+          "roster": [
+            "eosinophil",
+            "monocyte",
+            "lymphocyte"
+          ],
+          "run": 6,
+          "run_focus": "",
+          "run_roster": [
+            "eosinophil",
+            "monocyte",
+            "lymphocyte"
+          ],
+          "run_stage": "stage01",
+          "run_tier": 1,
+          "schema": 1,
+          "stage2_bonus_mask": 0,
+          "stage2_tier": 1,
+          "tier": 2,
+          "tier2_bonus_claimed": false,
+          "wall": 1798562027
+        },
+        "new": {
+          "carry": 13,
+          "chosen_stage": "stage01",
+          "chosen_tier": 1,
+          "class_mask": 1,
+          "cleared": 42,
+          "coins": 59,
+          "focus_next": "",
+          "mastery_mask": 1,
+          "mastery_xp": [
+            20,
+            20,
+            20,
+            2,
+            0
+          ],
+          "paid_through": 1,
+          "perk_preset": "balanced",
+          "rank": 0,
+          "rev": 125,
+          "roster": [
+            "eosinophil",
+            "monocyte",
+            "lymphocyte"
+          ],
+          "run": 6,
+          "run_focus": "",
+          "run_roster": [
+            "eosinophil",
+            "monocyte",
+            "lymphocyte"
+          ],
+          "run_stage": "stage01",
+          "run_tier": 1,
+          "schema": 1,
+          "stage2_bonus_mask": 0,
+          "stage2_tier": 1,
+          "tier": 2,
+          "tier2_bonus_claimed": false,
+          "wall": 1798562036
+        }
+      }
+    },
+    {
+      "id": "new actual W1 retains wallet/XP/roster semantics",
+      "ok": true,
+      "detail": {
+        "carry": 13,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 43,
+        "coins": 61,
+        "focus_next": "",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          3,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 129,
+        "roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562056
+      }
+    },
+    {
+      "id": "second tab cannot write even during perk choice",
+      "ok": true,
+      "detail": {
+        "carry": 13,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 45,
+        "coins": 65,
+        "focus_next": "",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          5,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 134,
+        "roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562082
+      }
+    },
+    {
+      "id": "real takeover during unfinished choice preserves receipt, learns no persistent perk",
+      "ok": true,
+      "detail": {
+        "carry": 22,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 45,
+        "coins": 65,
+        "focus_next": "",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          5,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 135,
+        "roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562091
+      }
+    },
+    {
+      "id": "reload no extra XP/currency or persistent synergy",
+      "ok": true,
+      "detail": {
+        "carry": 27,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 45,
+        "coins": 65,
+        "focus_next": "",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          5,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 137,
+        "roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 7,
+        "run_focus": "",
+        "run_roster": [
+          "eosinophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562097
+      }
+    }
+  ],
+  "errors": [],
+  "events": []
+}

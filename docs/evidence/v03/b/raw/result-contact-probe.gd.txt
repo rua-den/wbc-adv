@@ -1,0 +1,44 @@
+extends SceneTree
+var last_hit: Dictionary = {}
+var at_signal: Array = []
+var main: Node
+var trace: Array = []
+func _initialize() -> void:
+	call_deferred("_run")
+func _button(node: Node, caption: String) -> Button:
+	if node is Button and node.text == caption:
+		return node as Button
+	for child in node.get_children():
+		var found := _button(child, caption)
+		if found != null: return found
+	return null
+func _record_hit(e: Dictionary) -> void:
+	if e.type == "hit" and int(e.amount) > 0:
+		last_hit=e.duplicate(true)
+		at_signal=main.field._contacts.duplicate(true)
+		trace.append({"tick":int(e.tick),"target":int(e.target_id),"contacts":at_signal.duplicate(true)})
+		if trace.size()>5: trace.pop_front()
+func _run() -> void:
+	var args:=OS.get_cmdline_user_args()
+	var seedval:=int(args[0])
+	var speed:=int(args[1])
+	seed(seedval)
+	ProjectSettings.set_setting("wbc/production/wave_limit",10)
+	main=(load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
+	root.add_child(main);main.set_process(false)
+	_button(main,"Bắt đầu").pressed.emit()
+	if speed==4:
+		main.speed_button.pressed.emit();main.speed_button.pressed.emit()
+	main.battle.battle_event.connect(_record_hit)
+	var before: Array=[]
+	var result: Dictionary={}
+	for i in 25000:
+		before=main.field._contacts.duplicate(true)
+		main._process(0.05)
+		result=main.battle.snapshot()
+		if result.phase=="result":break
+		if result.phase=="perk":main._pick_perk("tempo" if result.wave==3 else "flow")
+	var out={"seed":seedval,"speed":speed,"tick":result.battle_tick,"result":result.result,"paid":main.profile.data.paid_through,"terminal_hit":last_hit,"before_terminal_frame":before,"contacts_at_hit_event":at_signal,"after_present":main.field._contacts.duplicate(true),"last5":trace}
+	print("PROBE ",JSON.stringify(out))
+	main.battle.battle_event.disconnect(_record_hit)
+	root.remove_child(main);main.queue_free();quit(0)

@@ -1,0 +1,680 @@
+{
+  "bytes": 448812,
+  "sha256": "f7fdf3bd7f88e316735e6c16186bad87b7e7fddadf78d84d3e714c3633c8f2c8",
+  "count": 112,
+  "matching_old_art_entries": 32,
+  "entries": [
+    {
+      "path": ".godot/exported/133200997/export-c664d20e715e45b528372f74d2515511-main.scn",
+      "size": 866,
+      "md5": "e3a2f83f1bad96d8d1c5cfd5fc4f4d20",
+      "flags": 0
+    },
+    {
+      "path": ".godot/global_script_class_cache.cfg",
+      "size": 169,
+      "md5": "3252e5139a4dafec46d464f85d16c24b",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/arena.png-49309fa67fc73d79c5c2bafc8b6bd553.ctex",
+      "size": 44100,
+      "md5": "ed3ea3bf546d31f6133c8f91ac21fd8a",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/arena.png-6f4810924bd02f00d516644343cd3bc6.ctex",
+      "size": 66862,
+      "md5": "bc1a73a8117d0dc1e6da9fc2c08c3fa8",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/attack.svg-310f3c54402061b270787a9664716645.ctex",
+      "size": 376,
+      "md5": "3b84085063749294f20129f6233b8113",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/auto.svg-e5e59b7fcc2a369476f0698e1c43aeec.ctex",
+      "size": 634,
+      "md5": "f693c371d05a91559ed4770d003a4f30",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/basophil.png-ab5c0f38dc85cbc0a47cc99cb7e67f5d.ctex",
+      "size": 2498,
+      "md5": "89269bcfe4b5fbeb5167c7d9c12f59ce",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/boss.png-7a842b30bc919a8b5c328400fee6d2bc.ctex",
+      "size": 9094,
+      "md5": "f7349468d9bff3607298335c21aec6b4",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/boss.png-d2a644dde9e28be3dcd6886161dea264.ctex",
+      "size": 8894,
+      "md5": "55147c4318d20c730e7540cc4da534bc",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/check.svg-bc4df634615347a03e039b169bd26d95.ctex",
+      "size": 386,
+      "md5": "deb6f389885b7932f1317950e9b42d4f",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/clock.svg-06fe8472fca5d5d8667c7fd10bfd0c51.ctex",
+      "size": 692,
+      "md5": "2660e80818c868479cb3f824f7cadec7",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/eosinophil.png-a2b206ecf3cd5b629e1f2b8e1c9fc5f5.ctex",
+      "size": 2562,
+      "md5": "8163d90b75602827d641c1db5ef4b0b2",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/heart.svg-4efa93b834a3e7f627c58e2d8cf311b3.ctex",
+      "size": 508,
+      "md5": "92e882578c84432a902e04281d3e1eab",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/info.svg-8db797b8297d087036a7df2e89f34f2d.ctex",
+      "size": 692,
+      "md5": "0a08013ddf23d6c598c439565ed9f336",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/link.svg-9b1806161ad34635646587bd12f86a7c.ctex",
+      "size": 570,
+      "md5": "80186867c248ca5285770fea2596218c",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/loading_cell.svg-843689473b82f4eff2e78b06bb112bc5.ctex",
+      "size": 1634,
+      "md5": "6b7164860b2ffd0fa85ba67e0f61b956",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/lock.svg-29f56d7f8cf3e23f7b9106b06d889a4f.ctex",
+      "size": 454,
+      "md5": "3cfe6ee0f0d5d323cf1355cb8f36ac69",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/lymphocyte.png-2168aeea26abc009aa0ace0036e60917.ctex",
+      "size": 2796,
+      "md5": "bf67640577ad3df7c7a154b31bff5666",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/monocyte.png-1f77841f4cf87f8f00a660474dd8d3c3.ctex",
+      "size": 4844,
+      "md5": "2dc10e17f91a355a7b032b986e38ed26",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/neutrophil.png-3ec6c13def772eabcf239f2cbbeb4723.ctex",
+      "size": 2138,
+      "md5": "461fee9b03686dccf01d5720c5cbfbfb",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/play.svg-cb59c77e823299606105871a134c3052.ctex",
+      "size": 310,
+      "md5": "3aa2c629a2a176563ba3bc9e7b991927",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/prism.png-443923b668e165f66014f90812ad3815.ctex",
+      "size": 2120,
+      "md5": "05376fc66ce6d2856fa13e784e5a3481",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/range.svg-522fd1822d92e7b40c41df0c48cd8825.ctex",
+      "size": 628,
+      "md5": "ae1d6c959021bdd4ef022e99098711c4",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/reused_contact.png-5522a34a2290f3bbfe445dffa426f848.ctex",
+      "size": 806,
+      "md5": "0b2780a46f721b6e4b338322b516f2cc",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/rod.png-55f0200e5e099c1a2c3014b209dc7808.ctex",
+      "size": 2782,
+      "md5": "ef3fb8914b3adec6e9c71685c03d5490",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/shared.png-ba6b9200e5f64fb50d6c803a0cf29e7b.ctex",
+      "size": 2156,
+      "md5": "bd6aae0d9ec7b4243adef48f36a7dfaa",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/shield.svg-2d4e7b8e35b3fd9498447690130db254.ctex",
+      "size": 594,
+      "md5": "1b88150d4d5a57750345149177ebfbc5",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/spike.png-a5538a9d89bc7e266f771b54f0b09206.ctex",
+      "size": 2814,
+      "md5": "4ea9fbea86ea838ee744fe2c640b2030",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/stage.svg-6be4ded8eeb3fff369e452eb231ef28c.ctex",
+      "size": 778,
+      "md5": "3ad5190e0c08c64f6f8052bc764808dc",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/swap.svg-ae69930ae824c8c3c1666131f4392152.ctex",
+      "size": 372,
+      "md5": "066563776001fdd38b6ff77f459efcef",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/team.svg-c81dff2cae9bc5d40c9f6f66855a64f4.ctex",
+      "size": 706,
+      "md5": "3a6060594d192d0c85337cdb76ee7f13",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/token.svg-2a12eaf87669a792e3ef8e1eaf2baf3f.ctex",
+      "size": 378,
+      "md5": "a459f297b593c7b76085efe1972330e6",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/upgrade.svg-21615d05301c4c70e33886b56b8e3580.ctex",
+      "size": 332,
+      "md5": "0e3c0fffbf028c018592e545d4a48ba1",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/wave.svg-34d6b8267755dc362071a96bd5f2a355.ctex",
+      "size": 328,
+      "md5": "6458dcefb774f46c5dff3093e6041a71",
+      "flags": 0
+    },
+    {
+      "path": ".godot/imported/xp.svg-45850d4087623ac2517d17f057e90636.ctex",
+      "size": 654,
+      "md5": "ec753ea736878bbf3443c71eb1b26823",
+      "flags": 0
+    },
+    {
+      "path": ".godot/uid_cache.bin",
+      "size": 2348,
+      "md5": "597f9239149c210574c1e68316f2cb72",
+      "flags": 0
+    },
+    {
+      "path": "assets/arena.png.import",
+      "size": 194,
+      "md5": "8fba7ff21aecf1ae5ed4ea6b0b7312a7",
+      "flags": 0
+    },
+    {
+      "path": "assets/sprites/basophil.png.import",
+      "size": 196,
+      "md5": "552bed9d896bb534e083c4d7af56b657",
+      "flags": 0
+    },
+    {
+      "path": "assets/sprites/boss.png.import",
+      "size": 193,
+      "md5": "a8de363fd2087dddbab74eba465937c8",
+      "flags": 0
+    },
+    {
+      "path": "assets/sprites/eosinophil.png.import",
+      "size": 199,
+      "md5": "6f0d6c0f2a227ac74343063a2336fdce",
+      "flags": 0
+    },
+    {
+      "path": "assets/sprites/lymphocyte.png.import",
+      "size": 199,
+      "md5": "dc80e87c996f26543a6d9eea0a2ec909",
+      "flags": 0
+    },
+    {
+      "path": "assets/sprites/manifest.json",
+      "size": 30114,
+      "md5": "5d3e9a202df90f88e909ff73a15395dd",
+      "flags": 0
+    },
+    {
+      "path": "assets/sprites/monocyte.png.import",
+      "size": 197,
+      "md5": "3146061ebd43139c0c1cc4db7fdc479a",
+      "flags": 0
+    },
+    {
+      "path": "assets/sprites/neutrophil.png.import",
+      "size": 199,
+      "md5": "4bc58fdac41c86f8b8483de0376676bd",
+      "flags": 0
+    },
+    {
+      "path": "assets/sprites/prism.png.import",
+      "size": 194,
+      "md5": "47aa50b846f5964953e75e0cba3e9f99",
+      "flags": 0
+    },
+    {
+      "path": "assets/sprites/rod.png.import",
+      "size": 191,
+      "md5": "18fa2841bf4122d7908a54a6715fabe3",
+      "flags": 0
+    },
+    {
+      "path": "assets/sprites/spike.png.import",
+      "size": 194,
+      "md5": "60655169694e3ccf72f3aba54d329e53",
+      "flags": 0
+    },
+    {
+      "path": "assets/stages/stage02/arena.png.import",
+      "size": 194,
+      "md5": "133fd59f00d006388163c3e4f27439ad",
+      "flags": 0
+    },
+    {
+      "path": "assets/stages/stage02/boss.png.import",
+      "size": 192,
+      "md5": "3223d89066dd94f72b0d88116cb51aeb",
+      "flags": 0
+    },
+    {
+      "path": "assets/stages/stage02/manifest.json",
+      "size": 3650,
+      "md5": "f5cbefe59d33ad94f86a38504c0c181f",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/attack.svg.import",
+      "size": 194,
+      "md5": "dfce7d5a74e596c125c12033c4e2eac3",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/auto.svg.import",
+      "size": 193,
+      "md5": "41368983f7b730257138327e3dbf9f5b",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/check.svg.import",
+      "size": 194,
+      "md5": "dcedf46ee28e250fe00124be40797e42",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/clock.svg.import",
+      "size": 194,
+      "md5": "2c71974aaede95b314fd7008606479cd",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/heart.svg.import",
+      "size": 194,
+      "md5": "c0741b7610fcb7fb8aa019b586f98799",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/info.svg.import",
+      "size": 192,
+      "md5": "cd70feedfbe419efa9584e5ce9b4cfee",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/link.svg.import",
+      "size": 193,
+      "md5": "6a3536b149af962558e29c878bf76f04",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/loading_cell.svg.import",
+      "size": 201,
+      "md5": "9a40653ba81b5d7208334a512be1a318",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/lock.svg.import",
+      "size": 192,
+      "md5": "71a27c80be194de18a5719cc6913032c",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/manifest.json",
+      "size": 14703,
+      "md5": "b4027ea36a6a5455f5507e87c68d96a9",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/play.svg.import",
+      "size": 193,
+      "md5": "0af61f78c32e2e6ebe88f4cb8a330e6f",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/range.svg.import",
+      "size": 194,
+      "md5": "62631b0b87dba2e3c72c1b68479f6892",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/shield.svg.import",
+      "size": 195,
+      "md5": "159a5257ec6b9bcf9ff3d2b6aaf5dfe8",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/stage.svg.import",
+      "size": 193,
+      "md5": "421fe3ac3d1dc76bdaa6f2d3bdaf5ca3",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/swap.svg.import",
+      "size": 192,
+      "md5": "025d2d91eaf7d9cff71a8986c59acced",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/team.svg.import",
+      "size": 193,
+      "md5": "8e66ed836e064df1320b6f83a1c888d6",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/token.svg.import",
+      "size": 194,
+      "md5": "70681998c798974fdf9a9ab0683fcd06",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/upgrade.svg.import",
+      "size": 195,
+      "md5": "0ebcfb9b1a07adb4522eed85920a9074",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/wave.svg.import",
+      "size": 193,
+      "md5": "12769cc7b4247750c48a8b269ec946bc",
+      "flags": 0
+    },
+    {
+      "path": "assets/ui/icons/xp.svg.import",
+      "size": 190,
+      "md5": "9ca5e7a449c26f6b541f2632d8f3cef4",
+      "flags": 0
+    },
+    {
+      "path": "assets/vfx/manifest.json",
+      "size": 2928,
+      "md5": "1d47d60c35c50517025e6c0532027c56",
+      "flags": 0
+    },
+    {
+      "path": "assets/vfx/reused_contact.json",
+      "size": 6817,
+      "md5": "f7350090cb7323e43241c10ddc74d8ba",
+      "flags": 0
+    },
+    {
+      "path": "assets/vfx/reused_contact.png.import",
+      "size": 203,
+      "md5": "6940f3045a81e3a8084dfdc841ae8d57",
+      "flags": 0
+    },
+    {
+      "path": "assets/vfx/shared.png.import",
+      "size": 195,
+      "md5": "4118dd3d7083223c327412875a8da129",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/battle.gd.remap",
+      "size": 45,
+      "md5": "0b2c7c2d946e6ac84480d5d9fcafceaf",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/battle.gdc",
+      "size": 23821,
+      "md5": "2fe1c39e7c838702ccf6d827b2c9187e",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/tests/battle_slice_suite.gd.remap",
+      "size": 63,
+      "md5": "a12cba24fed2d5acc372afbda4a6962d",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/tests/battle_slice_suite.gdc",
+      "size": 3807,
+      "md5": "13e7d458f71aef402505b3a819e8de56",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/tests/battle_suite.gd.remap",
+      "size": 57,
+      "md5": "96f3c8aa4f35f56b56d32c63ac05da6b",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/tests/battle_suite.gdc",
+      "size": 8734,
+      "md5": "963778672ca6d37500bc97f066159f89",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/tests/mastery_suite.gd.remap",
+      "size": 58,
+      "md5": "2344b3defa5fe8e08bbb3895f6a80182",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/tests/mastery_suite.gdc",
+      "size": 10313,
+      "md5": "22e7b8b6d4bc5fb38fda1b4ac5ad337c",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/tests/stage_suite.gd.remap",
+      "size": 56,
+      "md5": "4ac71527c2974b02832bdf764c45b0c2",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/tests/stage_suite.gdc",
+      "size": 7855,
+      "md5": "089bbc8d4854214357068967ccc93e2c",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/tests/synergy_preoffer_trace.gd.remap",
+      "size": 67,
+      "md5": "fb8c96de030f64375a2ac73d16334ea8",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/tests/synergy_preoffer_trace.gdc",
+      "size": 1664,
+      "md5": "8bd8557600cff228c427dd9f9d0d7a64",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/tests/synergy_suite.gd.remap",
+      "size": 58,
+      "md5": "227a84c8dfe5f5162e10f961697cb9b9",
+      "flags": 0
+    },
+    {
+      "path": "game/combat/tests/synergy_suite.gdc",
+      "size": 10973,
+      "md5": "3fdfd496e238074669ec1ffdc594b27c",
+      "flags": 0
+    },
+    {
+      "path": "game/data/battle_data.gd.remap",
+      "size": 48,
+      "md5": "c27fc816642481fb276949742d350586",
+      "flags": 0
+    },
+    {
+      "path": "game/data/battle_data.gdc",
+      "size": 6557,
+      "md5": "7d56c955f31d484db2449f2c488887d1",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/profile.gd.remap",
+      "size": 47,
+      "md5": "8e6660cf217eb3569f5e31937fbf0c2b",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/profile.gdc",
+      "size": 11936,
+      "md5": "e377f03da19338615c7ceb0b53be3099",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/tests/entrypoint_test.gd.remap",
+      "size": 61,
+      "md5": "70ee043bdb41b1c35b13ced3075dc203",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/tests/entrypoint_test.gdc",
+      "size": 11786,
+      "md5": "ee1a0b2f5d2b1c0833d83cf6ea41623b",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/tests/mastery_entrypoint_test.gd.remap",
+      "size": 69,
+      "md5": "956833704c0fa99325fac4f826c5ee5e",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/tests/mastery_entrypoint_test.gdc",
+      "size": 7057,
+      "md5": "51cf0380673547edaf1d7155c925d3eb",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/tests/profile_test.gd.remap",
+      "size": 58,
+      "md5": "5295211c29ff004ae5c61684fcda5d6d",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/tests/profile_test.gdc",
+      "size": 19591,
+      "md5": "ffac8acc55eef40e17b701b23eebb5b0",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/tests/result_contact_test.gd.remap",
+      "size": 65,
+      "md5": "59dd0265d0fe4c56e830964b17bebce7",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/tests/result_contact_test.gdc",
+      "size": 3127,
+      "md5": "ef4ecb8a5074fc0c836048e9501acc7b",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/tests/stage_route_test.gd.remap",
+      "size": 62,
+      "md5": "5650ed4396a2eae50ed428e5c18d8099",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/tests/stage_route_test.gdc",
+      "size": 6843,
+      "md5": "11814ddbc2b789e00373493fb020e3b5",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/tests/synergy_entrypoint_test.gd.remap",
+      "size": 69,
+      "md5": "e8f81078d390159326a143c4b7844786",
+      "flags": 0
+    },
+    {
+      "path": "game/profile/tests/synergy_entrypoint_test.gdc",
+      "size": 6840,
+      "md5": "01dcad975cd10e69cc05b23b03053977",
+      "flags": 0
+    },
+    {
+      "path": "game/ui/arena.gd.remap",
+      "size": 40,
+      "md5": "7ea694d2e170b9123b464d2f724a4703",
+      "flags": 0
+    },
+    {
+      "path": "game/ui/arena.gdc",
+      "size": 13891,
+      "md5": "2c88fdb653619f88ecfd860fc5beaab5",
+      "flags": 0
+    },
+    {
+      "path": "game/ui/main.gd.remap",
+      "size": 39,
+      "md5": "82a29da8c050eac0b4085349d3a777b3",
+      "flags": 0
+    },
+    {
+      "path": "game/ui/main.gdc",
+      "size": 40521,
+      "md5": "1954248240a016a67a591d30cbc2ad42",
+      "flags": 0
+    },
+    {
+      "path": "game/ui/main.tscn.remap",
+      "size": 97,
+      "md5": "4396765b84a4e9f3b0c3c4ef28a04921",
+      "flags": 0
+    },
+    {
+      "path": "game/ui/tests/arena_contact_suite.gd.remap",
+      "size": 60,
+      "md5": "6641de9699050eb192a5230a0df687d1",
+      "flags": 0
+    },
+    {
+      "path": "game/ui/tests/arena_contact_suite.gdc",
+      "size": 7641,
+      "md5": "fa98b49d78666661b5de1912863d408a",
+      "flags": 0
+    },
+    {
+      "path": "project.binary",
+      "size": 781,
+      "md5": "f75cebfc971e7d08f773ddf3036edaf5",
+      "flags": 0
+    }
+  ]
+}

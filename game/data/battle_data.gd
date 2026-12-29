@@ -66,16 +66,56 @@ const WAVES := [
 	{"gap": 170, "packs": [["spike", "rod"], ["rod", "prism"], ["spike", "prism", "spike"], ["rod", "rod"], ["boss"], ["spike", "prism"], ["rod", "prism"], ["spike", "spike"]]},
 ]
 
+# One family from W3 and W6; two distinct families can coexist at rank 1.
+const SYNERGY_VALUES := {
+	"attack": {1: 25, 2: 42},
+	"defense": {1: 8, 2: 14},
+	"balanced": {1: 6, 2: 10},
+}
+const SYNERGY_SHARED_CD := {
+	"defense": {1: 60, 2: 40},
+	"balanced": {1: 40, 2: 30},
+}
+const SYNERGY_ATTACK_WINDOW := 40
+const SYNERGY_ATTACK_LOCK := 40
+const SYNERGY_GUARD_REACH := 96
+const SYNERGY_SHIELD_CAP := 36
+const SYNERGY_DESCRIPTIONS := {
+	"attack": {
+		1: "Liên kích I: đồng đội khác đánh cùng địch trong 2s, đòn sau +25%; hồi 2s/địch.",
+		2: "Liên kích II: đồng đội khác đánh cùng địch trong 2s, đòn sau +42%; hồi 2s/địch.",
+	},
+	"defense": {
+		1: "Hộ vệ I: khi mất HP, đồng đội gần (96px) cấp 8 khiên; tối đa 36, hồi chung 3s.",
+		2: "Hộ vệ II: khi mất HP, đồng đội gần (96px) cấp 14 khiên; tối đa 36, hồi chung 2s.",
+	},
+	"balanced": {
+		1: "Tiếp nhịp I: hạ địch giảm 0,30s hồi đòn còn lại của một đồng đội; hồi chung 2s.",
+		2: "Tiếp nhịp II: hạ địch giảm 0,50s hồi đòn còn lại của một đồng đội; hồi chung 1,5s.",
+	},
+}
+const PERK_SURGE_BONUS := 24
+const PERK_SURGE_HEAL := 0
+const PERK_BULWARK_BONUS := 20
+const PERK_BULWARK_HEAL := 25
+const PERK_TEMPO_BONUS := 15
+const PERK_TEMPO_HEAL := 25
+const PERK_PRECISION_BONUS := 27
+const PERK_PRECISION_HEAL := 0
+const PERK_AEGIS_BONUS := 24
+const PERK_AEGIS_HEAL := 35
+const PERK_FLOW_BONUS := 17
+const PERK_FLOW_HEAL := 35
 const PERKS := {
 	3: [
-		{"id": "surge", "label": "Xung lực", "description": "+28% sát thương cả đội", "preset": "attack"},
-		{"id": "bulwark", "label": "Khiên lõi", "description": "Giảm 22% sát thương nhận; hồi 25% HP lõi", "preset": "defense"},
-		{"id": "tempo", "label": "Nhịp bền", "description": "Giảm hồi đòn 18%; hồi 25% HP đồng đội", "preset": "balanced"},
+		{"id":"surge","label":"Xung lực","description":"+%d%% sát thương cả đội" % PERK_SURGE_BONUS,"base_description":"+%d%% sát thương cả đội" % PERK_SURGE_BONUS,"preset":"attack","family":"attack","bonus_percent":PERK_SURGE_BONUS,"heal_percent":PERK_SURGE_HEAL},
+		{"id":"bulwark","label":"Khiên lõi","description":"Giảm %d%% sát thương nhận; hồi %d%% HP lõi" % [PERK_BULWARK_BONUS, PERK_BULWARK_HEAL],"base_description":"Giảm %d%% sát thương nhận; hồi %d%% HP lõi" % [PERK_BULWARK_BONUS, PERK_BULWARK_HEAL],"preset":"defense","family":"defense","bonus_percent":PERK_BULWARK_BONUS,"heal_percent":PERK_BULWARK_HEAL},
+		{"id":"tempo","label":"Nhịp bền","description":"Giảm hồi đòn %d%%; hồi %d%% HP đồng đội" % [PERK_TEMPO_BONUS, PERK_TEMPO_HEAL],"base_description":"Giảm hồi đòn %d%%; hồi %d%% HP đồng đội" % [PERK_TEMPO_BONUS, PERK_TEMPO_HEAL],"preset":"balanced","family":"balanced","bonus_percent":PERK_TEMPO_BONUS,"heal_percent":PERK_TEMPO_HEAL},
 	],
 	6: [
-		{"id": "precision", "label": "Chính xác", "description": "+34% sát thương cả đội", "preset": "attack"},
-		{"id": "aegis", "label": "Giáp sáng", "description": "Giảm 26% sát thương nhận; hồi 35% HP lõi", "preset": "defense"},
-		{"id": "flow", "label": "Đồng nhịp", "description": "Giảm hồi đòn 20%; hồi 35% HP đồng đội", "preset": "balanced"},
+		{"id":"precision","label":"Chính xác","description":"+%d%% sát thương cả đội" % PERK_PRECISION_BONUS,"base_description":"+%d%% sát thương cả đội" % PERK_PRECISION_BONUS,"preset":"attack","family":"attack","bonus_percent":PERK_PRECISION_BONUS,"heal_percent":PERK_PRECISION_HEAL},
+		{"id":"aegis","label":"Giáp sáng","description":"Giảm %d%% sát thương nhận; hồi %d%% HP lõi" % [PERK_AEGIS_BONUS, PERK_AEGIS_HEAL],"base_description":"Giảm %d%% sát thương nhận; hồi %d%% HP lõi" % [PERK_AEGIS_BONUS, PERK_AEGIS_HEAL],"preset":"defense","family":"defense","bonus_percent":PERK_AEGIS_BONUS,"heal_percent":PERK_AEGIS_HEAL},
+		{"id":"flow","label":"Đồng nhịp","description":"Giảm hồi đòn %d%%; hồi %d%% HP đồng đội" % [PERK_FLOW_BONUS, PERK_FLOW_HEAL],"base_description":"Giảm hồi đòn %d%%; hồi %d%% HP đồng đội" % [PERK_FLOW_BONUS, PERK_FLOW_HEAL],"preset":"balanced","family":"balanced","bonus_percent":PERK_FLOW_BONUS,"heal_percent":PERK_FLOW_HEAL},
 	],
 }
 

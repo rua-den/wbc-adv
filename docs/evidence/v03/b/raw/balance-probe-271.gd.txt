@@ -1,0 +1,26 @@
+extends SceneTree
+const Model=preload("res://game/combat/battle.gd")
+func _initialize()->void:
+	var rows:Array=[]
+	for preset:String in ["balanced","attack","defense"]:
+		var sim:=Model.new();var roster:Array[String]=["neutrophil","monocyte","lymphocyte"]
+		sim.set_speed(4);sim.set_perk_preset(preset)
+		var checkpoints:Array=[]
+		var callback:=func(e:Dictionary)->void:
+			if e.type in ["wave_started","wave_cleared"] and int(e.wave)>=9:
+				var s:=sim.snapshot();var allies:Array=[]
+				for a:Dictionary in s.actors:
+					if a.side=="ally":allies.append({"kind":a.kind,"hp":a.hp,"shield":a.shield})
+				checkpoints.append({"event":e.type,"wave":e.wave,"tick":e.tick,"core":s.core_hp,"allies":allies})
+		sim.battle_event.connect(callback)
+		assert(sim.start_run(2,roster,5,271,"stage01","neutrophil"))
+		var z:Dictionary={}
+		for i in range(18000):
+			sim.advance(.05);z=sim.snapshot()
+			if z.phase=="result":break
+		var rem:Array=[]
+		for a:Dictionary in z.actors:
+			if a.side=="ally" or int(a.hp)>0: rem.append({"id":a.id,"kind":a.kind,"side":a.side,"hp":a.hp,"max_hp":a.max_hp,"shield":a.shield})
+		rows.append({"preset":preset,"result":z.result,"wave":z.wave,"ticks":z.battle_tick,"core_hp":z.core_hp,"remaining":rem,"checkpoints":checkpoints,"picked":z.picked_perks,"summary":z.get("synergy_summary",{})})
+		sim.battle_event.disconnect(callback)
+	print("CASE271 ",JSON.stringify(rows));quit(0)

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "runtime_source_sha": "9f1d10edbcb46f0d770b7cc4e6933d59a9e4d460",
+  "runtime_tree_sha": "6f85e285b9e10a4d9ebc2d87657e2862083a6daf",
+  "raw_lock_sha256": "d2ac0a529e33be94a104f3710629832680d421c58160e38b411310465be06333",
+  "transform": "sparse-gl-handle-table-v1",
+  "audit": {
+    "table_initializations": 12,
+    "allocator": 1,
+    "writes": 6,
+    "deletions": 10,
+    "reads_by_table": {
+      "buffers": 4,
+      "programs": 10,
+      "framebuffers": 2,
+      "renderbuffers": 3,
+      "textures": 7,
+      "shaders": 8,
+      "vaos": 2,
+      "contexts": 6,
+      "queries": 1,
+      "samplers": 0,
+      "transformFeedbacks": 0,
+      "syncs": 2
+    },
+    "original_js_sha256": "c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16",
+    "helper_sha256": "ce851354bd98175fc96c305e5dd02b4bbbba8cbda62d70f9f389c0a9383f7126",
+    "patched_js_sha256": "b9a43d4bb41c8e5a69abd17e3a8e86dc8b99f9b66cfa7a6f9ff5fb8e7a33fafe"
+  },
+  "files": {
+    "index.html": {
+      "bytes": 11035,
+      "sha256": "ada318f2b943de8f039052ad9c038d5a5c0335c50aa6a28ed233485f7e2f1c42"
+    },
+    "index.js": {
+      "bytes": 286355,
+      "sha256": "b9a43d4bb41c8e5a69abd17e3a8e86dc8b99f9b66cfa7a6f9ff5fb8e7a33fafe"
+    },
+    "index.wasm": {
+      "bytes": 32012415,
+      "sha256": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0"
+    },
+    "index.pck": {
+      "bytes": 448812,
+      "sha256": "f7fdf3bd7f88e316735e6c16186bad87b7e7fddadf78d84d3e714c3633c8f2c8"
+    },
+    "index.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "index.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "index.audio.position.worklet.js": {
+      "bytes": 2968,
+      "sha256": "9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9"
+    }
+  }
+}

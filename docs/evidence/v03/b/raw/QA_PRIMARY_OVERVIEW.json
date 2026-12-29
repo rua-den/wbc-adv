@@ -1,0 +1,1166 @@
+{
+  "source_sha": "9f1d10edbcb46f0d770b7cc4e6933d59a9e4d460",
+  "tree": "6f85e285b9e10a4d9ebc2d87657e2862083a6daf",
+  "native": {
+    "native_entry": {
+      "checks": 13,
+      "failures": [],
+      "exit": 0
+    },
+    "icons_native": {
+      "checks": 18,
+      "failures": [],
+      "exit": 0,
+      "icons": [
+        "attack",
+        "auto",
+        "check",
+        "clock",
+        "heart",
+        "info",
+        "link",
+        "lock",
+        "play",
+        "range",
+        "shield",
+        "stage",
+        "swap",
+        "team",
+        "token",
+        "upgrade",
+        "wave",
+        "xp"
+      ]
+    },
+    "events_live": {
+      "checks": 18,
+      "failures": [],
+      "exit": 0,
+      "proc_totals": {
+        "attack": 355,
+        "defense": 328,
+        "balanced": 319
+      }
+    },
+    "prefix24": {
+      "rows": 24,
+      "exact": true,
+      "same_hash": "eb047f214ba463e6b0bfe10bbff5918b27aee4326efa6ca8b2d0e46b7712b5d6",
+      "events": 7709,
+      "advances": 32642
+    },
+    "combos-comparison": {
+      "mode": "combos",
+      "paired": {
+        "n": 162,
+        "before_wins": 108,
+        "after_wins": 113,
+        "win_to_loss": 0,
+        "loss_to_win": 5,
+        "both_win": 108,
+        "median_ticks_changed": 0.0,
+        "median_core_changed": 0.0,
+        "pre_stage_equal": 162
+      },
+      "groups": {
+        "['stage01', 1, 0]": {
+          "n": 81,
+          "before_wins": 54,
+          "after_wins": 57,
+          "win_to_loss": 0,
+          "loss_to_win": 3,
+          "both_win": 54,
+          "median_ticks_changed": 0,
+          "median_core_changed": 0,
+          "pre_stage_equal": 81
+        },
+        "['stage02', 2, 5]": {
+          "n": 81,
+          "before_wins": 54,
+          "after_wins": 56,
+          "win_to_loss": 0,
+          "loss_to_win": 2,
+          "both_win": 54,
+          "median_ticks_changed": 0,
+          "median_core_changed": 0,
+          "pre_stage_equal": 81
+        }
+      },
+      "baseline_errors": [],
+      "candidate_errors": [],
+      "recipe": {
+        "surge+precision": {
+          "n": 18,
+          "before_wins": 12,
+          "after_wins": 12,
+          "win_to_loss": 0,
+          "loss_to_win": 0,
+          "both_win": 12,
+          "median_ticks_changed": -8.5,
+          "median_core_changed": 0.0,
+          "pre_stage_equal": 18
+        },
+        "surge+aegis": {
+          "n": 18,
+          "before_wins": 12,
+          "after_wins": 12,
+          "win_to_loss": 0,
+          "loss_to_win": 0,
+          "both_win": 12,
+          "median_ticks_changed": 0.0,
+          "median_core_changed": 0.0,
+          "pre_stage_equal": 18
+        },
+        "surge+flow": {
+          "n": 18,
+          "before_wins": 12,
+          "after_wins": 12,
+          "win_to_loss": 0,
+          "loss_to_win": 0,
+          "both_win": 12,
+          "median_ticks_changed": -3.5,
+          "median_core_changed": 0.0,
+          "pre_stage_equal": 18
+        },
+        "bulwark+precision": {
+          "n": 18,
+          "before_wins": 12,
+          "after_wins": 12,
+          "win_to_loss": 0,
+          "loss_to_win": 0,
+          "both_win": 12,
+          "median_ticks_changed": 0.0,
+          "median_core_changed": 0.0,
+          "pre_stage_equal": 18
+        },
+        "bulwark+aegis": {
+          "n": 18,
+          "before_wins": 12,
+          "after_wins": 17,
+          "win_to_loss": 0,
+          "loss_to_win": 5,
+          "both_win": 12,
+          "median_ticks_changed": 0.0,
+          "median_core_changed": 0.0,
+          "pre_stage_equal": 18
+        },
+        "bulwark+flow": {
+          "n": 18,
+          "before_wins": 12,
+          "after_wins": 12,
+          "win_to_loss": 0,
+          "loss_to_win": 0,
+          "both_win": 12,
+          "median_ticks_changed": 0.0,
+          "median_core_changed": 0.0,
+          "pre_stage_equal": 18
+        },
+        "tempo+precision": {
+          "n": 18,
+          "before_wins": 12,
+          "after_wins": 12,
+          "win_to_loss": 0,
+          "loss_to_win": 0,
+          "both_win": 12,
+          "median_ticks_changed": -6.5,
+          "median_core_changed": 0.0,
+          "pre_stage_equal": 18
+        },
+        "tempo+aegis": {
+          "n": 18,
+          "before_wins": 12,
+          "after_wins": 12,
+          "win_to_loss": 0,
+          "loss_to_win": 0,
+          "both_win": 12,
+          "median_ticks_changed": 0.0,
+          "median_core_changed": 0.0,
+          "pre_stage_equal": 18
+        },
+        "tempo+flow": {
+          "n": 18,
+          "before_wins": 12,
+          "after_wins": 12,
+          "win_to_loss": 0,
+          "loss_to_win": 0,
+          "both_win": 12,
+          "median_ticks_changed": 3.5,
+          "median_core_changed": 0.0,
+          "pre_stage_equal": 18
+        }
+      },
+      "proc_total": {
+        "attack": 4965,
+        "defense": 3452,
+        "balanced": 3835
+      },
+      "pareto_recipes_among_wins": {
+        "surge+precision": 7,
+        "surge+flow": 6,
+        "bulwark+aegis": 5
+      },
+      "AA_vs_DD_common_wins": {
+        "n": 12,
+        "AA_faster": 12,
+        "DD_core_higher": 0,
+        "median_seconds_AA_minus_DD": -6.95
+      }
+    },
+    "matrix-comparison": {
+      "mode": "matrix",
+      "paired": {
+        "n": 270,
+        "before_wins": 149,
+        "after_wins": 168,
+        "win_to_loss": 5,
+        "loss_to_win": 24,
+        "both_win": 144,
+        "median_ticks_changed": 0.0,
+        "median_core_changed": 0.0,
+        "pre_stage_equal": 270
+      },
+      "groups": {
+        "['stage01', 1, 0]": {
+          "n": 45,
+          "before_wins": 30,
+          "after_wins": 34,
+          "win_to_loss": 0,
+          "loss_to_win": 4,
+          "both_win": 30,
+          "median_ticks_changed": 0,
+          "median_core_changed": 0,
+          "pre_stage_equal": 45
+        },
+        "['stage01', 2, 0]": {
+          "n": 45,
+          "before_wins": 13,
+          "after_wins": 16,
+          "win_to_loss": 1,
+          "loss_to_win": 4,
+          "both_win": 12,
+          "median_ticks_changed": -9,
+          "median_core_changed": 0,
+          "pre_stage_equal": 45
+        },
+        "['stage01', 2, 5]": {
+          "n": 45,
+          "before_wins": 24,
+          "after_wins": 27,
+          "win_to_loss": 1,
+          "loss_to_win": 4,
+          "both_win": 23,
+          "median_ticks_changed": 0,
+          "median_core_changed": 0,
+          "pre_stage_equal": 45
+        },
+        "['stage02', 1, 0]": {
+          "n": 45,
+          "before_wins": 33,
+          "after_wins": 36,
+          "win_to_loss": 0,
+          "loss_to_win": 3,
+          "both_win": 33,
+          "median_ticks_changed": 0,
+          "median_core_changed": 0,
+          "pre_stage_equal": 45
+        },
+        "['stage02', 2, 0]": {
+          "n": 45,
+          "before_wins": 20,
+          "after_wins": 22,
+          "win_to_loss": 3,
+          "loss_to_win": 5,
+          "both_win": 17,
+          "median_ticks_changed": 0,
+          "median_core_changed": 0,
+          "pre_stage_equal": 45
+        },
+        "['stage02', 2, 5]": {
+          "n": 45,
+          "before_wins": 29,
+          "after_wins": 33,
+          "win_to_loss": 0,
+          "loss_to_win": 4,
+          "both_win": 29,
+          "median_ticks_changed": 0,
+          "median_core_changed": 0,
+          "pre_stage_equal": 45
+        }
+      },
+      "baseline_errors": [],
+      "candidate_errors": []
+    }
+  },
+  "web": {
+    "loading-throttled": {
+      "status": "PASS",
+      "checks": 10,
+      "errors": [],
+      "actual_s": null,
+      "observed_status": null,
+      "pacing": null,
+      "wins": null,
+      "waves": null,
+      "observed_progress": {
+        "motion": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          20,
+          100
+        ],
+        "reduced": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          59,
+          100
+        ]
+      }
+    },
+    "icons": {
+      "status": "PASS",
+      "checks": 18,
+      "errors": [],
+      "actual_s": null,
+      "observed_status": null,
+      "pacing": null,
+      "wins": null,
+      "waves": null
+    },
+    "migration": {
+      "status": "PASS",
+      "checks": 9,
+      "errors": [],
+      "actual_s": null,
+      "observed_status": null,
+      "pacing": null,
+      "wins": null,
+      "waves": null
+    },
+    "deep": {
+      "status": "PASS",
+      "checks": 9,
+      "errors": [],
+      "actual_s": 145.142,
+      "observed_status": {
+        "W5-real-active-family": {
+          "distinct_gold_pixels": 710,
+          "ocr": "OFFLINE_VISUAL_REVIEW"
+        },
+        "W8-actual-build-active": {
+          "distinct_gold_pixels": 772,
+          "ocr": "OFFLINE_VISUAL_REVIEW"
+        },
+        "new-W1-no-prior-build": {
+          "distinct_gold_pixels": 0,
+          "ocr": "OFFLINE_VISUAL_REVIEW"
+        }
+      },
+      "pacing": null,
+      "wins": null,
+      "waves": null
+    },
+    "mix": {
+      "status": "PASS",
+      "checks": 9,
+      "errors": [],
+      "actual_s": 147.79,
+      "observed_status": {
+        "W5-real-active-family": {
+          "distinct_gold_pixels": 1170,
+          "ocr": "OFFLINE_VISUAL_REVIEW"
+        },
+        "W8-actual-build-active": {
+          "distinct_gold_pixels": 1989,
+          "ocr": "OFFLINE_VISUAL_REVIEW"
+        },
+        "new-W1-no-prior-build": {
+          "distinct_gold_pixels": 0,
+          "ocr": "OFFLINE_VISUAL_REVIEW"
+        }
+      },
+      "pacing": null,
+      "wins": null,
+      "waves": null
+    },
+    "fallback": {
+      "status": "PASS",
+      "checks": 5,
+      "errors": [],
+      "actual_s": 144.154,
+      "observed_status": null,
+      "pacing": null,
+      "wins": null,
+      "waves": null
+    },
+    "desktop": {
+      "status": "PASS",
+      "checks": 9,
+      "errors": [],
+      "actual_s": 144.934,
+      "observed_status": {
+        "W5-real-active-family": {
+          "distinct_gold_pixels": 513,
+          "ocr": "OFFLINE_VISUAL_REVIEW"
+        },
+        "W8-actual-build-active": {
+          "distinct_gold_pixels": 1069,
+          "ocr": "OFFLINE_VISUAL_REVIEW"
+        },
+        "new-W1-no-prior-build": {
+          "distinct_gold_pixels": 0,
+          "ocr": "OFFLINE_VISUAL_REVIEW"
+        }
+      },
+      "pacing": null,
+      "wins": null,
+      "waves": null
+    },
+    "auto": {
+      "status": "PASS",
+      "checks": 15,
+      "errors": [],
+      "actual_s": 646.781,
+      "observed_status": {
+        "W5-real-active-family": {
+          "distinct_gold_pixels": 256,
+          "ocr": "OFFLINE_VISUAL_REVIEW"
+        },
+        "W8-actual-build-active": {
+          "distinct_gold_pixels": 279,
+          "ocr": "OFFLINE_VISUAL_REVIEW"
+        },
+        "new-W1-no-prior-build": {
+          "distinct_gold_pixels": 0,
+          "ocr": "OFFLINE_VISUAL_REVIEW"
+        }
+      },
+      "pacing": null,
+      "wins": null,
+      "waves": null,
+      "memory_at_matched_W1": [
+        {
+          "tag": "initial",
+          "receipt": {
+            "carry": 0,
+            "chosen_stage": "stage01",
+            "chosen_tier": 1,
+            "class_mask": 0,
+            "cleared": 0,
+            "coins": 0,
+            "focus_next": "",
+            "mastery_mask": 0,
+            "mastery_xp": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "paid_through": 0,
+            "perk_preset": "balanced",
+            "rank": 0,
+            "rev": 2,
+            "roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run": 1,
+            "run_focus": "",
+            "run_roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run_stage": "stage01",
+            "run_tier": 1,
+            "schema": 1,
+            "stage2_bonus_mask": 0,
+            "stage2_tier": 0,
+            "tier": 1,
+            "tier2_bonus_claimed": false,
+            "wall": 1798563315
+          },
+          "heap": {
+            "usedSize": 8807340,
+            "totalSize": 9539584,
+            "embedderHeapUsedSize": 804592,
+            "backingStorageSize": 804511
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 56,
+            "jsEventListeners": 67
+          },
+          "wasm_capacity": [
+            58064896
+          ],
+          "gl_real_api_create_delete": {
+            "buffer": {
+              "created": 411,
+              "deleted": 361,
+              "outstanding": 50,
+              "peak": 58
+            },
+            "vao": {
+              "created": 222,
+              "deleted": 202,
+              "outstanding": 20,
+              "peak": 24
+            },
+            "sync": {
+              "created": 68,
+              "deleted": 64,
+              "outstanding": 4,
+              "peak": 4
+            },
+            "texture": {
+              "created": 50,
+              "deleted": 1,
+              "outstanding": 49,
+              "peak": 49
+            },
+            "program": {
+              "created": 22,
+              "deleted": 0,
+              "outstanding": 22,
+              "peak": 22
+            },
+            "shader": {
+              "created": 44,
+              "deleted": 0,
+              "outstanding": 44,
+              "peak": 44
+            },
+            "framebuffer": {
+              "created": 5,
+              "deleted": 0,
+              "outstanding": 5,
+              "peak": 5
+            },
+            "renderbuffer": {
+              "created": 2,
+              "deleted": 0,
+              "outstanding": 2,
+              "peak": 2
+            },
+            "sampler": {
+              "created": 0,
+              "deleted": 0,
+              "outstanding": 0,
+              "peak": 0
+            },
+            "query": {
+              "created": 768,
+              "deleted": 0,
+              "outstanding": 768,
+              "peak": 768
+            },
+            "transformFeedback": {
+              "created": 0,
+              "deleted": 0,
+              "outstanding": 0,
+              "peak": 0
+            }
+          }
+        },
+        {
+          "tag": "after-win1",
+          "receipt": {
+            "carry": 14,
+            "chosen_stage": "stage01",
+            "chosen_tier": 1,
+            "class_mask": 0,
+            "cleared": 10,
+            "coins": 25,
+            "focus_next": "",
+            "mastery_mask": 0,
+            "mastery_xp": [
+              10,
+              10,
+              10,
+              0,
+              0
+            ],
+            "paid_through": 0,
+            "perk_preset": "balanced",
+            "rank": 0,
+            "rev": 30,
+            "roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run": 2,
+            "run_focus": "",
+            "run_roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run_stage": "stage01",
+            "run_tier": 1,
+            "schema": 1,
+            "stage2_bonus_mask": 0,
+            "stage2_tier": 1,
+            "tier": 2,
+            "tier2_bonus_claimed": false,
+            "wall": 1798563488
+          },
+          "heap": {
+            "usedSize": 8970924,
+            "totalSize": 9801728,
+            "embedderHeapUsedSize": 1091792,
+            "backingStorageSize": 804527
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 56,
+            "jsEventListeners": 67
+          },
+          "wasm_capacity": [
+            58064896
+          ],
+          "gl_real_api_create_delete": {
+            "buffer": {
+              "created": 59287,
+              "deleted": 59237,
+              "outstanding": 50,
+              "peak": 66
+            },
+            "vao": {
+              "created": 33290,
+              "deleted": 33270,
+              "outstanding": 20,
+              "peak": 32
+            },
+            "sync": {
+              "created": 7853,
+              "deleted": 7849,
+              "outstanding": 4,
+              "peak": 4
+            },
+            "texture": {
+              "created": 53,
+              "deleted": 1,
+              "outstanding": 52,
+              "peak": 52
+            },
+            "program": {
+              "created": 22,
+              "deleted": 0,
+              "outstanding": 22,
+              "peak": 22
+            },
+            "shader": {
+              "created": 44,
+              "deleted": 0,
+              "outstanding": 44,
+              "peak": 44
+            },
+            "framebuffer": {
+              "created": 5,
+              "deleted": 0,
+              "outstanding": 5,
+              "peak": 5
+            },
+            "renderbuffer": {
+              "created": 2,
+              "deleted": 0,
+              "outstanding": 2,
+              "peak": 2
+            },
+            "sampler": {
+              "created": 0,
+              "deleted": 0,
+              "outstanding": 0,
+              "peak": 0
+            },
+            "query": {
+              "created": 768,
+              "deleted": 0,
+              "outstanding": 768,
+              "peak": 768
+            },
+            "transformFeedback": {
+              "created": 0,
+              "deleted": 0,
+              "outstanding": 0,
+              "peak": 0
+            }
+          }
+        },
+        {
+          "tag": "after-win2",
+          "receipt": {
+            "carry": 14,
+            "chosen_stage": "stage01",
+            "chosen_tier": 1,
+            "class_mask": 0,
+            "cleared": 20,
+            "coins": 50,
+            "focus_next": "",
+            "mastery_mask": 0,
+            "mastery_xp": [
+              20,
+              20,
+              20,
+              0,
+              0
+            ],
+            "paid_through": 0,
+            "perk_preset": "balanced",
+            "rank": 0,
+            "rev": 57,
+            "roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run": 3,
+            "run_focus": "",
+            "run_roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run_stage": "stage01",
+            "run_tier": 1,
+            "schema": 1,
+            "stage2_bonus_mask": 0,
+            "stage2_tier": 1,
+            "tier": 2,
+            "tier2_bonus_claimed": false,
+            "wall": 1798563646
+          },
+          "heap": {
+            "usedSize": 8885444,
+            "totalSize": 9801728,
+            "embedderHeapUsedSize": 1158728,
+            "backingStorageSize": 803801
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 56,
+            "jsEventListeners": 67
+          },
+          "wasm_capacity": [
+            58064896
+          ],
+          "gl_real_api_create_delete": {
+            "buffer": {
+              "created": 117145,
+              "deleted": 117093,
+              "outstanding": 52,
+              "peak": 66
+            },
+            "vao": {
+              "created": 65793,
+              "deleted": 65772,
+              "outstanding": 21,
+              "peak": 32
+            },
+            "sync": {
+              "created": 15222,
+              "deleted": 15218,
+              "outstanding": 4,
+              "peak": 4
+            },
+            "texture": {
+              "created": 53,
+              "deleted": 1,
+              "outstanding": 52,
+              "peak": 52
+            },
+            "program": {
+              "created": 22,
+              "deleted": 0,
+              "outstanding": 22,
+              "peak": 22
+            },
+            "shader": {
+              "created": 44,
+              "deleted": 0,
+              "outstanding": 44,
+              "peak": 44
+            },
+            "framebuffer": {
+              "created": 5,
+              "deleted": 0,
+              "outstanding": 5,
+              "peak": 5
+            },
+            "renderbuffer": {
+              "created": 2,
+              "deleted": 0,
+              "outstanding": 2,
+              "peak": 2
+            },
+            "sampler": {
+              "created": 0,
+              "deleted": 0,
+              "outstanding": 0,
+              "peak": 0
+            },
+            "query": {
+              "created": 768,
+              "deleted": 0,
+              "outstanding": 768,
+              "peak": 768
+            },
+            "transformFeedback": {
+              "created": 0,
+              "deleted": 0,
+              "outstanding": 0,
+              "peak": 0
+            }
+          }
+        },
+        {
+          "tag": "after-win3",
+          "receipt": {
+            "carry": 14,
+            "chosen_stage": "stage01",
+            "chosen_tier": 1,
+            "class_mask": 0,
+            "cleared": 30,
+            "coins": 75,
+            "focus_next": "",
+            "mastery_mask": 0,
+            "mastery_xp": [
+              20,
+              20,
+              20,
+              0,
+              0
+            ],
+            "paid_through": 0,
+            "perk_preset": "balanced",
+            "rank": 0,
+            "rev": 84,
+            "roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run": 4,
+            "run_focus": "",
+            "run_roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run_stage": "stage01",
+            "run_tier": 1,
+            "schema": 1,
+            "stage2_bonus_mask": 0,
+            "stage2_tier": 1,
+            "tier": 2,
+            "tier2_bonus_claimed": false,
+            "wall": 1798563805
+          },
+          "heap": {
+            "usedSize": 8880452,
+            "totalSize": 9801728,
+            "embedderHeapUsedSize": 1176992,
+            "backingStorageSize": 803801
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 56,
+            "jsEventListeners": 67
+          },
+          "wasm_capacity": [
+            58064896
+          ],
+          "gl_real_api_create_delete": {
+            "buffer": {
+              "created": 171072,
+              "deleted": 171020,
+              "outstanding": 52,
+              "peak": 66
+            },
+            "vao": {
+              "created": 96081,
+              "deleted": 96060,
+              "outstanding": 21,
+              "peak": 32
+            },
+            "sync": {
+              "created": 22068,
+              "deleted": 22064,
+              "outstanding": 4,
+              "peak": 4
+            },
+            "texture": {
+              "created": 53,
+              "deleted": 1,
+              "outstanding": 52,
+              "peak": 52
+            },
+            "program": {
+              "created": 22,
+              "deleted": 0,
+              "outstanding": 22,
+              "peak": 22
+            },
+            "shader": {
+              "created": 44,
+              "deleted": 0,
+              "outstanding": 44,
+              "peak": 44
+            },
+            "framebuffer": {
+              "created": 5,
+              "deleted": 0,
+              "outstanding": 5,
+              "peak": 5
+            },
+            "renderbuffer": {
+              "created": 2,
+              "deleted": 0,
+              "outstanding": 2,
+              "peak": 2
+            },
+            "sampler": {
+              "created": 0,
+              "deleted": 0,
+              "outstanding": 0,
+              "peak": 0
+            },
+            "query": {
+              "created": 768,
+              "deleted": 0,
+              "outstanding": 768,
+              "peak": 768
+            },
+            "transformFeedback": {
+              "created": 0,
+              "deleted": 0,
+              "outstanding": 0,
+              "peak": 0
+            }
+          }
+        },
+        {
+          "tag": "after-win4",
+          "receipt": {
+            "carry": 14,
+            "chosen_stage": "stage01",
+            "chosen_tier": 1,
+            "class_mask": 0,
+            "cleared": 40,
+            "coins": 100,
+            "focus_next": "",
+            "mastery_mask": 0,
+            "mastery_xp": [
+              20,
+              20,
+              20,
+              0,
+              0
+            ],
+            "paid_through": 0,
+            "perk_preset": "balanced",
+            "rank": 0,
+            "rev": 110,
+            "roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run": 5,
+            "run_focus": "",
+            "run_roster": [
+              "neutrophil",
+              "monocyte",
+              "lymphocyte"
+            ],
+            "run_stage": "stage01",
+            "run_tier": 1,
+            "schema": 1,
+            "stage2_bonus_mask": 0,
+            "stage2_tier": 1,
+            "tier": 2,
+            "tier2_bonus_claimed": false,
+            "wall": 1798563962
+          },
+          "heap": {
+            "usedSize": 8887204,
+            "totalSize": 9801728,
+            "embedderHeapUsedSize": 1181904,
+            "backingStorageSize": 803801
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 56,
+            "jsEventListeners": 67
+          },
+          "wasm_capacity": [
+            69730304
+          ],
+          "gl_real_api_create_delete": {
+            "buffer": {
+              "created": 225569,
+              "deleted": 225517,
+              "outstanding": 52,
+              "peak": 66
+            },
+            "vao": {
+              "created": 126701,
+              "deleted": 126680,
+              "outstanding": 21,
+              "peak": 32
+            },
+            "sync": {
+              "created": 28983,
+              "deleted": 28979,
+              "outstanding": 4,
+              "peak": 4
+            },
+            "texture": {
+              "created": 53,
+              "deleted": 1,
+              "outstanding": 52,
+              "peak": 52
+            },
+            "program": {
+              "created": 22,
+              "deleted": 0,
+              "outstanding": 22,
+              "peak": 22
+            },
+            "shader": {
+              "created": 44,
+              "deleted": 0,
+              "outstanding": 44,
+              "peak": 44
+            },
+            "framebuffer": {
+              "created": 5,
+              "deleted": 0,
+              "outstanding": 5,
+              "peak": 5
+            },
+            "renderbuffer": {
+              "created": 2,
+              "deleted": 0,
+              "outstanding": 2,
+              "peak": 2
+            },
+            "sampler": {
+              "created": 0,
+              "deleted": 0,
+              "outstanding": 0,
+              "peak": 0
+            },
+            "query": {
+              "created": 768,
+              "deleted": 0,
+              "outstanding": 768,
+              "peak": 768
+            },
+            "transformFeedback": {
+              "created": 0,
+              "deleted": 0,
+              "outstanding": 0,
+              "peak": 0
+            }
+          }
+        }
+      ],
+      "scope": "First natural run includes one disclosed injected visibility freeze for the timed-perk test. After resume, 3 further complete uninterrupted visible automatic runs (runs2/3/4), no control input after initial speed setup. Independent hour stays untouched.",
+      "gl_caveat": "Isolated test-page wrappers counted successful create and matching delete via WeakSet; no GL object retained by QA, no internal Emscripten Map backing or GPU memory inferred. Matched heap includes instrumentation overhead. Exclusive rAF and literal x1-hour have no such instrumentation; exact audited sparse loader unchanged."
+    },
+    "perf-ab": {
+      "status": "PASS",
+      "checks": 12,
+      "errors": [],
+      "actual_s": null,
+      "observed_status": null,
+      "pacing": {
+        "desktop": {
+          "V7": 59.7945,
+          "candidate": 59.2115,
+          "ratio": 0.9902499393756952,
+          "p95_V7": 16.75,
+          "p95_A": 16.700000000004366
+        },
+        "mobile": {
+          "V7": 50.099000000000004,
+          "candidate": 48.649,
+          "ratio": 0.9710573065330644,
+          "p95_V7": 33.400000000001455,
+          "p95_A": 33.39999999999782
+        }
+      },
+      "wins": null,
+      "waves": null
+    },
+    "soak-60min": {
+      "status": "IN_PROGRESS",
+      "checks": 1,
+      "errors": [],
+      "actual_s": null,
+      "observed_status": null,
+      "pacing": null,
+      "wins": null,
+      "waves": null,
+      "last": {
+        "s": 815.897,
+        "run": 3,
+        "wave": 5,
+        "coins": 65,
+        "xp": [
+          15,
+          15,
+          15,
+          0,
+          0
+        ],
+        "schema_bytes": 475
+      },
+      "minute_count": 14,
+      "wasm_start": [
+        58064896
+      ],
+      "wasm_end": null
+    }
+  },
+  "limits": "Exact QA scope, Chromium159 SwiftShader software viewport touch, no physical hardware, no broad leak-free claim, no external publication. Status reflects completed observed runs only."
+}

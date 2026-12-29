@@ -80,9 +80,14 @@ func _run() -> void:
 	root.add_child(main)
 	main.set_process(false)
 	_ok(_labels_fit(main.modal), "home labels contained within portrait panel")
+	var controls_ok := true
+	for button: Button in main.footer:
+		controls_ok = controls_ok and button.icon != null and button.size.y >= 44 and button.size.x <= 104.5
+	_ok(controls_ok, "footer navigation has imported icon art and preserves 44px targets")
+	_ok(main._ui_texture("heart") == main._ui_texture("heart") and main._ui_texture("heart") != null, "icon texture cache uses the same imported Texture2D")
 	_ok(_label_named(main,"ẢI 01  /  " + ("TRỞ LẠI" if returning else "BẮT ĐẦU")) != null, "onboarding marks stage and first/returning state correctly")
 	_ok(_label_named(main,"ĐỘ KHÓ " + ("II" if returning else "I")) != null, "home displays the actual saved difficulty")
-	_ok(_label_named(main,"Giữ lõi qua %d đợt%s" % [10 if full else 3, " · Boss cuối" if full else ""]) != null, "home goal matches actual configured waves")
+	_ok(_label_named(main,"%d đợt%s" % [10 if full else 3, " · Boss cuối" if full else ""]) != null, "home goal matches actual configured waves")
 	if returning:
 		_ok(int(main.profile.data.coins) == 13 and int(main.profile.data.rank) == 2 and String(main.profile.data.perk_preset) == "defense", "V1 saved wallet, rank and preset restored")
 		_ok(main.profile.roster() == ["monocyte","lymphocyte","eosinophil"], "V1 saved roster restored")
@@ -160,8 +165,8 @@ func _run() -> void:
 	_button_named(main,"Ải").pressed.emit()
 	_ok(_labels_fit(main.modal), "tier and reward labels remain within their panels")
 	var tier2 := main.find_child("Tier2",true,false) as Button
-	_ok(tier2 != null and tier2.disabled and _label_named(main,"Thắng đủ 10 đợt: 35 mảnh") != null and _label_named(main,"+10 mảnh lần đầu từ V0.2") != null, "Tier II locked with honest base and one-time rewards")
-	_ok(_label_named(main,"Thắng đủ 10 đợt: 25 mảnh") != null, "Tier I base clear reward explicit")
+	_ok(tier2 != null and tier2.disabled and _label_named(main,"10 đợt: 35 mảnh") != null and _label_named(main,"+10 mảnh lần đầu từ V0.2") != null, "Tier II locked with honest base and one-time rewards")
+	_ok(_label_named(main,"10 đợt: 25 mảnh") != null, "Tier I base clear reward explicit")
 	var stage2 := main.find_child("Stage2",true,false) as Button
 	_ok(stage2 != null and stage2.size.y >= 44 and not stage2.disabled, "locked Stage02 has inspectable touch preview")
 	if stage2 != null:
@@ -169,7 +174,7 @@ func _run() -> void:
 	_ok(_labels_fit(main.modal), "Stage02 locked preview fits portrait panel")
 	var locked_i := main.find_child("Tier1",true,false) as Button
 	var locked_ii := main.find_child("Tier2",true,false) as Button
-	_ok(locked_i != null and locked_i.disabled and locked_ii != null and locked_ii.disabled and _label_named(main,"Thắng đủ 10 đợt: 45 mảnh") != null, "locked Stage02 shows honest future tier rewards without selectable runs")
+	_ok(locked_i != null and locked_i.disabled and locked_ii != null and locked_ii.disabled and _label_named(main,"10 đợt: 45 mảnh") != null, "locked Stage02 shows honest future tier rewards without selectable runs")
 	_ok(main.profile.data.chosen_stage == "stage01" and int(main.profile.data.chosen_tier) == 1, "locked stage preview never commits or changes active battle")
 	_button_named(main,"×").pressed.emit()
 	var speed := _button_named(main,"×1")

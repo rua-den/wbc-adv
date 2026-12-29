@@ -1,0 +1,484 @@
+{
+  "source": "9f1d10edbcb46f0d770b7cc4e6933d59a9e4d460",
+  "lane": "actual viewport matched V8 vs RC home/HUD/formation/stat and upgrade/stage controls; disclosed isolated prepared fixture",
+  "start_epoch": 1798562006.5071287,
+  "end_epoch": 1798562187.3437262,
+  "checks": [
+    {
+      "id": "V8-320 exact actual game",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:39381/wbc-wasm-sw-765f77e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:39381",
+        "dpr": 2,
+        "backing": [
+          639,
+          1136
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:39381/index-765f77e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "V8-320 actual navigation no unintentional spend/unlock/focus or roster write",
+      "ok": true,
+      "detail": {
+        "carry": 7,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 41,
+        "coins": 57,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          1,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 125,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562051
+      }
+    },
+    {
+      "id": "V8-320 actual fit viewport no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "canvas": {
+          "x": 0.25,
+          "y": 0,
+          "width": 319.5,
+          "height": 568
+        },
+        "view": {
+          "width": 320,
+          "height": 568
+        }
+      }
+    },
+    {
+      "id": "V8-390 exact actual game",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:39381/wbc-wasm-sw-765f77e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:39381",
+        "dpr": 3,
+        "backing": [
+          783,
+          1392
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:39381/index-765f77e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "V8-390 actual navigation no unintentional spend/unlock/focus or roster write",
+      "ok": true,
+      "detail": {
+        "carry": 9,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 41,
+        "coins": 57,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          1,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 125,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562103
+      }
+    },
+    {
+      "id": "V8-390 actual fit viewport no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "canvas": {
+          "x": 0,
+          "y": 75.328125,
+          "width": 390,
+          "height": 693.328125
+        },
+        "view": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "RC-320 exact actual game",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:39381/wbc-wasm-sw-9f1d10e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:39381",
+        "dpr": 2,
+        "backing": [
+          639,
+          1136
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:39381/index-9f1d10e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "RC-320 actual navigation no unintentional spend/unlock/focus or roster write",
+      "ok": true,
+      "detail": {
+        "carry": 9,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 41,
+        "coins": 57,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          1,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 122,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562125
+      }
+    },
+    {
+      "id": "RC-320 actual fit viewport no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "canvas": {
+          "x": 0.25,
+          "y": 0,
+          "width": 319.5,
+          "height": 568
+        },
+        "view": {
+          "width": 320,
+          "height": 568
+        }
+      }
+    },
+    {
+      "id": "RC-360 exact actual game",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:39381/wbc-wasm-sw-9f1d10e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:39381",
+        "dpr": 1,
+        "backing": [
+          360,
+          640
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:39381/index-9f1d10e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "RC-360 actual navigation no unintentional spend/unlock/focus or roster write",
+      "ok": true,
+      "detail": {
+        "carry": 6,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 41,
+        "coins": 57,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          1,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 122,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562147
+      }
+    },
+    {
+      "id": "RC-360 actual fit viewport no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 640
+        },
+        "view": {
+          "width": 360,
+          "height": 640
+        }
+      }
+    },
+    {
+      "id": "RC-390 exact actual game",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:39381/wbc-wasm-sw-9f1d10e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:39381",
+        "dpr": 3,
+        "backing": [
+          783,
+          1392
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:39381/index-9f1d10e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "RC-390 actual navigation no unintentional spend/unlock/focus or roster write",
+      "ok": true,
+      "detail": {
+        "carry": 5,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 41,
+        "coins": 57,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          1,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 122,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562160
+      }
+    },
+    {
+      "id": "RC-390 actual fit viewport no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "canvas": {
+          "x": 0,
+          "y": 75.328125,
+          "width": 390,
+          "height": 693.328125
+        },
+        "view": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "RC-664 exact actual game",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:39381/wbc-wasm-sw-9f1d10e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:39381",
+        "dpr": 1,
+        "backing": [
+          585,
+          1040
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:39381/index-9f1d10e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "RC-664 actual navigation no unintentional spend/unlock/focus or roster write",
+      "ok": true,
+      "detail": {
+        "carry": 6,
+        "chosen_stage": "stage01",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 41,
+        "coins": 57,
+        "focus_next": "neutrophil",
+        "mastery_mask": 1,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          1,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "balanced",
+        "rank": 0,
+        "rev": 122,
+        "roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run": 6,
+        "run_focus": "neutrophil",
+        "run_roster": [
+          "neutrophil",
+          "monocyte",
+          "lymphocyte"
+        ],
+        "run_stage": "stage01",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 0,
+        "stage2_tier": 1,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562182
+      }
+    },
+    {
+      "id": "RC-664 actual fit viewport no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "canvas": {
+          "x": 40.625,
+          "y": 0,
+          "width": 582.75,
+          "height": 1036
+        },
+        "view": {
+          "width": 664,
+          "height": 1036
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "events": []
+}

@@ -1,0 +1,84 @@
+{
+  "mode": "matrix",
+  "paired": {
+    "n": 270,
+    "before_wins": 149,
+    "after_wins": 168,
+    "win_to_loss": 5,
+    "loss_to_win": 24,
+    "both_win": 144,
+    "median_ticks_changed": 0.0,
+    "median_core_changed": 0.0,
+    "pre_stage_equal": 270
+  },
+  "groups": {
+    "['stage01', 1, 0]": {
+      "n": 45,
+      "before_wins": 30,
+      "after_wins": 34,
+      "win_to_loss": 0,
+      "loss_to_win": 4,
+      "both_win": 30,
+      "median_ticks_changed": 0,
+      "median_core_changed": 0,
+      "pre_stage_equal": 45
+    },
+    "['stage01', 2, 0]": {
+      "n": 45,
+      "before_wins": 13,
+      "after_wins": 16,
+      "win_to_loss": 1,
+      "loss_to_win": 4,
+      "both_win": 12,
+      "median_ticks_changed": -9,
+      "median_core_changed": 0,
+      "pre_stage_equal": 45
+    },
+    "['stage01', 2, 5]": {
+      "n": 45,
+      "before_wins": 24,
+      "after_wins": 27,
+      "win_to_loss": 1,
+      "loss_to_win": 4,
+      "both_win": 23,
+      "median_ticks_changed": 0,
+      "median_core_changed": 0,
+      "pre_stage_equal": 45
+    },
+    "['stage02', 1, 0]": {
+      "n": 45,
+      "before_wins": 33,
+      "after_wins": 36,
+      "win_to_loss": 0,
+      "loss_to_win": 3,
+      "both_win": 33,
+      "median_ticks_changed": 0,
+      "median_core_changed": 0,
+      "pre_stage_equal": 45
+    },
+    "['stage02', 2, 0]": {
+      "n": 45,
+      "before_wins": 20,
+      "after_wins": 22,
+      "win_to_loss": 3,
+      "loss_to_win": 5,
+      "both_win": 17,
+      "median_ticks_changed": 0,
+      "median_core_changed": 0,
+      "pre_stage_equal": 45
+    },
+    "['stage02', 2, 5]": {
+      "n": 45,
+      "before_wins": 29,
+      "after_wins": 33,
+      "win_to_loss": 0,
+      "loss_to_win": 4,
+      "both_win": 29,
+      "median_ticks_changed": 0,
+      "median_core_changed": 0,
+      "pre_stage_equal": 45
+    }
+  },
+  "baseline_errors": [],
+  "candidate_errors": []
+}

@@ -1,0 +1,10 @@
+Locked candidate transform: 9/9 PASS
+PASS incorrect lock digest
+PASS new lock cannot admit unreviewed engine
+PASS tampered PCK
+PASS tampered HTML
+PASS existing output not overwritten
+PASS deterministic exact transform and six preserved raw files
+PASS tampered prior V7 manifest
+PASS tampered patched bridge
+PASS deterministic exact stage, unique version alias, local test only

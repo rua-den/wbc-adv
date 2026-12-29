@@ -1,0 +1,1006 @@
+{
+  "source": "9f1d10edbcb46f0d770b7cc4e6933d59a9e4d460",
+  "lane": "real unprepared Stage02 II attack, no tank, no focus, rank0, known unlocked via prior QA profile fixture; actual natural defeat/backoff",
+  "start_epoch": 1798562415.81659,
+  "end_epoch": 1798562567.734027,
+  "checks": [
+    {
+      "id": "actual pinned game and prepared locked fixture",
+      "ok": true,
+      "detail": {
+        "worker": "http://127.0.0.1:40709/wbc-wasm-sw-9f1d10e-gl-b9a43d4-r2.js",
+        "sha": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+        "origin": "http://127.0.0.1:40709",
+        "dpr": 1,
+        "backing": [
+          360,
+          640
+        ],
+        "loaded_pack": {
+          "url": "http://127.0.0.1:40709/index-9f1d10e-gl-b9a43d4.pck",
+          "status": 200
+        }
+      }
+    },
+    {
+      "id": "actual attempted II",
+      "ok": true,
+      "detail": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 2,
+        "class_mask": 1,
+        "cleared": 74,
+        "coins": 237,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          0,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "attack",
+        "rank": 0,
+        "rev": 465,
+        "roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run": 9,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 2,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562421
+      }
+    },
+    {
+      "id": "natural incomplete II defeat drove automatic same-stage I backoff",
+      "ok": true,
+      "detail": {
+        "loss": {
+          "carry": 9,
+          "chosen_stage": "stage02",
+          "chosen_tier": 1,
+          "class_mask": 1,
+          "cleared": 81,
+          "coins": 265,
+          "focus_next": "",
+          "mastery_mask": 0,
+          "mastery_xp": [
+            20,
+            20,
+            20,
+            7,
+            0
+          ],
+          "paid_through": 7,
+          "perk_preset": "attack",
+          "rank": 0,
+          "rev": 486,
+          "roster": [
+            "neutrophil",
+            "lymphocyte",
+            "eosinophil"
+          ],
+          "run": 9,
+          "run_focus": "",
+          "run_roster": [
+            "neutrophil",
+            "lymphocyte",
+            "eosinophil"
+          ],
+          "run_stage": "stage02",
+          "run_tier": 2,
+          "schema": 1,
+          "stage2_bonus_mask": 1,
+          "stage2_tier": 2,
+          "tier": 2,
+          "tier2_bonus_claimed": false,
+          "wall": 1798562555
+        },
+        "events": [
+          {
+            "elapsed": 8.423,
+            "profile": {
+              "carry": 9,
+              "chosen_stage": "stage02",
+              "chosen_tier": 2,
+              "class_mask": 1,
+              "cleared": 75,
+              "coins": 241,
+              "focus_next": "",
+              "mastery_mask": 0,
+              "mastery_xp": [
+                20,
+                20,
+                20,
+                1,
+                0
+              ],
+              "paid_through": 1,
+              "perk_preset": "attack",
+              "rank": 0,
+              "rev": 467,
+              "roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run": 9,
+              "run_focus": "",
+              "run_roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run_stage": "stage02",
+              "run_tier": 2,
+              "schema": 1,
+              "stage2_bonus_mask": 1,
+              "stage2_tier": 2,
+              "tier": 2,
+              "tier2_bonus_claimed": false,
+              "wall": 1798562431
+            }
+          },
+          {
+            "elapsed": 21.061,
+            "profile": {
+              "carry": 9,
+              "chosen_stage": "stage02",
+              "chosen_tier": 2,
+              "class_mask": 1,
+              "cleared": 76,
+              "coins": 245,
+              "focus_next": "",
+              "mastery_mask": 0,
+              "mastery_xp": [
+                20,
+                20,
+                20,
+                2,
+                0
+              ],
+              "paid_through": 2,
+              "perk_preset": "attack",
+              "rank": 0,
+              "rev": 469,
+              "roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run": 9,
+              "run_focus": "",
+              "run_roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run_stage": "stage02",
+              "run_tier": 2,
+              "schema": 1,
+              "stage2_bonus_mask": 1,
+              "stage2_tier": 2,
+              "tier": 2,
+              "tier2_bonus_claimed": false,
+              "wall": 1798562443
+            }
+          },
+          {
+            "elapsed": 34.951,
+            "profile": {
+              "carry": 9,
+              "chosen_stage": "stage02",
+              "chosen_tier": 2,
+              "class_mask": 1,
+              "cleared": 77,
+              "coins": 249,
+              "focus_next": "",
+              "mastery_mask": 0,
+              "mastery_xp": [
+                20,
+                20,
+                20,
+                3,
+                0
+              ],
+              "paid_through": 3,
+              "perk_preset": "attack",
+              "rank": 0,
+              "rev": 471,
+              "roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run": 9,
+              "run_focus": "",
+              "run_roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run_stage": "stage02",
+              "run_tier": 2,
+              "schema": 1,
+              "stage2_bonus_mask": 1,
+              "stage2_tier": 2,
+              "tier": 2,
+              "tier2_bonus_claimed": false,
+              "wall": 1798562456
+            }
+          },
+          {
+            "elapsed": 57.915,
+            "profile": {
+              "carry": 9,
+              "chosen_stage": "stage02",
+              "chosen_tier": 2,
+              "class_mask": 1,
+              "cleared": 78,
+              "coins": 253,
+              "focus_next": "",
+              "mastery_mask": 0,
+              "mastery_xp": [
+                20,
+                20,
+                20,
+                4,
+                0
+              ],
+              "paid_through": 4,
+              "perk_preset": "attack",
+              "rank": 0,
+              "rev": 475,
+              "roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run": 9,
+              "run_focus": "",
+              "run_roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run_stage": "stage02",
+              "run_tier": 2,
+              "schema": 1,
+              "stage2_bonus_mask": 1,
+              "stage2_tier": 2,
+              "tier": 2,
+              "tier2_bonus_claimed": false,
+              "wall": 1798562480
+            }
+          },
+          {
+            "elapsed": 71.966,
+            "profile": {
+              "carry": 9,
+              "chosen_stage": "stage02",
+              "chosen_tier": 2,
+              "class_mask": 1,
+              "cleared": 79,
+              "coins": 257,
+              "focus_next": "",
+              "mastery_mask": 0,
+              "mastery_xp": [
+                20,
+                20,
+                20,
+                5,
+                0
+              ],
+              "paid_through": 5,
+              "perk_preset": "attack",
+              "rank": 0,
+              "rev": 477,
+              "roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run": 9,
+              "run_focus": "",
+              "run_roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run_stage": "stage02",
+              "run_tier": 2,
+              "schema": 1,
+              "stage2_bonus_mask": 1,
+              "stage2_tier": 2,
+              "tier": 2,
+              "tier2_bonus_claimed": false,
+              "wall": 1798562494
+            }
+          },
+          {
+            "elapsed": 87.112,
+            "profile": {
+              "carry": 9,
+              "chosen_stage": "stage02",
+              "chosen_tier": 2,
+              "class_mask": 1,
+              "cleared": 80,
+              "coins": 261,
+              "focus_next": "",
+              "mastery_mask": 0,
+              "mastery_xp": [
+                20,
+                20,
+                20,
+                6,
+                0
+              ],
+              "paid_through": 6,
+              "perk_preset": "attack",
+              "rank": 0,
+              "rev": 479,
+              "roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run": 9,
+              "run_focus": "",
+              "run_roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run_stage": "stage02",
+              "run_tier": 2,
+              "schema": 1,
+              "stage2_bonus_mask": 1,
+              "stage2_tier": 2,
+              "tier": 2,
+              "tier2_bonus_claimed": false,
+              "wall": 1798562509
+            }
+          },
+          {
+            "elapsed": 111.24,
+            "profile": {
+              "carry": 9,
+              "chosen_stage": "stage02",
+              "chosen_tier": 2,
+              "class_mask": 1,
+              "cleared": 81,
+              "coins": 265,
+              "focus_next": "",
+              "mastery_mask": 0,
+              "mastery_xp": [
+                20,
+                20,
+                20,
+                7,
+                0
+              ],
+              "paid_through": 7,
+              "perk_preset": "attack",
+              "rank": 0,
+              "rev": 483,
+              "roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run": 9,
+              "run_focus": "",
+              "run_roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run_stage": "stage02",
+              "run_tier": 2,
+              "schema": 1,
+              "stage2_bonus_mask": 1,
+              "stage2_tier": 2,
+              "tier": 2,
+              "tier2_bonus_claimed": false,
+              "wall": 1798562533
+            }
+          },
+          {
+            "elapsed": 132.568,
+            "profile": {
+              "carry": 9,
+              "chosen_stage": "stage02",
+              "chosen_tier": 1,
+              "class_mask": 1,
+              "cleared": 81,
+              "coins": 265,
+              "focus_next": "",
+              "mastery_mask": 0,
+              "mastery_xp": [
+                20,
+                20,
+                20,
+                7,
+                0
+              ],
+              "paid_through": 7,
+              "perk_preset": "attack",
+              "rank": 0,
+              "rev": 486,
+              "roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run": 9,
+              "run_focus": "",
+              "run_roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run_stage": "stage02",
+              "run_tier": 2,
+              "schema": 1,
+              "stage2_bonus_mask": 1,
+              "stage2_tier": 2,
+              "tier": 2,
+              "tier2_bonus_claimed": false,
+              "wall": 1798562555
+            }
+          },
+          {
+            "elapsed": 135.641,
+            "profile": {
+              "carry": 9,
+              "chosen_stage": "stage02",
+              "chosen_tier": 1,
+              "class_mask": 1,
+              "cleared": 81,
+              "coins": 265,
+              "focus_next": "",
+              "mastery_mask": 0,
+              "mastery_xp": [
+                20,
+                20,
+                20,
+                7,
+                0
+              ],
+              "paid_through": 0,
+              "perk_preset": "attack",
+              "rank": 0,
+              "rev": 487,
+              "roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run": 10,
+              "run_focus": "",
+              "run_roster": [
+                "neutrophil",
+                "lymphocyte",
+                "eosinophil"
+              ],
+              "run_stage": "stage02",
+              "run_tier": 1,
+              "schema": 1,
+              "stage2_bonus_mask": 1,
+              "stage2_tier": 2,
+              "tier": 2,
+              "tier2_bonus_claimed": false,
+              "wall": 1798562558
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "next actual replay remains I, no tier auto-advance and no unpaid mastery",
+      "ok": true,
+      "detail": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 81,
+        "coins": 265,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          7,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "attack",
+        "rank": 0,
+        "rev": 487,
+        "roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run": 10,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562558
+      }
+    },
+    {
+      "id": "actual fallback I remains playable earns +3 and XP",
+      "ok": true,
+      "detail": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 82,
+        "coins": 268,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          8,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "attack",
+        "rank": 0,
+        "rev": 489,
+        "roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run": 10,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562566
+      }
+    }
+  ],
+  "errors": [],
+  "events": [
+    {
+      "elapsed": 8.423,
+      "profile": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 2,
+        "class_mask": 1,
+        "cleared": 75,
+        "coins": 241,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          1,
+          0
+        ],
+        "paid_through": 1,
+        "perk_preset": "attack",
+        "rank": 0,
+        "rev": 467,
+        "roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run": 9,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 2,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562431
+      }
+    },
+    {
+      "elapsed": 21.061,
+      "profile": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 2,
+        "class_mask": 1,
+        "cleared": 76,
+        "coins": 245,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          2,
+          0
+        ],
+        "paid_through": 2,
+        "perk_preset": "attack",
+        "rank": 0,
+        "rev": 469,
+        "roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run": 9,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 2,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562443
+      }
+    },
+    {
+      "elapsed": 34.951,
+      "profile": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 2,
+        "class_mask": 1,
+        "cleared": 77,
+        "coins": 249,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          3,
+          0
+        ],
+        "paid_through": 3,
+        "perk_preset": "attack",
+        "rank": 0,
+        "rev": 471,
+        "roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run": 9,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 2,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562456
+      }
+    },
+    {
+      "elapsed": 57.915,
+      "profile": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 2,
+        "class_mask": 1,
+        "cleared": 78,
+        "coins": 253,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          4,
+          0
+        ],
+        "paid_through": 4,
+        "perk_preset": "attack",
+        "rank": 0,
+        "rev": 475,
+        "roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run": 9,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 2,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562480
+      }
+    },
+    {
+      "elapsed": 71.966,
+      "profile": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 2,
+        "class_mask": 1,
+        "cleared": 79,
+        "coins": 257,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          5,
+          0
+        ],
+        "paid_through": 5,
+        "perk_preset": "attack",
+        "rank": 0,
+        "rev": 477,
+        "roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run": 9,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 2,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562494
+      }
+    },
+    {
+      "elapsed": 87.112,
+      "profile": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 2,
+        "class_mask": 1,
+        "cleared": 80,
+        "coins": 261,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          6,
+          0
+        ],
+        "paid_through": 6,
+        "perk_preset": "attack",
+        "rank": 0,
+        "rev": 479,
+        "roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run": 9,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 2,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562509
+      }
+    },
+    {
+      "elapsed": 111.24,
+      "profile": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 2,
+        "class_mask": 1,
+        "cleared": 81,
+        "coins": 265,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          7,
+          0
+        ],
+        "paid_through": 7,
+        "perk_preset": "attack",
+        "rank": 0,
+        "rev": 483,
+        "roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run": 9,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 2,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562533
+      }
+    },
+    {
+      "elapsed": 132.568,
+      "profile": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 81,
+        "coins": 265,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          7,
+          0
+        ],
+        "paid_through": 7,
+        "perk_preset": "attack",
+        "rank": 0,
+        "rev": 486,
+        "roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run": 9,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 2,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562555
+      }
+    },
+    {
+      "elapsed": 135.641,
+      "profile": {
+        "carry": 9,
+        "chosen_stage": "stage02",
+        "chosen_tier": 1,
+        "class_mask": 1,
+        "cleared": 81,
+        "coins": 265,
+        "focus_next": "",
+        "mastery_mask": 0,
+        "mastery_xp": [
+          20,
+          20,
+          20,
+          7,
+          0
+        ],
+        "paid_through": 0,
+        "perk_preset": "attack",
+        "rank": 0,
+        "rev": 487,
+        "roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run": 10,
+        "run_focus": "",
+        "run_roster": [
+          "neutrophil",
+          "lymphocyte",
+          "eosinophil"
+        ],
+        "run_stage": "stage02",
+        "run_tier": 1,
+        "schema": 1,
+        "stage2_bonus_mask": 1,
+        "stage2_tier": 2,
+        "tier": 2,
+        "tier2_bonus_claimed": false,
+        "wall": 1798562558
+      }
+    }
+  ],
+  "actual_s": 144.154
+}
