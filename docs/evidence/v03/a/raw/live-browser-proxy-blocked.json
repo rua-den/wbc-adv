@@ -1,0 +1,11 @@
+{
+  "source": "765f77ed81b7260d850b807eed9abb7c3c9c21b6",
+  "lane": "actual published public V8; isolated software browser contexts only",
+  "start_epoch": 1798555837.644134,
+  "end_epoch": 1798555841.6641266,
+  "checks": [],
+  "errors": [
+    "Error('Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://wbc-adv.milo-5238.chatgpt.site/\\nCall log:\\n  - navigating to \"https://wbc-adv.milo-5238.chatgpt.site/\", waiting until \"domcontentloaded\"\\n')"
+  ],
+  "events": []
+}
