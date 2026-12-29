@@ -1,0 +1,180 @@
+{
+  "status": "PASS (scoped literal-hour actual autoplay)",
+  "runtime_source_sha": "9f1d10edbcb46f0d770b7cc4e6933d59a9e4d460",
+  "runtime_tree": "6f85e285b9e10a4d9ebc2d87657e2862083a6daf",
+  "pck_sha256": "f7fdf3bd7f88e316735e6c16186bad87b7e7fddadf78d84d3e714c3633c8f2c8",
+  "served_pck": "index-9f1d10e-gl-b9a43d4.pck",
+  "raw_export_lock": "d2ac0a529e33be94a104f3710629832680d421c58160e38b411310465be06333",
+  "sparse_js_sha256": "b9a43d4bb41c8e5a69abd17e3a8e86dc8b99f9b66cfa7a6f9ff5fb8e7a33fafe",
+  "decoded_original_wasm_sha256": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+  "process_exit_code": 0,
+  "process_exit_evidence": "Successful wait branch and actual complete/error-free Python sys.exit(0) path; legacy wrapper typo echo 0> produced empty success marker (failure branch writes numeric nonzero). Final shell returned exit 0.",
+  "scope": "Actual local test-only versioned Chromium159 Headless Chrome software SwiftShader WebGL2. Disclosed initial QA save Stage02I eligible rank1 wallet5 and starter trio, zero XP. One genuine Start at x1, no subsequent controls/reload/test injection/capture instrumentation. Raw minute samples, memory capacity start/end; early overlap other functional routes, no performance claim. No public deployment.",
+  "actual_clock_seconds": 3600.664,
+  "visible_owned_minute_samples": 60,
+  "minute_samples": 60,
+  "full_wins": 6,
+  "paid_waves": 64,
+  "ordered_transitions": 70,
+  "win_sequence": [
+    {
+      "wall_seconds": 560.956,
+      "run": 2,
+      "wallet": 50,
+      "xp": [
+        10,
+        10,
+        10,
+        0,
+        0
+      ]
+    },
+    {
+      "wall_seconds": 1124.366,
+      "run": 3,
+      "wallet": 85,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "wall_seconds": 1687.902,
+      "run": 4,
+      "wallet": 120,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "wall_seconds": 2250.679,
+      "run": 5,
+      "wallet": 155,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "wall_seconds": 2814.043,
+      "run": 6,
+      "wallet": 190,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ]
+    },
+    {
+      "wall_seconds": 3376.814,
+      "run": 7,
+      "wallet": 225,
+      "xp": [
+        20,
+        20,
+        20,
+        0,
+        0
+      ]
+    }
+  ],
+  "start_wallet": 5,
+  "end_profile": {
+    "carry": 4,
+    "chosen_stage": "stage02",
+    "chosen_tier": 1,
+    "class_mask": 0,
+    "cleared": 74,
+    "coins": 237,
+    "focus_next": "",
+    "mastery_mask": 0,
+    "mastery_xp": [
+      20,
+      20,
+      20,
+      0,
+      0
+    ],
+    "paid_through": 4,
+    "perk_preset": "balanced",
+    "rank": 1,
+    "rev": 463,
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "run": 8,
+    "run_focus": "",
+    "run_roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "run_stage": "stage02",
+    "run_tier": 1,
+    "schema": 1,
+    "stage2_bonus_mask": 1,
+    "stage2_tier": 2,
+    "tier": 2,
+    "tier2_bonus_claimed": false,
+    "wall": 1798566722
+  },
+  "last_transition": {
+    "s": 3576.348,
+    "run": 8,
+    "wave": 4,
+    "coins": 237,
+    "xp": [
+      20,
+      20,
+      20,
+      0,
+      0
+    ],
+    "schema_bytes": 476
+  },
+  "errors": [],
+  "violations": [],
+  "raw_js_heap_mib_min_max_last": [
+    8.7272,
+    12.3592,
+    10.2333
+  ],
+  "dom_observed_values": {
+    "Documents": [
+      1
+    ],
+    "Nodes": [
+      56
+    ],
+    "JSEventListeners": [
+      67
+    ]
+  },
+  "single_wasm_capacity_mib_start_end": [
+    [
+      55.375
+    ],
+    [
+      95.8125
+    ]
+  ],
+  "profile_bytes_min_max": [
+    470,
+    477
+  ],
+  "limitations": "WASM committed linear capacity is high-water, not live native allocator. No leak-free or proven leak claim. Windows/iGPU/physical phone/iOS/Android OS transitions and human acceptance NOT_RUN unless separately measured. Exact sparse GL bridge unchanged; actual phase-matched x4 postGC weak-key GL API route separately evidence. No public Site release."
+}
