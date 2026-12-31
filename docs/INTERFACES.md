@@ -32,3 +32,6 @@ Stage arena paths now resolve to `res://assets/art_r01/stage01.png` and `stage02
 
 ## R02 owner art expansion
 `assets/art_r02/acid_amoeba.png` is a 4×2 32² cosmetic Spike atlas; presenter selects it for positive enemy Spike IDs divisible by 3. Same authoritative kind, cell size, pose timing and combat behavior. Three boss concepts, six enemy designs and Stage03 concept remain source-only. Mandatory art workflow: `.agents/skills/wbc-production-art/SKILL.md`.
+
+## R04 additive scope
+See [R04_PLAN](R04_PLAN.md). Stage03 boss warnings remain a single authoritative fixed-disc scheduler; per-boss cast placement only, with Stage01/02 exact event parity. Render consumes the same hazard pos/radius/remaining/duration used to resolve burst. R04B optional debrief uses successful positive profile credit receipts and immutable completed-run facts in session memory only; no profile key/schema/write or combat authority changes. R04C ordered roster uses existing `select_roster`/frozen active roster next-run contract. R04D is a scope gate, not authorized expansion of persistence or combat authority.
