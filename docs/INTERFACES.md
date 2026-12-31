@@ -29,3 +29,6 @@ UI asset IDs `assets/ui/icons/{heart,attack,shield,clock,range,token,xp,link,tea
 
 ## R01 owner visual polish
 Stage arena paths now resolve to `res://assets/art_r01/stage01.png` and `stage02.png` (unchanged 360×440 layout). `res://assets/art_r01/ally_portraits.png` defines 5×1 64² UI-only cells in canonical roster order. Combat atlas paths/frames/pivots, spawn positions and core coordinates remain unchanged. Raw masters and the enemy concept sheet are excluded from runtime via assets/source/.gdignore; separate R01 provenance and hashes retain original locks.
+
+## R02 owner art expansion
+`assets/art_r02/acid_amoeba.png` is a 4×2 32² cosmetic Spike atlas; presenter selects it for positive enemy Spike IDs divisible by 3. Same authoritative kind, cell size, pose timing and combat behavior. Three boss concepts, six enemy designs and Stage03 concept remain source-only. Mandatory art workflow: `.agents/skills/wbc-production-art/SKILL.md`.

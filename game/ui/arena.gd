@@ -9,6 +9,7 @@ const KIND_COLORS := {
 	"basophil": Color("#dad1ff"), "spike": Color("#ff7d86"),
 	"rod": Color("#faa765"), "prism": Color("#df7af9"), "boss": Color("#ff6464"),
 }
+const ACID_AMOEBA_ATLAS := "res://assets/art_r02/acid_amoeba.png"
 const PORTRAIT_ATLAS := "res://assets/art_r01/ally_portraits.png"
 const PORTRAIT_CELL := Vector2(64, 64)
 const PORTRAIT_IDS := ["neutrophil", "monocyte", "lymphocyte", "eosinophil", "basophil"]
@@ -32,6 +33,7 @@ var sprites: Dictionary = {}
 var arena: Texture2D
 var backdrop: TextureRect
 var current_stage := ""
+var acid_amoeba: Texture2D
 var ally_portraits: Texture2D
 var shared_vfx: Texture2D
 var contact_vfx: Texture2D
@@ -63,6 +65,9 @@ func _ready() -> void:
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	backdrop.show_behind_parent = true
 	add_child(backdrop)
+	var variant := _texture(ACID_AMOEBA_ATLAS)
+	if variant != null and variant.get_size() == Vector2(128, 64):
+		acid_amoeba = variant
 	ally_portraits = _texture(PORTRAIT_ATLAS)
 	shared_vfx = _texture("res://assets/vfx/shared.png")
 	var contact_atlas := _texture(CONTACT_ATLAS)
@@ -348,12 +353,20 @@ func _draw_vfx(center: Vector2, row: int, frame: int, extent: float, tint: Color
 	var source := Rect2(Vector2(frame, row) * 24.0, Vector2(24,24))
 	draw_texture_rect_region(shared_vfx, Rect2(center - size * 0.5, size), source, tint)
 
+# Cosmetic-only skin selection; no combat RNG, data mutation or new nodes.
+func _actor_texture(actor: Dictionary) -> Texture2D:
+	var kind := String(actor.get("kind", "rod"))
+	var id := int(actor.get("id", 0))
+	if kind == "spike" and actor.get("side", "") == "enemy" and id > 0 and posmod(id, 3) == 0 and acid_amoeba != null:
+		return acid_amoeba
+	return sprites.get(kind)
+
 func _draw_actor(actor: Dictionary) -> void:
 	var p := _visual_position(actor, actor_motion)
 	var kind := String(actor.get("kind", "rod"))
 	var side := String(actor.get("side", "enemy"))
 	var tint: Color = KIND_COLORS.get(kind, Color("#ebc6f3"))
-	var tex: Texture2D = sprites.get(kind)
+	var tex: Texture2D = _actor_texture(actor)
 	var cell := Vector2(32,32) if tex == null else tex.get_size() / Vector2(4,2)
 	var anim := String(actor.get("anim", "idle"))
 	var phase := int(animation_time * (11.0 if anim == "action" else 7.0)) + absi(str(actor.get("id", "0")).hash() % 4)

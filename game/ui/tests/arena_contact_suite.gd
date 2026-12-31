@@ -18,6 +18,7 @@ func _run() -> void:
 	_check(view.contact_vfx != null and view.contact_vfx.get_size() == Vector2(96, 64), "exact authored 3×2 atlas loaded, no fallback")
 	_check(view.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "contact inherits nearest pixel filtering")
 	_test_r01_art(view)
+	_test_r02_skin(view)
 	_test_dispatch(view)
 	_test_lifetime(view, 1)
 	_test_lifetime(view, 4)
@@ -47,6 +48,15 @@ func _test_r01_art(view: Control) -> void:
 			_check(atlas.atlas == view.ally_portraits and atlas.region == Rect2(i * 64, 0, 64, 64) and portrait.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "%s uses its R01 portrait cell" % id)
 		box.free()
 		_check(view.sprites[id].resource_path == "res://assets/sprites/%s.png" % id, "%s combat retains original animation atlas" % id)
+
+
+func _test_r02_skin(view: Control) -> void:
+	_check(view.acid_amoeba != null and view.acid_amoeba.get_size() == Vector2(128, 64), "R02 authored eight-pose skin loaded at original Spike cell size")
+	var actor := {"id": 6, "kind": "spike", "side": "enemy", "hp": 15, "pos": Vector2(10, 10)}
+	var before := actor.duplicate(true)
+	_check(view._actor_texture(actor) == view.acid_amoeba and view._actor_texture(actor) == view.acid_amoeba and actor == before, "skin selection stable and snapshot read-only")
+	_check(view._actor_texture({"id": 7, "kind": "spike", "side": "enemy"}) == view.sprites.spike, "other spikes retain original atlas")
+	_check(view._actor_texture({"id": 6, "kind": "rod", "side": "enemy"}) == view.sprites.rod and view._actor_texture({"id": 6, "kind": "spike", "side": "ally"}) == view.sprites.spike, "skin cannot affect any other archetype or ally")
 
 
 func _test_dispatch(view: Control) -> void:

@@ -14,3 +14,6 @@ Team:
 Read docs/PLAN.md and docs/INTERFACES.md. Owners may extend interfaces only with OC approval. Test actual entrypoint; report native technical PASS separately from visual review, Web/browser, devices and owner acceptance. Work through reversible blockers yourself; distinguish PASS/FAIL/BLOCKED/NOT_RUN. No fallback assets masquerading as final art.
 
 Version Godot 4.8, renderer Compatibility. Keep scope tiny; no copied VOID game engine.
+
+## Mandatory WBC art skill
+For any art generation, monster/stage artwork, sprite/portrait/VFX import, or visual refresh, read and follow `.agents/skills/wbc-production-art/SKILL.md` and its referenced R01 art lock before starting. Validate the actual new batch manifest and keep concept assets separate from runtime. No static concept may replace an animation atlas. Owner has approved main integration after targeted QA; never force push or auto-publish Web.

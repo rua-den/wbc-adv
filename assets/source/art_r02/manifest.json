@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "provider": "OpenAI ImageGen",
+  "assets": [
+    {
+      "id": "enemy_concepts",
+      "path": "assets/source/art_r02/enemy_concepts.png",
+      "type": "concept_sheet",
+      "usage": "concept",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "3550b7d769067ba87767f308d36f3b15b0f25b0e1cbe37e136b63d08c423c4d3",
+      "regions": [
+        [
+          0,
+          0,
+          512,
+          512
+        ],
+        [
+          512,
+          0,
+          512,
+          512
+        ],
+        [
+          1024,
+          0,
+          512,
+          512
+        ],
+        [
+          0,
+          512,
+          512,
+          512
+        ],
+        [
+          512,
+          512,
+          512,
+          512
+        ],
+        [
+          1024,
+          512,
+          512,
+          512
+        ]
+      ],
+      "ids": [
+        "acid_amoeba",
+        "spirillum",
+        "coccus_cluster",
+        "violet_phage",
+        "fungal_spore",
+        "chitin_parasite"
+      ],
+      "references": [
+        "assets/source/art_r01/enemy_roster_master.png",
+        "assets/source/art_r01/ally_roster_master.png"
+      ],
+      "prompt": "Original WBC Adventure R02 enemy expansion matching these exact project references, premium indie mobile 2D PIXEL ART. Create ONLY a transparent evenly spaced 3-column × 2-row isolated character concept sheet with SIX new hostile microbes, each entire silhouette contained in its cell with broad clear transparent gutters, all facing three-quarter RIGHT. Row 1: (1) acid-green amoeba with asymmetric gelatin arms and single glowing amber eye, (2) teal-blue spirillum corkscrew bacterium with three segmented coils and tiny fins, (3) mustard-gold clustered coccus with three round armored lobes and small angry eyes. Row 2: (4) violet bacteriophage with angular jewel head, small mechanical-looking protein legs (organic, not robot), (5) magenta fungal spore with cap, thorn-like petals and root tendrils, (6) charcoal and orange segmented parasite with hooked mandibles and short chitin legs. Six DIFFERENT visual silhouettes, same bold dark outlines, compact organic forms, pixel cluster shading, bright focal eyes/cores and limited palette as reference; clear at 32–48 pixels in gameplay. No humanoids, no realistic microorganism photo, no weapons, no lettering, no labels, no ground shadow, no grid or canvas background. All 6 concepts on one sheet, strict 3x2 regular layout, alpha transparency."
+    },
+    {
+      "id": "boss_concepts",
+      "path": "assets/source/art_r02/boss_concepts.png",
+      "type": "concept_sheet",
+      "usage": "concept",
+      "size": [
+        2172,
+        724
+      ],
+      "sha256": "ad515f59af0792d6cabbb580fb08f7bee9835752eff0062d0c29e8ad27a32710",
+      "regions": [
+        [
+          0,
+          0,
+          724,
+          724
+        ],
+        [
+          724,
+          0,
+          724,
+          724
+        ],
+        [
+          1448,
+          0,
+          724,
+          724
+        ]
+      ],
+      "ids": [
+        "acid_matron",
+        "phage_tyrant",
+        "spore_colossus"
+      ],
+      "references": [
+        "assets/source/art_r01/enemy_roster_master.png"
+      ],
+      "prompt": "Original WBC Adventure R02 boss expansion concept sheet, faithful to supplied WBC R01 original boss sprite art style. Three distinctive fictional microorganism bosses side by side in three equal-width slots with huge transparent gutters, all facing three-quarter RIGHT, each fully visible, no labels/background: LEFT: 'Acid Matron' luminous acidic green asymmetric gelatin mass, amber core, four curled pseudopods and layered dark olive membrane plates, powerful squat silhouette. CENTER: 'Phage Tyrant' tall alien organic bacteriophage, faceted turquoise protein crown and dark indigo segmented trunk, four jointed biological legs, cyan core, crystalline edges. RIGHT: 'Spore Colossus' enormous warm orange/magenta fungus spore, broad layered mushroom-like armored cap, thick rooted limbs, scattered lilac glowing nodules. Strong readable silhouettes distinct from Bastion and Nang Chua; bold dark ink-like pixel cluster outlines, 64px game sprite aesthetics, limited color palette, no 3D, no humans, no weapons, no typography, no UI. Clearly isolated transparent full-body concept sprites, not a combat animation atlas."
+    },
+    {
+      "id": "stage03_master",
+      "path": "assets/source/art_r02/stage03_master.png",
+      "type": "arena_master",
+      "usage": "concept",
+      "size": [
+        1134,
+        1387
+      ],
+      "sha256": "5b3e82d5036a1912d08e3ceb9b8e12e6f3c85d55318e4e80463150da8007e7e8",
+      "references": [
+        "assets/source/art_r01/stage01_master.png",
+        "assets/source/art_r01/stage02_master.png"
+      ],
+      "prompt": "WBC Adventure R02 original concept arena 03, a new fictional immune-defense region 'Lymphatic Grove'. Match provided original project premium 2D microvascular pixel-art stage backgrounds, but create a distinctly emerald-teal and dark blue lymphatic tissue chamber with layered organic leaf-like cell membranes, glowing gold-green organelles only at outer sides, rich bioluminescent rims. Vertical portrait 9:11 arena image only, large unobstructed dark quiet central field, very subtle low contrast cellular floor pattern, three dark enemy portals in upper edge aligned around x24%,50%,76%, one circular bright mint/amber protected core centered at x50%, y90.9%. Same top-down 2D game camera. Keep floor quieter than outlines and readable with tiny multicolored sprites. Crisp handcrafted pixel art, no characters, no terrain collision walls, no UI, no text, no labels, no external margins. This is a visual-only future stage master, no gameplay implied."
+    },
+    {
+      "id": "acid_amoeba_master",
+      "path": "assets/source/art_r02/acid_amoeba_master.png",
+      "type": "pose_master",
+      "usage": "concept",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "71183739d6ab2ac33a390fe36729d2943f18ac9970fe5116056132c2669e8ddb",
+      "references": [
+        "assets/source/art_r01/enemy_roster_master.png",
+        "assets/source/ANIMATION_REGISTER.png"
+      ],
+      "prompt": "Create exactly one original WBC Adventure runtime CANDIDATE animation MASTER, a strict regular 4-column × 2-row grid of EIGHT independently drawn poses of one new enemy called Acid Amoeba (visual skin of the fast spike archetype). Use supplied WBC R01 enemy style and existing game pose register as reference. Square equal cells in a 2:1 landscape canvas, one isolated fully visible creature in each cell, generous transparent gutters, no grid lines, no shadow or effects crossing cells. Same exact creature all 8 poses: small rounded acid-green asymmetric gelatin capsule, 3 short pseudopods, one glowing amber eye in dark face, dark plum chunky outline, bright green rim, compact hostile silhouette comparable to Spike; no human form. All face RIGHT, consistent size, same bottom-center contact baseline. Row 1 c1 idle compressed neutral, c2 forward stretch right, c3 contracted stepping, c4 rear stretch return; row 2 c1 anticipation squash, c2 raised pseudopod, c3 forward attack extension toward +X without separate particles, c4 recoiled recovery. Every frame distinctly authored not translated duplicates. Crisp pixel-art clusters, intended native 32x32, no text, no lettering, no UI, no ground, transparent alpha. Make 8 exact poses, no additional creatures, one per cell."
+    },
+    {
+      "id": "acid_amoeba_runtime",
+      "path": "assets/art_r02/acid_amoeba.png",
+      "type": "actor",
+      "usage": "runtime",
+      "size": [
+        128,
+        64
+      ],
+      "sha256": "3bbdc38acd9f21c276f95dac142df40bfd9f90ad25809f943a7ef2a6fdc1ab4a",
+      "source_id": "acid_amoeba_master",
+      "cell": 32,
+      "pivot": [
+        16,
+        30
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "source_rect": [
+            97,
+            184,
+            236,
+            178
+          ],
+          "track": "move",
+          "packed_bounds": [
+            6,
+            17,
+            25,
+            31
+          ]
+        },
+        {
+          "index": 1,
+          "source_rect": [
+            522,
+            193,
+            281,
+            169
+          ],
+          "track": "move",
+          "packed_bounds": [
+            5,
+            18,
+            27,
+            31
+          ]
+        },
+        {
+          "index": 2,
+          "source_rect": [
+            979,
+            157,
+            233,
+            205
+          ],
+          "track": "move",
+          "packed_bounds": [
+            7,
+            15,
+            25,
+            31
+          ]
+        },
+        {
+          "index": 3,
+          "source_rect": [
+            1409,
+            178,
+            270,
+            184
+          ],
+          "track": "move",
+          "packed_bounds": [
+            5,
+            16,
+            26,
+            31
+          ]
+        },
+        {
+          "index": 4,
+          "source_rect": [
+            89,
+            656,
+            254,
+            151
+          ],
+          "track": "action",
+          "packed_bounds": [
+            6,
+            19,
+            26,
+            31
+          ]
+        },
+        {
+          "index": 5,
+          "source_rect": [
+            528,
+            586,
+            270,
+            221
+          ],
+          "track": "action",
+          "packed_bounds": [
+            5,
+            14,
+            26,
+            31
+          ]
+        },
+        {
+          "index": 6,
+          "source_rect": [
+            952,
+            622,
+            355,
+            185
+          ],
+          "track": "action",
+          "packed_bounds": [
+            2,
+            16,
+            30,
+            31
+          ]
+        },
+        {
+          "index": 7,
+          "source_rect": [
+            1411,
+            614,
+            234,
+            193
+          ],
+          "track": "action",
+          "packed_bounds": [
+            7,
+            16,
+            25,
+            31
+          ]
+        }
+      ]
+    }
+  ]
+}
