@@ -11,12 +11,12 @@ const ROLE_SKILLS := {
 	"area": "Lan sang địch khác trong 43 px,\nvới 63% sát thương.",
 	"support": "Mỗi 5s cấp 24 khiên cho đồng đội\nít HP trong 112 px; tối đa 36.",
 }
-const INK := Color("#101829")
-const PANEL := Color("#17243a")
-const EDGE := Color("#37516e")
+const INK := Color("#101f30")
+const PANEL := Color("#1b3042")
+const EDGE := Color("#36546a")
 const TEXT := Color("#eff6f8")
-const SUB := Color("#94afc8")
-const MINT := Color("#8ce6cb")
+const SUB := Color("#acc4d5")
+const MINT := Color("#9ae9cd")
 const GOLD := Color("#ffda85")
 const ROSE := Color("#ff9494")
 const PRESET_NAMES := {"balanced": "Cân bằng", "attack": "Tấn công", "defense": "Phòng thủ"}
@@ -30,7 +30,8 @@ var wave_label: Label
 var stage_label: Label
 var coin_label: Label
 var hp_label: Label
-var hp_bar: ColorRect
+var hp_bar: ProgressBar
+var hp_fill: StyleBoxFlat
 var status_label: Label
 var hint_label: Label
 var synergy_label: Label
@@ -283,8 +284,10 @@ func _present(delta: float) -> void:
 	var cap := int(snap.get("core_max", 1))
 	wave_label.text = "%s  ·  %02d/%02d" % [_tier(run_tier), wave, wave_limit]
 	hp_label.text = "%d/%d" % [hp, cap]
-	hp_bar.size.x = roundf(310.0 * clampf(float(hp) / float(maxi(1,cap)), 0.0, 1.0))
-	hp_bar.color = MINT if hp * 3 > cap else ROSE
+	hp_bar.value = clampf(float(hp) / float(maxi(1,cap)), 0.0, 1.0)
+	var hp_tint := MINT if hp * 3 > cap else ROSE
+	if hp_fill.bg_color != hp_tint:
+		hp_fill.bg_color = hp_tint
 	if phase != rendered_phase:
 		rendered_phase = phase
 		if phase == "perk":
@@ -391,6 +394,9 @@ func _refresh_profile() -> void:
 	if profile.data.is_empty():
 		return
 	coin_label.text = "%d" % int(profile.data.coins)
+	coin_label.add_theme_font_size_override("font_size", 15 if coin_label.text.length() <= 4 else 11)
+	coin_label.tooltip_text = coin_label.text + " mảnh"
+	coin_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	if battle == null:
 		stage_label.text = "Ải " + _stage_number(String(profile.data.chosen_stage))
 		wave_label.text = "%s  ·  —/%02d" % [_tier(int(profile.data.chosen_tier)), wave_limit]
@@ -399,30 +405,46 @@ func _refresh_profile() -> void:
 
 func _setup_ui() -> void:
 	_color(self, Rect2(0,0,360,640), INK)
-	_color(self, Rect2(0,0,360,70), PANEL)
-	_color(self, Rect2(0,68,360,2), EDGE)
-	_label(self, "WBC ADV", Rect2(14,5,99,23), 15, TEXT)
-	_ui_icon(self, "stage", Rect2(14,29,14,14), SUB)
-	stage_label = _label(self, "Ải 01", Rect2(31,28,77,16), 11, SUB)
-	_ui_icon(self, "wave", Rect2(112,17,19,19), MINT)
-	wave_label = _label(self, "I  ·  —/03", Rect2(132,8,78,37), 14, MINT, HORIZONTAL_ALIGNMENT_CENTER)
-	_color(self, Rect2(213,13,82,29), Color("#101a2b"))
-	_ui_icon(self, "token", Rect2(221,17,20,20), GOLD)
-	coin_label = _label(self, "0", Rect2(243,8,45,37), 16, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
-	speed_button = _button(self, "×1", Rect2(304,3,44,44), _set_speed)
-	_color(self, Rect2(34,49,312,14), Color("#0e1728"))
-	hp_bar = _color(self, Rect2(35,50,310,12), MINT)
-	_ui_icon(self, "heart", Rect2(14,48,17,17), MINT)
-	hp_label = _label(self, "320/320", Rect2(34,47,312,17), 12, TEXT, HORIZONTAL_ALIGNMENT_CENTER)
+	_color(self, Rect2(0,0,360,70), Color("#142638"))
+	_surface(self, Rect2(8,4,344,62), Color("#1b3042"), Color("#29485d"), 13)
+	_label(self, "WBC ADV", Rect2(16,6,94,23), 15, TEXT)
+	_ui_icon(self, "stage", Rect2(16,29,14,14), SUB)
+	stage_label = _label(self, "Ải 01", Rect2(34,28,77,16), 11, SUB)
+	_surface(self, Rect2(111,9,99,34), Color("#223e50"), Color("#385f70"), 12)
+	_ui_icon(self, "wave", Rect2(118,17,17,17), MINT)
+	wave_label = _label(self, "I  ·  —/03", Rect2(136,8,69,36), 13, MINT, HORIZONTAL_ALIGNMENT_CENTER)
+	_surface(self, Rect2(215,9,79,34), Color("#332e37"), Color("#665540"), 12)
+	_ui_icon(self, "token", Rect2(221,16,19,19), GOLD)
+	coin_label = _label(self, "0", Rect2(242,8,45,36), 15, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
+	speed_button = _button(self, "×1", Rect2(302,5,44,44), _set_speed)
+	speed_button.tooltip_text = "Tốc độ tự chiến đấu"
+	hp_bar = ProgressBar.new()
+	hp_bar.name = "CoreHealth"
+	hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hp_bar.min_value = 0.0
+	hp_bar.max_value = 1.0
+	hp_bar.step = 0.0
+	hp_bar.value = 1.0
+	hp_bar.show_percentage = false
+	var track := _style(Color("#0c1a28"), Color.TRANSPARENT, 7)
+	track.set_border_width_all(0)
+	hp_fill = _style(MINT, Color.TRANSPARENT, 7)
+	hp_fill.set_border_width_all(0)
+	hp_bar.add_theme_stylebox_override("background", track)
+	hp_bar.add_theme_stylebox_override("fill", hp_fill)
+	_place(hp_bar, Rect2(36,50,304,12))
+	add_child(hp_bar)
+	_ui_icon(self, "heart", Rect2(15,47,18,18), MINT)
+	hp_label = _label(self, "320/320", Rect2(36,47,304,18), 12, TEXT, HORIZONTAL_ALIGNMENT_CENTER)
 	hp_label.add_theme_color_override("font_outline_color", INK)
-	hp_label.add_theme_constant_override("outline_size", 3)
+	hp_label.add_theme_constant_override("outline_size", 4)
 	hp_label.tooltip_text = "HP lõi"
 	field = ArenaView.new()
 	_place(field, Rect2(0,70,360,440))
 	field.gui_input.connect(_field_input)
 	add_child(field)
-	_color(self, Rect2(0,510,360,2), EDGE)
-	_color(self, Rect2(0,512,360,64), PANEL)
+	_color(self, Rect2(0,510,360,130), Color("#142638"))
+	_surface(self, Rect2(8,512,344,65), PANEL, Color("#304c61"), 14)
 	status_label = _label(self, "Phòng tuyến của bạn", Rect2(14,514,332,27), 16, TEXT)
 	hint_label = _label(self, "", Rect2(14,540,332,23), 13, SUB)
 	synergy_icon = _ui_icon(self, "link", Rect2(14,535,16,16), GOLD)
@@ -431,11 +453,11 @@ func _setup_ui() -> void:
 	synergy_label.name = "SynergyStatus"
 	synergy_label.tooltip_text = "Hiệp lực · số lần kích hoạt thật"
 	synergy_label.hide()
-	footer.append(_button(self, "Đội hình", Rect2(12,578,104,46), _show_roster))
-	footer.append(_button(self, "Nâng cấp", Rect2(128,578,104,46), _show_upgrade))
-	footer.append(_button(self, "Ải", Rect2(244,578,104,46), _show_tiers))
+	footer.append(_button(self, "Đội hình", Rect2(12,583,104,48), _show_roster))
+	footer.append(_button(self, "Nâng cấp", Rect2(128,583,104,48), _show_upgrade))
+	footer.append(_button(self, "Ải", Rect2(244,583,104,48), _show_tiers))
 	for i in footer.size():
-		_button_icon(footer[i], ["team","upgrade","stage"][i], TEXT, 18, 13)
+		_button_icon(footer[i], ["team","upgrade","stage"][i], MINT, 20, 13)
 
 func _show_home() -> void:
 	stage_picker_from_home = false
@@ -449,7 +471,7 @@ func _show_home() -> void:
 	_label(picker, "ĐỘ KHÓ " + _tier(int(profile.data.chosen_tier)), Rect2(3,2,82,19), 10, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 	_label(picker, "Chọn ải", Rect2(3,21,82,19), 11, TEXT, HORIZONTAL_ALIGNMENT_CENTER)
 	_label(box, "RỪNG\nBẠCH HUYẾT" if chosen_stage == "stage03" else ("NGÃ BA\nMẠCH" if chosen_stage == "stage02" else "PHÒNG TUYẾN\nMẠCH MÁU"), Rect2(20,40,264,64), 24, TEXT)
-	_color(box, Rect2(20,112,264,30), INK)
+	_surface(box, Rect2(20,112,264,30), INK, Color("#29485d"), 10)
 	_ui_icon(box, "heart", Rect2(30,117,20,20), GOLD)
 	_label(box, "%d đợt%s" % [wave_limit, " · Boss cuối" if wave_limit == 10 else ""], Rect2(57,114,217,26), 14, GOLD)
 	# Keep a single Start tap, regardless of first or returning profile.
@@ -462,7 +484,7 @@ func _show_home() -> void:
 	_button_icon(_button(box, "Bắt đầu", Rect2(20,321,264,48), _start_run, true), "play", INK, 22)
 
 func _home_tip(box: Control, marker: String, content: String, y: int) -> void:
-	_color(box, Rect2(20,y,34,25), Color("#243953"))
+	_surface(box, Rect2(20,y,34,25), Color("#243f50"), Color.TRANSPARENT, 9)
 	_ui_icon(box, marker, Rect2(27,y+3,20,20), MINT)
 	_label(box, content, Rect2(62,y,222,25), 12, TEXT)
 
@@ -596,7 +618,7 @@ func _render_roster() -> void:
 		detail_btn.name = "Details_" + id
 		_ui_icon(detail_btn, "info", Rect2(10,12,24,24), TEXT)
 		detail_btn.tooltip_text = "Kỹ năng và chỉ số " + CLASS_NAMES[i]
-	_color(box, Rect2(16,432,288,96), INK)
+	_surface(box, Rect2(16,432,288,96), INK, EDGE, 12)
 	roster_actual = _label(box, "", Rect2(24,436,272,20), 11, TEXT)
 	roster_actual.name = "ActiveLineup"
 	roster_queued = _label(box, "", Rect2(24,458,272,20), 11, TEXT)
@@ -635,7 +657,7 @@ func _show_role(id: String) -> void:
 	_stat_card(box, "clock", "Hồi đòn", "%.2f s" % (float(info.interval) / float(BattleModel.TICKS_PER_SECOND)), Vector2(16,266))
 	_stat_card(box, "range", "Tầm đánh", "%d px" % int(info.range), Vector2(156,266))
 	var technique: Dictionary = BattleData.MASTERY_TECHNIQUES[id]
-	_color(box, Rect2(16,322,272,153), INK)
+	_surface(box, Rect2(16,322,272,153), INK, EDGE, 12)
 	_ui_icon(box, "link", Rect2(26,330,18,18), MINT)
 	_label(box, "Tinh thông", Rect2(50,329,116,22), 14, MINT)
 	_ui_icon(box, "xp", Rect2(174,331,16,16), GOLD)
@@ -717,7 +739,7 @@ func _mastery_action(id: String) -> void:
 		_stop(profile.io_error)
 
 func _stat_card(box: Control, icon: String, title: String, value: String, at: Vector2) -> void:
-	_color(box, Rect2(at,Vector2(132,45)), INK)
+	_surface(box, Rect2(at,Vector2(132,45)), INK, EDGE, 10)
 	_ui_icon(box, icon, Rect2(at+Vector2(9,11),Vector2(23,23)), MINT)
 	_label(box, title, Rect2(at + Vector2(40,2),Vector2(84,18)), 11, SUB)
 	_label(box, value, Rect2(at + Vector2(40,19),Vector2(84,24)), 16, MINT)
@@ -950,12 +972,15 @@ func _open_modal(id: String, rect: Rect2) -> Control:
 	modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(modal)
 	_color(modal, Rect2(0,0,360,640), Color("#070b16bd"))
-	_color(modal, Rect2(rect.position + Vector2(5,6), rect.size), Color("#060b14"))
 	var box := Panel.new()
 	_place(box, rect)
-	box.add_theme_stylebox_override("panel", _style(PANEL, EDGE))
+	var shell := _style(PANEL, EDGE, 18)
+	shell.shadow_color = Color("#050b14b0")
+	shell.shadow_size = 8
+	shell.shadow_offset = Vector2(0,4)
+	box.add_theme_stylebox_override("panel", shell)
 	modal.add_child(box)
-	_color(box, Rect2(0,0,rect.size.x,3), MINT if id != "fault" else ROSE)
+	_surface(box, Rect2(rect.size.x * 0.5 - 19, 5, 38, 3), MINT if id != "fault" else ROSE, Color.TRANSPARENT, 2)
 	return box
 
 func _close_modal() -> void:
@@ -1028,14 +1053,24 @@ func _button_icon(button: Button, id: String, tint: Color, max_width := 20, font
 		button.add_theme_color_override(key, tint)
 	button.add_theme_color_override("icon_disabled_color", SUB.darkened(.24))
 
-func _style(fill: Color, border: Color) -> StyleBoxFlat:
+func _style(fill: Color, border: Color, radius := 12) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = fill
 	style.border_color = border
-	style.set_border_width_all(2)
-	style.border_width_bottom = 3
-	style.anti_aliasing = false
+	style.set_border_width_all(1 if border.a > 0.0 else 0)
+	style.set_corner_radius_all(radius)
+	style.corner_detail = 8
+	style.anti_aliasing = true
+	style.anti_aliasing_size = 1.0
 	return style
+
+func _surface(parent: Control, rect: Rect2, fill: Color, border: Color, radius: int) -> Panel:
+	var panel := Panel.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_theme_stylebox_override("panel", _style(fill, border, radius))
+	_place(panel, rect)
+	parent.add_child(panel)
+	return panel
 
 func _button(parent: Control, value: String, rect: Rect2, action: Callable, accent := false) -> Button:
 	var btn := Button.new()
@@ -1045,11 +1080,12 @@ func _button(parent: Control, value: String, rect: Rect2, action: Callable, acce
 	for key in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		btn.add_theme_color_override(key, INK if accent else TEXT)
 	btn.add_theme_color_override("font_disabled_color", SUB.darkened(.24))
-	btn.add_theme_stylebox_override("normal", _style(MINT if accent else PANEL, Color("#b4f6d7") if accent else EDGE))
-	btn.add_theme_stylebox_override("hover", _style(MINT.lightened(.13) if accent else Color("#243953"), MINT))
-	btn.add_theme_stylebox_override("pressed", _style(MINT.darkened(.16) if accent else Color("#1a2d46"), MINT))
+	btn.add_theme_stylebox_override("normal", _style(MINT if accent else Color("#243b50"), Color("#c1f6de") if accent else Color("#42647b")))
+	btn.add_theme_stylebox_override("hover", _style(MINT.lightened(.13) if accent else Color("#304d61"), MINT))
+	btn.add_theme_stylebox_override("pressed", _style(MINT.darkened(.16) if accent else Color("#192c3e"), MINT))
 	btn.add_theme_stylebox_override("disabled", _style(Color("#111b2d"), Color("#2a3c54")))
 	var focus := _style(Color.TRANSPARENT, GOLD)
+	focus.set_border_width_all(2)
 	focus.draw_center = false
 	btn.add_theme_stylebox_override("focus", focus)
 	btn.pressed.connect(action)
