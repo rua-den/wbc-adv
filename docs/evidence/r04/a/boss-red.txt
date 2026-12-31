@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FAIL: Phage lower ID tie phase 1 fixed placement
+FAIL: Phage lower ID tie phase 1 snapshot geometry
+FAIL: Phage warning does not track departed target
+FAIL: Colossus first phase 1 fixed placement
+FAIL: Colossus first phase 1 snapshot geometry
+FAIL: Colossus second phase 1 fixed placement
+FAIL: Colossus second phase 1 snapshot geometry
+FAIL: Matron phase 2 fixed placement
+FAIL: Matron phase 2 snapshot geometry
+FAIL: Phage lower ID tie phase 2 fixed placement
+FAIL: Phage lower ID tie phase 2 snapshot geometry
+FAIL: Phage warning does not track departed target
+FAIL: Phage dead/out-of-reach fallback fixed placement
+FAIL: Phage dead/out-of-reach fallback snapshot geometry
+FAIL: Sweep phase1 before phase transition fixed placement
+FAIL: Sweep phase1 before phase transition snapshot geometry
+FAIL: Sweep phase2 retains alternating side fixed placement
+FAIL: Sweep phase2 retains alternating side snapshot geometry
+WBC R04 boss signatures: 84/102 PASS

@@ -1,0 +1,302 @@
+[
+  {
+    "core": 320,
+    "dt": 0.05,
+    "events": "c6263cff737c5f220105b814991ffc86b039b015b9e845dcdb4f7286d8606f9d",
+    "focus": "",
+    "paid_waves": 10,
+    "perks": [
+      "tempo",
+      "flow"
+    ],
+    "preset": "balanced",
+    "rank": 1,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 104,
+    "snapshots": "6ff25a4d00ded772a14f577d7bacd68d90394ae21b505068580703fb5e182ce7",
+    "speed": 1,
+    "stage": "stage01",
+    "ticks": 10758,
+    "tier": 1
+  },
+  {
+    "core": 0,
+    "dt": 0.05,
+    "events": "b4ffd14c67cd3c0e642bd3751cfd0c4eb135dd6a20911e0607aad6bdacfbd9a6",
+    "focus": "eosinophil",
+    "paid_waves": 9,
+    "perks": [
+      "surge",
+      "precision"
+    ],
+    "preset": "attack",
+    "rank": 4,
+    "result": "lose",
+    "roster": [
+      "neutrophil",
+      "lymphocyte",
+      "eosinophil"
+    ],
+    "seed": 271,
+    "snapshots": "281b805c14310a7b81973c683b9a5bbfe35f14e04aeb8b2482961787320e5137",
+    "speed": 1,
+    "stage": "stage01",
+    "ticks": 10696,
+    "tier": 1
+  },
+  {
+    "core": 320,
+    "dt": 0.05,
+    "events": "41fdffd670f24082876b68229b6a4fafa16f464ee2ea85d93188cc9e1598a615",
+    "focus": "basophil",
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "basophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 313,
+    "snapshots": "160a6566ac8a0bc512cb2f632444d7aebe40bb4d811b8def459966cdea496048",
+    "speed": 1,
+    "stage": "stage01",
+    "ticks": 10943,
+    "tier": 1
+  },
+  {
+    "core": 0,
+    "dt": 0.05,
+    "events": "9e4dec7093058c89041de2e03474ecfb2c3496dfe0926350b5a19371a28dfb61",
+    "focus": "",
+    "paid_waves": 8,
+    "perks": [
+      "tempo",
+      "flow"
+    ],
+    "preset": "balanced",
+    "rank": 1,
+    "result": "lose",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 271,
+    "snapshots": "cee2c34d67586a807b101824b7523533dea2367d3939809604578af4784c4d5a",
+    "speed": 1,
+    "stage": "stage01",
+    "ticks": 9880,
+    "tier": 2
+  },
+  {
+    "core": 0,
+    "dt": 0.05,
+    "events": "df5ca607e85d726a51d92d72095931af8bfb2ad7732c0a27f3fc3cb8637a33a1",
+    "focus": "eosinophil",
+    "paid_waves": 6,
+    "perks": [
+      "surge",
+      "precision"
+    ],
+    "preset": "attack",
+    "rank": 4,
+    "result": "lose",
+    "roster": [
+      "neutrophil",
+      "lymphocyte",
+      "eosinophil"
+    ],
+    "seed": 313,
+    "snapshots": "be7e88104d365a8a984bcb59d4e5a7a6252b70daba4f1f5c0b5f19184be622c9",
+    "speed": 1,
+    "stage": "stage01",
+    "ticks": 7488,
+    "tier": 2
+  },
+  {
+    "core": 320,
+    "dt": 0.05,
+    "events": "54a3f4966dc011549e91ab13f8ce112b82140ed765fd1415344ad5697545dcde",
+    "focus": "basophil",
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "basophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 104,
+    "snapshots": "37ab27dfcf4aeed006e3067e660c73d3047d8b761065d967e2eae3716bd24c8e",
+    "speed": 1,
+    "stage": "stage01",
+    "ticks": 11073,
+    "tier": 2
+  },
+  {
+    "core": 320,
+    "dt": 0.05,
+    "events": "208f4647af3babbdf89afa8dd7bb846c11d8b16c80adc83eb6277371e4bd09c9",
+    "focus": "",
+    "paid_waves": 10,
+    "perks": [
+      "tempo",
+      "flow"
+    ],
+    "preset": "balanced",
+    "rank": 1,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 104,
+    "snapshots": "6ab1b004f8b00722adfc62ac846df7721460a1c804740ef65095462099bd959a",
+    "speed": 1,
+    "stage": "stage02",
+    "ticks": 10807,
+    "tier": 1
+  },
+  {
+    "core": 0,
+    "dt": 0.05,
+    "events": "480279406fda82d73747d3adbd2f8143e6953571e6477ced4f8440c93ec3752b",
+    "focus": "eosinophil",
+    "paid_waves": 9,
+    "perks": [
+      "surge",
+      "precision"
+    ],
+    "preset": "attack",
+    "rank": 4,
+    "result": "lose",
+    "roster": [
+      "neutrophil",
+      "lymphocyte",
+      "eosinophil"
+    ],
+    "seed": 271,
+    "snapshots": "527cc51bb9a8fc267ff9b40a64c8d0f272662bb0b3875e282f7ad02fefca18a7",
+    "speed": 1,
+    "stage": "stage02",
+    "ticks": 10473,
+    "tier": 1
+  },
+  {
+    "core": 320,
+    "dt": 0.05,
+    "events": "b78ec9cdab75a70318f3815e8c639554ccebd9a126d67b834acab9029272b913",
+    "focus": "basophil",
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "basophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 313,
+    "snapshots": "05e43964758f4febf28cb922a6e046cb4f960e65e7a1654548c924c3e881bac9",
+    "speed": 1,
+    "stage": "stage02",
+    "ticks": 10907,
+    "tier": 1
+  },
+  {
+    "core": 0,
+    "dt": 0.05,
+    "events": "776794ba04d74243229564a11c065cd17229c1fb7abcc3a20946640241c2dd27",
+    "focus": "",
+    "paid_waves": 9,
+    "perks": [
+      "tempo",
+      "flow"
+    ],
+    "preset": "balanced",
+    "rank": 1,
+    "result": "lose",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 271,
+    "snapshots": "084a7c7951c943aa5f1ce4630b1836294f4edfa311d7386ddf887c5772b0a767",
+    "speed": 1,
+    "stage": "stage02",
+    "ticks": 10798,
+    "tier": 2
+  },
+  {
+    "core": 0,
+    "dt": 0.05,
+    "events": "027b8a92e65ea6c26eac4bb33f9b7055045f19429276305449178ac8edba533b",
+    "focus": "eosinophil",
+    "paid_waves": 9,
+    "perks": [
+      "surge",
+      "precision"
+    ],
+    "preset": "attack",
+    "rank": 4,
+    "result": "lose",
+    "roster": [
+      "neutrophil",
+      "lymphocyte",
+      "eosinophil"
+    ],
+    "seed": 313,
+    "snapshots": "e5d7c158d30723c286b08e97c662fbc41bb4ae82a335d69cec150327b8aa5dbd",
+    "speed": 1,
+    "stage": "stage02",
+    "ticks": 10592,
+    "tier": 2
+  },
+  {
+    "core": 320,
+    "dt": 0.05,
+    "events": "eb2d1f915cd469b3986ee5c47b5fd9318daf53304e580567570ee74d181ef5e1",
+    "focus": "basophil",
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "basophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 104,
+    "snapshots": "14926839317a50e89dbd965ae73f071a8ff786018a8b20cab1739444d79482ca",
+    "speed": 1,
+    "stage": "stage02",
+    "ticks": 11011,
+    "tier": 2
+  }
+]

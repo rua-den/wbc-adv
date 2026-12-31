@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MATRIX 02I rank1 balanced seed 104 ticks=10807 elapsed1x=560.350000000038 payout=35 ratio/min=3.74765771392854 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1]
+MATRIX 02II rank5 defense seed 104 ticks=10908 elapsed1x=565.400000000034 payout=45 ratio/min=4.7753802617613 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1, 1]
+MATRIX 02II rank5 support+balanced seed 104 ticks=10930 elapsed1x=566.500000000033 payout=45 ratio/min=4.76610767872876 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1]
+MATRIX 02I rank1 balanced seed 271 ticks=10806 elapsed1x=560.300000000038 payout=35 ratio/min=3.74799214706382 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1]
+MATRIX 02II rank5 defense seed 271 ticks=10907 elapsed1x=565.350000000034 payout=45 ratio/min=4.77580260015891 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1]
+MATRIX 02II rank5 support+balanced seed 271 ticks=10929 elapsed1x=566.450000000033 payout=45 ratio/min=4.76652837849739 max_alive=3 max_shots=4 max_hazards=1 phase2=[-1, 1, -1, 1, -1]
+MATRIX 02I rank1 balanced seed 313 ticks=10800 elapsed1x=560.000000000038 payout=35 ratio/min=3.74999999999974 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1]
+MATRIX 02II rank5 defense seed 313 ticks=10906 elapsed1x=565.300000000034 payout=45 ratio/min=4.77622501326701 max_alive=3 max_shots=3 max_hazards=1 phase2=[-1, 1, -1, 1, -1, 1]
+MATRIX 02II rank5 support+balanced seed 313 ticks=10935 elapsed1x=566.750000000032 payout=45 ratio/min=4.76400529333894 max_alive=3 max_shots=4 max_hazards=1 phase2=[-1, 1, -1, 1, -1]
+WBC Stage02: 51/51 PASS

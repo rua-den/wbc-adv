@@ -1,0 +1,1045 @@
+[
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 3,
+      "spore_colossus": 6
+    },
+    "cancels": 0,
+    "caps": [
+      2,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 1,
+      "phage_tyrant_p2": 2,
+      "spore_colossus_p1": 2,
+      "spore_colossus_p2": 4
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "c123a50a0d0e095f961c6aa5b2b04ac11e1286f444b30ac5e41c015fc31a1a06",
+    "examples": [
+      [
+        "acid_matron_p1",
+        3131,
+        [
+          178.0,
+          129.0
+        ],
+        [
+          178.0,
+          129.0
+        ],
+        34,
+        26
+      ],
+      [
+        "acid_matron_p2",
+        3183,
+        [
+          178.0,
+          129.0
+        ],
+        [
+          178.0,
+          129.0
+        ],
+        42,
+        22
+      ],
+      [
+        "acid_matron_p2",
+        3223,
+        [
+          178.0,
+          129.0
+        ],
+        [
+          178.0,
+          129.0
+        ],
+        42,
+        22
+      ],
+      [
+        "phage_tyrant_p1",
+        6320,
+        [
+          223.0,
+          195.0
+        ],
+        [
+          223.0,
+          195.0
+        ],
+        34,
+        26
+      ],
+      [
+        "phage_tyrant_p2",
+        6396,
+        [
+          223.0,
+          195.0
+        ],
+        [
+          223.0,
+          195.0
+        ],
+        42,
+        22
+      ],
+      [
+        "phage_tyrant_p2",
+        6436,
+        [
+          223.0,
+          195.0
+        ],
+        [
+          223.0,
+          195.0
+        ],
+        42,
+        22
+      ],
+      [
+        "spore_colossus_p1",
+        9973,
+        [
+          152.0,
+          129.0
+        ],
+        [
+          152.0,
+          129.0
+        ],
+        34,
+        26
+      ],
+      [
+        "spore_colossus_p1",
+        10049,
+        [
+          204.0,
+          129.0
+        ],
+        [
+          204.0,
+          129.0
+        ],
+        34,
+        26
+      ],
+      [
+        "spore_colossus_p2",
+        10103,
+        [
+          152.0,
+          129.0
+        ],
+        [
+          152.0,
+          129.0
+        ],
+        42,
+        22
+      ],
+      [
+        "spore_colossus_p2",
+        10143,
+        [
+          204.0,
+          129.0
+        ],
+        [
+          204.0,
+          129.0
+        ],
+        42,
+        22
+      ],
+      [
+        "spore_colossus_p2",
+        10183,
+        [
+          152.0,
+          129.0
+        ],
+        [
+          152.0,
+          129.0
+        ],
+        42,
+        22
+      ],
+      [
+        "spore_colossus_p2",
+        10223,
+        [
+          204.0,
+          129.0
+        ],
+        [
+          204.0,
+          129.0
+        ],
+        42,
+        22
+      ]
+    ],
+    "focus": "",
+    "moved_between_warning_burst": 1,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 104,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10743,
+    "tier": 1
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 4,
+      "spore_colossus": 7
+    },
+    "cancels": 0,
+    "caps": [
+      2,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 1,
+      "phage_tyrant_p2": 3,
+      "spore_colossus_p1": 2,
+      "spore_colossus_p2": 5
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "6ecf41eee587f3a255d04b9923a4de97c66169c0d36942569011c7a62f143768",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 3,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 2,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 104,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10778,
+    "tier": 1
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 4,
+      "spore_colossus": 9
+    },
+    "cancels": 1,
+    "caps": [
+      4,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 1,
+      "phage_tyrant_p2": 3,
+      "spore_colossus_p1": 2,
+      "spore_colossus_p2": 8
+    },
+    "core": 0,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "3ce4c89a70c64c44f40057d43b060b89f9124b145f4dfd155dcc98c89a956501",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 2,
+    "paid_waves": 9,
+    "perks": [
+      "tempo",
+      "flow"
+    ],
+    "preset": "balanced",
+    "rank": 1,
+    "result": "lose",
+    "roster": [
+      "neutrophil",
+      "lymphocyte",
+      "eosinophil"
+    ],
+    "seed": 104,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10488,
+    "tier": 1
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 3,
+      "spore_colossus": 6
+    },
+    "cancels": 0,
+    "caps": [
+      2,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 1,
+      "phage_tyrant_p2": 2,
+      "spore_colossus_p1": 2,
+      "spore_colossus_p2": 4
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "4145976cf7f0a4ae4bb6eb41bbad56a651d784c2a0cd1e7dacb34771dc18e845",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 1,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 271,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10744,
+    "tier": 1
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 4,
+      "spore_colossus": 7
+    },
+    "cancels": 0,
+    "caps": [
+      2,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 1,
+      "phage_tyrant_p2": 3,
+      "spore_colossus_p1": 2,
+      "spore_colossus_p2": 5
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "0b91c9b70365b9b2675486af955627b5700f4d98a0eeabe82d2f6053c82a49bf",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 3,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 2,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 271,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10779,
+    "tier": 1
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 3,
+      "spore_colossus": 8
+    },
+    "cancels": 1,
+    "caps": [
+      4,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 1,
+      "phage_tyrant_p2": 2,
+      "spore_colossus_p1": 2,
+      "spore_colossus_p2": 7
+    },
+    "core": 0,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "87331d402c5374bd202c3574a6e8e3261192e69c342fdd0a302e3d8c8392bd15",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 2,
+    "paid_waves": 9,
+    "perks": [
+      "tempo",
+      "flow"
+    ],
+    "preset": "balanced",
+    "rank": 1,
+    "result": "lose",
+    "roster": [
+      "neutrophil",
+      "lymphocyte",
+      "eosinophil"
+    ],
+    "seed": 271,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10478,
+    "tier": 1
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 3,
+      "spore_colossus": 6
+    },
+    "cancels": 0,
+    "caps": [
+      2,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 1,
+      "phage_tyrant_p2": 2,
+      "spore_colossus_p1": 2,
+      "spore_colossus_p2": 4
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "eb2ac839c266dff0c658345a3cc2b0fa0e2a4dcdf4a4ca8a5c07f6269b31b4ef",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 1,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 313,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10745,
+    "tier": 1
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 4,
+      "spore_colossus": 7
+    },
+    "cancels": 0,
+    "caps": [
+      2,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 1,
+      "phage_tyrant_p2": 3,
+      "spore_colossus_p1": 2,
+      "spore_colossus_p2": 5
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "edb28af2e8b2102b400670d7234b812384da3c00ca1aea1f815aefdfbcdcc7ee",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 3,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 2,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 313,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10780,
+    "tier": 1
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 3,
+      "spore_colossus": 9
+    },
+    "cancels": 0,
+    "caps": [
+      4,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 1,
+      "phage_tyrant_p2": 2,
+      "spore_colossus_p1": 2,
+      "spore_colossus_p2": 7
+    },
+    "core": 0,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "c869dab5cc88100303adf6fad7672c79946c1c8af085d13efbc12cc15006da60",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 1,
+    "paid_waves": 9,
+    "perks": [
+      "tempo",
+      "flow"
+    ],
+    "preset": "balanced",
+    "rank": 1,
+    "result": "lose",
+    "roster": [
+      "neutrophil",
+      "lymphocyte",
+      "eosinophil"
+    ],
+    "seed": 313,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10475,
+    "tier": 1
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 4,
+      "spore_colossus": 8
+    },
+    "cancels": 0,
+    "caps": [
+      3,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 2,
+      "phage_tyrant_p2": 2,
+      "spore_colossus_p1": 3,
+      "spore_colossus_p2": 5
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "ffe9527a070b609de9c9249b929415e999a8ba72b43d12ba7623204891906c7e",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 1,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 104,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10818,
+    "tier": 2
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 5,
+      "spore_colossus": 9
+    },
+    "cancels": 0,
+    "caps": [
+      3,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 2,
+      "phage_tyrant_p2": 3,
+      "spore_colossus_p1": 3,
+      "spore_colossus_p2": 6
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "2c3d51686d7262373469f312ebce1ed05126710a5434f392e293bb688538f619",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 3,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 4,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 104,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10824,
+    "tier": 2
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 4,
+      "spore_colossus": 8
+    },
+    "cancels": 0,
+    "caps": [
+      3,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 2,
+      "phage_tyrant_p2": 2,
+      "spore_colossus_p1": 3,
+      "spore_colossus_p2": 5
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "6056c63cb631fa8c67b9607325b55e702bbe84b65728101b8b862bdd29d5d292",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 1,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 271,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10818,
+    "tier": 2
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 5,
+      "spore_colossus": 9
+    },
+    "cancels": 0,
+    "caps": [
+      3,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 2,
+      "phage_tyrant_p2": 3,
+      "spore_colossus_p1": 3,
+      "spore_colossus_p2": 6
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "83781b0da13a73eff832cc4e0da19e1454aea332d7f8febc47a16d372235a1cb",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 3,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 4,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 271,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10824,
+    "tier": 2
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 4,
+      "spore_colossus": 8
+    },
+    "cancels": 0,
+    "caps": [
+      3,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 2,
+      "phage_tyrant_p2": 2,
+      "spore_colossus_p1": 3,
+      "spore_colossus_p2": 5
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "6139a2e806514ceb538b7c2802701b458501228011bb34e1738b1a16ff22cd6a",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 2,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 313,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10819,
+    "tier": 2
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 5,
+      "spore_colossus": 9
+    },
+    "cancels": 0,
+    "caps": [
+      3,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 2,
+      "phage_tyrant_p2": 3,
+      "spore_colossus_p1": 3,
+      "spore_colossus_p2": 6
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "0cbd2a56152125f4a2d148465ae1ead47507aed4e6a78bca7bf11b877dfaf9c6",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 3,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 4,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 313,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10825,
+    "tier": 2
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 3,
+      "spore_colossus": 6
+    },
+    "cancels": 0,
+    "caps": [
+      2,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 1,
+      "phage_tyrant_p2": 2,
+      "spore_colossus_p1": 2,
+      "spore_colossus_p2": 4
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "4145976cf7f0a4ae4bb6eb41bbad56a651d784c2a0cd1e7dacb34771dc18e845",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 1,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 271,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10744,
+    "tier": 1
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 3,
+      "spore_colossus": 6
+    },
+    "cancels": 0,
+    "caps": [
+      2,
+      2,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 1,
+      "phage_tyrant_p2": 2,
+      "spore_colossus_p1": 2,
+      "spore_colossus_p2": 4
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.217,
+    "events": "4145976cf7f0a4ae4bb6eb41bbad56a651d784c2a0cd1e7dacb34771dc18e845",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 1,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 271,
+    "speed": 4,
+    "stage": "stage03",
+    "ticks": 10744,
+    "tier": 1
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 4,
+      "spore_colossus": 8
+    },
+    "cancels": 0,
+    "caps": [
+      3,
+      3,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 2,
+      "phage_tyrant_p2": 2,
+      "spore_colossus_p1": 3,
+      "spore_colossus_p2": 5
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.05,
+    "events": "6056c63cb631fa8c67b9607325b55e702bbe84b65728101b8b862bdd29d5d292",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 1,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 271,
+    "speed": 1,
+    "stage": "stage03",
+    "ticks": 10818,
+    "tier": 2
+  },
+  {
+    "bursts": {
+      "acid_matron": 3,
+      "phage_tyrant": 4,
+      "spore_colossus": 8
+    },
+    "cancels": 0,
+    "caps": [
+      3,
+      2,
+      1
+    ],
+    "casts": {
+      "acid_matron_p1": 1,
+      "acid_matron_p2": 2,
+      "phage_tyrant_p1": 2,
+      "phage_tyrant_p2": 2,
+      "spore_colossus_p1": 3,
+      "spore_colossus_p2": 5
+    },
+    "core": 320,
+    "different_center": 0,
+    "dt": 0.217,
+    "events": "6056c63cb631fa8c67b9607325b55e702bbe84b65728101b8b862bdd29d5d292",
+    "examples": [],
+    "focus": "",
+    "moved_between_warning_burst": 1,
+    "paid_waves": 10,
+    "perks": [
+      "bulwark",
+      "aegis"
+    ],
+    "preset": "defense",
+    "rank": 5,
+    "result": "win",
+    "roster": [
+      "neutrophil",
+      "monocyte",
+      "lymphocyte"
+    ],
+    "seed": 271,
+    "speed": 4,
+    "stage": "stage03",
+    "ticks": 10818,
+    "tier": 2
+  }
+]

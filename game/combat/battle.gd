@@ -17,6 +17,7 @@ const RALLY_CYCLE := 240
 const CORE_POS := Vector2(180, 400)
 const MAX_ENEMIES := 24
 const MAX_PROJECTILES := 40
+const BOSS_CAST_REACH := 146
 const CORE_ID := 0
 const NO_TARGET := -1
 
@@ -504,13 +505,14 @@ func _step_boss(actor: Dictionary, target_pos: Vector2) -> void:
 	if int(actor["boss_cd"]) != 0:
 		return
 	var here: Vector2 = actor["pos"]
-	if here.distance_squared_to(target_pos) > 146 * 146:
+	if here.distance_squared_to(target_pos) > BOSS_CAST_REACH * BOSS_CAST_REACH:
 		return
 	var duration := 23 if stage == 1 else 18
 	var radius := 36 if stage == 1 else 53
 	var power := 72 if stage == 1 else 92
 	var cooldown := 112 if stage == 1 else 79
 	var center := target_pos
+	var anchor := target_pos
 	var pattern_side := 0
 	if _definition.has("boss_hazard"):
 		# This is still the same damage/hazard list. No second scheduler or
@@ -522,10 +524,20 @@ func _step_boss(actor: Dictionary, target_pos: Vector2) -> void:
 		radius = int(parameters["radius"])
 		power = int(parameters["power"])
 		cooldown = int(parameters["cd"])
-		if stage == 2:
+		var pattern := String(_definition.get("boss_patterns", {}).get(actor["kind"], ""))
+		if pattern == "far_ally":
+			# Choose once at cast. Dead and out-of-reach allies are excluded; exact
+			# distance ties resolve by ID, not by future movement or frame order.
+			anchor = _far_boss_anchor(here, target_pos)
+			center = anchor
+		elif pattern == "sweep" or (pattern.is_empty() and stage == 2):
+			# Stage03 Colossus sweeps both phases using its existing phase2 offset.
+			# Stage02 retains the exact old phase2-only sequence and parameters.
 			pattern_side = int(actor["next_hazard_side"])
 			actor["next_hazard_side"] = -pattern_side
-			center.x = clampf(target_pos.x + float(pattern_side * int(parameters["offset"])), float(radius), 360.0 - float(radius))
+			var offset := int(_definition["boss_hazard"]["phase2"]["offset"])
+			center.x = clampf(anchor.x + float(pattern_side * offset), float(radius), 360.0 - float(radius))
+		# Matron keeps an unshifted engagement-target disc in both phases.
 	actor["boss_cd"] = cooldown
 	var telegraph := {
 		"id": _allocate_id(), "kind": "burst", "pos": center, "radius": radius,
@@ -535,8 +547,27 @@ func _step_boss(actor: Dictionary, target_pos: Vector2) -> void:
 	var warning := {"id": telegraph["id"], "pos": center, "radius": radius, "ticks": duration}
 	if _definition.has("boss_hazard"):
 		warning["pattern_side"] = pattern_side
-		warning["anchor"] = target_pos
+		warning["anchor"] = anchor
 	_event("telegraph", warning)
+
+
+func _far_boss_anchor(origin: Vector2, fallback: Vector2) -> Vector2:
+	var selected := fallback
+	var farthest := -1.0
+	var selected_id := 0
+	for ally: Dictionary in _actors:
+		if String(ally["side"]) != "ally" or int(ally["hp"]) <= 0:
+			continue
+		var position: Vector2 = ally["pos"]
+		var distance := origin.distance_squared_to(position)
+		var id := int(ally["id"])
+		if distance > BOSS_CAST_REACH * BOSS_CAST_REACH:
+			continue
+		if distance > farthest or (distance == farthest and id < selected_id):
+			selected = position
+			farthest = distance
+			selected_id = id
+	return selected
 
 
 func _step_shots() -> void:

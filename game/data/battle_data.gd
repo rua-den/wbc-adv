@@ -167,6 +167,7 @@ const STAGES := {
 		"id": "stage03", "name": "Rừng bạch huyết",
 		"arena_path": "res://assets/art_r03/stage03.png", "boss_sprite": "res://assets/art_r03/spore_colossus.png",
 		"boss_name": "Spore Colossus", "waves": STAGE03_WAVES, "ingress": [85, 180, 275],
+		"boss_patterns": {"acid_matron": "anchor", "phage_tyrant": "far_ally", "spore_colossus": "sweep"},
 		"boss_hazard": {"initial_cd": 48, "phase1": {"duration": 26, "radius": 34, "power": 70, "cd": 76},
 			"phase2": {"duration": 22, "radius": 42, "power": 76, "cd": 40, "offset": 26, "entry_cd": 14}},
 	},
