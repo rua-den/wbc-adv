@@ -49,6 +49,15 @@ const ENEMIES := {
 	"spike": {"hp": 43, "damage": 8, "interval": 17, "range": 19, "move": 4, "role": "melee"},
 	"rod": {"hp": 91, "damage": 13, "interval": 25, "range": 25, "move": 3, "role": "bruiser"},
 	"prism": {"hp": 62, "damage": 12, "interval": 25, "range": 92, "move": 3, "role": "ranged"},
+	"acid_amoeba": {"hp": 48, "damage": 8, "interval": 16, "range": 19, "move": 5, "role": "melee"},
+	"spirillum": {"hp": 52, "damage": 9, "interval": 18, "range": 22, "move": 5, "role": "melee"},
+	"coccus_cluster": {"hp": 110, "damage": 13, "interval": 26, "range": 25, "move": 3, "role": "bruiser"},
+	"violet_phage": {"hp": 66, "damage": 12, "interval": 26, "range": 104, "move": 3, "role": "ranged"},
+	"fungal_spore": {"hp": 75, "damage": 11, "interval": 24, "range": 80, "move": 3, "role": "ranged"},
+	"chitin_parasite": {"hp": 104, "damage": 15, "interval": 24, "range": 27, "move": 3, "role": "bruiser"},
+	"acid_matron": {"hp": 560, "damage": 14, "interval": 28, "range": 36, "move": 2, "role": "boss"},
+	"phage_tyrant": {"hp": 780, "damage": 15, "interval": 27, "range": 43, "move": 2, "role": "boss"},
+	"spore_colossus": {"hp": 1300, "damage": 17, "interval": 26, "range": 37, "move": 2, "role": "boss"},
 	"boss": {"hp": 1020, "damage": 18, "interval": 26, "range": 36, "move": 2, "role": "boss"},
 }
 
@@ -134,11 +143,32 @@ const STAGE02_WAVES := [
 	{"gap": 185, "packs": [["prism", "spike"], ["rod", "rod"], ["spike", "rod"], ["boss"], ["prism", "spike"], ["rod", "prism"], ["spike", "rod"], ["spike", "spike"]], "bands": [2, 0, 1, 1, 0, 2, 1, 2]},
 ]
 
+# Three themed bosses in separate waves; bounded packs and staged arrival.
+const STAGE03_WAVES := [
+	{"gap":160,"packs":[["acid_amoeba","spirillum"],["acid_amoeba"],["spirillum"],["coccus_cluster"],["acid_amoeba","spirillum"]],"bands":[0,2,1,0,2]},
+	{"gap":180,"packs":[["coccus_cluster"],["spirillum","acid_amoeba"],["chitin_parasite"],["coccus_cluster"],["acid_amoeba","spirillum"],["chitin_parasite"]],"bands":[1,0,2,1,2,0]},
+	{"gap":180,"packs":[["violet_phage"],["acid_amoeba","spirillum"],["fungal_spore"],["coccus_cluster","spirillum"],["violet_phage"],["chitin_parasite","acid_amoeba"]],"bands":[0,2,1,0,2,1]},
+	{"gap":190,"packs":[["acid_amoeba","spirillum"],["coccus_cluster"],["acid_matron"],["fungal_spore"],["acid_amoeba"],["chitin_parasite"]],"bands":[0,2,1,0,2,1]},
+	{"gap":200,"packs":[["coccus_cluster","spirillum"],["violet_phage","acid_amoeba"],["fungal_spore"],["chitin_parasite"],["spirillum","fungal_spore"],["coccus_cluster"]],"bands":[2,1,0,2,0,1]},
+	{"gap":190,"packs":[["acid_amoeba","violet_phage"],["coccus_cluster"],["spirillum","fungal_spore"],["chitin_parasite","acid_amoeba"],["violet_phage"],["fungal_spore","spirillum"]],"bands":[0,1,2,0,1,2]},
+	{"gap":200,"packs":[["violet_phage","spirillum"],["coccus_cluster"],["phage_tyrant"],["fungal_spore"],["chitin_parasite"],["acid_amoeba","spirillum"]],"bands":[2,0,1,0,2,1]},
+	{"gap":185,"packs":[["chitin_parasite","fungal_spore"],["spirillum","acid_amoeba"],["violet_phage","coccus_cluster"],["fungal_spore"],["chitin_parasite","spirillum"],["violet_phage","acid_amoeba"],["coccus_cluster"]],"bands":[0,2,1,2,0,1,2]},
+	{"gap":185,"packs":[["chitin_parasite","violet_phage"],["coccus_cluster","fungal_spore"],["spirillum","acid_amoeba"],["chitin_parasite"],["violet_phage","fungal_spore"],["coccus_cluster","spirillum"],["acid_amoeba","fungal_spore"]],"bands":[1,0,2,1,0,2,1]},
+	{"gap":190,"packs":[["fungal_spore","acid_amoeba"],["coccus_cluster","spirillum"],["violet_phage"],["spore_colossus"],["chitin_parasite"],["fungal_spore","spirillum"],["violet_phage","acid_amoeba"],["coccus_cluster"]],"bands":[0,2,1,1,0,2,0,2]},
+]
+
 const STAGES := {
 	"stage01": {
 		"id": "stage01", "name": "Phòng tuyến mạch máu",
 		"arena_path": "res://assets/art_r01/stage01.png", "boss_sprite": "res://assets/sprites/boss.png",
 		"boss_name": "Boss", "waves": WAVES,
+	},
+	"stage03": {
+		"id": "stage03", "name": "Rừng bạch huyết",
+		"arena_path": "res://assets/art_r03/stage03.png", "boss_sprite": "res://assets/art_r03/spore_colossus.png",
+		"boss_name": "Spore Colossus", "waves": STAGE03_WAVES, "ingress": [85, 180, 275],
+		"boss_hazard": {"initial_cd": 48, "phase1": {"duration": 26, "radius": 34, "power": 70, "cd": 76},
+			"phase2": {"duration": 22, "radius": 42, "power": 76, "cd": 40, "offset": 26, "entry_cd": 14}},
 	},
 	"stage02": {
 		"id": "stage02", "name": "Ngã ba mạch",

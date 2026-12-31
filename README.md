@@ -1,13 +1,14 @@
-# WBC Adventure — V0.3B candidate
+# WBC Adventure — R03 · Stage03
 
 Fictional miniature auto-defense/idle game in portrait pixel art. Three immune heroes protect a core; waves replay automatically. The game is for entertainment, not biological or medical guidance.
+R03: [Lymphatic Grove production art and Stage03 gameplay](docs/art/R03.md), eight new animated atlases and three bosses. Stage02 I unlocks Stage03 I.
 
 R01 visual polish: two new 360×440 arena textures and five UI portraits; original combat animations retained. See [R01 art and provenance](assets/source/art_r01/README.md). No Web deployment or new device FPS claim.
 
 R02 art expansion adds Acid Amoeba as an animated visual variant of Spike, plus nine enemy/boss concepts and a future stage art master. See [art register](assets/source/art_r02/README.md) and [production art skill](.agents/skills/wbc-production-art/SKILL.md). No new mechanics or stage unlock.
 
 ## Open
-Godot **4.8**, Compatibility renderer, import `project.godot`, press F5. Two stages, each ten waves per cycle at two manually selected difficulties; the archived three-wave milestone is retained in the repository history. See [MVP plan](docs/PLAN.md), [V0.2 plan](docs/V02_PLAN.md), [V0.3A plan](docs/V03_PLAN.md), [V0.3B plan](docs/V03B_PLAN.md) and [integration contract](docs/INTERFACES.md).
+Godot **4.8**, Compatibility renderer, import `project.godot`, press F5. Three stages, each ten waves per cycle at two manually selected difficulties; the archived three-wave milestone is retained in the repository history. See [MVP plan](docs/PLAN.md), [V0.2 plan](docs/V02_PLAN.md), [V0.3A plan](docs/V03_PLAN.md), [V0.3B plan](docs/V03B_PLAN.md) and [integration contract](docs/INTERFACES.md).
 
 Web export: install the official compatible Godot 4.8 non-threaded Web templates, choose the Web preset, export `build/web/index.html`. Host with HTTPS or a supported localhost context (Web Locks required for the one-active-tab profile). Do not open the .html directly from the filesystem. Web deployment is separate from local validation; no public deployment is automatic.
 

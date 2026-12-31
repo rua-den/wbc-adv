@@ -95,6 +95,8 @@ func _test_tier2_and_migration(prefix: String) -> void:
 	expected.run_stage = "stage01"
 	expected.stage2_tier = 1
 	expected.stage2_bonus_mask = 0
+	expected.stage3_tier = 0
+	expected.stage3_bonus_mask = 0
 	expected.merge(_empty_mastery())
 	_ok(p.data == expected, "all legacy progress, revision, wallet and settings preserved exactly")
 	_ok(FileAccess.get_file_as_string(prefix + ".1.json") == old_raw, "opening old journal does not rewrite it or grant a bonus")
@@ -208,6 +210,8 @@ func _test_stage2_and_migration(prefix: String) -> void:
 	expected.run_stage = "stage01"
 	expected.stage2_tier = 1
 	expected.stage2_bonus_mask = 0
+	expected.stage3_tier = 0
+	expected.stage3_bonus_mask = 0
 	expected.merge(_empty_mastery())
 	_ok(p.data == expected and FileAccess.get_file_as_string(prefix + ".1.json") == raw, "A migration preserves every old field, slot, wallet, and old 01II claimed bonus")
 	_ok(p.tier_clear_reward(1) == 25 and p.tier_clear_reward(2) == 35 and p.tier_clear_reward(1,"stage02") == 35 and p.tier_clear_reward(2,"stage02") == 45, "all four regular reward previews")
@@ -299,6 +303,7 @@ func _test_mastery(prefix: String) -> void:
 	_ok(_write_fixture(prefix + ".1.json", old_raw), "raw V0.2B journal fixture")
 	var p := Model.new()
 	var expected := legacy.duplicate(true)
+	expected.merge({"stage3_tier":0,"stage3_bonus_mask":0})
 	expected.merge(_empty_mastery())
 	_ok(p.open(9000,prefix) and p.data == expected and FileAccess.get_file_as_string(prefix + ".1.json") == old_raw, "V0.2B open preserves all old fields and bytes with no retro XP")
 	_ok(p.active_roster().is_empty() and p.active_focus().is_empty() and p.next_focus().is_empty(), "legacy active roster sentinel does not infer old team")

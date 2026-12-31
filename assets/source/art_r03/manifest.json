@@ -1,0 +1,1383 @@
+{
+  "version": 1,
+  "provider": "OpenAI ImageGen",
+  "assets": [
+    {
+      "id": "spirillum_master",
+      "path": "assets/source/art_r03/spirillum_master.png",
+      "type": "pose_master",
+      "usage": "concept",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "0f1b39ee6a26bdf55f6bef06f22c5d0885d069bd9ab8f569abb018dbf1a1e51c",
+      "references": [
+        "assets/source/art_r02/enemy_concepts.png",
+        "assets/source/ANIMATION_REGISTER.png"
+      ],
+      "prompt": "WBC ADV R03 original production animation MASTER for spirillum. Match exactly the corresponding silhouette in the supplied R02 concept sheet, not any other creature. teal-blue corkscrew bacterium with three segmented coils, tiny fins and lime eye, elongated low silhouette. Create STRICT 4 column x 2 row regular square cell grid, 2:1 landscape, eight independently authored poses of the SAME original character, isolated with large true-transparent gutters, no visible grid, no text, no shadow, no particles outside body. Every pose faces RIGHT, coherent scale and bottom center contact baseline. First row: four clearly different move/idle keys. Second row: anticipation squash, windup, forward contact, recovery; corkscrew wriggle, contract, lunge and recoil. Crisp bold dark plum/navy outline, pixel clusters, limited palette, high contrast readable at 32 or 48 native pixels. Keep identity design, no new accessories, no humanoids. Exactly eight isolated full silhouettes, all cells fully contained, transparent alpha. Not a concept sheet, production pose master."
+    },
+    {
+      "id": "spirillum",
+      "path": "assets/art_r03/spirillum.png",
+      "type": "actor",
+      "usage": "runtime",
+      "size": [
+        128,
+        64
+      ],
+      "sha256": "53e8a8c35d61781089a4c511b4c048cf096f1fe1a7d46874a4446b67b4976ca1",
+      "source_id": "spirillum_master",
+      "cell": 32,
+      "pivot": [
+        16,
+        30
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "source_rect": [
+            52,
+            158,
+            341,
+            193
+          ],
+          "track": "move",
+          "packed_bounds": [
+            4,
+            18,
+            27,
+            31
+          ]
+        },
+        {
+          "index": 1,
+          "source_rect": [
+            495,
+            158,
+            339,
+            193
+          ],
+          "track": "move",
+          "packed_bounds": [
+            4,
+            18,
+            27,
+            31
+          ]
+        },
+        {
+          "index": 2,
+          "source_rect": [
+            943,
+            127,
+            323,
+            212
+          ],
+          "track": "move",
+          "packed_bounds": [
+            5,
+            17,
+            27,
+            31
+          ]
+        },
+        {
+          "index": 3,
+          "source_rect": [
+            1381,
+            165,
+            341,
+            186
+          ],
+          "track": "move",
+          "packed_bounds": [
+            4,
+            18,
+            27,
+            31
+          ]
+        },
+        {
+          "index": 4,
+          "source_rect": [
+            59,
+            668,
+            334,
+            133
+          ],
+          "track": "action",
+          "packed_bounds": [
+            4,
+            22,
+            27,
+            31
+          ]
+        },
+        {
+          "index": 5,
+          "source_rect": [
+            505,
+            589,
+            305,
+            205
+          ],
+          "track": "action",
+          "packed_bounds": [
+            5,
+            17,
+            26,
+            31
+          ]
+        },
+        {
+          "index": 6,
+          "source_rect": [
+            913,
+            625,
+            411,
+            169
+          ],
+          "track": "action",
+          "packed_bounds": [
+            2,
+            19,
+            30,
+            31
+          ]
+        },
+        {
+          "index": 7,
+          "source_rect": [
+            1390,
+            601,
+            332,
+            193
+          ],
+          "track": "action",
+          "packed_bounds": [
+            4,
+            18,
+            27,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coccus_cluster_master",
+      "path": "assets/source/art_r03/coccus_cluster_master.png",
+      "type": "pose_master",
+      "usage": "concept",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "e063d77b6b67f8de9ff9a8a36422f79c4cac2d0f198fb4bf6dcaa6b51aafcc60",
+      "references": [
+        "assets/source/art_r02/enemy_concepts.png",
+        "assets/source/ANIMATION_REGISTER.png"
+      ],
+      "prompt": "WBC ADV R03 original production animation MASTER for coccus_cluster. Match exactly the corresponding silhouette in the supplied R02 concept sheet, not any other creature. mustard-gold three clustered armored round lobes, dark seam and hostile amber eyes, stout cluster. Create STRICT 4 column x 2 row regular square cell grid, 2:1 landscape, eight independently authored poses of the SAME original character, isolated with large true-transparent gutters, no visible grid, no text, no shadow, no particles outside body. Every pose faces RIGHT, coherent scale and bottom center contact baseline. First row: four clearly different move/idle keys. Second row: anticipation squash, windup, forward contact, recovery; rock forward, roll, brace and body bump. Crisp bold dark plum/navy outline, pixel clusters, limited palette, high contrast readable at 32 or 48 native pixels. Keep identity design, no new accessories, no humanoids. Exactly eight isolated full silhouettes, all cells fully contained, transparent alpha. Not a concept sheet, production pose master."
+    },
+    {
+      "id": "coccus_cluster",
+      "path": "assets/art_r03/coccus_cluster.png",
+      "type": "actor",
+      "usage": "runtime",
+      "size": [
+        192,
+        96
+      ],
+      "sha256": "9954777e047825306a91607e8f30c517cd2e44d56b70737d36d329b9be86fd6e",
+      "source_id": "coccus_cluster_master",
+      "cell": 48,
+      "pivot": [
+        24,
+        46
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "source_rect": [
+            48,
+            70,
+            348,
+            315
+          ],
+          "track": "move",
+          "packed_bounds": [
+            3,
+            10,
+            44,
+            47
+          ]
+        },
+        {
+          "index": 1,
+          "source_rect": [
+            499,
+            52,
+            336,
+            328
+          ],
+          "track": "move",
+          "packed_bounds": [
+            4,
+            9,
+            43,
+            47
+          ]
+        },
+        {
+          "index": 2,
+          "source_rect": [
+            937,
+            74,
+            350,
+            310
+          ],
+          "track": "move",
+          "packed_bounds": [
+            3,
+            11,
+            44,
+            47
+          ]
+        },
+        {
+          "index": 3,
+          "source_rect": [
+            1379,
+            70,
+            347,
+            314
+          ],
+          "track": "move",
+          "packed_bounds": [
+            4,
+            10,
+            44,
+            47
+          ]
+        },
+        {
+          "index": 4,
+          "source_rect": [
+            38,
+            591,
+            374,
+            239
+          ],
+          "track": "action",
+          "packed_bounds": [
+            2,
+            19,
+            46,
+            47
+          ]
+        },
+        {
+          "index": 5,
+          "source_rect": [
+            496,
+            494,
+            350,
+            336
+          ],
+          "track": "action",
+          "packed_bounds": [
+            3,
+            8,
+            44,
+            47
+          ]
+        },
+        {
+          "index": 6,
+          "source_rect": [
+            929,
+            573,
+            377,
+            257
+          ],
+          "track": "action",
+          "packed_bounds": [
+            2,
+            17,
+            46,
+            47
+          ]
+        },
+        {
+          "index": 7,
+          "source_rect": [
+            1385,
+            527,
+            341,
+            302
+          ],
+          "track": "action",
+          "packed_bounds": [
+            4,
+            12,
+            44,
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "violet_phage_master",
+      "path": "assets/source/art_r03/violet_phage_master.png",
+      "type": "pose_master",
+      "usage": "concept",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "b719be85cd08d1e2e8801eb3ea33c22d6b8c9e55510a1a299c85d42553c3d6c5",
+      "references": [
+        "assets/source/art_r02/enemy_concepts.png",
+        "assets/source/ANIMATION_REGISTER.png"
+      ],
+      "prompt": "WBC ADV R03 original production animation MASTER for violet_phage. Match exactly the corresponding silhouette in the supplied R02 concept sheet, not any other creature. violet angular jewel head, purple segmented trunk, three or four organic protein legs and pale eyes. Create STRICT 4 column x 2 row regular square cell grid, 2:1 landscape, eight independently authored poses of the SAME original character, isolated with large true-transparent gutters, no visible grid, no text, no shadow, no particles outside body. Every pose faces RIGHT, coherent scale and bottom center contact baseline. First row: four clearly different move/idle keys. Second row: anticipation squash, windup, forward contact, recovery; step, wind up crown, thrust and recover. Crisp bold dark plum/navy outline, pixel clusters, limited palette, high contrast readable at 32 or 48 native pixels. Keep identity design, no new accessories, no humanoids. Exactly eight isolated full silhouettes, all cells fully contained, transparent alpha. Not a concept sheet, production pose master."
+    },
+    {
+      "id": "violet_phage",
+      "path": "assets/art_r03/violet_phage.png",
+      "type": "actor",
+      "usage": "runtime",
+      "size": [
+        128,
+        64
+      ],
+      "sha256": "23dd9dacfd46b5d6284174246a07c7deed4423fc4a65476e733788ab8cd494cd",
+      "source_id": "violet_phage_master",
+      "cell": 32,
+      "pivot": [
+        16,
+        30
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "source_rect": [
+            103,
+            66,
+            242,
+            328
+          ],
+          "track": "move",
+          "packed_bounds": [
+            5,
+            3,
+            26,
+            31
+          ]
+        },
+        {
+          "index": 1,
+          "source_rect": [
+            549,
+            61,
+            239,
+            330
+          ],
+          "track": "move",
+          "packed_bounds": [
+            6,
+            3,
+            26,
+            31
+          ]
+        },
+        {
+          "index": 2,
+          "source_rect": [
+            982,
+            45,
+            252,
+            317
+          ],
+          "track": "move",
+          "packed_bounds": [
+            5,
+            4,
+            26,
+            31
+          ]
+        },
+        {
+          "index": 3,
+          "source_rect": [
+            1429,
+            64,
+            243,
+            330
+          ],
+          "track": "move",
+          "packed_bounds": [
+            5,
+            3,
+            26,
+            31
+          ]
+        },
+        {
+          "index": 4,
+          "source_rect": [
+            90,
+            600,
+            272,
+            250
+          ],
+          "track": "action",
+          "packed_bounds": [
+            4,
+            10,
+            27,
+            31
+          ]
+        },
+        {
+          "index": 5,
+          "source_rect": [
+            531,
+            520,
+            253,
+            322
+          ],
+          "track": "action",
+          "packed_bounds": [
+            5,
+            4,
+            26,
+            31
+          ]
+        },
+        {
+          "index": 6,
+          "source_rect": [
+            966,
+            565,
+            313,
+            278
+          ],
+          "track": "action",
+          "packed_bounds": [
+            2,
+            7,
+            29,
+            31
+          ]
+        },
+        {
+          "index": 7,
+          "source_rect": [
+            1426,
+            534,
+            251,
+            309
+          ],
+          "track": "action",
+          "packed_bounds": [
+            5,
+            5,
+            26,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fungal_spore_master",
+      "path": "assets/source/art_r03/fungal_spore_master.png",
+      "type": "pose_master",
+      "usage": "concept",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "a8cd8fd0f45bd2393143edd388051af87893435decc003f1bc2f5e4215a61890",
+      "references": [
+        "assets/source/art_r02/enemy_concepts.png",
+        "assets/source/ANIMATION_REGISTER.png"
+      ],
+      "prompt": "WBC ADV R03 original production animation MASTER for fungal_spore. Match exactly the corresponding silhouette in the supplied R02 concept sheet, not any other creature. magenta layered fungus cap, cream thorn petals, purple roots and white eyes. Create STRICT 4 column x 2 row regular square cell grid, 2:1 landscape, eight independently authored poses of the SAME original character, isolated with large true-transparent gutters, no visible grid, no text, no shadow, no particles outside body. Every pose faces RIGHT, coherent scale and bottom center contact baseline. First row: four clearly different move/idle keys. Second row: anticipation squash, windup, forward contact, recovery; root scuttle, lift cap, lash roots and recover. Crisp bold dark plum/navy outline, pixel clusters, limited palette, high contrast readable at 32 or 48 native pixels. Keep identity design, no new accessories, no humanoids. Exactly eight isolated full silhouettes, all cells fully contained, transparent alpha. Not a concept sheet, production pose master."
+    },
+    {
+      "id": "fungal_spore_registered",
+      "path": "assets/source/art_r03/fungal_spore_registered.png",
+      "type": "pose_master",
+      "usage": "concept",
+      "size": [
+        1840,
+        920
+      ],
+      "sha256": "e528d5c32e8e3db551f331961c251b581bd3e21cb75af4068353b5630d3e9d69",
+      "references": [
+        "assets/source/art_r03/fungal_spore_master.png"
+      ],
+      "prompt": "Registration only: preserve every independently authored pose, split on empty alpha gutters and center in padded square tiles using ImageMagick. No new or modified pose."
+    },
+    {
+      "id": "fungal_spore",
+      "path": "assets/art_r03/fungal_spore.png",
+      "type": "actor",
+      "usage": "runtime",
+      "size": [
+        128,
+        64
+      ],
+      "sha256": "bec237578fee04ec4b50c06203e698a6a483a2b6ddf0ed4d9c272a170d81a8ae",
+      "source_id": "fungal_spore_registered",
+      "cell": 32,
+      "pivot": [
+        16,
+        30
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "source_rect": [
+            72,
+            100,
+            321,
+            299
+          ],
+          "track": "move",
+          "packed_bounds": [
+            5,
+            11,
+            27,
+            31
+          ]
+        },
+        {
+          "index": 1,
+          "source_rect": [
+            538,
+            75,
+            313,
+            324
+          ],
+          "track": "move",
+          "packed_bounds": [
+            5,
+            9,
+            26,
+            31
+          ]
+        },
+        {
+          "index": 2,
+          "source_rect": [
+            998,
+            102,
+            326,
+            297
+          ],
+          "track": "move",
+          "packed_bounds": [
+            5,
+            11,
+            27,
+            31
+          ]
+        },
+        {
+          "index": 3,
+          "source_rect": [
+            1451,
+            105,
+            325,
+            294
+          ],
+          "track": "move",
+          "packed_bounds": [
+            5,
+            11,
+            26,
+            31
+          ]
+        },
+        {
+          "index": 4,
+          "source_rect": [
+            69,
+            654,
+            325,
+            206
+          ],
+          "track": "action",
+          "packed_bounds": [
+            5,
+            17,
+            27,
+            31
+          ]
+        },
+        {
+          "index": 5,
+          "source_rect": [
+            504,
+            522,
+            337,
+            337
+          ],
+          "track": "action",
+          "packed_bounds": [
+            4,
+            8,
+            27,
+            31
+          ]
+        },
+        {
+          "index": 6,
+          "source_rect": [
+            955,
+            591,
+            415,
+            268
+          ],
+          "track": "action",
+          "packed_bounds": [
+            2,
+            13,
+            30,
+            31
+          ]
+        },
+        {
+          "index": 7,
+          "source_rect": [
+            1466,
+            565,
+            319,
+            294
+          ],
+          "track": "action",
+          "packed_bounds": [
+            5,
+            11,
+            27,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chitin_parasite_master",
+      "path": "assets/source/art_r03/chitin_parasite_master.png",
+      "type": "pose_master",
+      "usage": "concept",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "92583413575d7b5bccc5d38121dea51e94b13842e4e2b80e90f80e2ee951734c",
+      "references": [
+        "assets/source/art_r02/enemy_concepts.png",
+        "assets/source/ANIMATION_REGISTER.png"
+      ],
+      "prompt": "WBC ADV R03 original production animation MASTER for chitin_parasite. Match exactly the corresponding silhouette in the supplied R02 concept sheet, not any other creature. charcoal and orange segmented armor, hooked cream mandibles and short chitin legs, amber eye. Create STRICT 4 column x 2 row regular square cell grid, 2:1 landscape, eight independently authored poses of the SAME original character, isolated with large true-transparent gutters, no visible grid, no text, no shadow, no particles outside body. Every pose faces RIGHT, coherent scale and bottom center contact baseline. First row: four clearly different move/idle keys. Second row: anticipation squash, windup, forward contact, recovery; crawl, brace, snap jaws and recoil. Crisp bold dark plum/navy outline, pixel clusters, limited palette, high contrast readable at 32 or 48 native pixels. Keep identity design, no new accessories, no humanoids. Exactly eight isolated full silhouettes, all cells fully contained, transparent alpha. Not a concept sheet, production pose master."
+    },
+    {
+      "id": "chitin_parasite",
+      "path": "assets/art_r03/chitin_parasite.png",
+      "type": "actor",
+      "usage": "runtime",
+      "size": [
+        192,
+        96
+      ],
+      "sha256": "4e0a5eab5986beffd112a1ef5c9d7e010816b495780339422a0c206ae00a41fd",
+      "source_id": "chitin_parasite_master",
+      "cell": 48,
+      "pivot": [
+        24,
+        46
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "source_rect": [
+            55,
+            154,
+            330,
+            205
+          ],
+          "track": "move",
+          "packed_bounds": [
+            6,
+            26,
+            41,
+            47
+          ]
+        },
+        {
+          "index": 1,
+          "source_rect": [
+            503,
+            142,
+            325,
+            217
+          ],
+          "track": "move",
+          "packed_bounds": [
+            7,
+            24,
+            41,
+            47
+          ]
+        },
+        {
+          "index": 2,
+          "source_rect": [
+            939,
+            131,
+            330,
+            228
+          ],
+          "track": "move",
+          "packed_bounds": [
+            6,
+            23,
+            41,
+            47
+          ]
+        },
+        {
+          "index": 3,
+          "source_rect": [
+            1375,
+            153,
+            344,
+            207
+          ],
+          "track": "move",
+          "packed_bounds": [
+            6,
+            25,
+            42,
+            47
+          ]
+        },
+        {
+          "index": 4,
+          "source_rect": [
+            49,
+            643,
+            346,
+            169
+          ],
+          "track": "action",
+          "packed_bounds": [
+            6,
+            29,
+            42,
+            47
+          ]
+        },
+        {
+          "index": 5,
+          "source_rect": [
+            493,
+            577,
+            331,
+            235
+          ],
+          "track": "action",
+          "packed_bounds": [
+            6,
+            22,
+            41,
+            47
+          ]
+        },
+        {
+          "index": 6,
+          "source_rect": [
+            895,
+            621,
+            420,
+            191
+          ],
+          "track": "action",
+          "packed_bounds": [
+            2,
+            27,
+            46,
+            47
+          ]
+        },
+        {
+          "index": 7,
+          "source_rect": [
+            1391,
+            597,
+            331,
+            215
+          ],
+          "track": "action",
+          "packed_bounds": [
+            6,
+            24,
+            41,
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acid_matron_master",
+      "path": "assets/source/art_r03/acid_matron_master.png",
+      "type": "pose_master",
+      "usage": "concept",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "65000a6c5c523591b3cebb065bb72a1738972e9e6305455c5916883ea3cfd1f9",
+      "references": [
+        "assets/source/art_r02/boss_concepts.png",
+        "assets/source/ANIMATION_REGISTER.png"
+      ],
+      "prompt": "WBC ADV R03 original production animation MASTER for acid_matron. Match exactly the corresponding silhouette in the supplied R02 concept sheet, not any other creature. green gelatin boss, olive membrane armor, glowing amber belly orb and curled pseudopods, same wide squat silhouette. Create STRICT 4 column x 2 row regular square cell grid, 2:1 landscape, eight independently authored poses of the SAME original character, isolated with large true-transparent gutters, no visible grid, no text, no shadow, no particles outside body. Every pose faces RIGHT, coherent scale and bottom center contact baseline. First row: four clearly different move/idle keys. Second row: anticipation squash, windup, forward contact, recovery; ooze, compress, lift pseudopod, forward sweeping thrust. Crisp bold dark plum/navy outline, pixel clusters, limited palette, high contrast readable at 64 native pixels. Keep identity design, no new accessories, no humanoids. Exactly eight isolated full silhouettes, all cells fully contained, transparent alpha. Not a concept sheet, production pose master."
+    },
+    {
+      "id": "acid_matron_registered",
+      "path": "assets/source/art_r03/acid_matron_registered.png",
+      "type": "pose_master",
+      "usage": "concept",
+      "size": [
+        2040,
+        1020
+      ],
+      "sha256": "c3c8681c292ba6b0dfb40c35dc5de48a543f4cbf9c5f1eeea4e96257bc97f735",
+      "references": [
+        "assets/source/art_r03/acid_matron_master.png"
+      ],
+      "prompt": "Registration only: preserve every independently authored pose, split on empty alpha gutters and center in padded square tiles using ImageMagick. No new or modified pose."
+    },
+    {
+      "id": "acid_matron",
+      "path": "assets/art_r03/acid_matron.png",
+      "type": "actor",
+      "usage": "runtime",
+      "size": [
+        256,
+        128
+      ],
+      "sha256": "d46a519e07325c9ad578745953180bda808f87a49739f677126421780c287778",
+      "source_id": "acid_matron_registered",
+      "cell": 64,
+      "pivot": [
+        32,
+        62
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "source_rect": [
+            64,
+            91,
+            392,
+            334
+          ],
+          "track": "move",
+          "packed_bounds": [
+            7,
+            20,
+            57,
+            63
+          ]
+        },
+        {
+          "index": 1,
+          "source_rect": [
+            573,
+            67,
+            381,
+            357
+          ],
+          "track": "move",
+          "packed_bounds": [
+            7,
+            17,
+            56,
+            63
+          ]
+        },
+        {
+          "index": 2,
+          "source_rect": [
+            1083,
+            106,
+            380,
+            318
+          ],
+          "track": "move",
+          "packed_bounds": [
+            7,
+            22,
+            56,
+            63
+          ]
+        },
+        {
+          "index": 3,
+          "source_rect": [
+            1592,
+            134,
+            383,
+            290
+          ],
+          "track": "move",
+          "packed_bounds": [
+            7,
+            26,
+            56,
+            63
+          ]
+        },
+        {
+          "index": 4,
+          "source_rect": [
+            55,
+            701,
+            401,
+            234
+          ],
+          "track": "action",
+          "packed_bounds": [
+            6,
+            33,
+            57,
+            63
+          ]
+        },
+        {
+          "index": 5,
+          "source_rect": [
+            578,
+            585,
+            374,
+            350
+          ],
+          "track": "action",
+          "packed_bounds": [
+            8,
+            18,
+            56,
+            63
+          ]
+        },
+        {
+          "index": 6,
+          "source_rect": [
+            1047,
+            674,
+            468,
+            261
+          ],
+          "track": "action",
+          "packed_bounds": [
+            2,
+            30,
+            62,
+            63
+          ]
+        },
+        {
+          "index": 7,
+          "source_rect": [
+            1584,
+            618,
+            382,
+            317
+          ],
+          "track": "action",
+          "packed_bounds": [
+            7,
+            22,
+            56,
+            63
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phage_tyrant_master",
+      "path": "assets/source/art_r03/phage_tyrant_master.png",
+      "type": "pose_master",
+      "usage": "concept",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "f0160855bf13a90183a0eab81dc8fe0fc59d23e6fe1ed349757c2fc2bdedf1d2",
+      "references": [
+        "assets/source/art_r02/boss_concepts.png",
+        "assets/source/ANIMATION_REGISTER.png"
+      ],
+      "prompt": "WBC ADV R03 original production animation MASTER for phage_tyrant. Match exactly the corresponding silhouette in the supplied R02 concept sheet, not any other creature. tall turquoise crystal crown and dark indigo segmented protein trunk with four jointed biological legs, cyan chest core. Create STRICT 4 column x 2 row regular square cell grid, 2:1 landscape, eight independently authored poses of the SAME original character, isolated with large true-transparent gutters, no visible grid, no text, no shadow, no particles outside body. Every pose faces RIGHT, coherent scale and bottom center contact baseline. First row: four clearly different move/idle keys. Second row: anticipation squash, windup, forward contact, recovery; stalk, raise crown, forward crystal-body thrust, recover. Crisp bold dark plum/navy outline, pixel clusters, limited palette, high contrast readable at 64 native pixels. Keep identity design, no new accessories, no humanoids. Exactly eight isolated full silhouettes, all cells fully contained, transparent alpha. Not a concept sheet, production pose master."
+    },
+    {
+      "id": "phage_tyrant",
+      "path": "assets/art_r03/phage_tyrant.png",
+      "type": "actor",
+      "usage": "runtime",
+      "size": [
+        256,
+        128
+      ],
+      "sha256": "734093450b323d29b9d87a9bcdbf46a5445e7c78792bcbd1f99527d0a6483b95",
+      "source_id": "phage_tyrant_master",
+      "cell": 64,
+      "pivot": [
+        32,
+        62
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "source_rect": [
+            90,
+            21,
+            263,
+            354
+          ],
+          "track": "move",
+          "packed_bounds": [
+            11,
+            8,
+            52,
+            63
+          ]
+        },
+        {
+          "index": 1,
+          "source_rect": [
+            532,
+            37,
+            264,
+            338
+          ],
+          "track": "move",
+          "packed_bounds": [
+            11,
+            11,
+            52,
+            63
+          ]
+        },
+        {
+          "index": 2,
+          "source_rect": [
+            956,
+            77,
+            310,
+            298
+          ],
+          "track": "move",
+          "packed_bounds": [
+            8,
+            17,
+            56,
+            63
+          ]
+        },
+        {
+          "index": 3,
+          "source_rect": [
+            1440,
+            30,
+            249,
+            345
+          ],
+          "track": "move",
+          "packed_bounds": [
+            13,
+            10,
+            51,
+            63
+          ]
+        },
+        {
+          "index": 4,
+          "source_rect": [
+            90,
+            570,
+            278,
+            265
+          ],
+          "track": "action",
+          "packed_bounds": [
+            10,
+            22,
+            53,
+            63
+          ]
+        },
+        {
+          "index": 5,
+          "source_rect": [
+            521,
+            463,
+            296,
+            372
+          ],
+          "track": "action",
+          "packed_bounds": [
+            9,
+            6,
+            55,
+            63
+          ]
+        },
+        {
+          "index": 6,
+          "source_rect": [
+            921,
+            586,
+            389,
+            249
+          ],
+          "track": "action",
+          "packed_bounds": [
+            2,
+            25,
+            62,
+            63
+          ]
+        },
+        {
+          "index": 7,
+          "source_rect": [
+            1410,
+            494,
+            297,
+            341
+          ],
+          "track": "action",
+          "packed_bounds": [
+            9,
+            10,
+            55,
+            63
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spore_colossus_master",
+      "path": "assets/source/art_r03/spore_colossus_master.png",
+      "type": "pose_master",
+      "usage": "concept",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "011a8d50a175d7a7d2ba5f7dcb4c5ae3ed6952040abb3ae6d5ec4be64a464289",
+      "references": [
+        "assets/source/art_r02/boss_concepts.png",
+        "assets/source/ANIMATION_REGISTER.png"
+      ],
+      "prompt": "WBC ADV R03 original production animation MASTER for spore_colossus. Match exactly the corresponding silhouette in the supplied R02 concept sheet, not any other creature. giant orange-magenta fungus layered armored cap, thick rooted limbs and lilac glowing nodules. Create STRICT 4 column x 2 row regular square cell grid, 2:1 landscape, eight independently authored poses of the SAME original character, isolated with large true-transparent gutters, no visible grid, no text, no shadow, no particles outside body. Every pose faces RIGHT, coherent scale and bottom center contact baseline. First row: four clearly different move/idle keys. Second row: anticipation squash, windup, forward contact, recovery; stomp, lift cap, root smash forward, recover. Crisp bold dark plum/navy outline, pixel clusters, limited palette, high contrast readable at 64 native pixels. Keep identity design, no new accessories, no humanoids. Exactly eight isolated full silhouettes, all cells fully contained, transparent alpha. Not a concept sheet, production pose master."
+    },
+    {
+      "id": "spore_colossus_registered",
+      "path": "assets/source/art_r03/spore_colossus_registered.png",
+      "type": "pose_master",
+      "usage": "concept",
+      "size": [
+        1840,
+        920
+      ],
+      "sha256": "64a8879afe585602de9d9ebeec2876a3df145b144e8a948329cfeff67a3d5fcd",
+      "references": [
+        "assets/source/art_r03/spore_colossus_master.png"
+      ],
+      "prompt": "Registration only: preserve every independently authored pose, split on empty alpha gutters and center in padded square tiles using ImageMagick. No new or modified pose."
+    },
+    {
+      "id": "spore_colossus",
+      "path": "assets/art_r03/spore_colossus.png",
+      "type": "actor",
+      "usage": "runtime",
+      "size": [
+        256,
+        128
+      ],
+      "sha256": "b3c27e6587b30a5efb9b0ff9bf46be43ee97b1948249e4f89836857dc122371a",
+      "source_id": "spore_colossus_registered",
+      "cell": 64,
+      "pivot": [
+        32,
+        62
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "source_rect": [
+            42,
+            40,
+            340,
+            344
+          ],
+          "track": "move",
+          "packed_bounds": [
+            8,
+            15,
+            55,
+            63
+          ]
+        },
+        {
+          "index": 1,
+          "source_rect": [
+            513,
+            31,
+            341,
+            345
+          ],
+          "track": "move",
+          "packed_bounds": [
+            8,
+            15,
+            55,
+            63
+          ]
+        },
+        {
+          "index": 2,
+          "source_rect": [
+            964,
+            67,
+            371,
+            314
+          ],
+          "track": "move",
+          "packed_bounds": [
+            6,
+            19,
+            58,
+            63
+          ]
+        },
+        {
+          "index": 3,
+          "source_rect": [
+            1454,
+            57,
+            347,
+            324
+          ],
+          "track": "move",
+          "packed_bounds": [
+            8,
+            18,
+            56,
+            63
+          ]
+        },
+        {
+          "index": 4,
+          "source_rect": [
+            53,
+            597,
+            365,
+            267
+          ],
+          "track": "action",
+          "packed_bounds": [
+            6,
+            26,
+            57,
+            63
+          ]
+        },
+        {
+          "index": 5,
+          "source_rect": [
+            512,
+            477,
+            332,
+            382
+          ],
+          "track": "action",
+          "packed_bounds": [
+            9,
+            10,
+            55,
+            63
+          ]
+        },
+        {
+          "index": 6,
+          "source_rect": [
+            930,
+            584,
+            431,
+            283
+          ],
+          "track": "action",
+          "packed_bounds": [
+            2,
+            24,
+            62,
+            63
+          ]
+        },
+        {
+          "index": 7,
+          "source_rect": [
+            1453,
+            540,
+            338,
+            322
+          ],
+          "track": "action",
+          "packed_bounds": [
+            8,
+            18,
+            55,
+            63
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stage03_master",
+      "path": "assets/source/art_r02/stage03_master.png",
+      "type": "arena_master",
+      "usage": "concept",
+      "size": [
+        1134,
+        1387
+      ],
+      "sha256": "5b3e82d5036a1912d08e3ceb9b8e12e6f3c85d55318e4e80463150da8007e7e8",
+      "references": [
+        "assets/source/art_r01/stage01_master.png",
+        "assets/source/art_r01/stage02_master.png"
+      ],
+      "prompt": "WBC Adventure R02 original concept arena 03, a new fictional immune-defense region 'Lymphatic Grove'. Match provided original project premium 2D microvascular pixel-art stage backgrounds, but create a distinctly emerald-teal and dark blue lymphatic tissue chamber with layered organic leaf-like cell membranes, glowing gold-green organelles only at outer sides, rich bioluminescent rims. Vertical portrait 9:11 arena image only, large unobstructed dark quiet central field, very subtle low contrast cellular floor pattern, three dark enemy portals in upper edge aligned around x24%,50%,76%, one circular bright mint/amber protected core centered at x50%, y90.9%. Same top-down 2D game camera. Keep floor quieter than outlines and readable with tiny multicolored sprites. Crisp handcrafted pixel art, no characters, no terrain collision walls, no UI, no text, no labels, no external margins. This is a visual-only future stage master, no gameplay implied."
+    },
+    {
+      "id": "stage03",
+      "path": "assets/art_r03/stage03.png",
+      "type": "arena",
+      "usage": "runtime",
+      "size": [
+        360,
+        440
+      ],
+      "sha256": "721d3d8a260cdf864f689afbe4780d8f5db714c35af51e15f0d8d5a2a5cac0f4",
+      "source_id": "stage03_master"
+    }
+  ]
+}

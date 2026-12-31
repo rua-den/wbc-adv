@@ -296,7 +296,7 @@ func _spawn_ready_packs() -> void:
 		var kind := str(pack[i])
 		var offset := (i * 2 - pack.size() + 1) * 19
 		var x := clampi(pack_x + offset + _rng.randi_range(-7, 7), 26, 334)
-		if kind == "boss":
+		if Data.ENEMIES[kind]["role"] == "boss":
 			x = 180
 		var actor := _make_actor(kind, "enemy", Vector2(x, 30 + i * 7))
 		_actors.append(actor)
@@ -313,7 +313,7 @@ func _make_actor(kind: String, side: String, pos: Vector2) -> Dictionary:
 	if side == "ally":
 		damage = _scaled(damage, 100 + _rank * 4)
 	else:
-		if kind != "boss":
+		if str(data["role"]) != "boss":
 			hp = _scaled(hp, 100 + (_wave - 1) * 4)
 			damage = _scaled(damage, 100 + (_wave - 1) * 2)
 		if _tier == 2:
@@ -335,7 +335,7 @@ func _make_actor(kind: String, side: String, pos: Vector2) -> Dictionary:
 		"windup_ticks": 0, "locked_target": NO_TARGET,
 		"anim": "idle", "facing": 1, "target": NO_TARGET, "boss_stage": 0, "boss_cd": 105,
 	}
-	if kind == "boss" and _definition.has("boss_hazard"):
+	if str(data["role"]) == "boss" and _definition.has("boss_hazard"):
 		actor["boss_cd"] = int(_definition["boss_hazard"]["initial_cd"])
 		actor["next_hazard_side"] = -1
 	return actor
@@ -419,11 +419,11 @@ func _attack(actor: Dictionary, target_id: int, there: Vector2) -> void:
 	elif role == "boss" and int(actor["boss_stage"]) == 2:
 		cooldown = maxi(12, cooldown - 5)
 	actor["cooldown"] = cooldown
-	if str(actor["kind"]) == "prism":
+	if side == "enemy" and role == "ranged":
 		actor["windup_ticks"] = 7
 		actor["locked_target"] = target_id
 		actor["anim"] = "action"
-		_event("windup", {"id": actor["id"], "kind": "prism", "target_id": target_id, "ticks": 7, "pos": actor["pos"]})
+		_event("windup", {"id": actor["id"], "kind": actor["kind"], "target_id": target_id, "ticks": 7, "pos": actor["pos"]})
 		return
 	_release_attack(actor, target_id, there, damage)
 

@@ -226,6 +226,7 @@ func _start_run() -> void:
 func _on_clear(wave: int) -> void:
 	var before_max := profile.max_tier(run_stage)
 	var before_stage2 := profile.max_tier("stage02")
+	var before_stage3 := profile.max_tier("stage03")
 	var before_bonus := profile.first_clear_bonus_available(run_tier, run_stage)
 	var reward := profile.credit_wave(run_id, wave, _wall())
 	if reward < 0:
@@ -234,10 +235,11 @@ func _on_clear(wave: int) -> void:
 	if reward <= 0:
 		return
 	var opened_tier := profile.max_tier(run_stage) > before_max
-	var opened_stage := before_stage2 == 0 and profile.max_tier("stage02") == 1
+	var opened_stage3 := before_stage3 == 0 and profile.max_tier("stage03") == 1
+	var opened_stage := (before_stage2 == 0 and profile.max_tier("stage02") == 1) or opened_stage3
 	var claimed_bonus := before_bonus and not profile.first_clear_bonus_available(run_tier, run_stage)
 	if opened_stage:
-		_notice("+%d mảnh · Mở II và Ải 02" % reward, 5.0)
+		_notice("+%d mảnh · Mở II và Ải %s" % [reward, "03" if opened_stage3 else "02"], 5.0)
 	elif claimed_bonus and opened_tier:
 		_notice("+%d · +10 lần đầu · Mở độ khó II" % reward, 5.0)
 	elif claimed_bonus:
@@ -383,7 +385,7 @@ func _tier(id: int) -> String:
 	return "I" if id == 1 else "II"
 
 func _stage_number(stage_id: String) -> String:
-	return "02" if stage_id == "stage02" else "01"
+	return "%02d" % (ProfileModel.STAGES.find(stage_id) + 1)
 
 func _refresh_profile() -> void:
 	if profile.data.is_empty():
@@ -446,7 +448,7 @@ func _show_home() -> void:
 	picker.name = "HomeStagePicker"
 	_label(picker, "ĐỘ KHÓ " + _tier(int(profile.data.chosen_tier)), Rect2(3,2,82,19), 10, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 	_label(picker, "Chọn ải", Rect2(3,21,82,19), 11, TEXT, HORIZONTAL_ALIGNMENT_CENTER)
-	_label(box, "NGÃ BA\nMẠCH" if chosen_stage == "stage02" else "PHÒNG TUYẾN\nMẠCH MÁU", Rect2(20,40,264,64), 24, TEXT)
+	_label(box, "RỪNG\nBẠCH HUYẾT" if chosen_stage == "stage03" else ("NGÃ BA\nMẠCH" if chosen_stage == "stage02" else "PHÒNG TUYẾN\nMẠCH MÁU"), Rect2(20,40,264,64), 24, TEXT)
 	_color(box, Rect2(20,112,264,30), INK)
 	_ui_icon(box, "heart", Rect2(30,117,20,20), GOLD)
 	_label(box, "%d đợt%s" % [wave_limit, " · Boss cuối" if wave_limit == 10 else ""], Rect2(57,114,217,26), 14, GOLD)
@@ -838,11 +840,11 @@ func _render_tiers() -> void:
 	_ui_icon(box, "stage", Rect2(16,17,23,23), MINT)
 	_label(box, "ẢI / LƯỢT SAU", Rect2(47,13,205,31), 18, TEXT)
 	_button(box, "×", Rect2(260,7,44,44), _close_stage_picker)
-	for i in 2:
+	for i in ProfileModel.STAGES.size():
 		var stage_id: String = ProfileModel.STAGES[i]
 		var stage_def: Dictionary = BattleData.resolve_stage(stage_id)
 		var viewing := preview_stage == stage_id
-		var card := _button(box, "", Rect2(16+i*148,56,140,68), func() -> void: _preview_stage(stage_id), viewing)
+		var card := _button(box, "", Rect2(16+i*98,56,92,68), func() -> void: _preview_stage(stage_id), viewing)
 		card.name = "Stage%d" % (i+1)
 		var preview := TextureRect.new()
 		if ResourceLoader.exists(String(stage_def.arena_path)):
@@ -851,17 +853,17 @@ func _render_tiers() -> void:
 		preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		preview.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_place(preview,Rect2(7,7,38,54))
+		_place(preview,Rect2(5,6,26,37))
 		card.add_child(preview)
 		var fg := INK if viewing else TEXT
 		var sub := INK if viewing else SUB
-		_label(card, "Ải " + _stage_number(stage_id), Rect2(51,4,81,28), 15, fg)
+		_label(card, "Ải " + _stage_number(stage_id), Rect2(33,5,55,24), 14, fg)
 		var available := profile.max_tier(stage_id) > 0
-		var name_short := "Mạch máu" if i == 0 else "Ngã ba"
-		_label(card, name_short if available else "Đang khóa", Rect2(51,31,83,29), 12, sub)
+		var name_short: String = ["Mạch máu","Ngã ba","Bạch huyết"][i]
+		_label(card, name_short if available else "Đang khóa", Rect2(5,45,82,20), 10, sub)
 		var chosen := String(profile.data.chosen_stage) == stage_id
 		if chosen:
-			_color(card, Rect2(51,59,50,3), MINT.darkened(.25) if viewing else MINT)
+			_color(card, Rect2(35,38,42,3), MINT.darkened(.25) if viewing else MINT)
 	var definition: Dictionary = BattleData.resolve_stage(preview_stage)
 	_label(box, "Ải %s · %s" % [_stage_number(preview_stage), String(definition.name)], Rect2(16,128,288,23), 14, GOLD)
 	var current := "—" if battle == null else _stage_number(run_stage) + "/" + _tier(run_tier)
@@ -894,7 +896,8 @@ func _render_tiers() -> void:
 			if stage_id == "stage01" and tier == 1:
 				note = "Mở II và Ải 02 khi thắng" if profile.max_tier("stage02") == 0 else "Đã mở II và Ải 02"
 			_label(row, note, Rect2(12,81,264,19), 12, secondary)
-	var gate := "Mở bằng chiến thắng Ải 01/I" if profile.max_tier(preview_stage) == 0 else "Độ khó II mở khi thắng độ khó I"
+	var previous := "02" if preview_stage == "stage03" else "01"
+	var gate := ("Mở bằng chiến thắng Ải %s/I" % previous) if profile.max_tier(preview_stage) == 0 else "Độ khó II mở khi thắng độ khó I"
 	_label(box, gate, Rect2(16,404,288,22), 12, SUB)
 	_button_icon(_button(box, _preset_caption(), Rect2(16,430,288,44), func() -> void: _cycle_preset("tier")), "auto", TEXT)
 	_ui_icon(box, "swap", Rect2(16,484,17,17), SUB)

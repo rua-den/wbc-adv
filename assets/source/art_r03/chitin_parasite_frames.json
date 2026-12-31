@@ -1,0 +1,142 @@
+{
+  "source_size": [
+    1774,
+    887
+  ],
+  "cell": 48,
+  "pivot": [
+    24,
+    46
+  ],
+  "scale": 0.10476190476190476,
+  "frames": [
+    {
+      "index": 0,
+      "source_rect": [
+        55,
+        154,
+        330,
+        205
+      ],
+      "track": "move",
+      "packed_bounds": [
+        6,
+        26,
+        41,
+        47
+      ]
+    },
+    {
+      "index": 1,
+      "source_rect": [
+        503,
+        142,
+        325,
+        217
+      ],
+      "track": "move",
+      "packed_bounds": [
+        7,
+        24,
+        41,
+        47
+      ]
+    },
+    {
+      "index": 2,
+      "source_rect": [
+        939,
+        131,
+        330,
+        228
+      ],
+      "track": "move",
+      "packed_bounds": [
+        6,
+        23,
+        41,
+        47
+      ]
+    },
+    {
+      "index": 3,
+      "source_rect": [
+        1375,
+        153,
+        344,
+        207
+      ],
+      "track": "move",
+      "packed_bounds": [
+        6,
+        25,
+        42,
+        47
+      ]
+    },
+    {
+      "index": 4,
+      "source_rect": [
+        49,
+        643,
+        346,
+        169
+      ],
+      "track": "action",
+      "packed_bounds": [
+        6,
+        29,
+        42,
+        47
+      ]
+    },
+    {
+      "index": 5,
+      "source_rect": [
+        493,
+        577,
+        331,
+        235
+      ],
+      "track": "action",
+      "packed_bounds": [
+        6,
+        22,
+        41,
+        47
+      ]
+    },
+    {
+      "index": 6,
+      "source_rect": [
+        895,
+        621,
+        420,
+        191
+      ],
+      "track": "action",
+      "packed_bounds": [
+        2,
+        27,
+        46,
+        47
+      ]
+    },
+    {
+      "index": 7,
+      "source_rect": [
+        1391,
+        597,
+        331,
+        215
+      ],
+      "track": "action",
+      "packed_bounds": [
+        6,
+        24,
+        41,
+        47
+      ]
+    }
+  ]
+}

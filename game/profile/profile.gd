@@ -9,7 +9,7 @@ const TIER1_WAVE_REWARD := 2
 const TIER2_WAVE_REWARD := 3
 const BOSS_REWARD := 5
 const TIER2_FIRST_CLEAR_BONUS := 10
-const STAGES := ["stage01", "stage02"]
+const STAGES := ["stage01", "stage02", "stage03"]
 const STAGE2_TIER1_WAVE_REWARD := 3
 const STAGE2_TIER2_WAVE_REWARD := 4
 const OFFLINE_INTERVAL := 600
@@ -56,7 +56,7 @@ func open(now: int, custom_path: String = DEFAULT_PATH) -> bool:
 		"tier": 1, "chosen_tier": 1, "run": 0, "run_tier": 1, "paid_through": 0,
 		"class_mask": 0, "perk_preset": "balanced", "wall": maxi(0, now), "carry": 0, "roster": CLASSES.slice(0, 3),
 		"tier2_bonus_claimed": false,
-		"chosen_stage": "stage01", "run_stage": "stage01", "stage2_tier": 0, "stage2_bonus_mask": 0,
+		"chosen_stage": "stage01", "run_stage": "stage01", "stage2_tier": 0, "stage2_bonus_mask": 0, "stage3_tier": 0, "stage3_bonus_mask": 0,
 	}
 	_set_mastery_defaults(fresh)
 	return _commit(fresh)
@@ -65,6 +65,7 @@ func max_tier(stage_id: String) -> int:
 	match stage_id:
 		"stage01": return int(data.tier)
 		"stage02": return int(data.stage2_tier)
+		"stage03": return int(data.stage3_tier)
 		_: return 0
 
 func begin_run(tier: int, now: int, stage_id: String = "stage01") -> int:
@@ -86,6 +87,7 @@ func wave_reward(tier: int, stage_id: String = "stage01") -> int:
 	match stage_id:
 		"stage01": return TIER1_WAVE_REWARD if tier == 1 else TIER2_WAVE_REWARD
 		"stage02": return STAGE2_TIER1_WAVE_REWARD if tier == 1 else STAGE2_TIER2_WAVE_REWARD
+		"stage03": return 4 if tier == 1 else 5
 		_: return 0
 
 ## Regular payout, excluding one-time completion bonuses.
@@ -100,6 +102,7 @@ func first_clear_bonus_available(tier: int, stage_id: String = "stage01") -> boo
 	match stage_id:
 		"stage01": return tier == 2 and not bool(data.tier2_bonus_claimed)
 		"stage02": return (int(data.stage2_bonus_mask) & (1 << (tier - 1))) == 0
+		"stage03": return (int(data.stage3_bonus_mask) & (1 << (tier - 1))) == 0
 		_: return false
 
 func credit_wave(run: int, wave: int, now: int) -> int:
@@ -117,13 +120,18 @@ func credit_wave(run: int, wave: int, now: int) -> int:
 			reward += TIER2_FIRST_CLEAR_BONUS
 			if stage_id == "stage01":
 				next.tier2_bonus_claimed = true
-			else:
+			elif stage_id == "stage02":
 				next.stage2_bonus_mask = int(next.stage2_bonus_mask) | (1 << (tier - 1))
+			else:
+				next.stage3_bonus_mask = int(next.stage3_bonus_mask) | (1 << (tier - 1))
 		if stage_id == "stage01" and tier == 1:
 			next.tier = 2
 			next.stage2_tier = maxi(1, int(next.stage2_tier))
 		elif stage_id == "stage02" and tier == 1:
 			next.stage2_tier = 2
+			next.stage3_tier = maxi(1, int(next.stage3_tier))
+		elif stage_id == "stage03" and tier == 1:
+			next.stage3_tier = 2
 	next.paid_through = wave
 	next.coins = int(next.coins) + reward
 	next.cleared = int(next.cleared) + 1
@@ -345,8 +353,24 @@ func _parse(raw: String) -> Dictionary:
 	# exist without bit0. These combinations are produced only by one journal commit.
 	if (state.stage2_tier < 2 and state.stage2_bonus_mask != 0) or (state.stage2_tier == 2 and state.stage2_bonus_mask not in [1,3]):
 		return {}
-	var chosen_max := int(state.tier) if state.chosen_stage == "stage01" else int(state.stage2_tier)
-	var run_max := int(state.tier) if state.run_stage == "stage01" else int(state.stage2_tier)
+	# Migrate only after verifying the previous Stage02 receipt. A V0.3B
+	# Stage02-I victory is sufficient to open Stage03; no retroactive payout.
+	if not state.has("stage3_tier") and not state.has("stage3_bonus_mask"):
+		state.stage3_tier = 1 if state.stage2_tier == 2 else 0
+		state.stage3_bonus_mask = 0
+	elif not state.has("stage3_tier") or not state.has("stage3_bonus_mask"):
+		return {}
+	if not _bounded_int(state.stage3_tier, 2) or not _bounded_int(state.stage3_bonus_mask, 3):
+		return {}
+	state.stage3_tier = int(state.stage3_tier)
+	state.stage3_bonus_mask = int(state.stage3_bonus_mask)
+	if (state.stage2_tier < 2 and state.stage3_tier != 0) or (state.stage2_tier == 2 and state.stage3_tier == 0):
+		return {}
+	if (state.stage3_tier < 2 and state.stage3_bonus_mask != 0) or (state.stage3_tier == 2 and state.stage3_bonus_mask not in [1,3]):
+		return {}
+	var maxima := {"stage01": int(state.tier), "stage02": int(state.stage2_tier), "stage03": int(state.stage3_tier)}
+	var chosen_max: int = maxima[state.chosen_stage]
+	var run_max: int = maxima[state.run_stage]
 	if int(state.chosen_tier) > chosen_max or int(state.run_tier) > run_max:
 		return {}
 	if not _valid_roster(state.get("roster"), int(state.class_mask)):

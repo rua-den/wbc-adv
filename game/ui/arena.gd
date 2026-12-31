@@ -8,6 +8,9 @@ const KIND_COLORS := {
 	"lymphocyte": Color("#e3b8ff"), "eosinophil": Color("#f7a65e"),
 	"basophil": Color("#dad1ff"), "spike": Color("#ff7d86"),
 	"rod": Color("#faa765"), "prism": Color("#df7af9"), "boss": Color("#ff6464"),
+	"acid_amoeba": Color("#92da47"), "spirillum": Color("#65d9d1"), "coccus_cluster": Color("#ffe06d"),
+	"violet_phage": Color("#cd85ff"), "fungal_spore": Color("#ff83bf"), "chitin_parasite": Color("#ff9b55"),
+	"acid_matron": Color("#b0dd4f"), "phage_tyrant": Color("#78f5dd"), "spore_colossus": Color("#ff9d70"),
 }
 const ACID_AMOEBA_ATLAS := "res://assets/art_r02/acid_amoeba.png"
 const PORTRAIT_ATLAS := "res://assets/art_r01/ally_portraits.png"
@@ -18,7 +21,9 @@ const CONTACT_CELL := Vector2(32, 32)
 const CONTACT_FRAMES_END := [0.04, 0.12, 0.20]
 const CONTACT_CAP := 16
 const CONTACT_SOURCE_CAP := 64
-const CONTACT_ENERGY := ["lymphocyte", "eosinophil", "basophil", "prism"]
+const CONTACT_ENERGY := ["lymphocyte", "eosinophil", "basophil", "prism", "violet_phage", "fungal_spore"]
+const R03_IDS := ["spirillum","coccus_cluster","violet_phage","fungal_spore","chitin_parasite","acid_matron","phage_tyrant","spore_colossus"]
+const BOSS_IDS := ["boss","acid_matron","phage_tyrant","spore_colossus"]
 const CONTACT_CORAL := Color("#efaaa2bd")
 const CONTACT_NEUTRAL := Color("#dedbe3b3")
 const CONTACT_SHIELD := Color("#d5d2fff0")
@@ -74,7 +79,11 @@ func _ready() -> void:
 	if contact_atlas != null and contact_atlas.get_size() == CONTACT_CELL * Vector2(3, 2):
 		contact_vfx = contact_atlas
 	for kind in KIND_COLORS:
-		if kind != "boss":
+		if kind == "acid_amoeba":
+			sprites[kind] = acid_amoeba
+		elif kind in R03_IDS:
+			sprites[kind] = _texture("res://assets/art_r03/%s.png" % kind)
+		elif kind != "boss":
 			sprites[kind] = _texture("res://assets/sprites/%s.png" % kind)
 	set_stage("stage01")
 
@@ -89,6 +98,11 @@ func set_stage(stage_id: String) -> bool:
 	var next_boss := _texture(String(definition.boss_sprite))
 	if next_arena == null or next_boss == null:
 		return false
+	if stage_id == "stage03":
+		for kind in R03_IDS + ["acid_amoeba"]:
+			var atlas: Texture2D = sprites.get(kind)
+			if atlas == null or atlas.get_width() != atlas.get_height() * 2:
+				return false
 	current_stage = stage_id
 	arena = next_arena
 	sprites["boss"] = next_boss
@@ -385,7 +399,7 @@ func _draw_actor(actor: Dictionary) -> void:
 		draw_texture_rect_region(tex, body, source)
 		draw_set_transform(Vector2.ZERO)
 	else:
-		var rx := 15 if kind == "boss" else 9
+		var rx := 15 if kind in BOSS_IDS else 9
 		draw_circle(p, rx + 2, Color("#111a2d"))
 		draw_circle(p, rx, tint)
 		draw_circle(p + Vector2(1,-1), rx * .45, tint.darkened(.57))
@@ -404,9 +418,9 @@ func _draw_actor(actor: Dictionary) -> void:
 		draw_arc(p, maxf(11.0, cell.x * .36), 0, TAU, 12, Color(echo, .7), 1.0)
 		draw_rect(Rect2(p + Vector2(-1,-cell.y * .5 - 8), Vector2(2,4)), echo)
 		draw_rect(Rect2(p + Vector2(-1,-cell.y * .5 - 2), Vector2(2,2)), echo)
-	if kind == "boss" and int(actor.get("boss_stage", 1)) >= 2:
+	if kind in BOSS_IDS and int(actor.get("boss_stage", 1)) >= 2:
 		draw_arc(p, maxf(19.0, cell.x * .39), 0, TAU, 16, Color("#ed8378aa"), 1.0)
-	var width := 23 if kind == "boss" else 16
+	var width := 23 if kind in BOSS_IDS else 16
 	var hp := clampf(float(actor.get("hp", 1.0)) / maxf(1.0, float(actor.get("max_hp", 1.0))), 0.0, 1.0)
 	var hp_pos := p + Vector2(-width * 0.5, -maxf(11.0, cell.y * .39))
 	draw_rect(Rect2(hp_pos - Vector2(1,1), Vector2(width + 2,4)), Color("#101629"))

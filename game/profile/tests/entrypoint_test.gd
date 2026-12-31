@@ -176,6 +176,11 @@ func _run() -> void:
 	var locked_ii := main.find_child("Tier2",true,false) as Button
 	_ok(locked_i != null and locked_i.disabled and locked_ii != null and locked_ii.disabled and _label_named(main,"10 đợt: 45 mảnh") != null, "locked Stage02 shows honest future tier rewards without selectable runs")
 	_ok(main.profile.data.chosen_stage == "stage01" and int(main.profile.data.chosen_tier) == 1, "locked stage preview never commits or changes active battle")
+	var stage3 := main.find_child("Stage3",true,false) as Button
+	_ok(stage3 != null and stage3.size.y >= 44,"Stage03 touch preview")
+	if stage3 != null:
+		stage3.pressed.emit()
+		_ok(_labels_fit(main.modal) and main.find_child("Tier1",true,false).disabled and main.profile.data.chosen_stage == "stage01","Stage03 locked preview fits without changing route")
 	_button_named(main,"×").pressed.emit()
 	var speed := _button_named(main,"×1")
 	speed.pressed.emit()
