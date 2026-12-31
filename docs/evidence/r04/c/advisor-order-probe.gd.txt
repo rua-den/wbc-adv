@@ -1,0 +1,54 @@
+extends SceneTree
+## Read-only diagnostic harness for exact baseline. No writes to profile or project.
+const Model = preload("res://game/combat/battle.gd")
+const ORDERS = [["neutrophil", "monocyte", "lymphocyte"], ["neutrophil", "lymphocyte", "monocyte"], ["monocyte", "neutrophil", "lymphocyte"], ["monocyte", "lymphocyte", "neutrophil"], ["lymphocyte", "neutrophil", "monocyte"], ["lymphocyte", "monocyte", "neutrophil"]]
+const PRESETS = ["balanced", "attack", "defense"]
+const SEEDS = [104, 271, 313]
+const CONTEXTS = [{"tier":1,"rank":1}, {"tier":1,"rank":2}, {"tier":2,"rank":5}]
+
+func _initialize() -> void:
+	var cases := 0
+	for context in CONTEXTS:
+		for order in ORDERS:
+			for p in PRESETS:
+				for key in SEEDS:
+					var roster: Array[String] = []
+					roster.assign(order)
+					var sim := Model.new()
+					var counts := {"core_loss":0,"min_core":320,"ally_loss":0,"ally_deaths":0,"paid_waves":0,"done":false,"warnings":0,"home_checks":0,"home_mismatch":0}
+					var observer := func(e: Dictionary) -> void:
+						match String(e.type):
+							"hit":
+								var victim: int = int(e.target_id)
+								if victim == 0:
+									counts.core_loss += int(e.amount)
+									counts.min_core = mini(int(counts.min_core),sim._core_hp)
+								elif victim >= 1 and victim <= 3:
+									counts.ally_loss += int(e.amount)
+							"death":
+								if e.side == "ally":
+									counts.ally_deaths += 1
+							"wave_started":
+								for slot in range(3):
+									var member: Dictionary = sim._actors[slot]
+									var pos := Vector2(100 + 80 * slot, 289 if roster[slot] == "monocyte" else 311)
+									counts.home_checks += 1
+									if member.side != "ally" or member.id != slot+1 or member.kind != roster[slot] or member.pos != pos or member.home != pos:
+										counts.home_mismatch += 1
+							"wave_cleared": counts.paid_waves += 1
+							"telegraph": counts.warnings += 1
+							"run_finished": counts.done = true
+					sim.battle_event.connect(observer)
+					assert(sim.start_run(context.tier,roster,context.rank,key,"stage03"))
+					assert(sim.set_perk_preset(p) and sim.set_speed(4))
+					for i in range(3000):
+						sim.advance(.5)
+						if counts.done:
+							break
+					var final := sim.snapshot()
+					sim.battle_event.disconnect(observer)
+					var row := {"tier":context.tier,"rank":context.rank,"order":order,"preset":p,"seed":key,"result":final.result,"wave":final.wave,"game_ticks":final.battle_tick,"core_end":final.core_hp,"core_min":counts.min_core,"core_loss":counts.core_loss,"ally_loss":counts.ally_loss,"ally_deaths":counts.ally_deaths,"wave_clear_count":counts.paid_waves,"warning_count":counts.warnings,"completed":counts.done,"home_checks":counts.home_checks,"home_mismatch":counts.home_mismatch}
+					print("WBC_ORDER ", JSON.stringify(row))
+					cases += 1
+	print("WBC_ORDER_CASES ",cases)
+	quit(0)

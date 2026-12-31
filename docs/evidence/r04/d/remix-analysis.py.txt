@@ -1,0 +1,64 @@
+from pathlib import Path
+import json,statistics as S,collections as C,itertools as I,hashlib
+D=Path('/tmp/wbc-advisor-evidence/remix')
+lines=(D/'raw.jsonl').read_text().splitlines(); spec=json.loads(next(x.split(' ',1)[1] for x in lines if x.startswith('WBC_REMIX_SPEC ')))
+rows=[json.loads(x.split(' ',1)[1]) for x in lines if x.startswith('WBC_REMIX {')]
+base={};var={}
+key=lambda x:(tuple(x['lineup']),x['rank'],x['preset'],x['seed'],tuple(x['order']))
+for x in rows:
+ (base if x['mode']=='standard' else var)[key(x)]=x
+assert len(base)==len(var)==216 and base.keys()==var.keys() and all(x['completed'] for x in rows)
+ordname=lambda o: ''.join(s[0].upper() for s in o)
+# Scope guard: all actual completed successes have same full set of species and bosses.
+assert all(x['boss_x_mismatch']==0 and x['max_hazards']<=1 and x['max_enemies']<=24 and x['max_projectiles_sampled']<=40 for x in rows)
+assert all(base[k]['spawns']==var[k]['spawns'] for k in base if base[k]['result']=='win' and var[k]['result']=='win')
+# Prior diagnostic starter rank5 controls must retain identical model metrics.
+prior=[json.loads(x.split(' ',1)[1]) for x in Path('/tmp/wbc-advisor-evidence/candidate.jsonl').read_text().splitlines() if x.startswith('WBC_ORDER {')]
+prior=[x for x in prior if x['tier']==2 and x['rank']==5]
+for x in prior:
+ y=base[(('neutrophil','monocyte','lymphocyte'),5,x['preset'],x['seed'],tuple(x['order']))]
+ assert all(x[k]==y[k] for k in ['result','wave','game_ticks','ally_loss','ally_deaths','core_loss','core_min','core_end','wave_clear_count','warning_count'])
+
+def report(rows):
+ return {'runs':len(rows),'wins':sum(x['result']=='win' for x in rows),'ally_deaths_total':sum(x['ally_deaths'] for x in rows),'core_loss_total':sum(x['core_loss'] for x in rows),'max_enemies':max(x['max_enemies'] for x in rows),'max_hazards':max(x['max_hazards'] for x in rows),'sampled_max_projectiles':max(x['max_projectiles_sampled'] for x in rows),'boss_x_mismatches':sum(x['boss_x_mismatch'] for x in rows)}
+# Strong preference: win vs loss, or >/=10% HP-loss reduction among two wins
+# with equal core and allied-death count; or no increase in damage/pace and fewer deaths.
+# Never favor low damage just because the ally died earlier.
+def stronger(a,b):
+ if a['result']=='win' and b['result']!='win':return 'win-over-loss'
+ if a['result']!='win' or b['result']!='win':return None
+ if a['core_loss']<b['core_loss'] and a['ally_deaths']<=b['ally_deaths'] and b['core_loss']-a['core_loss']>=32:return 'core-margin'
+ if a['core_loss']==b['core_loss'] and a['ally_deaths']==b['ally_deaths'] and a['ally_loss']<=.90*b['ally_loss']:return 'ally-hp-10pct'
+ if a['core_loss']<=b['core_loss'] and a['ally_deaths']<b['ally_deaths'] and a['ally_loss']<=b['ally_loss'] and a['game_ticks']<=b['game_ticks']*1.01:return 'survival-no-more-damage'
+ return None
+# Strict reversal on same seeds: compare two fixed orders in same lineup/rank/preset,
+# standard strongly favors A and remix strongly favors B on >=2 of same 3 seeds.
+reversals=[]; groups=sorted(set(k[:3] for k in base)); context_rows=[]
+for lineup,rank,preset in groups:
+ target=(lineup,rank,preset)
+ orders=sorted(set(k[4] for k in base if k[:3]==target))
+ context={'lineup':ordname(lineup),'rank':rank,'preset':preset,'orders':[]}
+ for order in orders:
+  sb=[base[(*target,s,order)] for s in [104,271,313]]; sv=[var[(*target,s,order)] for s in [104,271,313]]
+  agg=lambda q:{'wins':sum(x['result']=='win' for x in q),'ally_deaths':sum(x['ally_deaths'] for x in q),'mean_ally_loss':round(S.mean(x['ally_loss'] for x in q),1),'mean_ticks':round(S.mean(x['game_ticks'] for x in q),1)}
+  context['orders'].append({'order':ordname(order),'standard':agg(sb),'remix':agg(sv)})
+ context_rows.append(context)
+ for x,y in I.permutations(orders,2):
+  matches=[]
+  for s in [104,271,313]:
+   first=stronger(base[(*target,s,x)],base[(*target,s,y)])
+   second=stronger(var[(*target,s,y)],var[(*target,s,x)])
+   if first and second: matches.append([s,first,second])
+  if len(matches)>=2:reversals.append({'lineup':ordname(lineup),'rank':rank,'preset':preset,'standard_favors':ordname(x),'remix_favors':ordname(y),'same_seed_matches':matches})
+# Exact matched win shifts, no profile/receipt authority. Nominal farming potential
+# computed from combat ticks and 20s choices when necessary +3s replay (not measured wallet/time).
+changes=[{'lineup':ordname(k[0]),'rank':k[1],'preset':k[2],'seed':k[3],'order':ordname(k[4]),'standard':base[k]['result'],'remix':var[k]['result']} for k in base if base[k]['result']!=var[k]['result']]
+def potential(r):
+ clears=r['wave_clear_count']; cap=clears*5+(5 if r['result']=='win' and clears==10 else 0)
+ visible=r['game_ticks']/20/4+10*(clears>=3)+10*(clears>=6)+3
+ return cap/visible*60
+both=[k for k in base if base[k]['result']=='win' and var[k]['result']=='win']
+summary={'scope':'scratch Battle-only test, no UI/profile/receipts; no actual money or reward-min measurement; row time game ticks, only projectile peak sampled every .5 sec. Fixed predeclared asymmetrical transform; canonical data invariant and same pack/gap/schema/boss x/actor stats.', 'spec':spec,'source_combat_commit':'e76590cca0e316985b22c34d60934bfe9bb4b3da','source_checkout_before':'ec2d00a6d0db20b56223221ffad48f048d934f14','script_sha256':hashlib.sha256(Path('/tmp/wbc-advisor-remix.gd').read_bytes()).hexdigest(),'raw_sha256':hashlib.sha256((D/'raw.jsonl').read_bytes()).hexdigest(),'standard':report(list(base.values())),'remix':report(list(var.values())),'paired_count':len(base),'prior_standard_exact_54':True,'win_changes':changes,'strict_same_seed_reversals':reversals,'per_context':context_rows,'both_win_nominal_clear_earn_rate_mean_percent_change':round(100*S.mean(potential(var[k])/potential(base[k])-1 for k in both),3),'all_route_nominal_clear_earn_rate_mean_percent_change':round(100*S.mean(potential(var[k])/potential(base[k])-1 for k in base),3),'definition_and_cap_notes':'Left ingress for nonboss packs with bruiser, right for nonboss packs with ranged but no bruiser, fast-only/boss packs retain old band. No economy implementation; proposed ordinary Stage03 II recurring 5 tokens/wave +5 W10 only used for theoretical rate comparator.'}
+(D/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+for k in ('standard','remix','win_changes','strict_same_seed_reversals','both_win_nominal_clear_earn_rate_mean_percent_change','all_route_nominal_clear_earn_rate_mean_percent_change'):print(k,json.dumps(summary[k]))
+print('summary',D/'summary.json',hashlib.sha256((D/'summary.json').read_bytes()).hexdigest())

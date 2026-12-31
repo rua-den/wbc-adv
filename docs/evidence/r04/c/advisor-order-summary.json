@@ -1,0 +1,877 @@
+{
+  "scope": "Actual native deterministic Battle-only snapshot/signal diagnostic. No profile receipt, UI, visual or hardware test; no product edit. ×4 unscaled timeout natural W3/W6, no taps, original ordered starter N/M/L, exact slot identity/home at starts of all waves.",
+  "baseline_commit": "a9b2e502e907192b783aba625f718c9f69570e70",
+  "baseline_tree": "881ea51f7f6ba4d00386727a6b05788b56a78655",
+  "candidate_combat_commit": "e76590c",
+  "candidate_test_checkout_initial": "050c176",
+  "candidate_checkout_after": "b08894553f04b4201d73010be810d33ec72f1221",
+  "candidate_combat_data_unchanged_050c176_to_b088945": true,
+  "candidate_battle_sha256": "ae6979fb485807c4d5342f4dc3775daefaf59ad7cb4ba0065435cfe86a49bb0c",
+  "candidate_data_sha256": "0ff087ce8e3ee9d1219fc42e4d0a6d5212b0b200bdfaab42302b334871b96329",
+  "baseline_rows_sha256": "45f0d2b9e78de242c7ba9e750b8256cde9460aad72718f4e761fb9c94461fbb2",
+  "candidate_rows_sha256": "971674e30536c2bf5ad266fdebfae8b22ad4ca9d564f40f2d571b526c83668c3",
+  "script_sha256": "5af11dbe3d4a2c9d5c44b5401d09b2c3bdb3322155a522b4219dc2f6df4414ef",
+  "stage": "stage03",
+  "contexts": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      5
+    ]
+  ],
+  "seeds": [
+    104,
+    271,
+    313
+  ],
+  "presets": [
+    "attack",
+    "balanced",
+    "defense"
+  ],
+  "slots": "six permutations; N=neutrophil, M=monocyte, L=lymphocyte; x100/180/260, y311 M289",
+  "baseline": {
+    "cases": 162,
+    "completed": 162,
+    "wins": 160,
+    "core_hp_loss_total": 640,
+    "ally_deaths": 46,
+    "home_checks": 4860,
+    "home_mismatch": 0,
+    "paired_six_order_groups": 27,
+    "groups_with_spread_ge_10_percent": 26,
+    "mean_relative_ally_hp_loss_spread_percent": 13.444,
+    "per_context": [
+      {
+        "tier": 1,
+        "rank": 1,
+        "preset": "attack",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1161.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10729.667
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1274.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10735
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1270,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10725.333
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1301.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10735
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1336,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10738
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1177.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10733.667
+          }
+        }
+      },
+      {
+        "tier": 1,
+        "rank": 1,
+        "preset": "balanced",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1370.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10750.667
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1435.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10755
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1521.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10766
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1479.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10766.333
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1598,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10761.333
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1391.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10749.333
+          }
+        }
+      },
+      {
+        "tier": 1,
+        "rank": 1,
+        "preset": "defense",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 653.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10784
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 693,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10790.667
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 720.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10805.333
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 718,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10802
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 731,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10800.667
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 653,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10787.333
+          }
+        }
+      },
+      {
+        "tier": 1,
+        "rank": 2,
+        "preset": "attack",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1119,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10725.667
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1234,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10726.667
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1187,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10719.333
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1239.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10719.333
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1274.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10732
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1150.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10731.333
+          }
+        }
+      },
+      {
+        "tier": 1,
+        "rank": 2,
+        "preset": "balanced",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1343.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10740.667
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1396.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10740.667
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1462,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10752
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1429.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10744.667
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1569.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10747.333
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1352,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10741
+          }
+        }
+      },
+      {
+        "tier": 1,
+        "rank": 2,
+        "preset": "defense",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 577.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10774
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 641.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10776.333
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 651,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10791.333
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 642,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10780.333
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 705.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10786.667
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 611.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10779
+          }
+        }
+      },
+      {
+        "tier": 2,
+        "rank": 5,
+        "preset": "attack",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1505.333,
+            "total_ally_deaths": 1,
+            "mean_game_ticks": 10743.667
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1609.333,
+            "total_ally_deaths": 2,
+            "mean_game_ticks": 10750.333
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1579.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10742.333
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1615,
+            "total_ally_deaths": 2,
+            "mean_game_ticks": 10752.333
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1702.333,
+            "total_ally_deaths": 3,
+            "mean_game_ticks": 10749.667
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1492.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10744.667
+          }
+        }
+      },
+      {
+        "tier": 2,
+        "rank": 5,
+        "preset": "balanced",
+        "orders": {
+          "LMN": {
+            "win_count": 2,
+            "mean_ally_hp_loss": 1856.333,
+            "total_ally_deaths": 7,
+            "mean_game_ticks": 10987.667
+          },
+          "LNM": {
+            "win_count": 2,
+            "mean_ally_hp_loss": 1849,
+            "total_ally_deaths": 7,
+            "mean_game_ticks": 10968.667
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1994,
+            "total_ally_deaths": 6,
+            "mean_game_ticks": 10839
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1885.667,
+            "total_ally_deaths": 6,
+            "mean_game_ticks": 10831
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 2055.333,
+            "total_ally_deaths": 6,
+            "mean_game_ticks": 10830
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1790.667,
+            "total_ally_deaths": 6,
+            "mean_game_ticks": 10812.667
+          }
+        }
+      },
+      {
+        "tier": 2,
+        "rank": 5,
+        "preset": "defense",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 947.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10811
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 959.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10814.333
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1014.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10825.333
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 995.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10824.667
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1034.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10822.667
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 925.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10818.333
+          }
+        }
+      }
+    ]
+  },
+  "candidate": {
+    "cases": 162,
+    "completed": 162,
+    "wins": 162,
+    "core_hp_loss_total": 0,
+    "ally_deaths": 40,
+    "home_checks": 4860,
+    "home_mismatch": 0,
+    "paired_six_order_groups": 27,
+    "groups_with_spread_ge_10_percent": 27,
+    "mean_relative_ally_hp_loss_spread_percent": 14.061,
+    "per_context": [
+      {
+        "tier": 1,
+        "rank": 1,
+        "preset": "attack",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1122.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10729.667
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1246.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10735
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1275,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10725.333
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1273.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10735
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1319,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10738
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1149.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10733.667
+          }
+        }
+      },
+      {
+        "tier": 1,
+        "rank": 1,
+        "preset": "balanced",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1342.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10750.667
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1407.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10755
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1526.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10766
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1451.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10766.333
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1581,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10761.333
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1363.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10749.333
+          }
+        }
+      },
+      {
+        "tier": 1,
+        "rank": 1,
+        "preset": "defense",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 662.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10784
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 691.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10790.667
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 744.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10805.333
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 723,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10802
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 746,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10800.667
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 656,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10787.333
+          }
+        }
+      },
+      {
+        "tier": 1,
+        "rank": 2,
+        "preset": "attack",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1068,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10725.667
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1195,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10726.667
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1158,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10719.333
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1188.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10719.333
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1235.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10732
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1116,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10731.333
+          }
+        }
+      },
+      {
+        "tier": 1,
+        "rank": 2,
+        "preset": "balanced",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1318.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10740.667
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1371.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10740.667
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1467,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10752
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1412.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10744.667
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1544.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10747.333
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1327,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10741
+          }
+        }
+      },
+      {
+        "tier": 1,
+        "rank": 2,
+        "preset": "defense",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 599.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10774
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 646.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10776.333
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 676,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10791.333
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 646.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10780.333
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 713.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10786.667
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 607.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10779
+          }
+        }
+      },
+      {
+        "tier": 2,
+        "rank": 5,
+        "preset": "attack",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1471.333,
+            "total_ally_deaths": 1,
+            "mean_game_ticks": 10743.667
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1557.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10743.667
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1585.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10742.333
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1579.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10743.333
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1678,
+            "total_ally_deaths": 2,
+            "mean_game_ticks": 10747
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1458.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10744.667
+          }
+        }
+      },
+      {
+        "tier": 2,
+        "rank": 5,
+        "preset": "balanced",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1826.333,
+            "total_ally_deaths": 7,
+            "mean_game_ticks": 10827.333
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1799.333,
+            "total_ally_deaths": 6,
+            "mean_game_ticks": 10804.333
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1986.333,
+            "total_ally_deaths": 6,
+            "mean_game_ticks": 10839
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1841.667,
+            "total_ally_deaths": 6,
+            "mean_game_ticks": 10831
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1997.333,
+            "total_ally_deaths": 6,
+            "mean_game_ticks": 10830
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1750.667,
+            "total_ally_deaths": 6,
+            "mean_game_ticks": 10798
+          }
+        }
+      },
+      {
+        "tier": 2,
+        "rank": 5,
+        "preset": "defense",
+        "orders": {
+          "LMN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 943.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10811
+          },
+          "LNM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 947,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10814.333
+          },
+          "MLN": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1026,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10825.333
+          },
+          "MNL": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 981,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10824.667
+          },
+          "NLM": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 1017.333,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10822.667
+          },
+          "NML": {
+            "win_count": 3,
+            "mean_ally_hp_loss": 916.667,
+            "total_ally_deaths": 0,
+            "mean_game_ticks": 10818.333
+          }
+        }
+      }
+    ]
+  },
+  "paired": {
+    "outcome_changes": [
+      {
+        "tier": 2,
+        "rank": 5,
+        "preset": "balanced",
+        "seed": 104,
+        "order": [
+          "lymphocyte",
+          "neutrophil",
+          "monocyte"
+        ],
+        "baseline": "lose",
+        "candidate": "win"
+      },
+      {
+        "tier": 2,
+        "rank": 5,
+        "preset": "balanced",
+        "seed": 271,
+        "order": [
+          "lymphocyte",
+          "monocyte",
+          "neutrophil"
+        ],
+        "baseline": "lose",
+        "candidate": "win"
+      }
+    ],
+    "mean_relative_ally_hp_loss_change_percent": -1.078
+  },
+  "conclusions": [
+    "GO R04C positional controls: existing ordered roster materially changes actual ally loss; no new combat or save contract needed. Center Monocyte generally favorable in sampled starter permutations, not universal and not necessarily optimal with different allies; avoid guaranteed-best labels.",
+    "NO-GO R04D now: no evidence an alternate mode creates a distinct decision rather than more waves. A future isolated data-only ingress probe could test counter-interaction. Keep every pack/stat/gap/hazard/reward unchanged; after clear proof 03-II, require distinct viable build/order preference reversal or survival-vs-speed tradeoff across >=2 of 3 matched seeds, meaningful >=10% outcome margin or win/loss shift, no mandatory taps, no farm exploitation, no second receipt/simulation authority. Reject absent benefit."
+  ]
+}

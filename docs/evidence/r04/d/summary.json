@@ -1,0 +1,1361 @@
+{
+  "scope": "scratch Battle-only test, no UI/profile/receipts; no actual money or reward-min measurement; row time game ticks, only projectile peak sampled every .5 sec. Fixed predeclared asymmetrical transform; canonical data invariant and same pack/gap/schema/boss x/actor stats.",
+  "spec": {
+    "bands": [
+      [
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        2,
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        0,
+        2,
+        2
+      ],
+      [
+        2,
+        0,
+        1,
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        2,
+        0
+      ]
+    ],
+    "modified_packs": 33
+  },
+  "source_combat_commit": "e76590cca0e316985b22c34d60934bfe9bb4b3da",
+  "source_checkout_before": "ec2d00a6d0db20b56223221ffad48f048d934f14",
+  "script_sha256": "6cdcc60cea683408a4a50ce9e4507b394c14183b46a2b37e76cfbe9a52ec1918",
+  "raw_sha256": "da0698708297abbf6baacbfdaf3b81b06a104907ecae615c44b5cb72b3697abc",
+  "standard": {
+    "runs": 216,
+    "wins": 212,
+    "ally_deaths_total": 184,
+    "core_loss_total": 1280,
+    "max_enemies": 4,
+    "max_hazards": 1,
+    "sampled_max_projectiles": 2,
+    "boss_x_mismatches": 0
+  },
+  "remix": {
+    "runs": 216,
+    "wins": 206,
+    "ally_deaths_total": 190,
+    "core_loss_total": 3200,
+    "max_enemies": 4,
+    "max_hazards": 1,
+    "sampled_max_projectiles": 2,
+    "boss_x_mismatches": 0
+  },
+  "paired_count": 216,
+  "prior_standard_exact_54": true,
+  "win_changes": [
+    {
+      "lineup": "NML",
+      "rank": 4,
+      "preset": "balanced",
+      "seed": 104,
+      "order": "NLM",
+      "standard": "win",
+      "remix": "lose"
+    },
+    {
+      "lineup": "NML",
+      "rank": 4,
+      "preset": "balanced",
+      "seed": 104,
+      "order": "LMN",
+      "standard": "win",
+      "remix": "lose"
+    },
+    {
+      "lineup": "NML",
+      "rank": 4,
+      "preset": "balanced",
+      "seed": 271,
+      "order": "MNL",
+      "standard": "lose",
+      "remix": "win"
+    },
+    {
+      "lineup": "NML",
+      "rank": 4,
+      "preset": "balanced",
+      "seed": 271,
+      "order": "LMN",
+      "standard": "win",
+      "remix": "lose"
+    },
+    {
+      "lineup": "NML",
+      "rank": 4,
+      "preset": "balanced",
+      "seed": 313,
+      "order": "NLM",
+      "standard": "win",
+      "remix": "lose"
+    },
+    {
+      "lineup": "NML",
+      "rank": 5,
+      "preset": "balanced",
+      "seed": 104,
+      "order": "NLM",
+      "standard": "win",
+      "remix": "lose"
+    },
+    {
+      "lineup": "NML",
+      "rank": 5,
+      "preset": "balanced",
+      "seed": 271,
+      "order": "LMN",
+      "standard": "win",
+      "remix": "lose"
+    },
+    {
+      "lineup": "NML",
+      "rank": 5,
+      "preset": "balanced",
+      "seed": 313,
+      "order": "NLM",
+      "standard": "win",
+      "remix": "lose"
+    }
+  ],
+  "strict_same_seed_reversals": [],
+  "per_context": [
+    {
+      "lineup": "MLE",
+      "rank": 4,
+      "preset": "attack",
+      "orders": [
+        {
+          "order": "ELM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1341.7,
+            "mean_ticks": 10770
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1320,
+            "mean_ticks": 10766.3
+          }
+        },
+        {
+          "order": "EML",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1384,
+            "mean_ticks": 10753.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1411,
+            "mean_ticks": 10759
+          }
+        },
+        {
+          "order": "LEM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1358.3,
+            "mean_ticks": 10773.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1327.3,
+            "mean_ticks": 10770.7
+          }
+        },
+        {
+          "order": "LME",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1410.3,
+            "mean_ticks": 10761
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1384.3,
+            "mean_ticks": 10762.3
+          }
+        },
+        {
+          "order": "MEL",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1396.3,
+            "mean_ticks": 10765
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1428,
+            "mean_ticks": 10770
+          }
+        },
+        {
+          "order": "MLE",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1359.7,
+            "mean_ticks": 10776.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1381.3,
+            "mean_ticks": 10778.3
+          }
+        }
+      ]
+    },
+    {
+      "lineup": "MLE",
+      "rank": 4,
+      "preset": "balanced",
+      "orders": [
+        {
+          "order": "ELM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1690.3,
+            "mean_ticks": 10833
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 5,
+            "mean_ally_loss": 1661,
+            "mean_ticks": 10819
+          }
+        },
+        {
+          "order": "EML",
+          "standard": {
+            "wins": 2,
+            "ally_deaths": 7,
+            "mean_ally_loss": 1717.7,
+            "mean_ticks": 10994.3
+          },
+          "remix": {
+            "wins": 2,
+            "ally_deaths": 7,
+            "mean_ally_loss": 1747.3,
+            "mean_ticks": 10993.7
+          }
+        },
+        {
+          "order": "LEM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 4,
+            "mean_ally_loss": 1721,
+            "mean_ticks": 10821.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 4,
+            "mean_ally_loss": 1715.3,
+            "mean_ticks": 10818.7
+          }
+        },
+        {
+          "order": "LME",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1712,
+            "mean_ticks": 10827.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1754.3,
+            "mean_ticks": 10841
+          }
+        },
+        {
+          "order": "MEL",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1763.3,
+            "mean_ticks": 10830.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1734.3,
+            "mean_ticks": 10830
+          }
+        },
+        {
+          "order": "MLE",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1732.7,
+            "mean_ticks": 10837.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1767.3,
+            "mean_ticks": 10840.7
+          }
+        }
+      ]
+    },
+    {
+      "lineup": "MLE",
+      "rank": 4,
+      "preset": "defense",
+      "orders": [
+        {
+          "order": "ELM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 842,
+            "mean_ticks": 10846.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 797.7,
+            "mean_ticks": 10845.7
+          }
+        },
+        {
+          "order": "EML",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 851,
+            "mean_ticks": 10840
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 842.3,
+            "mean_ticks": 10843
+          }
+        },
+        {
+          "order": "LEM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 787.7,
+            "mean_ticks": 10853.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 805.7,
+            "mean_ticks": 10853.7
+          }
+        },
+        {
+          "order": "LME",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 805.7,
+            "mean_ticks": 10853
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 822.3,
+            "mean_ticks": 10854.3
+          }
+        },
+        {
+          "order": "MEL",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 879.3,
+            "mean_ticks": 10842.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 879.3,
+            "mean_ticks": 10846.7
+          }
+        },
+        {
+          "order": "MLE",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 866.3,
+            "mean_ticks": 10853
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 870.3,
+            "mean_ticks": 10856
+          }
+        }
+      ]
+    },
+    {
+      "lineup": "MLE",
+      "rank": 5,
+      "preset": "attack",
+      "orders": [
+        {
+          "order": "ELM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1300.7,
+            "mean_ticks": 10770
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1283,
+            "mean_ticks": 10766.3
+          }
+        },
+        {
+          "order": "EML",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1323.7,
+            "mean_ticks": 10753.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1361,
+            "mean_ticks": 10759
+          }
+        },
+        {
+          "order": "LEM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1316.7,
+            "mean_ticks": 10773.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1287,
+            "mean_ticks": 10770.7
+          }
+        },
+        {
+          "order": "LME",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1333.7,
+            "mean_ticks": 10761
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1274.3,
+            "mean_ticks": 10756.3
+          }
+        },
+        {
+          "order": "MEL",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1316.3,
+            "mean_ticks": 10765
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1354.7,
+            "mean_ticks": 10770
+          }
+        },
+        {
+          "order": "MLE",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1331.3,
+            "mean_ticks": 10776.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1347,
+            "mean_ticks": 10778.7
+          }
+        }
+      ]
+    },
+    {
+      "lineup": "MLE",
+      "rank": 5,
+      "preset": "balanced",
+      "orders": [
+        {
+          "order": "ELM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1626.7,
+            "mean_ticks": 10799
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1618,
+            "mean_ticks": 10799
+          }
+        },
+        {
+          "order": "EML",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1639,
+            "mean_ticks": 10828.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1676.7,
+            "mean_ticks": 10833.3
+          }
+        },
+        {
+          "order": "LEM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 4,
+            "mean_ally_loss": 1676.7,
+            "mean_ticks": 10816
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1680.7,
+            "mean_ticks": 10807
+          }
+        },
+        {
+          "order": "LME",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 4,
+            "mean_ally_loss": 1660.3,
+            "mean_ticks": 10814.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 5,
+            "mean_ally_loss": 1698.3,
+            "mean_ticks": 10828.3
+          }
+        },
+        {
+          "order": "MEL",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1711.7,
+            "mean_ticks": 10830.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1696,
+            "mean_ticks": 10827
+          }
+        },
+        {
+          "order": "MLE",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1687,
+            "mean_ticks": 10805.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1732.3,
+            "mean_ticks": 10835.7
+          }
+        }
+      ]
+    },
+    {
+      "lineup": "MLE",
+      "rank": 5,
+      "preset": "defense",
+      "orders": [
+        {
+          "order": "ELM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 804.3,
+            "mean_ticks": 10846.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 777.3,
+            "mean_ticks": 10845.7
+          }
+        },
+        {
+          "order": "EML",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 833,
+            "mean_ticks": 10840
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 826.3,
+            "mean_ticks": 10843
+          }
+        },
+        {
+          "order": "LEM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 789,
+            "mean_ticks": 10853.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 786.3,
+            "mean_ticks": 10853.7
+          }
+        },
+        {
+          "order": "LME",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 782.7,
+            "mean_ticks": 10853
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 797.7,
+            "mean_ticks": 10854
+          }
+        },
+        {
+          "order": "MEL",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 857,
+            "mean_ticks": 10842.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 842,
+            "mean_ticks": 10846.7
+          }
+        },
+        {
+          "order": "MLE",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 846.3,
+            "mean_ticks": 10853
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 844.7,
+            "mean_ticks": 10855
+          }
+        }
+      ]
+    },
+    {
+      "lineup": "NML",
+      "rank": 4,
+      "preset": "attack",
+      "orders": [
+        {
+          "order": "LMN",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1534.3,
+            "mean_ticks": 10755
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 2,
+            "mean_ally_loss": 1534.7,
+            "mean_ticks": 10746.7
+          }
+        },
+        {
+          "order": "LNM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1592.3,
+            "mean_ticks": 10750
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1566,
+            "mean_ticks": 10748
+          }
+        },
+        {
+          "order": "MLN",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1603,
+            "mean_ticks": 10746.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1585,
+            "mean_ticks": 10749
+          }
+        },
+        {
+          "order": "MNL",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1598.3,
+            "mean_ticks": 10747
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1604,
+            "mean_ticks": 10752.7
+          }
+        },
+        {
+          "order": "NLM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 4,
+            "mean_ally_loss": 1714,
+            "mean_ticks": 10755.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1711.3,
+            "mean_ticks": 10745
+          }
+        },
+        {
+          "order": "NML",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1487.3,
+            "mean_ticks": 10746.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 3,
+            "mean_ally_loss": 1518,
+            "mean_ticks": 10760.7
+          }
+        }
+      ]
+    },
+    {
+      "lineup": "NML",
+      "rank": 4,
+      "preset": "balanced",
+      "orders": [
+        {
+          "order": "LMN",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 7,
+            "mean_ally_loss": 1852,
+            "mean_ticks": 10833.3
+          },
+          "remix": {
+            "wins": 1,
+            "ally_deaths": 8,
+            "mean_ally_loss": 1881.3,
+            "mean_ticks": 11141.3
+          }
+        },
+        {
+          "order": "LNM",
+          "standard": {
+            "wins": 2,
+            "ally_deaths": 7,
+            "mean_ally_loss": 1872.3,
+            "mean_ticks": 10986.7
+          },
+          "remix": {
+            "wins": 2,
+            "ally_deaths": 7,
+            "mean_ally_loss": 1936,
+            "mean_ticks": 10985.3
+          }
+        },
+        {
+          "order": "MLN",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 2047.3,
+            "mean_ticks": 10847
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 2021.7,
+            "mean_ticks": 10847.7
+          }
+        },
+        {
+          "order": "MNL",
+          "standard": {
+            "wins": 2,
+            "ally_deaths": 7,
+            "mean_ally_loss": 1883.7,
+            "mean_ticks": 10998.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1871.3,
+            "mean_ticks": 10841
+          }
+        },
+        {
+          "order": "NLM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 2032.3,
+            "mean_ticks": 10838
+          },
+          "remix": {
+            "wins": 1,
+            "ally_deaths": 8,
+            "mean_ally_loss": 2098.7,
+            "mean_ticks": 11161.7
+          }
+        },
+        {
+          "order": "NML",
+          "standard": {
+            "wins": 2,
+            "ally_deaths": 7,
+            "mean_ally_loss": 1806,
+            "mean_ticks": 10891
+          },
+          "remix": {
+            "wins": 2,
+            "ally_deaths": 7,
+            "mean_ally_loss": 1806,
+            "mean_ticks": 10990.7
+          }
+        }
+      ]
+    },
+    {
+      "lineup": "NML",
+      "rank": 4,
+      "preset": "defense",
+      "orders": [
+        {
+          "order": "LMN",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 983,
+            "mean_ticks": 10817
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 988.7,
+            "mean_ticks": 10819
+          }
+        },
+        {
+          "order": "LNM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 969.7,
+            "mean_ticks": 10820.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1032,
+            "mean_ticks": 10825.3
+          }
+        },
+        {
+          "order": "MLN",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1058,
+            "mean_ticks": 10833.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1051.7,
+            "mean_ticks": 10836
+          }
+        },
+        {
+          "order": "MNL",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 998.3,
+            "mean_ticks": 10830.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1007.3,
+            "mean_ticks": 10832.3
+          }
+        },
+        {
+          "order": "NLM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1057.3,
+            "mean_ticks": 10830.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1154.3,
+            "mean_ticks": 10832
+          }
+        },
+        {
+          "order": "NML",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 940.7,
+            "mean_ticks": 10824.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 917.7,
+            "mean_ticks": 10823.3
+          }
+        }
+      ]
+    },
+    {
+      "lineup": "NML",
+      "rank": 5,
+      "preset": "attack",
+      "orders": [
+        {
+          "order": "LMN",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 1,
+            "mean_ally_loss": 1471.3,
+            "mean_ticks": 10743.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 1,
+            "mean_ally_loss": 1498.3,
+            "mean_ticks": 10744.7
+          }
+        },
+        {
+          "order": "LNM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1557.3,
+            "mean_ticks": 10743.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1529.3,
+            "mean_ticks": 10744.7
+          }
+        },
+        {
+          "order": "MLN",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1585.7,
+            "mean_ticks": 10742.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1563.3,
+            "mean_ticks": 10747
+          }
+        },
+        {
+          "order": "MNL",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1579.7,
+            "mean_ticks": 10743.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1568.3,
+            "mean_ticks": 10746.7
+          }
+        },
+        {
+          "order": "NLM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 2,
+            "mean_ally_loss": 1678,
+            "mean_ticks": 10747
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1672.3,
+            "mean_ticks": 10741
+          }
+        },
+        {
+          "order": "NML",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1458.3,
+            "mean_ticks": 10744.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 2,
+            "mean_ally_loss": 1444.7,
+            "mean_ticks": 10748.7
+          }
+        }
+      ]
+    },
+    {
+      "lineup": "NML",
+      "rank": 5,
+      "preset": "balanced",
+      "orders": [
+        {
+          "order": "LMN",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 7,
+            "mean_ally_loss": 1826.3,
+            "mean_ticks": 10827.3
+          },
+          "remix": {
+            "wins": 2,
+            "ally_deaths": 7,
+            "mean_ally_loss": 1853,
+            "mean_ticks": 10982.7
+          }
+        },
+        {
+          "order": "LNM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1799.3,
+            "mean_ticks": 10804.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1879.7,
+            "mean_ticks": 10824.3
+          }
+        },
+        {
+          "order": "MLN",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1986.3,
+            "mean_ticks": 10839
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1972.7,
+            "mean_ticks": 10837.3
+          }
+        },
+        {
+          "order": "MNL",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1841.7,
+            "mean_ticks": 10831
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1820.3,
+            "mean_ticks": 10837
+          }
+        },
+        {
+          "order": "NLM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1997.3,
+            "mean_ticks": 10830
+          },
+          "remix": {
+            "wins": 1,
+            "ally_deaths": 10,
+            "mean_ally_loss": 2034.3,
+            "mean_ticks": 10955.3
+          }
+        },
+        {
+          "order": "NML",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1750.7,
+            "mean_ticks": 10798
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 6,
+            "mean_ally_loss": 1754,
+            "mean_ticks": 10825.7
+          }
+        }
+      ]
+    },
+    {
+      "lineup": "NML",
+      "rank": 5,
+      "preset": "defense",
+      "orders": [
+        {
+          "order": "LMN",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 943.3,
+            "mean_ticks": 10811
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 944.3,
+            "mean_ticks": 10813
+          }
+        },
+        {
+          "order": "LNM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 947,
+            "mean_ticks": 10814.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 997,
+            "mean_ticks": 10817
+          }
+        },
+        {
+          "order": "MLN",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1026,
+            "mean_ticks": 10825.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1007.3,
+            "mean_ticks": 10830
+          }
+        },
+        {
+          "order": "MNL",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 981,
+            "mean_ticks": 10824.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 990,
+            "mean_ticks": 10828.3
+          }
+        },
+        {
+          "order": "NLM",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1017.3,
+            "mean_ticks": 10822.7
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 1087.7,
+            "mean_ticks": 10822
+          }
+        },
+        {
+          "order": "NML",
+          "standard": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 916.7,
+            "mean_ticks": 10818.3
+          },
+          "remix": {
+            "wins": 3,
+            "ally_deaths": 0,
+            "mean_ally_loss": 895,
+            "mean_ticks": 10818.3
+          }
+        }
+      ]
+    }
+  ],
+  "both_win_nominal_clear_earn_rate_mean_percent_change": -0.017,
+  "all_route_nominal_clear_earn_rate_mean_percent_change": -0.571,
+  "definition_and_cap_notes": "Left ingress for nonboss packs with bruiser, right for nonboss packs with ranged but no bruiser, fast-only/boss packs retain old band. No economy implementation; proposed ordinary Stage03 II recurring 5 tokens/wave +5 W10 only used for theoretical rate comparator."
+}

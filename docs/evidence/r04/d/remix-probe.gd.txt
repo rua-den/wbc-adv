@@ -1,0 +1,85 @@
+extends SceneTree
+## Scratch-only R04D: one predeclared asymmetric ingress transform.
+## No product/profile edits or rewards; same real Battle authority and auto perks.
+const Model = preload("res://game/combat/battle.gd")
+const Data = preload("res://game/data/battle_data.gd")
+const LINEUPS = [["neutrophil", "monocyte", "lymphocyte"], ["monocyte", "lymphocyte", "eosinophil"]]
+const PERMUTATIONS = [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]
+const PRESETS = ["attack", "balanced", "defense"]
+const SEEDS = [104,271,313]
+const RANKS = [4,5]
+
+# Left lane receives packs with a bruiser; right lane packs with ranged and no
+# bruiser; all-fast/boss-only packs keep original bands. Same exact pack/gaps.
+# This is a single tested hypothesis, not a dynamically tuned production rule.
+func transform(definition: Dictionary) -> Dictionary:
+	var original := definition.duplicate(true)
+	var count := 0
+	var description: Array = []
+	for wave in definition.waves:
+		for i in wave.packs.size():
+			var roles: Array = []
+			for kind in wave.packs[i]: roles.append(String(Data.ENEMIES[kind].role))
+			if "boss" in roles: continue
+			var band := int(wave.bands[i])
+			if "bruiser" in roles: band = 0
+			elif "ranged" in roles: band = 2
+			if band != int(wave.bands[i]): count += 1
+			wave.bands[i] = band
+		description.append(wave.bands.duplicate())
+	var normalized := definition.duplicate(true)
+	for w in normalized.waves.size(): normalized.waves[w].bands = original.waves[w].bands.duplicate()
+	assert(normalized == original)
+	return {"modified_packs":count,"bands":description}
+
+func _initialize() -> void:
+	var preview := Data.resolve_stage("stage03")
+	print("WBC_REMIX_SPEC ",JSON.stringify(transform(preview)))
+	var expected_canonical := Data.resolve_stage("stage03")
+	var cases := 0
+	for classes in LINEUPS:
+		for rank in RANKS:
+			for preset in PRESETS:
+				for key in SEEDS:
+					for indexes in PERMUTATIONS:
+						var roster: Array[String] = [classes[indexes[0]],classes[indexes[1]],classes[indexes[2]]]
+						for mode in ["standard","left_bruiser_right_ranged"]:
+							var sim := Model.new()
+							var counts := {"core_loss":0,"min_core":320,"ally_loss":0,"ally_deaths":0,"clears":0,"done":false,"warnings":0,"max_hazards":0,"max_enemies":0,"boss_x_mismatch":0,"spawns":{}}
+							var observer := func(e: Dictionary) -> void:
+								match String(e.type):
+									"hit":
+										var victim := int(e.target_id)
+										if victim == 0:
+											counts.core_loss += int(e.amount)
+											counts.min_core = mini(int(counts.min_core),sim._core_hp)
+										elif victim >= 1 and victim <= 3: counts.ally_loss += int(e.amount)
+									"death":
+										if e.side == "ally": counts.ally_deaths += 1
+									"spawn":
+										counts.spawns[e.kind] = int(counts.spawns.get(e.kind,0))+1
+										counts.max_enemies = maxi(int(counts.max_enemies),sim._enemy_count())
+										if Data.ENEMIES[e.kind].role == "boss" and e.pos.x != 180: counts.boss_x_mismatch += 1
+									"wave_cleared": counts.clears += 1
+									"telegraph":
+										counts.warnings += 1
+										counts.max_hazards = maxi(int(counts.max_hazards),sim._hazards.size())
+									"run_finished": counts.done = true
+							sim.battle_event.connect(observer)
+							assert(sim.start_run(2,roster,rank,key,"stage03"))
+							if mode != "standard":
+								transform(sim._definition) # local deep copy: first actual pack not yet spawned
+								assert(Data.resolve_stage("stage03") == expected_canonical)
+							assert(sim.set_perk_preset(preset) and sim.set_speed(4))
+							var max_shots := 0
+							for i in range(3000):
+								sim.advance(.5)
+								max_shots = maxi(max_shots,sim._shots.size())
+								if counts.done: break
+							var final := sim.snapshot()
+							sim.battle_event.disconnect(observer)
+							var row := {"mode":mode,"lineup":classes,"rank":rank,"order":roster,"preset":preset,"seed":key,"result":final.result,"wave":final.wave,"game_ticks":final.battle_tick,"core_end":final.core_hp,"core_min":counts.min_core,"core_loss":counts.core_loss,"ally_loss":counts.ally_loss,"ally_deaths":counts.ally_deaths,"wave_clear_count":counts.clears,"warning_count":counts.warnings,"max_hazards":counts.max_hazards,"max_enemies":counts.max_enemies,"max_projectiles_sampled":max_shots,"boss_x_mismatch":counts.boss_x_mismatch,"spawns":counts.spawns,"completed":counts.done}
+							print("WBC_REMIX ", JSON.stringify(row))
+							cases += 1
+	print("WBC_REMIX_CASES ",cases)
+	quit(0)

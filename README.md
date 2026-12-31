@@ -1,7 +1,9 @@
-# WBC Adventure — R03 · Stage03
+# WBC Adventure — R04 · Stage03 depth
 
 Fictional miniature auto-defense/idle game in portrait pixel art. Three immune heroes protect a core; waves replay automatically. The game is for entertainment, not biological or medical guidance.
 R03: [Lymphatic Grove production art and Stage03 gameplay](docs/art/R03.md), eight new animated atlases and three bosses. Stage02 I unlocks Stage03 I.
+
+R04 roadmap: [staged depth and QA lock](docs/R04_PLAN.md). Stage03’s three bosses now use distinct fixed warning placements; no extra health/damage/events. Optional latest-run recap tracks only actual paid wave receipts and actual perk choices/results; no new save fields, no interruption. Tap two ordered roster slots to swap their start-of-wave positions, then Save for the next run; optional Stage03 boss intel uses existing art. A measured remix was rejected rather than add a worse repetitive mode. [Boss evidence](docs/evidence/r04/a/README.md) · [Recap evidence](docs/evidence/r04/b/README.md) · [Formation](docs/evidence/r04/c/README.md) · [Remix decision](docs/evidence/r04/d/README.md). Native technical and local export verified; actual graphical/device verification remains HOLD/NOT_RUN. Existing public Site V8 unchanged.
 
 R01 visual polish: two new 360×440 arena textures and five UI portraits; original combat animations retained. See [R01 art and provenance](assets/source/art_r01/README.md). No Web deployment or new device FPS claim.
 

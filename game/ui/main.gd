@@ -65,6 +65,7 @@ var toast := ""
 var toast_left := 0.0
 var perk_labels := {}
 var draft_roster: Array[String] = []
+var selected_formation_slot := -1
 var roster_rows: Array[Button] = []
 var roster_actual: Label
 var roster_queued: Label
@@ -614,61 +615,103 @@ func _show_roster() -> void:
 	draft_roster = profile.roster()
 	_render_roster()
 
-func _render_roster() -> void:
-	var box := _open_modal("roster", Rect2(20,19,320,602))
+func _render_roster(pending_slot: int = -1) -> void:
+	var box := _open_modal("roster", Rect2(20,6,320,628))
+	selected_formation_slot = pending_slot
 	_ui_icon(box, "team", Rect2(16,15,24,24), MINT)
 	_label(box, "ĐỘI HÌNH", Rect2(47,12,162,30), 19, TEXT)
 	_button(box, "×", Rect2(260,7,44,44), _close_modal)
 	var dirty := draft_roster != profile.roster()
-	_label(box, "Chưa lưu · Áp dụng lượt sau" if dirty else "3/3 tế bào · Đổi cho lượt sau", Rect2(16,49,288,23), 13, GOLD if dirty else SUB)
-	_ui_icon(box, "info", Rect2(16,76,16,16), MINT)
-	_label(box, "Kỹ năng & Tinh thông", Rect2(38,73,266,22), 12, SUB)
+	_recap_label(box, "Chưa lưu · Áp dụng lượt sau" if dirty else "3/3 tế bào · Đổi cho lượt sau", Rect2(16,49,288,23), 13, GOLD if dirty else SUB)
+	_ui_icon(box, "swap", Rect2(16,73,17,17), MINT)
+	_recap_label(box, "Chạm hai ô · Đổi vị trí đầu mỗi đợt", Rect2(39,69,265,24), 12, SUB)
+	for slot in draft_roster.size():
+		var id := draft_roster[slot]
+		var chosen := selected_formation_slot == slot
+		var title: String = ["Trái","Giữa","Phải"][slot]
+		var tile := _button(box, "", Rect2(16+98*slot,94,92,60), func() -> void: _tap_formation_slot(slot), chosen)
+		tile.name = "FormationSlot%d" % slot
+		tile.accessibility_name = "%s: %s%s" % [title, _focus_name(id), " · Đang chọn" if chosen else ""]
+		tile.tooltip_text = "Chạm để hủy chọn" if chosen else "Chọn vị trí " + title
+		var fg := INK if chosen else TEXT
+		_recap_label(tile,title,Rect2(3,1,86,18),12,fg,HORIZONTAL_ALIGNMENT_CENTER)
+		if chosen:
+			_ui_icon(tile,"check",Rect2(72,5,15,15),INK)
+		var portrait := Control.new()
+		_place(portrait,Rect2(34,19,24,24))
+		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tile.add_child(portrait)
+		field.icon(id,portrait)
+		_recap_label(tile,_focus_name(id),Rect2(2,43,88,17),11,fg,HORIZONTAL_ALIGNMENT_CENTER)
+	_ui_icon(box, "info", Rect2(16,160,16,16), MINT)
+	_recap_label(box, "Kỹ năng & Tinh thông", Rect2(38,157,266,22), 12, SUB)
 	for i in CLASS_NAMES.size():
 		var id: String = ProfileModel.CLASSES[i]
 		var info: Dictionary = BattleData.ALLIES[id]
 		var is_locked := not profile.is_class_unlocked(id)
 		var cost := int(ProfileModel.CLASS_COSTS[i])
 		var is_selected := id in draft_roster
-		var row := _button(box, "", Rect2(16,102 + i * 66,236,58), func() -> void: _toggle_class(id), is_selected)
+		var row := _button(box, "", Rect2(16,182 + i * 54,236,50), func() -> void: _toggle_class(id), is_selected)
 		row.name = "Select_" + id
+		row.accessibility_name = CLASS_NAMES[i]
 		roster_rows.append(row)
 		var image_box := Control.new()
-		_place(image_box, Rect2(7,10,38,38))
+		_place(image_box, Rect2(7,7,36,36))
 		image_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(image_box)
 		field.icon(id, image_box)
-		_label(row, CLASS_NAMES[i], Rect2(49,2,121,28), 15, INK if is_selected else TEXT)
+		_recap_label(row, CLASS_NAMES[i], Rect2(49,1,121,24), 14, INK if is_selected else TEXT)
 		var role := String(ROLE_NAMES[info.role])
-		_label(row, role, Rect2(49,28,116,24), 12, INK if is_selected else SUB)
+		_recap_label(row, role, Rect2(49,25,116,22), 12, INK if is_selected else SUB)
 		if is_locked:
-			_ui_icon(row, "lock", Rect2(174,20,17,17), GOLD)
-			_label(row, str(cost), Rect2(194,11,22,35), 12, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
-			_ui_icon(row, "token", Rect2(216,20,14,14), GOLD)
+			_ui_icon(row, "lock", Rect2(174,16,17,17), GOLD)
+			_recap_label(row, str(cost), Rect2(194,7,22,35), 12, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+			_ui_icon(row, "token", Rect2(216,16,14,14), GOLD)
 			row.tooltip_text = "Mở " + CLASS_NAMES[i] + " · %d mảnh" % cost
 		elif is_selected:
-			_ui_icon(row, "check", Rect2(200,18,24,24), INK)
+			_ui_icon(row, "check", Rect2(200,13,24,24), INK)
 			row.tooltip_text = "Đã chọn " + CLASS_NAMES[i]
 		else:
-			_ui_icon(row, "swap", Rect2(174,19,20,20), MINT)
-			_label(row, "Đổi", Rect2(196,11,34,35), 12, MINT)
+			_ui_icon(row, "swap", Rect2(174,15,20,20), MINT)
+			_recap_label(row, "Đổi", Rect2(196,7,34,35), 12, MINT)
 			row.tooltip_text = "Đổi vào đội lượt sau"
-		var detail_btn := _button(box, "", Rect2(260,107 + i * 66,44,48), func() -> void: _show_role(id))
+		var detail_btn := _button(box, "", Rect2(260,183 + i * 54,44,48), func() -> void: _show_role(id))
 		detail_btn.name = "Details_" + id
 		_ui_icon(detail_btn, "info", Rect2(10,12,24,24), TEXT)
 		detail_btn.tooltip_text = "Kỹ năng và chỉ số " + CLASS_NAMES[i]
-	_surface(box, Rect2(16,432,288,96), INK, EDGE, 12)
-	roster_actual = _label(box, "", Rect2(24,436,272,20), 11, TEXT)
+		detail_btn.accessibility_name = detail_btn.tooltip_text
+	_surface(box, Rect2(16,454,288,96), INK, EDGE, 12)
+	roster_actual = _recap_label(box, "", Rect2(20,458,280,20), 11, TEXT)
 	roster_actual.name = "ActiveLineup"
-	roster_queued = _label(box, "", Rect2(24,458,272,20), 11, TEXT)
+	roster_queued = _recap_label(box, "", Rect2(20,480,280,20), 11, TEXT)
 	roster_queued.name = "QueuedLineup"
-	roster_focus_active = _label(box, "", Rect2(24,481,272,20), 12, SUB)
+	roster_focus_active = _recap_label(box, "", Rect2(20,503,280,20), 12, SUB)
 	roster_focus_active.name = "ActiveFocus"
-	roster_focus_next = _label(box, "", Rect2(24,502,272,20), 12, MINT)
+	roster_focus_next = _recap_label(box, "", Rect2(20,524,280,20), 12, MINT)
 	roster_focus_next.name = "NextFocus"
 	_refresh_mastery_panel()
-	var apply := _button(box, "Lưu đội hình", Rect2(16,540,288,48), _save_roster, true)
+	var apply := _button(box, "Lưu đội hình", Rect2(16,560,288,48), _save_roster, true)
+	apply.name = "FormationSave"
 	_button_icon(apply, "check", INK)
 	apply.disabled = not dirty
+
+func _tap_formation_slot(slot: int) -> void:
+	if not _may_open() or modal_kind != "roster" or slot < 0 or slot >= draft_roster.size():
+		return
+	var previous := find_child("FormationSlot%d" % slot,true,false) as Button
+	var restore_focus := previous != null and previous.has_focus()
+	if selected_formation_slot < 0:
+		_render_roster(slot)
+	else:
+		if selected_formation_slot != slot:
+			var from := selected_formation_slot
+			var prior := draft_roster[from]
+			draft_roster[from] = draft_roster[slot]
+			draft_roster[slot] = prior
+		# Same slot cancels selection; a different slot swaps only the ordered draft.
+		_render_roster()
+	if restore_focus:
+		(find_child("FormationSlot%d" % slot,true,false) as Button).grab_focus()
 
 func _show_role(id: String) -> void:
 	if not _may_open() or modal_kind != "roster":
@@ -957,7 +1000,7 @@ func _preview_stage(stage_id: String) -> void:
 	_render_tiers()
 
 func _render_tiers() -> void:
-	var box := _open_modal("tier", Rect2(20,39,320,562))
+	var box := _open_modal("tier", Rect2(20,16,320,608))
 	_ui_icon(box, "stage", Rect2(16,17,23,23), MINT)
 	_label(box, "ẢI / LƯỢT SAU", Rect2(47,13,205,31), 18, TEXT)
 	_button(box, "×", Rect2(260,7,44,44), _close_stage_picker)
@@ -1027,6 +1070,41 @@ func _render_tiers() -> void:
 	_label(box, "Thua II về I nếu cùng ải đã chọn", Rect2(39,506,265,22), 12, SUB)
 	_ui_icon(box, "clock", Rect2(16,533,15,15), SUB)
 	_label(box, "Sau W1: 1 mảnh/10p · tối đa 4h", Rect2(39,532,265,19), 11, SUB)
+	var intel := _button(box,"Boss Ải 03",Rect2(16,556,288,44),_show_stage_intel)
+	intel.name = "StageIntel"
+	_button_icon(intel,"info",MINT)
+
+func _show_stage_intel() -> void:
+	if not _may_open() or modal_kind != "tier":
+		return
+	# Do not mutate either current or future stage, tier, roster or the existing
+	# picker preview/from-home flags. Back rebuilds that same picker.
+	var box := _open_modal("stage_intel",Rect2(20,84,320,472))
+	_ui_icon(box,"info",Rect2(16,14,24,24),MINT)
+	_recap_label(box,"BOSS ẢI 03",Rect2(48,12,204,30),18,TEXT)
+	_button(box,"×",Rect2(260,7,44,44),_render_tiers)
+	_recap_label(box,"Mở Ải 03 khi thắng Ải 02/I",Rect2(16,45,288,23),13,SUB)
+	var ids := ["acid_matron","phage_tyrant","spore_colossus"]
+	var titles := ["Đợt 4 · Acid Matron","Đợt 7 · Phage Tyrant","Đợt 10 · Spore Colossus"]
+	var hints := ["Chốt vòng tại mục tiêu\nđang giao chiến.",
+		"Nhắm tế bào sống xa nhất\ntrong tầm %d px. Nếu không có,\nnhắm mục tiêu thường." % BattleModel.BOSS_CAST_REACH,
+		"Vòng lệch trái/phải luân phiên\nquanh mục tiêu đang giao chiến."]
+	for i in ids.size():
+		var y := 72 + 96*i
+		_surface(box,Rect2(16,y,288,88),INK,EDGE,11)
+		var portrait := Control.new()
+		portrait.name = "Intel_" + ids[i]
+		_place(portrait, Rect2(23,y+17,52,52))
+		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(portrait)
+		field.icon(ids[i],portrait)
+		_recap_label(box,titles[i],Rect2(83,y+3,212,25),14,GOLD)
+		_recap_label(box,hints[i],Rect2(83,y+27,212,56),12,TEXT)
+	_recap_label(box,"Vòng cảnh báo đứng yên sau khi chốt.",Rect2(16,363,288,21),12,SUB)
+	_recap_label(box,"Vị trí đầu đợt không phải vị trí cố định.\nTế bào vẫn tự di chuyển.",Rect2(16,383,288,35),12,SUB)
+	var back := _button(box,"Quay lại chọn ải",Rect2(16,423,288,44),_render_tiers)
+	back.name = "BackIntel"
+	_button_icon(back,"stage",MINT)
 
 # Legacy UI helper remains an explicit choice of the currently previewed stage.
 func _select_tier(tier: int) -> void:
@@ -1088,6 +1166,7 @@ func _close_modal() -> void:
 		modal.queue_free()
 	modal = null
 	modal_kind = ""
+	selected_formation_slot = -1
 	perk_timer = null
 	perk_meter = null
 	roster_rows.clear()
