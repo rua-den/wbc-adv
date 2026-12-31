@@ -17,6 +17,7 @@ func _run() -> void:
 	root.add_child(view)
 	_check(view.contact_vfx != null and view.contact_vfx.get_size() == Vector2(96, 64), "exact authored 3×2 atlas loaded, no fallback")
 	_check(view.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "contact inherits nearest pixel filtering")
+	_test_r01_art(view)
 	_test_dispatch(view)
 	_test_lifetime(view, 1)
 	_test_lifetime(view, 4)
@@ -26,6 +27,26 @@ func _run() -> void:
 	view.queue_free()
 	print("WBC arena contacts: %d/%d PASS" % [_checks - _failures, _checks])
 	quit(1 if _failures else 0)
+
+
+func _test_r01_art(view: Control) -> void:
+	_check(view.arena != null and view.arena.resource_path == "res://assets/art_r01/stage01.png" and view.arena.get_size() == Vector2(360, 440), "R01 stage01 arena loads at exact field dimensions")
+	_check(view.set_stage("stage02") and view.arena.resource_path == "res://assets/art_r01/stage02.png" and view.arena.get_size() == Vector2(360, 440), "R01 stage02 arena switches without changing field dimensions")
+	_check(view.set_stage("stage01"), "R01 stage01 restores")
+	_check(view.ally_portraits != null and view.ally_portraits.get_size() == Vector2(320, 64), "R01 exact five-cell portrait atlas loads")
+	for i in Arena.PORTRAIT_IDS.size():
+		var id: String = Arena.PORTRAIT_IDS[i]
+		var box := Control.new()
+		view.add_child(box)
+		view.icon(id, box)
+		if box.get_child_count() != 1:
+			_check(false, "%s has an actual portrait node" % id)
+		else:
+			var portrait := box.get_child(0) as TextureRect
+			var atlas := portrait.texture as AtlasTexture
+			_check(atlas.atlas == view.ally_portraits and atlas.region == Rect2(i * 64, 0, 64, 64) and portrait.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "%s uses its R01 portrait cell" % id)
+		box.free()
+		_check(view.sprites[id].resource_path == "res://assets/sprites/%s.png" % id, "%s combat retains original animation atlas" % id)
 
 
 func _test_dispatch(view: Control) -> void:

@@ -137,12 +137,12 @@ const STAGE02_WAVES := [
 const STAGES := {
 	"stage01": {
 		"id": "stage01", "name": "Phòng tuyến mạch máu",
-		"arena_path": "res://assets/arena.png", "boss_sprite": "res://assets/sprites/boss.png",
+		"arena_path": "res://assets/art_r01/stage01.png", "boss_sprite": "res://assets/sprites/boss.png",
 		"boss_name": "Boss", "waves": WAVES,
 	},
 	"stage02": {
 		"id": "stage02", "name": "Ngã ba mạch",
-		"arena_path": "res://assets/stages/stage02/arena.png", "boss_sprite": "res://assets/stages/stage02/boss.png",
+		"arena_path": "res://assets/art_r01/stage02.png", "boss_sprite": "res://assets/stages/stage02/boss.png",
 		"boss_name": "Nang Chúa", "waves": STAGE02_WAVES, "ingress": [85, 180, 275],
 		"boss_stats": {"hp": 1170, "damage": 16, "interval": 27, "range": 36, "move": 2, "role": "boss"},
 		"boss_hazard": {"initial_cd": 44, "phase1": {"duration": 24, "radius": 35, "power": 72, "cd": 65},

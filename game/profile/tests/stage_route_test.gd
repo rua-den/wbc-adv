@@ -146,7 +146,7 @@ func _run() -> void:
 	_ok(int(main.run_id) == run + 1 and main.battle.snapshot().stage_id == target_stage and int(main.battle.snapshot().tier) == target_tier,"visible same replay honors chosen route")
 	_ok(main.field.current_stage == target_stage and int(main.profile.data.coins) == starting_coins + gained,"actual replay uses correct authored stage without duplicate payout")
 	_ok(main.modal_kind == "tier" and main.preview_stage == target_stage and _label_named(main,"Đang chơi: %s/%s  ·  Lượt sau: %s/%s" % [target_num,target_roman,target_num,target_roman]) != null, "open panel survives cross-stage replay and reflects new active identity")
-	var expected_path := "res://assets/stages/stage02/arena.png" if target_stage == "stage02" else "res://assets/arena.png"
+	var expected_path := "res://assets/art_r01/stage02.png" if target_stage == "stage02" else "res://assets/art_r01/stage01.png"
 	var expected_boss := "res://assets/stages/stage02/boss.png" if target_stage == "stage02" else "res://assets/sprites/boss.png"
 	_ok(main.field.arena.resource_path == expected_path and main.field.sprites.boss.resource_path == expected_boss,"live renderer switches canonical arena + boss sheet, not placeholder")
 	print("WBC stage routing %s: %d/%d PASS (paid %d, +%d; result %s)" % [mode,checks-failures,checks,paid,gained,result.result])

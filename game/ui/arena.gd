@@ -9,6 +9,9 @@ const KIND_COLORS := {
 	"basophil": Color("#dad1ff"), "spike": Color("#ff7d86"),
 	"rod": Color("#faa765"), "prism": Color("#df7af9"), "boss": Color("#ff6464"),
 }
+const PORTRAIT_ATLAS := "res://assets/art_r01/ally_portraits.png"
+const PORTRAIT_CELL := Vector2(64, 64)
+const PORTRAIT_IDS := ["neutrophil", "monocyte", "lymphocyte", "eosinophil", "basophil"]
 const CONTACT_ATLAS := "res://assets/vfx/reused_contact.png"
 const CONTACT_CELL := Vector2(32, 32)
 const CONTACT_FRAMES_END := [0.04, 0.12, 0.20]
@@ -29,6 +32,7 @@ var sprites: Dictionary = {}
 var arena: Texture2D
 var backdrop: TextureRect
 var current_stage := ""
+var ally_portraits: Texture2D
 var shared_vfx: Texture2D
 var contact_vfx: Texture2D
 var _contacts: Array[Dictionary] = []
@@ -59,6 +63,7 @@ func _ready() -> void:
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	backdrop.show_behind_parent = true
 	add_child(backdrop)
+	ally_portraits = _texture(PORTRAIT_ATLAS)
 	shared_vfx = _texture("res://assets/vfx/shared.png")
 	var contact_atlas := _texture(CONTACT_ATLAS)
 	if contact_atlas != null and contact_atlas.get_size() == CONTACT_CELL * Vector2(3, 2):
@@ -250,6 +255,10 @@ func icon(id: String, box: Control) -> void:
 	var atlas := AtlasTexture.new()
 	atlas.atlas = tex
 	atlas.region = Rect2(Vector2.ZERO, tex.get_size() / Vector2(4, 2))
+	var index := PORTRAIT_IDS.find(id)
+	if index >= 0 and ally_portraits != null and ally_portraits.get_size() == Vector2(320, 64):
+		atlas.atlas = ally_portraits
+		atlas.region = Rect2(Vector2(index * PORTRAIT_CELL.x, 0), PORTRAIT_CELL)
 	var portrait := TextureRect.new()
 	portrait.texture = atlas
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

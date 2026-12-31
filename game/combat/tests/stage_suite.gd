@@ -31,7 +31,7 @@ func _test_resolver() -> void:
 	var original := Data.resolve_stage("stage01")
 	var new_stage := Data.resolve_stage("stage02")
 	_ok(original.waves == Data.WAVES and original.waves.size() == 10 and new_stage.waves.size() == 10, "one resolver preserves legacy waves and supplies ten new waves")
-	_ok(new_stage.name == "Ngã ba mạch" and new_stage.boss_name == "Nang Chúa" and new_stage.arena_path == "res://assets/stages/stage02/arena.png" and new_stage.boss_sprite == "res://assets/stages/stage02/boss.png", "canonical new stage art/title metadata")
+	_ok(new_stage.name == "Ngã ba mạch" and new_stage.boss_name == "Nang Chúa" and new_stage.arena_path == "res://assets/art_r01/stage02.png" and new_stage.boss_sprite == "res://assets/stages/stage02/boss.png", "canonical new stage art/title metadata")
 	_ok(Data.resolve_stage("unknown").is_empty(), "unknown stage cannot resolve")
 	var saved_first: Dictionary = new_stage.waves[0].duplicate(true)
 	new_stage.waves[0].packs.clear()

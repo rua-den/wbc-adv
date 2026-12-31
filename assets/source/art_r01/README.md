@@ -1,0 +1,8 @@
+# R01 visual polish — owner approved
+Four unaltered original ImageGen masters created using WBC ADV's own arena images and animation registers as identity/layout references. Raw PNGs stay under the parent .gdignore. The two arena masters preserve the one/three entrances and goal at approximately (180,400) on the existing 360×440 field. The 5-ally sheet is for UI portraits; the 5-enemy sheet is review art only, not a combat atlas.
+
+Runtime: `assets/art_r01/stage01.png` and `stage02.png` are indexed 360×440 static arena textures. `ally_portraits.png` is a 5×1, 64px-cell RGBA atlas ordered neutrophil, monocyte, lymphocyte, eosinophil, basophil. The renderer uses this only for roster/details/formation icons. Original 4×2 combat atlases, effects, dimensions, simulation, collision, wave logic and economy are unchanged; original source locks still verify. No motion is claimed from the static concept sheets.
+
+Generation provenance: OpenAI ImageGen; four masters, no external art reference. Stage 01 ref: assets/arena.png; Stage 02 ref: assets/stages/stage02/arena.png; ally ref: assets/source/ANIMATION_REGISTER.png; enemy refs: assets/source/ANIMATION_REGISTER.png and assets/source/stage02/ANIMATION_REGISTER.png. Art direction: crisp original pixel art, existing color families and identities, dark readable center floor, brighter organic vessel edges, no UI/text in art, isolated right-facing roster silhouettes.
+
+Repack from the exact masters with ImageMagick 7: `bash assets/source/art_r01/pack.sh`. Verify from repo root: `sha256sum -c assets/source/art_r01/SHA256SUMS`. Technical PNG packing and native tests do not constitute phone FPS or owner visual acceptance of the actual viewport.

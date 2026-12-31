@@ -26,3 +26,6 @@ Three families map the six existing IDs/presets; W3 rank1, W6 same family rank2 
 
 ## V0.3B owner icon/loading extension
 UI asset IDs `assets/ui/icons/{heart,attack,shield,clock,range,token,xp,link,team,upgrade,stage,wave,swap,lock,check,info,auto,play}.svg`, 24×24 original white monochrome tintable vectors, manifest semantic names; original loading_cell.svg reused inline in web/shell.html with CSS actual-loading-only animation, reduced-motion support. Retained textures and existing portraits, 44px touch controls, clear accessible text where icons ambiguous. No profile/combat/UI authority change, no fake loading or telemetry, preserve Web Lock/save and versioned exact export transform. See owner extension in V03B_PLAN.md.
+
+## R01 owner visual polish
+Stage arena paths now resolve to `res://assets/art_r01/stage01.png` and `stage02.png` (unchanged 360×440 layout). `res://assets/art_r01/ally_portraits.png` defines 5×1 64² UI-only cells in canonical roster order. Combat atlas paths/frames/pivots, spawn positions and core coordinates remain unchanged. Raw masters and the enemy concept sheet are excluded from runtime via assets/source/.gdignore; separate R01 provenance and hashes retain original locks.

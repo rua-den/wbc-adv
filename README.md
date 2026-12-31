@@ -2,6 +2,8 @@
 
 Fictional miniature auto-defense/idle game in portrait pixel art. Three immune heroes protect a core; waves replay automatically. The game is for entertainment, not biological or medical guidance.
 
+R01 visual polish: two new 360×440 arena textures and five UI portraits; original combat animations retained. See [R01 art and provenance](assets/source/art_r01/README.md). No Web deployment or new device FPS claim.
+
 ## Open
 Godot **4.8**, Compatibility renderer, import `project.godot`, press F5. Two stages, each ten waves per cycle at two manually selected difficulties; the archived three-wave milestone is retained in the repository history. See [MVP plan](docs/PLAN.md), [V0.2 plan](docs/V02_PLAN.md), [V0.3A plan](docs/V03_PLAN.md), [V0.3B plan](docs/V03B_PLAN.md) and [integration contract](docs/INTERFACES.md).
 
