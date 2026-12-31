@@ -75,6 +75,12 @@ var role_mastery_xp: Label
 var role_mastery_status: Label
 var role_mastery_action: Button
 var wave_limit := 3
+# Presentation-only bounded session data: one in-flight ledger, one completed recap.
+# The profile owns all receipts and persistence; no extra save keys or writes.
+var run_recap: Dictionary = {}
+var latest_recap: Dictionary = {}
+var recap_button: Button
+var brand_label: Label
 
 func _ready() -> void:
 	# UI is rendered at display density; only ArenaView and atlas thumbnails use nearest.
@@ -217,7 +223,13 @@ func _start_run() -> void:
 		return
 	battle.set_perk_preset(String(profile.data.perk_preset))
 	battle.set_speed(speed)
+	run_recap = {"run_id": run_id, "stage_id": run_stage, "tier": run_tier,
+		"roster": profile.active_roster().duplicate(), "focus": profile.active_focus(),
+		"rank": int(profile.data.rank), "preset_start": String(profile.data.perk_preset),
+		"paid_waves": 0, "tokens": 0}
 	_present(0.0)
+	if modal_kind == "recap":
+		_show_recap() # Preserve last completed data; refresh actual/queued lineup only.
 	if modal_kind == "tier":
 		_render_tiers() # Keep the same preview while refreshing actual active/next identity.
 	_refresh_mastery_panel()
@@ -235,6 +247,10 @@ func _on_clear(wave: int) -> void:
 		return
 	if reward <= 0:
 		return
+	# A positive atomic receipt is the only source of reported income/waves.
+	if int(run_recap.get("run_id", -1)) == run_id:
+		run_recap.paid_waves += 1
+		run_recap.tokens += reward
 	var opened_tier := profile.max_tier(run_stage) > before_max
 	var opened_stage3 := before_stage3 == 0 and profile.max_tier("stage03") == 1
 	var opened_stage := (before_stage2 == 0 and profile.max_tier("stage02") == 1) or opened_stage3
@@ -267,6 +283,19 @@ func _on_result(won: bool) -> void:
 			if modal_kind == "tier":
 				_render_tiers()
 	replay_left = 3.0
+	if int(run_recap.get("run_id", -1)) == run_id:
+		var terminal := battle.snapshot()
+		if terminal.phase == "result":
+			run_recap.merge({"result": String(terminal.result), "final_wave": int(terminal.wave),
+				"wave_limit": int(terminal.wave_limit), "core_hp": int(terminal.core_hp),
+				"core_max": int(terminal.core_max), "picked_perks": terminal.picked_perks.duplicate(),
+				"synergy_summary": terminal.get("synergy_summary", {}).duplicate(true)})
+			latest_recap = run_recap
+			run_recap = {}
+			brand_label.hide()
+			recap_button.show()
+			if modal_kind == "recap":
+				_show_recap() # No automatic opening; only replace an already-open report.
 
 func _on_battle_event(event: Dictionary) -> void:
 	field.observe_event(event)
@@ -299,6 +328,7 @@ func _present(delta: float) -> void:
 		for item in footer:
 			item.disabled = phase == "perk"
 		speed_button.disabled = phase == "perk"
+		recap_button.disabled = phase == "perk"
 	if phase == "perk":
 		var remaining := clampf(float(snap.get("perk_remaining", 0.0)), 0.0, 10.0)
 		if is_instance_valid(perk_timer):
@@ -407,7 +437,15 @@ func _setup_ui() -> void:
 	_color(self, Rect2(0,0,360,640), INK)
 	_color(self, Rect2(0,0,360,70), Color("#142638"))
 	_surface(self, Rect2(8,4,344,62), Color("#1b3042"), Color("#29485d"), 13)
-	_label(self, "WBC ADV", Rect2(16,6,94,23), 15, TEXT)
+	recap_button = _button(self, "", Rect2(10,3,98,44), _show_recap)
+	recap_button.name = "LatestRun"
+	recap_button.tooltip_text = "Xem lượt trước trong phiên này"
+	recap_button.accessibility_name = "Lượt trước"
+	recap_button.accessibility_description = recap_button.tooltip_text
+	_ui_icon(recap_button, "info", Rect2(5,6,14,14), MINT)
+	_recap_label(recap_button, "Lượt trước", Rect2(23,3,71,20), 12, MINT)
+	recap_button.hide()
+	brand_label = _label(self, "WBC ADV", Rect2(16,6,94,23), 15, TEXT)
 	_ui_icon(self, "stage", Rect2(16,29,14,14), SUB)
 	stage_label = _label(self, "Ải 01", Rect2(34,28,77,16), 11, SUB)
 	_surface(self, Rect2(111,9,99,34), Color("#223e50"), Color("#385f70"), 12)
@@ -800,6 +838,67 @@ func _save_roster() -> void:
 		_notice("Lượt sau bỏ Tinh thông đã chọn" if not before_focus.is_empty() and profile.next_focus().is_empty() else "Đã lưu đội hình cho lượt sau")
 	elif not profile.io_error.is_empty():
 		_stop(profile.io_error)
+
+func _recap_pick(id: String) -> String:
+	for wave in [3, 6]:
+		for option in BattleData.PERKS[wave]:
+			if String(option.id) == id:
+				return String(option.label)
+	return "—"
+
+# Labels are fitted after attachment so the parent/root actual font, not the
+# detached default minimum size, determines the bounded text region.
+func _recap_label(box: Control, value: String, rect: Rect2, size_px: int, tint: Color, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	var label := _label(box,value,rect,size_px,tint,align)
+	label.clip_text = true
+	_place(label,rect)
+	return label
+
+func _recap_metric(box: Control, icon: String, caption: String, value: String, x: int, tint: Color) -> Label:
+	_surface(box, Rect2(x,104,92,61), INK, EDGE, 10)
+	_ui_icon(box, icon, Rect2(x+6,112,16,16), tint)
+	_recap_label(box, caption, Rect2(x+24,106,66,25), 11, SUB)
+	return _recap_label(box, value, Rect2(x+3,130,86,27), 14, tint, HORIZONTAL_ALIGNMENT_CENTER)
+
+func _show_recap() -> void:
+	if not _may_open() or latest_recap.is_empty():
+		return
+	var report := latest_recap
+	var box := _open_modal("recap", Rect2(20,99,320,442))
+	_ui_icon(box, "info", Rect2(16,15,24,24), MINT)
+	_recap_label(box, "LƯỢT TRƯỚC", Rect2(48,12,204,30), 18, TEXT)
+	_button(box, "×", Rect2(260,7,44,44), _close_modal)
+	var won := String(report.result) == "win"
+	var tone := MINT if won else ROSE
+	_recap_label(box, "%s · Ải %s/%s" % ["Thắng" if won else "Thất thủ", _stage_number(report.stage_id), _tier(report.tier)], Rect2(16,48,288,27), 19, tone)
+	_recap_label(box, "Đợt đã tới: %02d/%02d" % [report.final_wave, report.wave_limit], Rect2(16,77,288,24), 12, SUB)
+	_recap_metric(box, "wave", "Đã thưởng", "%d/%d" % [report.paid_waves, report.wave_limit], 16, MINT)
+	_recap_metric(box, "heart", "HP lõi", "%d/%d" % [report.core_hp,report.core_max], 114, TEXT)
+	var earned := _recap_metric(box, "token", "Đã nhận", "%d mảnh" % report.tokens, 212, GOLD)
+	earned.name = "RecapTokens"
+	_recap_label(box, "Đội hình lượt trước", Rect2(16,172,288,22), 13, SUB)
+	for i in report.roster.size():
+		var id: String = report.roster[i]
+		var x: int = 16 + 98*i
+		var portrait := Control.new()
+		_place(portrait, Rect2(x,194,29,29))
+		portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(portrait)
+		field.icon(id,portrait)
+		_recap_label(box,_focus_name(id),Rect2(x,223,92,18),11,TEXT,HORIZONTAL_ALIGNMENT_CENTER)
+	_recap_label(box, "ATK +%d%%  ·  Tinh thông: %s" % [int(report.rank)*4, _focus_name(report.focus)], Rect2(16,245,288,20), 12, SUB)
+	_recap_label(box, "Tự chọn đầu lượt: " + String(PRESET_NAMES[report.preset_start]), Rect2(16,266,288,20), 12, SUB)
+	var picks: Array = report.picked_perks
+	var first := _recap_pick(String(picks[0])) if picks.size() > 0 else "—"
+	var second := _recap_pick(String(picks[1])) if picks.size() > 1 else "—"
+	_recap_label(box, "W3: %s  ·  W6: %s" % [first,second], Rect2(16,290,288,22), 13, TEXT)
+	var proc_text := _synergy_text(report.synergy_summary)
+	_ui_icon(box, "link", Rect2(16,313,16,16), GOLD)
+	_recap_label(box, proc_text if not proc_text.is_empty() else "Chưa có hiệp lực", Rect2(36,306,268,32), 11, GOLD)
+	_recap_label(box, "Đội hiện tại: " + _lineup_names(profile.active_roster()), Rect2(16,337,288,20), 11, TEXT)
+	_recap_label(box, "Lượt sau: " + _lineup_names(profile.roster()), Rect2(16,359,288,20), 11, SUB)
+	_recap_label(box, "Chỉ trong phiên này · Không tính mảnh offline", Rect2(16,385,288,23), 11, SUB)
+	_recap_label(box, "Trận vẫn tự chạy", Rect2(16,408,288,22), 12, MINT)
 
 func _show_upgrade() -> void:
 	if not _may_open():
