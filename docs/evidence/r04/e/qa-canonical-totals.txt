@@ -1,0 +1,29 @@
+battle_slice_suite 14
+battle_suite 44
+stage_suite 51
+stage03_suite 69
+mastery_suite 188
+synergy_suite 511
+profile_test 277
+arena_contact_suite 53
+hud_polish_test 11
+entrypoint_test 38
+entrypoint_testfull 56
+entrypoint_testreturning 15
+entrypoint_testreturningstage2 20
+mastery_entrypoint_test 30
+synergy_entrypoint_test 49
+result_contact_test 9
+stage_route_testqueuewin 17
+stage03_entrypoint 7
+total 1459
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC R04 boss signatures: 104/104 PASS
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC R04B recap: 35/35 PASS
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WBC R04C formation: 53/53 PASS
+elapsed wall shell seconds 98

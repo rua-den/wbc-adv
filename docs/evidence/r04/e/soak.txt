@@ -1,0 +1,45 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RUN id=1 at 0.001185
+PAID run=1 wave=1 wallet=2 elapsed=8.617402
+PAID run=1 wave=2 wallet=4 elapsed=21.016945
+PAID run=1 wave=3 wallet=6 elapsed=33.764543
+AUTO_PERK 1:3 wait=10.016185
+PAID run=1 wave=4 wallet=8 elapsed=57.030311
+PAID run=1 wave=5 wallet=10 elapsed=70.979567
+PAID run=1 wave=6 wallet=12 elapsed=85.928991
+AUTO_PERK 1:6 wait=10.016507
+PAID run=1 wave=7 wallet=14 elapsed=109.844606
+PAID run=1 wave=8 wallet=16 elapsed=124.844405
+PAID run=1 wave=9 wallet=18 elapsed=138.943542
+PAID run=1 wave=10 wallet=25 elapsed=154.942805
+RESULT {"core":320,"elapsed":154.942805,"perks":["tempo","flow"],"report_paid":25,"run":1,"wallet":25}
+RUN id=2 at 157.959464
+PAID run=2 wave=1 wallet=27 elapsed=166.659067
+PAID run=2 wave=2 wallet=29 elapsed=179.108526
+PAID run=2 wave=3 wallet=31 elapsed=191.758063
+AUTO_PERK 2:3 wait=10.016437
+PAID run=2 wave=4 wallet=33 elapsed=215.024177
+PAID run=2 wave=5 wallet=35 elapsed=229.023438
+PAID run=2 wave=6 wallet=37 elapsed=244.022938
+AUTO_PERK 2:6 wait=10.016639
+PAID run=2 wave=7 wallet=39 elapsed=267.955016
+PAID run=2 wave=8 wallet=41 elapsed=282.955137
+PAID run=2 wave=9 wallet=43 elapsed=297.004439
+PAID run=2 wave=10 wallet=50 elapsed=313.003808
+RESULT {"core":320,"elapsed":313.003808,"perks":["tempo","flow"],"report_paid":25,"run":2,"wallet":50}
+RUN id=3 at 316.02034
+PAID run=3 wave=1 wallet=52 elapsed=324.769994
+PAID run=3 wave=2 wallet=54 elapsed=337.169483
+PAID run=3 wave=3 wallet=56 elapsed=349.869019
+AUTO_PERK 3:3 wait=10.016366
+PAID run=3 wave=4 wallet=58 elapsed=373.135275
+PAID run=3 wave=5 wallet=60 elapsed=387.084243
+PAID run=3 wave=6 wallet=62 elapsed=402.083666
+AUTO_PERK 3:6 wait=10.016361
+PAID run=3 wave=7 wallet=64 elapsed=425.949295
+PAID run=3 wave=8 wallet=66 elapsed=440.998696
+PAID run=3 wave=9 wallet=68 elapsed=455.098089
+PAID run=3 wave=10 wallet=75 elapsed=470.947705
+RESULT {"core":320,"elapsed":470.947705,"perks":["tempo","flow"],"report_paid":25,"run":3,"wallet":75}
+R04_SOAK {"duration_s":470.94784,"failures":0,"paid_waves":30,"perk_offers":6,"results":[{"core":320,"elapsed":154.942805,"perks":["tempo","flow"],"report_paid":25,"run":1,"wallet":25},{"core":320,"elapsed":313.003808,"perks":["tempo","flow"],"report_paid":25,"run":2,"wallet":50},{"core":320,"elapsed":470.947705,"perks":["tempo","flow"],"report_paid":25,"run":3,"wallet":75}],"scope":"real wall native headless ×4 only; no browser/frame/physical claims","wallet":75}

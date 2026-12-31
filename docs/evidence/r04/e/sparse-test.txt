@@ -1,0 +1,12 @@
+✔ zero, allocated, deleted, historical translated null and future undefined (1.134468ms)
+✔ invalid future deletion, actual holes, out-of-order writes, extra property semantics (0.572202ms)
+✔ deterministic differential operations on all shared-counter tables (27.044778ms)
+✔ 120k monotonic shared IDs remain bounded by live entries and one interval/table (75.830721ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 207.82455

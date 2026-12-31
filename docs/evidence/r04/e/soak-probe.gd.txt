@@ -1,0 +1,94 @@
+extends SceneTree
+## Native headless real-wall-time QA only; actual Main scene and signal flow.
+## Fresh isolated profile; press Start + ×4 before timer, no inputs thereafter.
+var failures := 0
+func _initialize() -> void:
+	call_deferred("_run")
+func check(ok: bool, note: String) -> void:
+	if not ok:
+		failures += 1
+		printerr("FAIL ",note)
+func find_button(node: Node, title: String) -> Button:
+	if node is Button and node.text == title:
+		return node
+	for child: Node in node.get_children():
+		var result := find_button(child,title)
+		if result != null: return result
+	return null
+func _run() -> void:
+	for file in ["wbc-profile-v1.0.json","wbc-profile-v1.1.json"]:
+		if FileAccess.file_exists("user://"+file):
+			printerr("Use isolated empty XDG save.")
+			quit(1); return
+	Engine.max_fps = 60
+	seed(104)
+	var main = load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
+	root.add_child(main)
+	await process_frame
+	var start := find_button(main,"Bắt đầu")
+	check(start != null,"actual start control exists")
+	if failures > 0: quit(1); return
+	start.pressed.emit()
+	main.speed_button.pressed.emit()
+	main.speed_button.pressed.emit()
+	check(main.speed == 4 and main.visible_game and main.initialized,"fresh Main begins ×4 visible headless run")
+	var start_usec := Time.get_ticks_usec()
+	var last_id := 0
+	var last_paid := 0
+	var last_wallet := 0
+	var paid_total := 0
+	var summaries: Array[Dictionary] = []
+	var result_ids: Dictionary = {}
+	var perk_offers: Dictionary = {}
+	var last_perk_id := ""
+	while summaries.size() < 3 and failures == 0:
+		await process_frame
+		var now_usec := Time.get_ticks_usec()
+		var elapsed := float(now_usec-start_usec)/1000000.0
+		if elapsed > 900.0:
+			check(false,"900 second actual wall timeout"); break
+		check(not main.stopped and main.visible_game and main.speed == 4,"native Main visible, running, ×4")
+		var p: Dictionary = main.profile.data
+		var run_id: int = p.run
+		var paid: int = p.paid_through
+		var wallet: int = p.coins
+		if run_id != last_id:
+			check(last_id == 0 or (run_id == last_id+1 and last_paid == 10),"exact automatic replay order")
+			check(paid == 0 and wallet == last_wallet,"new run no duplicate reward")
+			last_id = run_id
+			last_paid = 0
+			print("RUN id=",run_id," at ",elapsed)
+		elif paid != last_paid:
+			check(paid == last_paid+1,"wave serial")
+			var expected := 7 if paid == 10 else 2
+			check(wallet-last_wallet == expected,"actual wave reward")
+			paid_total += 1
+			print("PAID run=",run_id," wave=",paid," wallet=",wallet," elapsed=",elapsed)
+			last_paid = paid
+		else:
+			check(wallet == last_wallet,"no reward outside new wave")
+		last_wallet = wallet
+		var snap: Dictionary = main.battle.snapshot()
+		if snap.phase == "perk":
+			var key := "%d:%d"%[run_id,int(snap.wave)]
+			if not perk_offers.has(key):
+				perk_offers[key] = now_usec
+				last_perk_id = key
+		elif not last_perk_id.is_empty():
+			var wait := float(now_usec-int(perk_offers[last_perk_id]))/1000000.0
+			check(wait >= 9.8 and wait <= 10.5,"actual ten-second auto pick %s wait %f"%[last_perk_id,wait])
+			print("AUTO_PERK ",last_perk_id," wait=",wait)
+			last_perk_id = ""
+		if snap.phase == "result" and not result_ids.has(run_id):
+			result_ids[run_id] = true
+			var report: Dictionary = main.latest_recap
+			check(snap.result == "win" and paid == 10,"full untouched real clear")
+			check(report.get("run_id",0)==run_id and report.get("tokens",0)==25 and report.get("paid_waves",0)==10,"actual optional recap matches all receipts")
+			check(main.modal_kind == "" and main.replay_left >= 0.0,"no auto-modal")
+			summaries.append({"run":run_id,"elapsed":elapsed,"wallet":wallet,"report_paid":report.get("tokens"),"core":snap.core_hp,"perks":snap.picked_perks})
+			print("RESULT ",JSON.stringify(summaries.back()))
+	var duration := float(Time.get_ticks_usec()-start_usec)/1000000.0
+	check(summaries.size()==3 and paid_total==30 and last_wallet==75 and perk_offers.size()==6,"three uninterrupted runs,30 receipts,75 coins,6 automatic choices")
+	print("R04_SOAK ",JSON.stringify({"duration_s":duration,"results":summaries,"paid_waves":paid_total,"wallet":last_wallet,"perk_offers":perk_offers.size(),"failures":failures,"scope":"real wall native headless ×4 only; no browser/frame/physical claims"}))
+	main.free()
+	quit(0 if failures==0 else 1)
